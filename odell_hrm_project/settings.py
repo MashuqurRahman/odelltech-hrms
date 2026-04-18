@@ -61,7 +61,6 @@ INSTALLED_APPS = [
     
     
     #create app
-    'home_app',
     'registration_app',
     'mother_organization_app',
     'hr_app',
@@ -69,17 +68,8 @@ INSTALLED_APPS = [
     'payroll_app',
     'attendance_app',
     'permission_app',
-    'support',
     'buyer_app',
-    'accounts_app',
-    'merchant_app',
-    'sample_app',
-    'merchant_report_app',
-    'f_nd_b_app',
-    'ie_app',
     'central_app',
-    'commercial_app',
-    'odelltech_app',
 
 
     #3rd party app
@@ -119,16 +109,9 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',    
 
-    # Django Debug Toolbar 
+    # Django Debug Toolbar
     # "debug_toolbar.middleware.DebugToolbarMiddleware",
-    'merchant_app.middleware.merchant_middleware.MerchantMiddleware',
     'central_app.middleware.central_middleware.CentralMiddleware',
-    'accounts_app.middleware.accounts_middleware.AccountMiddleware',
-    'sample_app.middleware.sample_middleware.SampleMiddleware',
-    'sample_app.middleware.sample_middleware.ThreadLocalMiddleware',
-    'f_nd_b_app.middleware.f_nd_b_middleware.ThreadLocalMiddleware',
-    'ie_app.middleware.ie_middleware.IEMiddleware',
-    'commercial_app.middleware.commercial_middleware.CommercialMiddleware',
 ]
 
 CORS_ALLOW_ALL_ORIGINS:True
@@ -186,7 +169,7 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
  
-        'NAME': os.environ.get('DJANGO_DB_NAME', 'ally_04_2026'),
+        'NAME': os.environ.get('DJANGO_DB_NAME', 'hrms_db'),
         'USER': os.environ.get('DJANGO_DB_USER', 'root'),
         'PASSWORD': os.environ.get('DJANGO_DB_PASSWORD', ''),
  
@@ -228,8 +211,7 @@ LOGIN_URL='login'
 # if request.user.user_mode == 'buyer_mode':
 #     LOGIN_REDIRECT_URL = 'today-present-report-index'
 # else:
-LOGIN_REDIRECT_URL = 'dashboard_index'
-LOGIN_REDIRECT_URL = 'home_index'
+LOGIN_REDIRECT_URL = 'user_index'
 LOGOUT_REDIRECT_URL = 'login'
 CRISPY_TEMPLATE_PACK = 'bootstrap5'
 

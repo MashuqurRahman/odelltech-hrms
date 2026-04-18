@@ -1,6 +1,6 @@
 
 from django.urls import path,include
-from .views import mother_organization_views,sister_organization_views,branch_views,combined_branch_views
+from .views import mother_organization_views,sister_organization_views,branch_views
 
 mother_organization_patterns = [
     
@@ -34,16 +34,9 @@ branch_patterns = [
    
 ]
 
-combined_branch_patterns = [
-    path('index/', combined_branch_views.combined_branch_index_view, name='combined_branch_index'),
-    path('create/', combined_branch_views.combined_branch_create_view, name='combined_branch_create'),
-    path('update/<int:pk>/', combined_branch_views.combined_branch_update_view, name='combined_branch_update'),
-    path('delete/<int:pk>/', combined_branch_views.combined_branch_delete_view, name='combined_branch_delete'),
-]
 
 urlpatterns = [
     path('mother_organization/', include(mother_organization_patterns)),
     path('sister_organization/', include(sister_organization_patterns)),
     path('branch/', include(branch_patterns)),
-    path('combined-branch/', include(combined_branch_patterns)),
 ]

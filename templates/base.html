@@ -1,812 +1,703 @@
 {% load static %}
-{% comment %} {% load compress %} {% endcomment %}
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
+
+<head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% block title %}
-    <title>Dashboard</title>
+    <title>Dashboard - HRMS</title>
     {% endblock title %}
-   
-    <!-- Meta Tag -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="keywords" content="ALLY-HRM SOFTWARE">
-    <meta name="description" content="ALLY HRM SOFTWARE">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="icon" type="image/png" href="{% static 'img/logo-s.png' %}">
+
+    <meta name="description" content="Create and manage departments in your organization. Efficient HRMS department management interface for HR professionals.">
+    <meta name="keywords" content="HRMS, HR management, department management, employee management, human resources, organizational structure">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'assets/img/usericon.png' %}">
+
     <!-- Google Fonts -->
-<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
-    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    
-    <!-- CSS style  links-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+
+    <!--  CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}" >
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap-icons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}" >
+    <link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+     {% block Style %}
 
-    
-    <link rel="stylesheet" href="{% static 'css/apexcharts.css' %}">
-    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/bootstrap-datetimepicker.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
-    <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
-    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
-    
-    {% block Style %}
- 
     {% endblock Style %}
-  </head>
-  <body>
-    <!-- loader -->
-    <div class="loaders">
-      <div class="loader"></div>
-    </div>
-    <!-- loader -->
 
 
-    <!-- main-area -->
-    <section class="main-area">
-      <div class="container-fluid">
-        <div class="row">
-          <div class="col-12 p-0">
-          <!-- menu -->
-            <div class="menu-area fixed-menu">
-                <div class="closes"><i class="fa fa-times" aria-hidden="true"></i></div>
-                
-                <!-- logo -->
-                <div class="logo desktop-view">
-                  <a href="https://odelltech.com/">
-                    <img class="small-logo" src="{% static 'img/logo-s.png' %}" alt="logo">
-                    <img class="big-logo" src="{% static 'img/logo.png' %}" alt="logo">
-                  </a>
-                </div>
-                <!-- logo -->
-                <!-- user -->
-                <div class="user">
-                    <h4>{{request.user}}</h4>
-                    
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">HR<span>MS</span> </h1>
+                <button class="menu-toggle-btn" id="closeSidebar">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <!-- Logged-in user -->
+            <div class="sidebar-user px-3 py-2">
+                <h6 class="mb-0">{{ request.user }}</h6>
+                {% if request.user.special_users == True %}
+                    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+                        <small class="text-muted">{{ request.user.branch }}</small>
+                    {% endif %}
+                {% endif %}
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <!-- Dashboard -->
+                    <li class="nav-item">
+                        {% comment %} <a href="{% url 'dashboard_index' %}" class="nav-link"> {% endcomment %}
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-grid nav-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+
                     {% if request.user.special_users == True %}
-                    {% if  request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-                    <p> {{request.user.branch}}</p>
+                    <li class="nav-item">
+                        <a href="{% url 'role-index-user-special' %}" class="nav-link">
+                            <i class="bi bi-person-badge nav-icon"></i>
+                            <span>User Role Switch</span>
+                        </a>
+                    </li>
                     {% endif %}
-                    {% endif %}
-                      
-                    <p><span class="dot"></span> </p>
-                </div>
-                <!-- user -->
-                <nav class="menu">
-                  <ul>
-                    <li><a href="{% url 'home_index' %}"><i class="fa fa-home" aria-hidden="true"></i> <span class="hide-item">Home</span></a></li>
-                      {% if request.user.special_users == True %}
-                      <li><a href="{% url 'role-index-user-special' %}"><i class="fa fa-universal-access" aria-hidden="true"></i> <span class="hide-item">User Role Switch</span></a></li>
-                      {% endif %}
-                      <li><a href="{% url 'dashboard_index' %}"><i class="fa fa-tachometer" aria-hidden="true"></i> <span class="hide-item">Dashboard</span></a></li>
-                      
-                      <li><a href="javascript:void(0)"><i class="fa fa-user-circle-o" aria-hidden="true"></i> <span class="hide-item">Attendance</span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                        <ul class="sub-menu">
-                          <li><a href="{% url 'attendance-index' %}">Attendance Log</a></li>
-                          {% if request.user.is_superuser == True %}
-                          <li><a href="{% url 'old-data-delete' %}"> Old Log delete</a></li>
-                          {% comment %} {%endif%} {% endcomment %}
-                          {% endif %}
-                          <li><a href="{% url 'attendance-with-import-file'%}">Attendance with file</a></li>
-                          <li><a href="{% url 'attendance-with-import-file-recovery'%}">Attendance with file Recovery</a></li>
-                          <li><a href="{% url 'attendance-with-hanvon-import-file'%}">Attendance with file(Hanvon)</a></li>
 
-                          <li><a href="{% url 'old_data'%}">old Data Upload</a></li>
-                          <li><a href="{% url 'old_data_yagi'%}">old Data Upload yagi</a></li>
-                           <li><a href="{% url 'row-data-download'%}">Raw Data Download</a></li> 
-                          <li><a href="{% url 'row-data-download-dtt'%}">Raw Data Download .pdf File</a></li>
-                          <li><a href="{% url 'row-data-download-excel'%}">Raw Data Download  Excel File</a></li>
-                          <!--<li><a href="{% url 'row-data-upload-excel'%}">Raw Data Upload Excel File</a></li>-->
-
-                          
-                          {% if  request.user.user_type == 'Branch' or request.user.user_type == 'Sister_Organization_admin' %}
-                          
-                          <li><a href="{% url 'attendance-pull'%}">Attendance Pull</a></li>
-                          {% endif %}
-                          <li><a href="{% url 'employee-wise-delete' %}">Employee Wise Log Delete</a></li>
-                          <li><a href="{% url 'line-wise-log-delete' %}">Line Wise Log Delete</a></li>
-                          
-                          {% if request.user.user_type == 'Branch' or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                          <li><a href="{% url 'intime_outtime_form_selection' %}">Intime Outtime Missing</a></li>
-                          {% endif %}
-                          <li><a href="{% url 'attendance-create' %}">Manual Check In & Out Entry</a></li>                     
-                                              
-                          {% if 'movement_attendance_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                          <li><a href="{% url 'movement-attendance-index' %}">Movement Attendance</a></li>
-                          {% endif %}
-                          <li><a href="{% url 'ot-deducation' %}">OT Deducation</a></li>
-                         
-                          {% if request.user.user_type == 'Branch' or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True%}
-                          <li><a href="javascript:void(0)">Roster<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              <li><a href="{% url 'roaster-group-index' %}">Roster Group</a></li>
-                              <li><a href="{% url 'roaster-group-employee-index' %}">Roster Employee Group</a></li>
-                              <li><a href="{% url 'roaster-plan-index' %}">Roster Plan</a></li>
-                            </ul>
-                          </li>
-                          {% endif %}
-                          {% if request.user.user_type == 'Branch' or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True%}
-                          <li><a href="javascript:void(0)">Work Hour Control<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              <li><a href="{% url 'data-pruning-index' %}"> Control Working Hour  </a></li>
-                              <li><a href="{% url 'working-hour-control-views-index' %}">Work Hour Control (Fri To Sat)</a></li>
-                              <li><a href="{% url 'working-hour-control-views-index_thu_to_fri' %}">Work Hour Control(Thu To Fri)</a></li>
-                              
-                            </ul>
-                          </li>
-                          {% endif %}
-                          {% if request.user.user_type == 'Branch' or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True%}
-                          <li><a href="javascript:void(0)">Shift Setup<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              {% comment %} {% if request.user.is_superuser == True%} {% endcomment %}
-                              <li><a href="{% url 'working-shift-setup-create' %}">Add Shift</a></li>
-                              <li><a href="{% url 'working-shift-setup-index'%}">Shifts</a></li>
-                               {% comment %} {% endif %} {% endcomment %}
-                              <li><a href="{% url 'working-shift-setup-allocation'%}">Shift Allocation</a></li>
-                              <li><a href="{% url 'working-shift-activation'%}">Shift Activation</a></li>
-                            </ul>
-                          </li>
-                          {% endif %}
+                    <!-- Attendance -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-clock-history nav-icon"></i>
+                            <span>ATTENDANCE</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li><a href="{% url 'attendance-index' %}">Attendance Log</a></li>
+                            {% if request.user.is_superuser == True %}
+                            <li><a href="{% url 'old-data-delete' %}">Old Log Delete</a></li>
+                            {% endif %}
+                            <li><a href="{% url 'attendance-with-import-file' %}">Attendance with file</a></li>
+                            <li><a href="{% url 'attendance-with-import-file-recovery' %}">Attendance with file Recovery</a></li>
+                            <li><a href="{% url 'attendance-with-hanvon-import-file' %}">Attendance with file (Hanvon)</a></li>
+                            <li><a href="{% url 'old_data' %}">Old Data Upload</a></li>
+                            <li><a href="{% url 'old_data_yagi' %}">Old Data Upload Yagi</a></li>
+                            <li><a href="{% url 'row-data-download' %}">Raw Data Download</a></li>
+                            <li><a href="{% url 'row-data-download-dtt' %}">Raw Data Download PDF</a></li>
+                            <li><a href="{% url 'row-data-download-excel' %}">Raw Data Download Excel</a></li>
+                            {% if request.user.user_type == 'Branch' or request.user.user_type == 'Sister_Organization_admin' %}
+                            <li><a href="{% url 'attendance-pull' %}">Attendance Pull</a></li>
+                            {% endif %}
+                            <li><a href="{% url 'employee-wise-delete' %}">Employee Wise Log Delete</a></li>
+                            <li><a href="{% url 'line-wise-log-delete' %}">Line Wise Log Delete</a></li>
+                            {% if request.user.user_type == 'Branch' or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                            <li><a href="{% url 'intime_outtime_form_selection' %}">Intime Outtime Missing</a></li>
+                            {% endif %}
+                            <li><a href="{% url 'attendance-create' %}">Manual Check In & Out Entry</a></li>
+                            {% if 'movement_attendance_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                            <li><a href="{% url 'movement-attendance-index' %}">Movement Attendance</a></li>
+                            {% endif %}
+                            <li><a href="{% url 'ot-deducation' %}">OT Deducation</a></li>
+                            {% if request.user.user_type == 'Branch' or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                            <li><a href="#">Roster <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'roaster-group-index' %}">Roster Group</a></li>
+                                    <li><a href="{% url 'roaster-group-employee-index' %}">Roster Employee Group</a></li>
+                                    <li><a href="{% url 'roaster-plan-index' %}">Roster Plan</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#">Work Hour Control <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'data-pruning-index' %}">Control Working Hour</a></li>
+                                    <li><a href="{% url 'working-hour-control-views-index' %}">Work Hour Control (Fri To Sat)</a></li>
+                                    <li><a href="{% url 'working-hour-control-views-index_thu_to_fri' %}">Work Hour Control (Thu To Fri)</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#">Shift Setup <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'working-shift-setup-create' %}">Add Shift</a></li>
+                                    <li><a href="{% url 'working-shift-setup-index' %}">Shifts</a></li>
+                                    <li><a href="{% url 'working-shift-setup-allocation' %}">Shift Allocation</a></li>
+                                    <li><a href="{% url 'working-shift-activation' %}">Shift Activation</a></li>
+                                </ul>
+                            </li>
+                            {% endif %}
                         </ul>
-    
-                      <!-- sub-menu --> 
+                    </li>
 
-                      {% if request.user.user_type == 'Branch' or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True or request.user.user_type == 'Regular'%}
-                          <li><a href="javascript:void(0)"><i class="fa fa-users" aria-hidden="true"></i> <span class="hide-item"> Central Management</span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                                
-                                <!-- sub-menu -->
-                                
-                            <ul class="sub-menu">
-                              <li><a href="{% url 'approval-entry-index' %}">Increment</a></li>
-                              <li><a href="{% url 'employee-report-projection' %}">Employee Projection Report</a></li>  
-                              {% if request.user.user_type == 'Sister_Organization_admin' %}
-                                  <li><a href="{% url 'salary-comparison'  %}"> Salary Comparison Statement </a></li> 
-                              {% endif %}
-                                    
-                            </ul>
-                            <!-- sub-menu -->
-                          </li>
-                      {% endif %}
-
-                       {% if request.user.user_type == 'Mother_Organization_admin' %}
-
-                      <li><a href="javascript:void(0)"><i class="fa fa-plane" aria-hidden="true"></i> <span class="hide-item"> Accounts </span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                        <!-- sub-menu -->
-                        <ul class="sub-menu">
-                        
-                        <li><a href="{% url 'bank-salary-report-index' 1 %}"> Salary Disbursement </a></li>
-                       
-                        
-                        <li><a href="{% url 'salary-comparison'  %}"> Salary Comparison Statement </a></li>
-                        
-                        <li><a href="{% url 'dibursement-crud'  %}"> Salary Retrieve </a></li>
-                        <li><a href="{% url 'eid-bonus-Summary-head-office' %}"> Eid Bonus Summary Head Office</a></li>
-                        <li><a href="{% url 'head-office-salary-summary-report' %}">Salary Summary Head Office</a></li>
-                        <li><a href="{% url 'tax-report-index' %}"> Tax Report</a></li>
-                        
-                    </ul>
-                    <!-- sub-menu -->
-
-                      </li>
-                       {% endif %}
-  
-                      </li>
-
-                            
-
-                        
-                        
-                       
-                    
-                      {% if request.user.user_type == 'Branch' or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True or request.user.user_type == 'Regular'%}
-                          <li><a href="javascript:void(0)"><i class="fa fa-users" aria-hidden="true"></i> <span class="hide-item"> Employee Management</span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                                
-                                <!-- sub-menu -->
-                                
-                                <ul class="sub-menu">
-                                <li><a href="{% url 'employee-create' %}">Add Employee</a></li>
-                                <li><a href="{% url 'employee-index' %}">All Employees</a></li>
-
-                                <li><a href="{% url 'apointment-letter-index' %}">Employee Documents (File) </a></li>
-                                {% if request.user.is_superuser == True %}
-                                <li><a href="javascript:void(0)">Employee Import <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                                  <ul class="sub-sub">
+                    <!-- Employees -->
+                    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True or request.user.user_type == 'Regular' %}
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-people-fill nav-icon"></i>
+                            <span>EMPLOYEES</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li><a href="{% url 'employee-create' %}">Add Employee</a></li>
+                            <li><a href="{% url 'employee-index' %}">All Employees</a></li>
+                            <li><a href="{% url 'apointment-letter-index' %}">Employee Documents (File)</a></li>
+                            {% if request.user.is_superuser == True %}
+                            <li><a href="#">Employee Import <i class="bi bi-chevron-down"></i></a>
+                                <ul>
                                     <li><a href="{% url 'employee-import-file' %}">Employee Import File</a></li>
                                     <li><a href="{% url 'diana-employee-import-file' %}">Diana Employee Import File</a></li>
                                     <li><a href="{% url 'employee-import-bank-ac' %}">Employee Import Bank AC</a></li>
-                                    
-                                  </ul>
-                                </li>
-                               
-                                <li><a href="{% url 'new-grade-upload' %}">New grade Employee Upload</a></li>
-                                <li><a href="{% url 'new-Designation-upload' %}">New gazette Designation Upload</a></li>
-                               
-                                {% endif %}
-                                <li><a href="{% url 'id-card-print' %}">ID Card Print</a></li>
-                                <li><a href="{% url 'transfer-create' %}">Transfer</a></li>
-                                 
-                                <li><a href="{% url 'employee-projection-index' %}">Eemployee Projections</a></li>
-                                <li><a href="{% url 'employee-biomartic-delete' %}">Biomartic ID Delete </a></li>
-                                
-                                <li><a href="{% url 'promotion-index-list' %}">Promotion</a></li>
-                                <li><a href="{% url 'skills-index' %}">Skills</a></li>
-                                <li><a href="{% url 'skills-process-index' %}">Skill Process</a></li>
-                                
-                                <li><a href="javascript:void(0)">Leftee Sheet <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                                  <ul class="sub-sub">
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'new-grade-upload' %}">New Grade Employee Upload</a></li>
+                            <li><a href="{% url 'new-Designation-upload' %}">New Gazette Designation Upload</a></li>
+                            {% endif %}
+                            <li><a href="{% url 'id-card-print' %}">ID Card Print</a></li>
+                            <li><a href="{% url 'transfer-create' %}">Transfer</a></li>
+                            <li><a href="{% url 'employee-projection-index' %}">Employee Projections</a></li>
+                            <li><a href="{% url 'employee-biomartic-delete' %}">Biomartic ID Delete</a></li>
+                            <li><a href="{% url 'promotion-index-list' %}">Promotion</a></li>
+                            <li><a href="{% url 'skills-index' %}">Skills</a></li>
+                            <li><a href="{% url 'skills-process-index' %}">Skill Process</a></li>
+                            <li><a href="#">Leftee Sheet <i class="bi bi-chevron-down"></i></a>
+                                <ul>
                                     <li><a href="{% url 'leftee-sheet-create' %}">Leftee Sheet Create</a></li>
                                     <li><a href="{% url 'leftee-employee-report-letter' %}">Leftee Letter</a></li>
-                                  </ul>
-                                </li>
-                                <li><a href="{% url 'employee-resing' %}">Resign Create</a></li>                              
-                            </ul>
-                            <!-- sub-menu -->
-                          </li>
-                      {% endif %}
-
-                      <li><a href="javascript:void(0)"><i class="fa fa-plane" aria-hidden="true"></i> <span class="hide-item"> Leave Management </span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                        <!-- sub-menu -->
-                        <ul class="sub-menu">
-                        
-                        <li><a href="{% url 'leave-apalications' %}">Leave Application</a></li>
-                        {% if request.user.is_superuser == True %}
-                        <li><a href="{% url 'leave-bulk-delete' %}">Bulk Leave Application Delete</a></li>
-                        {% endif %}
-                        <li><a href="{% url 'application-print' %}">Leave Application Form </a></li>
-
-                        <li><a href="{% url 'leave-manage-index' %}">Leave Approvals</a></li>
-
-                        <li><a href="{% url 'leave-balance-index' %}">Leave Balance</a></li>
-                        <li><a href="{% url 'eranleave-index' %}"> Earn Leave </a></li>
-                    </ul>
-                    <!-- sub-menu -->
-
-                      </li>
-
-                      <li><a href="javascript:void(0)"><i class="fa fa-car" aria-hidden="true"></i> <span class="hide-item"> Movement Register </span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                        
-                        <!-- sub-menu -->
-                        <ul class="sub-menu">
-                          <li><a href="{% url 'movement_manage' %}">movement Approvals </a></li>
-                          <li><a href="{% url 'movement_create' %}">Movement Entry</a></li>
-                          <li><a href="{% url 'movement_index' %}">Movement History</a></li>                            
-                       
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'employee-resing' %}">Resign Create</a></li>
                         </ul>
-                        <!-- sub-menu -->
+                    </li>
+                    {% endif %}
 
-                      </li>
-
-                      <li><a href="javascript:void(0)"><i class="fa fa-address-book-o" aria-hidden="true"></i> <span class="hide-item"> Organization </span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                        
-                        <!-- sub-menu -->
-                        <ul class="sub-menu">
-                          {% if request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'branch_index' %}">Branches</a></li>
-                         
-                          {% endif %}
-                          {% if 'department_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                          <li><a href="{% url 'department-index' %}">Department</a></li>
-                          
-                          {% endif %}
-                          {% if 'designation_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                          <li><a href="{% url 'designation-index' %}">Designation</a></li>
-                          <li><a href="{% url 'working-place-index' %}">Work Place</a></li>
-                          {% endif %}
-                          {% if request.user.is_superuser == True%}
-                          <li><a href="{% url 'mother_organization_index' %}">Mother Organization</a></li>
-                          {% endif %}
-                          {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' %}
-                         
-                          <li><a href="{% url 'sister_organization_index' %}">Sister Organizations</a></li>
-                          <li><a href="{% url 'combined_branch_index' %}">Combined Branch</a></li>
-                         
-                          {% endif %}
-                      </ul>
-                      <!-- sub-menu -->
-
-                      </li>
-
-                      <li><a href="javascript:void(0)"><i class="fa fa-credit-card" aria-hidden="true"></i> <span class="hide-item"> Payroll </span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                        
-                        <!-- sub-menu -->
-                        <ul class="sub-menu">
-                          {% if 'salary_sheet_add' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                          <li><a href="javascript:void(0)">Create Salary Sheet<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-
-                              <li><a href="{% url 'leftee-employee-salary-sheet-create' %}">Leftee Employee </a></li>
-                              <li><a href="{% url 'new-employee-leftee-salary-sheet-create' %}">New Employee </a></li>
-                              <li><a href="{% url 'salary-sheet-create' %}">Running</a></li>
-                              <li><a href="{% url 'salary-sheet-manual' %}">Manual Salary Create</a></li>
-                              <li><a href="{% url 'new-employee-salary-sheet-manual' %}">New Employee Manual Salary Create</a></li>
-                              
-                              <li><a href="{% url 'manual-leftee-salary-sheet-manual' %}">Manual Salary leftee Create</a></li>
-                              
-                              <li><a href="{% url 'partial-salary-sheet-create' %}"> Partial Salary Create</a></li>
-                              <li><a href="{% url 'new-employee-partial-salary-sheet-create' %}">New Employee Partial Salary Create</a></li>
-                              
-                            </ul>
-                          </li>
-                          {% endif %}
-                          {% if 'salary_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                          <li><a href="javascript:void(0)">Salary Sheet Update<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-
-                              <li><a href="{% url 'salary-employee-wise-update' %}">Salary Update </a></li>
-                            </ul>
-                          </li>
-                          {% endif %}
-                        {% comment %} <li><a href="{% url 'salary-arrear-employee-wise' %}">Salary Arrear</a></li> {% endcomment %}
-                        <li><a href="{% url 'extra_ot_paymant_create' %}">Extra OT Paymant Create</a></li>
-                        <li><a href="{% url 'eid-bonus-index' %}">Eid Bouns</a></li>
-                        <li><a href="{% url 'final-settlement-index' %}">Final Settlement</a></li>
-                        
-                       
-                          <li><a href="{% url 'supperuser-eid-bonus-index' %}">Eid Bouns Delete </a></li>
-                          {% if request.user.is_superuser == True%}
-                          <li><a href="{% url 'supperuser-eid-bonus-eidt-index' %}">Eid Bouns Edit </a></li>
-                          
-                        {% endif %}
-                        <li><a href="{% url 'increment-create' %}">Increment Entry</a></li>
-                        <li><a href="{% url 'all-increment-index' %}">Increment</a></li>
-
-                        <li><a href="{% url 'approval-entry-index' %}">Increment Request Approval</a></li>
-
-                        <li><a href="{% url 'special-increment-create' %}">Special Increment Entry</a></li>
-                        {% comment %} <li><a href="{% url 'attendance-bonus-index' %}">Attendance Bouns</a></li> {% endcomment %}
-                        
-                        <li><a href="{% url 'night-tiffin-create' %}">Night/Tiffin Bill adjustment</a></li>
-                        
-                        <li><a href="{% url 'salary-sheet-index' %}">Salary Sheet Delete</a></li>
-                        <li><a href="{% url 'submission_salary-sheet-index' %}">Salary Sheet Submission</a></li>
-                        {% if 'salary_sheet_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                        <li><a href="{% url 'partial-salary-sheet-index' %}"> Partial Salary Sheet</a></li>
-                        {% endif %}
-
-                        <li><a href="javascript:void(0)">EL<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                          <ul class="sub-sub">
-
-                            <li><a href="{% url 'el-old-data' %}">EL Old Data Upload</a></li>
-                            <li><a href="{% url 'el-create' %}">EL Calculation</a></li>
-                            <li><a href="{% url 'el-index' %}">EL Calculation index</a></li>
-                            <li><a href="{% url 'el-index-mode' %}">EL Submit Salary Sheet</a></li>
-                          </ul>
-                        </li>
-                 
-                        
-                     
-                         
-                         <li><a href="{% url 'advance-salary-index' %}">Advance Salary</a></li>
-                         <li><a href="{% url 'additional-salary-index' %}">Additional Salary</a></li>
-                         <li><a href="{% url 'lunch-bill-index' %}">Lunch Bill Entry</a></li>
-                         <li><a href="{% url 'night-ot-index' %}">Night OT Time</a></li>
-                         <!--<li><a href="{% url 'night-ot-create-log' %}">OT Deducation</a></li>-->
-                         
-                          <li><a href="javascript:void(0)">Personal Loan<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-
-                              <li><a href="{% url 'personal-loan-index' %}">Loan Entry</a></li>
-                              <li><a href="{% url 'installment-index' %}">Installment</a></li>
-                              
-                              
-                            </ul>
-                          </li>
-                          <li><a href="{% url 'salary_rules_index' %}">Salary Rules</a></li>
-                    </ul>
-                    <!-- sub-menu -->
-
-                      </li>
-
-
-
-                      <li><a href="javascript:void(0)"><i class="fa fa-users" aria-hidden="true"></i> <span class="hide-item"> Production </span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            
-                            <!-- sub-menu -->
-                                <ul class="sub-menu">
-                                
-                                <li><a href="{% url 'sewing-production-index' %}">Monthly Production Information</a></li>
-                                
-                            </ul>
-                            <!-- sub-menu -->
-
-                      </li>
-                      <li><a href="javascript:void(0)"><i class="fa fa-diamond" aria-hidden="true"></i> <span class="hide-item"> RBAC </span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                        
-                        <!-- sub-menu -->
-                        <ul class="sub-menu">
-                          <li><a href="javascript:void(0)">Permission<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              {% if 'designation_permission_add' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'designation-wise-create' %}">Designation Permission Create</a></li>
-                              {% endif %}
-                              {% if 'user_permission_add' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'user-wise-create' %}">User Permission</a></li>
-                              {% endif %}
-                              {% if 'user_permission_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              {% comment %} <li><a href="{% url 'user-wise-index' %}">User Permission Index</a></li> {% endcomment %}
-                              {% endif %}
-                              {% if 'designation_permission_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              {% comment %} <li><a href="{% url 'designation-wise-index' %}">Designation Permission Index</a></li> {% endcomment %}
-                              {% endif %}
-                            </ul>
-                          </li>
-                          <li><a href="javascript:void(0)">User Setup<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              {% if request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'branch_admin_user_index' %}">Branch admin</a></li>
-                              {% endif %}
-                              {% if request.user.is_superuser == True%}
-                              <li><a href="{% url 'mother_admin_user_index' %}">Mother Admin</a></li>
-                              {% endif %}
-                                                            
-                              {% if request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' or request.user.is_superuser == True or request.user.user_type == 'Branch'%}
-                              <li><a href="{% url 'user_index' %}">Regular User</a></li>
-                              {% endif %}
-
-                              {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin'%}
-                              <li><a href="{% url 'sister_admin_user_index' %}">Sister admin</a></li>
-                              {% endif %}
-                              
-                            </ul>
-                            {% if request.user.is_superuser == True%}
-                            <li><a href="{% url 'index-user-special' %}">Special User</a></li>
-                            {% endif %}
-                        </li>
-                       
-
-                      </ul>
-                      <!-- sub-menu -->
-
-                      </li>
-
-                      <li><a href="javascript:void(0)"><i class="fa fa-pie-chart" aria-hidden="true"></i> <span class="hide-item">  Reports </span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>  
-                        <!-- sub-menu -->
-                        <ul class="sub-menu">
-                          <li><a href="javascript:void(0)">Attendance Report <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              <li><a href="{% url 'present-report-index' %}">Present Report</a></li>
-                              <li><a href="{% url 'problematic-report-index' %}">Problematic Attendance Report</a></li>
-                              <li><a href="{% url 'absent-report-index' %}">Absent Report</a></li>
-                              <li><a href="{% url 'attendance-summary-report-index' %}"> Attendance Summary Report</a></li>
-                              {% if 'daily_attendance_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'daily-attendance-report-index' %}">Daily Attendance</a></li>
-                              {% endif %}
-                              <li><a href="{% url 'working-hour-control-report-index' %}">Working Hour Control Report (Fri To Sat)</a>
-                              <li><a href="{% url 'working-hour-control-report-index_thu_to_fri' %}">Working Hour Control Report (Thu To Fri)</a>
-                              {% if 'attendance_general_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'attendance-general-report-index' %}">General Report</a></li>
-                              {% endif %}
-                              {% if 'holiday_attendance_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'holidays-attendance-report-index' %}">Holiday Attendance Report</a></li>
-                              {% endif %}
-
-                              <li><a href="{% url 'ot-holder-employee-report-index' %}"> OT Holder Time Wise Report</a></li>  
-                              <li><a href="{% url 'line-wise-ot-report' %}">Line wise OT report</a></li>
-                              <li><a href="{% url 'line-wise-summary-ot-report' %}">Line wise OT Summary report</a></li>
-                              
-                              <li><a href="{% url 'ot-summary-report-index' %}"> OT Summary Report</a></li>
-                              <li><a href="{% url 'highest-ot-holder-report-index' %}"> Highest OT Holder Report</a></li>
-                              <li><a href="{% url 'multiple_employee_monthly_attendance_report_index' %}">Multiple Employee Monthly Attendance Report</a></li>
-                         
-                              {% comment %} <li><a href="{% url 'multiple_employee_monthly_attendance_with_row_data_report_index' %}"> Actual Attendance Report</a></li> {% endcomment %}
-                            
-                              <li><a href="{% url 'single-employee-monthly-attendance-report-index' %}">Single Employee Monthly Attendance Report</a></li>
-                              <li><a href="{% url 'single-employee-multiple-monthly-attendance-report-index' %}">Single Employee Multiple Monthly Attendance Report</a></li>
-                             
-                              
-                              <li><a href="{% url 'today-absent-report-index' %}"> Today's Absent Report</a></li>
-                              <li><a href="{% url 'today-attendance-summary-report-index' %}"> Today's Attendance Summary Report</a></li>
-                              <li><a href="{% url 'today-attendance-summary-depart-index' %}"> Today's Attendance Summary Department wise</a></li>
-                              
-                              <li><a href="{% url 'today-present-report-index' %}"> Today's Present Report</a></li>   
-                              {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin'%}
-                              <li><a href="{% url 'entry-report' %}">Manual Entry Report</a></li>  
-                              <li><a href="{% url 'entry-report-summary' %}">Manual Entry Summary Report</a></li>
-                        
-                              
-                              {% endif %}  
-                              <li><a href="{% url 'absent-report-summary' %}"> Monthly Absent Summary Report</a></li>                                     
-                            </ul>
-                          </li>
-                          <li><a href="javascript:void(0)">Employee Reports <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-
-                              <li><a href="{% url 'leftee-employee-report-index-list' %}"> Current Leftee Report</a></li>
-
-                              {% if 'employee_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'employee-report-index' %}">Employee Report</a></li>   
-                              <li><a href="{% url 'employee-salary-mode-report-index' %}"> Salary Mode</a></li>                           
-                              {% endif %}
-                              {% if request.user.is_superuser == True %}
-                              <li><a href="{% url 'employee-user-name-index' %}">Employee User Name Report</a></li>
-                              {% endif %}
-                              <li><a href="{% url 'leftee-employee-report-index' %}">Leftee Employee Report</a></li>
-                              {% if 'employee_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'new-employee-report-index' %}">New Employee Report</a></li>
-                              {% endif %}
-
-
-                              <li><a href="{% url 'resign-employee-report-index' %}">Resign Employee Report</a></li>   
-                              <li><a href="{% url 'employee-skill-report' %}">Employee Skill Report</a></li>   
-                              <li><a href="{% url 'employee-report-grade' %}">Employee Grade Report</a></li>   
-                              <li><a href="{% url 'employee-report-bgmea' %}">Employee BGMEA Report</a></li>  
-                              <li><a href="{% url 'employee-report-projection' %}">Employee Projection Report</a></li>                    
-                              <li><a href="{% url 'employee-report-ot_holder_and_non_ot_holder-index' %}">Employee OT & Non OT Holder Report</a></li>                    
-                              
-                            </ul>
-                          </li>
-                          <li><a href="{% url 'intime_outtime_report_index' %}">Intime Outtime Missing Report</a></li>
-                          <li><a href="javascript:void(0)">Late Report <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              {% if 'late_summary_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'late-summary-report-index' %}">Late Summary Report</a></li>
-                              {% endif %}
-                            </ul>
-                          </li>
-                          <li><a href="javascript:void(0)">Leave Report <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              {% if 'leave_balance_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              {% comment %} <li><a href="{% url 'leave-balance-report-index' %}">Balance Report</a></li> {% endcomment %}
-                              {% endif %}
-                              <li><a href="{% url 'single-leave-balance-report' %}"> Single Employee Balance Report</a></li>
-                              <li><a href="{% url 'monthly-leave-report-summary' %}"> Monthly Leave Summary Report</a></li>
-                              
-                              {% if 'leave_audit_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'leave-audit-report-index' %}">Leave Audit Report</a></li>
-                              {% endif %}
-                              {% if 'single_employee_leave_audit_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'single-employee-leave-audit-report-index' %}">Single Employee Leave Report</a></li>
-                              <li><a href="{% url 'single-leave-balance-report-details' %}"> Details Single Employee Leave Report</a></li>
-                              
-                              {% endif %}
-
-                              
-                            </ul>
-                          </li>
-                          <li><a href="javascript:void(0)">Movement Reports <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              {% if 'movement_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'movement-report-index' %}">Movement</a></li>
-                              {% endif %}  
-                            </ul>
-                          </li>   
-                          <li><a href="javascript:void(0)">Payroll <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              {% if 'actual_salary_sheet_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'payroll-actual-salary-sheet-report-index' %}">Actual Salary Sheet</a></li>
-                              {% endif %}
-                              {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin'%}
-                              <li><a href="{% url 'bank-salary-final-report-index' %}">Final Bank Salary Sheet</a></li>
-                              <li><a href="{% url 'eid-bonus-final-bank-sheet' %}">Final Eid Bonus Bank Sheet</a></li>
-                              {% endif %}
-
-                              <li><a href="{% url 'attendance-bonus-report-index' %}">Attendance Bonus</a></li>
-                              {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin'%}
-                               <li><a href="{% url 'head-office-salary-summary-report' %}">Salary Summary Head Office</a></li>
-                                {% endif %}
-                              {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin'%}
-                              <li><a href="{% url 'eid-bonus-Summary-head-office' %}"> Eid Bonus Summary Head Office</a></li>
-                              {% endif %}
-                              <li><a href="{% url 'extra-paymant-sheet' %}">Extra OT Payment Sheet</a></li>
-                              <li><a href="{% url 'extra-paymant-bank-sheet' %}">Extra OT Payment Bank Sheet</a></li>
-                              <li><a href="{% url 'bank-salary-report-index' %}">Bank Salary Sheet</a></li>
-                              <li><a href="{% url 'partial-salary-bank-report-index' %}">Parial Salary Bank Sheet</a></li>
-                              <li><a href="{% url 'remaining-bank-salary-report-index' %}"> Remaining Bank Salary Sheet</a></li>
-                              <li><a href="{% url 'tax-report-index' %}"> Tax Report</a></li>
-                              <li><a href="{% url 'eid-bonus-bank-sheet' %}"> Eid Bonus Bank Sheet</a></li>
-                              <li><a href="{% url 'eid-bonus-Summary' %}"> Eid Bonus Summary</a></li>
-                              <li><a href="{% url 'night-bonus-index' %}">Night Bill</a></li>
-                              <li><a href="{% url 'tiffin-bill-index' %}">Tiffin Bill</a></li>
-                              <li><a href="{% url 'eid-bonus-report-index' %}">Eid Bonus</a></li>
-                              <li><a href="{% url 'increment-report-index' %}">Increment Report</a></li>
-
-                              <li><a href="{% url 'increment-final-report-index' %}">Final Increment Report</a></li>
-                          
-                              <li><a href="{% url 'el-paymant-sheet' %}">EL Paymant Sheet</a></li>
-                              <li><a href="{% url 'multiple_employee_wages_report_index' %}"> ALL Employeee Wages-23</a></li>
-                              <li><a href="{% url 'singel-employee-incremnt-report' %}">Single Employee Increment Report</a></li>
-                              {% if 'salary_sheet_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'payroll-leftee-salary-sheet-report-index' %}">Leftee Salary Sheet</a></li>
-                              <li><a href="{% url 'payroll-new-employee-salary-sheet-report-index' %}">New Employee Salary Sheet</a></li>
-                              {% endif %}
-                              {% comment %} <li><a href="{% url 'night-bonus-report-index' %}">Night Bonus</a></li> {% endcomment %}
-                              <li><a href="{% url 'payslip-report-index' %}">Payslip</a></li>
-                              {% if 'salary_costing_reports' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'salary-costing-report-index' %}">One Day Salary Costing</a></li>
-                              {% endif %}
-                              {% if 'salary_sheet_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'payroll-salary-sheet-report-index' %}">Salary Sheet</a></li>
-                              <li><a href="{% url 'payroll-salary-sheet-report-index-mode' %}">Manual Salary Create Employee Report</a></li>
-                              <li><a href="{% url 'partial-salary-sheet-report-index' %}">Partial Salary Sheet</a></li>
-                              {% endif %}  
-                              {% if 'salary_sheet_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                              <li><a href="{% url 'payroll-salary-summary-report' %}">Salary Summary</a></li>
-                              <li><a href="{% url 'payroll-line-wise-salary-summary-report' %}">Line Wise Salary Summary</a></li>
-                              <li><a href="{% url 'partial-salary-summary-report' %}">Parial Salary Summary</a></li>
-                              {% endif %}  
-                                                                                    
-                            </ul>
-                          </li>
-                          
-                          <li><a href="javascript:void(0)">Show Cause Reports <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              <li><a href="{% url 'show-causes-report-index' %}">Show Causes</a></li>
-                            </ul>
-                          </li>                         
-                       </ul>
-                      </li>
-                      <li><a href="javascript:void(0)"><i class="fa fa-cog" aria-hidden="true"></i> <span class="hide-item"> Settings </span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                        
-                        <!-- sub-menu -->
-                        <ul class="sub-menu">
-                          {% comment %} <li><a href="javascript:void(0)">Attendance Bonous Setup<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              <li><a href="{% url 'attendance_bonous_mode' %}">Mode Setup</a></li>
-                              <li><a href="{% url 'attendance_bonus_range_index' %}">Salarywise Attendance Bonous Distribution</a></li>
-                              <li><a href="{% url 'salarywise_designation_index' %}">Salarywise Designation</a></li>
-                            </ul>
-                          </li> {% endcomment %}
-                          <li><a href="javascript:void(0)">Attendance Devices<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            <ul class="sub-sub">
-                              <li><a href="{% url 'attendance-device-create' %}">Add Attendance Device</a></li>
-                              <li><a href="{% url 'attendance-device-index'%}">Attendance Device</a></li>
-                            </ul>
-                          </li>
-                          <li><a href="javascript:void(0)">Employee Benefit Setup<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                          <ul class="sub-sub">
-                            <li><a href="{% url 'benefites-index' %}">Benefits</a></li>
-                            <li><a href="{% url 'benefit-type-index' %}">Benefit Type</a></li>
+                    <!-- Leave -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-calendar3 nav-icon"></i>
+                            <span>LEAVE</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li><a href="{% url 'leave-apalications' %}">Leave Application</a></li>
                             {% if request.user.is_superuser == True %}
-                            <li><a href="{% url 'increment_approval_index' %}">Increment Approval</a></li>
-                            <li><a href="{% url 'increment_approval_user_index' %}">Increment Approval User</a></li>
-                            <li><a href="{% url 'approval-sister-enlistment-index' %}">Increment Sister Enlistment</a></li>
+                            <li><a href="{% url 'leave-bulk-delete' %}">Bulk Leave Application Delete</a></li>
                             {% endif %}
-                            {% comment %} <li><a href="{% url 'promotion-create' %}">Promotion</a></li> {% endcomment %}
-                          </ul>
-                          </li>
-                          <li><a href="{% url 'holiday_list_index' %}">Holiday List</a></li>
-                          <li><a href="{% url 'holiday_update_index' %}">Holiday setup</a></li>
-                          {% if request.user.is_superuser == True %}
-                          <!--<li><a href="{% url 'working-hour-controller-index' %}">Working Hour Control</a></li>-->
-                           <li><a href="{% url 'salary_rules_index' %}">Salary Rules</a></li>
-                          {% endif %}
-                          <li><a href="javascript:void(0)">Leave Setup<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                              <ul class="sub-sub">
-                                <li><a href="{% url 'leave-allocation-index' %}">Leave Allocation</a></li>
-                                {% comment %} <li><a href="#">Leave Encashment</a></li> {% endcomment %}
-                              </ul>
-                          </li>
-                        <li><a href="{% url 'over-time-setup-index' %}">Over Time Setup</a></li>
-                          
-                      </ul>
-                      <!-- sub-menu -->
-
-                      </li>
-                    
-
-                      <li><a href="javascript:void(0)"><i class="fa fa-users" aria-hidden="true"></i> <span class="hide-item"> Show Causes </span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                            
-                        <!-- sub-menu -->
-                        <ul class="sub-menu">
-                        {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Branch' or request.user.user_type == 'Regular' or request.user.user_type == 'Sister_Organization_admin' %}
-                        <li><a href="{% url 'show-causes-create' %}">Show Causes Entry</a></li>
-                        {% endif %}
-                        <li><a href="{% url 'showcauses-details-index' %}">Show Causes History</a></li>
-                        <li><a href="{% url 'show-causes-index' %}">Show Causes List</a></li>
-                    </ul>
-                    <!-- sub-menu -->
-
-                      </li>
-
-                      {% comment %} <li><a href="javascript:void(0)"><i class="fa fa-address-book-o" aria-hidden="true"></i> <span class="hide-item"> Support </span> <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
-                        
-                        <!-- sub-menu -->
-                        <ul class="sub-menu">
-                          
-                          <li><a href="{% url 'support-create' %}">Support</a></li>
-                          <li><a href="{% url 'support-index' %}">Support List</a></li>
-                       
+                            <li><a href="{% url 'application-print' %}">Leave Application Form</a></li>
+                            <li><a href="{% url 'leave-manage-index' %}">Leave Approvals</a></li>
+                            <li><a href="{% url 'leave-balance-index' %}">Leave Balance</a></li>
+                            <li><a href="{% url 'eranleave-index' %}">Earn Leave</a></li>
                         </ul>
-                      <!-- sub-menu -->
-    
-                      </li> {% endcomment %}
-                      <li><a href="{% url 'user-mode-index' %}"><i class="fa fa-users" aria-hidden="true"></i> <span class="hide-item">User Mode</span></a></li>
+                    </li>
 
-                  </ul>
+                    <!-- Movement -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-arrow-left-right nav-icon"></i>
+                            <span>MOVEMENT</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li><a href="{% url 'movement_manage' %}">Movement Approvals</a></li>
+                            <li><a href="{% url 'movement_create' %}">Movement Entry</a></li>
+                            <li><a href="{% url 'movement_index' %}">Movement History</a></li>
+                        </ul>
+                    </li>
 
-                </li>
-              <ul>
-                <!-- <li><a class="active" href="dashboard.html"><i class="fa fa-tachometer" aria-hidden="true"></i> <span class="hide-item">Dashboard </span></a></li> -->
-              </ul>
-                </nav>
-                
-            </div>
-    
-            <!-- menu -->
-            
+                    <!-- Payroll -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-cash-stack nav-icon"></i>
+                            <span>PAYROLL</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            {% if 'salary_sheet_add' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                            <li><a href="#">Create Salary Sheet <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'leftee-employee-salary-sheet-create' %}">Leftee Employee</a></li>
+                                    <li><a href="{% url 'new-employee-leftee-salary-sheet-create' %}">New Employee</a></li>
+                                    <li><a href="{% url 'salary-sheet-create' %}">Running</a></li>
+                                    <li><a href="{% url 'salary-sheet-manual' %}">Manual Salary Create</a></li>
+                                    <li><a href="{% url 'new-employee-salary-sheet-manual' %}">New Employee Manual Salary Create</a></li>
+                                    <li><a href="{% url 'manual-leftee-salary-sheet-manual' %}">Manual Salary Leftee Create</a></li>
+                                    <li><a href="{% url 'partial-salary-sheet-create' %}">Partial Salary Create</a></li>
+                                    <li><a href="{% url 'new-employee-partial-salary-sheet-create' %}">New Employee Partial Salary Create</a></li>
+                                </ul>
+                            </li>
+                            {% endif %}
+                            {% if 'salary_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                            <li><a href="#">Salary Sheet Update <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'salary-employee-wise-update' %}">Salary Update</a></li>
+                                </ul>
+                            </li>
+                            {% endif %}
+                            <li><a href="{% url 'extra_ot_paymant_create' %}">Extra OT Payment Create</a></li>
+                            <li><a href="{% url 'eid-bonus-index' %}">Eid Bonus</a></li>
+                            <li><a href="{% url 'final-settlement-index' %}">Final Settlement</a></li>
+                            <li><a href="{% url 'supperuser-eid-bonus-index' %}">Eid Bonus Delete</a></li>
+                            {% if request.user.is_superuser == True %}
+                            <li><a href="{% url 'supperuser-eid-bonus-eidt-index' %}">Eid Bonus Edit</a></li>
+                            {% endif %}
+                            <li><a href="{% url 'increment-create' %}">Increment Entry</a></li>
+                            <li><a href="{% url 'all-increment-index' %}">Increment</a></li>
+                            <li><a href="{% url 'approval-entry-index' %}">Increment Request Approval</a></li>
+                            <li><a href="{% url 'special-increment-create' %}">Special Increment Entry</a></li>
+                            <li><a href="{% url 'night-tiffin-create' %}">Night/Tiffin Bill Adjustment</a></li>
+                            <li><a href="{% url 'salary-sheet-index' %}">Salary Sheet Delete</a></li>
+                            <li><a href="{% url 'submission_salary-sheet-index' %}">Salary Sheet Submission</a></li>
+                            {% if 'salary_sheet_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                            <li><a href="{% url 'partial-salary-sheet-index' %}">Partial Salary Sheet</a></li>
+                            {% endif %}
+                            <li><a href="#">EL <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'el-old-data' %}">EL Old Data Upload</a></li>
+                                    <li><a href="{% url 'el-create' %}">EL Calculation</a></li>
+                                    <li><a href="{% url 'el-index' %}">EL Calculation Index</a></li>
+                                    <li><a href="{% url 'el-index-mode' %}">EL Submit Salary Sheet</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'advance-salary-index' %}">Advance Salary</a></li>
+                            <li><a href="{% url 'additional-salary-index' %}">Additional Salary</a></li>
+                            <li><a href="{% url 'lunch-bill-index' %}">Lunch Bill Entry</a></li>
+                            <li><a href="{% url 'night-ot-index' %}">Night OT Time</a></li>
+                            <li><a href="#">Personal Loan <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'personal-loan-index' %}">Loan Entry</a></li>
+                                    <li><a href="{% url 'installment-index' %}">Installment</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'salary_rules_index' %}">Salary Rules</a></li>
+                        </ul>
+                    </li>
 
-            <!-- main-contents -->
-            <div class="main-contents">
+                    <!-- Production -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-graph-up-arrow nav-icon"></i>
+                            <span>PRODUCTION</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li><a href="{% url 'sewing-production-index' %}">Monthly Production Information</a></li>
+                        </ul>
+                    </li>
 
-              <!-- logo -->
-              <div class="logo mobile-view">
-                <a href="https://odelltech.com/">
-                  <img class="small-logo" src="{% static 'img/logo-s.png' %}" alt="logo">
-                  <img class="big-logo" src="{% static 'img/logo.png' %}" alt="logo">
-                </a>
-              </div>
-              <!-- logo -->
+                    <!-- Reports -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-file-earmark-text nav-icon"></i>
+                            <span>REPORTS</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li><a href="#">Attendance Report <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'present-report-index' %}">Present Report</a></li>
+                                    <li><a href="{% url 'problematic-report-index' %}">Problematic Attendance Report</a></li>
+                                    <li><a href="{% url 'absent-report-index' %}">Absent Report</a></li>
+                                    <li><a href="{% url 'attendance-summary-report-index' %}">Attendance Summary Report</a></li>
+                                    {% if 'daily_attendance_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'daily-attendance-report-index' %}">Daily Attendance</a></li>
+                                    {% endif %}
+                                    <li><a href="{% url 'working-hour-control-report-index' %}">Working Hour Control (Fri To Sat)</a></li>
+                                    <li><a href="{% url 'working-hour-control-report-index_thu_to_fri' %}">Working Hour Control (Thu To Fri)</a></li>
+                                    {% if 'attendance_general_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'attendance-general-report-index' %}">General Report</a></li>
+                                    {% endif %}
+                                    {% if 'holiday_attendance_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'holidays-attendance-report-index' %}">Holiday Attendance Report</a></li>
+                                    {% endif %}
+                                    <li><a href="{% url 'ot-holder-employee-report-index' %}">OT Holder Time Wise Report</a></li>
+                                    <li><a href="{% url 'line-wise-ot-report' %}">Line Wise OT Report</a></li>
+                                    <li><a href="{% url 'line-wise-summary-ot-report' %}">Line Wise OT Summary Report</a></li>
+                                    <li><a href="{% url 'ot-summary-report-index' %}">OT Summary Report</a></li>
+                                    <li><a href="{% url 'highest-ot-holder-report-index' %}">Highest OT Holder Report</a></li>
+                                    <li><a href="{% url 'multiple_employee_monthly_attendance_report_index' %}">Multiple Employee Monthly Attendance</a></li>
+                                    <li><a href="{% url 'single-employee-monthly-attendance-report-index' %}">Single Employee Monthly Attendance</a></li>
+                                    <li><a href="{% url 'single-employee-multiple-monthly-attendance-report-index' %}">Single Employee Multiple Monthly Attendance</a></li>
+                                    <li><a href="{% url 'today-absent-report-index' %}">Today's Absent Report</a></li>
+                                    <li><a href="{% url 'today-attendance-summary-report-index' %}">Today's Attendance Summary</a></li>
+                                    <li><a href="{% url 'today-attendance-summary-depart-index' %}">Today's Attendance Summary Department Wise</a></li>
+                                    <li><a href="{% url 'today-present-report-index' %}">Today's Present Report</a></li>
+                                    {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' %}
+                                    <li><a href="{% url 'entry-report' %}">Manual Entry Report</a></li>
+                                    <li><a href="{% url 'entry-report-summary' %}">Manual Entry Summary Report</a></li>
+                                    {% endif %}
+                                    <li><a href="{% url 'absent-report-summary' %}">Monthly Absent Summary Report</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#">Employee Reports <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'leftee-employee-report-index-list' %}">Current Leftee Report</a></li>
+                                    {% if 'employee_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'employee-report-index' %}">Employee Report</a></li>
+                                    <li><a href="{% url 'employee-salary-mode-report-index' %}">Salary Mode</a></li>
+                                    {% endif %}
+                                    {% if request.user.is_superuser == True %}
+                                    <li><a href="{% url 'employee-user-name-index' %}">Employee User Name Report</a></li>
+                                    {% endif %}
+                                    <li><a href="{% url 'leftee-employee-report-index' %}">Leftee Employee Report</a></li>
+                                    {% if 'employee_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'new-employee-report-index' %}">New Employee Report</a></li>
+                                    {% endif %}
+                                    <li><a href="{% url 'resign-employee-report-index' %}">Resign Employee Report</a></li>
+                                    <li><a href="{% url 'employee-skill-report' %}">Employee Skill Report</a></li>
+                                    <li><a href="{% url 'employee-report-grade' %}">Employee Grade Report</a></li>
+                                    <li><a href="{% url 'employee-report-bgmea' %}">Employee BGMEA Report</a></li>
+                                    <li><a href="{% url 'employee-report-projection' %}">Employee Projection Report</a></li>
+                                    <li><a href="{% url 'employee-report-ot_holder_and_non_ot_holder-index' %}">Employee OT & Non OT Holder Report</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'intime_outtime_report_index' %}">Intime Outtime Missing Report</a></li>
+                            <li><a href="#">Late Report <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    {% if 'late_summary_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'late-summary-report-index' %}">Late Summary Report</a></li>
+                                    {% endif %}
+                                </ul>
+                            </li>
+                            <li><a href="#">Leave Report <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'single-leave-balance-report' %}">Single Employee Balance Report</a></li>
+                                    <li><a href="{% url 'monthly-leave-report-summary' %}">Monthly Leave Summary Report</a></li>
+                                    {% if 'leave_audit_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'leave-audit-report-index' %}">Leave Audit Report</a></li>
+                                    {% endif %}
+                                    {% if 'single_employee_leave_audit_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'single-employee-leave-audit-report-index' %}">Single Employee Leave Report</a></li>
+                                    <li><a href="{% url 'single-leave-balance-report-details' %}">Details Single Employee Leave Report</a></li>
+                                    {% endif %}
+                                </ul>
+                            </li>
+                            <li><a href="#">Movement Reports <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    {% if 'movement_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'movement-report-index' %}">Movement</a></li>
+                                    {% endif %}
+                                </ul>
+                            </li>
+                            <li><a href="#">Payroll Reports <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    {% if 'actual_salary_sheet_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'payroll-actual-salary-sheet-report-index' %}">Actual Salary Sheet</a></li>
+                                    {% endif %}
+                                    {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' %}
+                                    <li><a href="{% url 'bank-salary-final-report-index' %}">Final Bank Salary Sheet</a></li>
+                                    <li><a href="{% url 'eid-bonus-final-bank-sheet' %}">Final Eid Bonus Bank Sheet</a></li>
+                                    {% endif %}
+                                    <li><a href="{% url 'attendance-bonus-report-index' %}">Attendance Bonus</a></li>
+                                    {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' %}
+                                    <li><a href="{% url 'head-office-salary-summary-report' %}">Salary Summary Head Office</a></li>
+                                    <li><a href="{% url 'eid-bonus-Summary-head-office' %}">Eid Bonus Summary Head Office</a></li>
+                                    {% endif %}
+                                    <li><a href="{% url 'extra-paymant-sheet' %}">Extra OT Payment Sheet</a></li>
+                                    <li><a href="{% url 'extra-paymant-bank-sheet' %}">Extra OT Payment Bank Sheet</a></li>
+                                    <li><a href="{% url 'bank-salary-report-index' %}">Bank Salary Sheet</a></li>
+                                    <li><a href="{% url 'partial-salary-bank-report-index' %}">Partial Salary Bank Sheet</a></li>
+                                    <li><a href="{% url 'remaining-bank-salary-report-index' %}">Remaining Bank Salary Sheet</a></li>
+                                    <li><a href="{% url 'tax-report-index' %}">Tax Report</a></li>
+                                    <li><a href="{% url 'eid-bonus-bank-sheet' %}">Eid Bonus Bank Sheet</a></li>
+                                    <li><a href="{% url 'eid-bonus-Summary' %}">Eid Bonus Summary</a></li>
+                                    <li><a href="{% url 'night-bonus-index' %}">Night Bill</a></li>
+                                    <li><a href="{% url 'tiffin-bill-index' %}">Tiffin Bill</a></li>
+                                    <li><a href="{% url 'eid-bonus-report-index' %}">Eid Bonus</a></li>
+                                    <li><a href="{% url 'increment-report-index' %}">Increment Report</a></li>
+                                    <li><a href="{% url 'increment-final-report-index' %}">Final Increment Report</a></li>
+                                    <li><a href="{% url 'el-paymant-sheet' %}">EL Payment Sheet</a></li>
+                                    <li><a href="{% url 'multiple_employee_wages_report_index' %}">All Employee Wages-23</a></li>
+                                    <li><a href="{% url 'singel-employee-incremnt-report' %}">Single Employee Increment Report</a></li>
+                                    {% if 'salary_sheet_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'payroll-leftee-salary-sheet-report-index' %}">Leftee Salary Sheet</a></li>
+                                    <li><a href="{% url 'payroll-new-employee-salary-sheet-report-index' %}">New Employee Salary Sheet</a></li>
+                                    {% endif %}
+                                    <li><a href="{% url 'payslip-report-index' %}">Payslip</a></li>
+                                    {% if 'salary_costing_reports' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'salary-costing-report-index' %}">One Day Salary Costing</a></li>
+                                    {% endif %}
+                                    {% if 'salary_sheet_reports_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'payroll-salary-sheet-report-index' %}">Salary Sheet</a></li>
+                                    <li><a href="{% url 'payroll-salary-sheet-report-index-mode' %}">Manual Salary Create Employee Report</a></li>
+                                    <li><a href="{% url 'partial-salary-sheet-report-index' %}">Partial Salary Sheet</a></li>
+                                    <li><a href="{% url 'payroll-salary-summary-report' %}">Salary Summary</a></li>
+                                    <li><a href="{% url 'payroll-line-wise-salary-summary-report' %}">Line Wise Salary Summary</a></li>
+                                    <li><a href="{% url 'partial-salary-summary-report' %}">Partial Salary Summary</a></li>
+                                    {% endif %}
+                                </ul>
+                            </li>
+                            <li><a href="#">Show Cause Reports <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'show-causes-report-index' %}">Show Causes</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Organization -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-diagram-3 nav-icon"></i>
+                            <span>ORGANIZATION</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            {% if request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' or request.user.is_superuser == True %}
+                            <li><a href="{% url 'branch_index' %}">Branches</a></li>
+                            {% endif %}
+                            {% if 'department_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                            <li><a href="{% url 'department-index' %}">Department</a></li>
+                            {% endif %}
+                            {% if 'designation_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                            <li><a href="{% url 'designation-index' %}">Designation</a></li>
+                            <li><a href="{% url 'working-place-index' %}">Work Place</a></li>
+                            {% endif %}
+                            {% if request.user.is_superuser == True %}
+                            <li><a href="{% url 'mother_organization_index' %}">Mother Organization</a></li>
+                            {% endif %}
+                            {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' %}
+                            <li><a href="{% url 'sister_organization_index' %}">Sister Organizations</a></li>
+                            {% endif %}
+                        </ul>
+                    </li>
+
+                    <!-- Access Control (RBAC) -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-shield-lock nav-icon"></i>
+                            <span>ACCESS CONTROL</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li><a href="#">Permission <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    {% if 'designation_permission_add' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'designation-wise-create' %}">Designation Permission Create</a></li>
+                                    {% endif %}
+                                    {% if 'user_permission_add' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'user-wise-create' %}">User Permission</a></li>
+                                    {% endif %}
+                                </ul>
+                            </li>
+                            <li><a href="#">User Setup <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    {% if request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' or request.user.is_superuser == True %}
+                                    <li><a href="{% url 'branch_admin_user_index' %}">Branch Admin</a></li>
+                                    {% endif %}
+                                    {% if request.user.is_superuser == True %}
+                                    <li><a href="{% url 'mother_admin_user_index' %}">Mother Admin</a></li>
+                                    {% endif %}
+                                    {% if request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' or request.user.is_superuser == True or request.user.user_type == 'Branch' %}
+                                    <li><a href="{% url 'user_index' %}">Regular User</a></li>
+                                    {% endif %}
+                                    {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' %}
+                                    <li><a href="{% url 'sister_admin_user_index' %}">Sister Admin</a></li>
+                                    {% endif %}
+                                    {% if request.user.is_superuser == True %}
+                                    <li><a href="{% url 'index-user-special' %}">Special User</a></li>
+                                    {% endif %}
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- System Settings -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-gear nav-icon"></i>
+                            <span>SYSTEM SETTINGS</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li><a href="#">Attendance Devices <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'attendance-device-create' %}">Add Attendance Device</a></li>
+                                    <li><a href="{% url 'attendance-device-index' %}">Attendance Device</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#">Employee Benefit Setup <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'benefites-index' %}">Benefits</a></li>
+                                    <li><a href="{% url 'benefit-type-index' %}">Benefit Type</a></li>
+                                    {% if request.user.is_superuser == True %}
+                                    <li><a href="{% url 'increment_approval_index' %}">Increment Approval</a></li>
+                                    <li><a href="{% url 'increment_approval_user_index' %}">Increment Approval User</a></li>
+                                    <li><a href="{% url 'approval-sister-enlistment-index' %}">Increment Sister Enlistment</a></li>
+                                    {% endif %}
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'holiday_list_index' %}">Holiday List</a></li>
+                            <li><a href="{% url 'holiday_update_index' %}">Holiday Setup</a></li>
+                            {% if request.user.is_superuser == True %}
+                            <li><a href="{% url 'salary_rules_index' %}">Salary Rules</a></li>
+                            {% endif %}
+                            <li><a href="#">Leave Setup <i class="bi bi-chevron-down"></i></a>
+                                <ul>
+                                    <li><a href="{% url 'leave-allocation-index' %}">Leave Allocation</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'over-time-setup-index' %}">Over Time Setup</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Show Causes -->
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-exclamation-triangle nav-icon"></i>
+                            <span>SHOW CAUSES</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Branch' or request.user.user_type == 'Regular' or request.user.user_type == 'Sister_Organization_admin' %}
+                            <li><a href="{% url 'show-causes-create' %}">Show Causes Entry</a></li>
+                            {% endif %}
+                            <li><a href="{% url 'showcauses-details-index' %}">Show Causes History</a></li>
+                            <li><a href="{% url 'show-causes-index' %}">Show Causes List</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Central System -->
+                    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True or request.user.user_type == 'Regular' %}
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-hdd-rack nav-icon"></i>
+                            <span>CENTRAL SYSTEM</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li><a href="{% url 'approval-entry-index' %}">Increment</a></li>
+                            <li><a href="{% url 'employee-report-projection' %}">Employee Projection Report</a></li>
+                            {% if request.user.user_type == 'Sister_Organization_admin' %}
+                            <li><a href="{% url 'salary-comparison' %}">Salary Comparison Statement</a></li>
+                            {% endif %}
+                        </ul>
+                    </li>
+                    {% endif %}
+
+                    <!-- Accounts (Mother Org admin) -->
+                    {% if request.user.user_type == 'Mother_Organization_admin' %}
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-bank nav-icon"></i>
+                            <span>ACCOUNTS</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <ul class="nav-submenu">
+                            <li><a href="{% url 'bank-salary-report-index' 1 %}">Salary Disbursement</a></li>
+                            <li><a href="{% url 'salary-comparison' %}">Salary Comparison Statement</a></li>
+                            <li><a href="{% url 'dibursement-crud' %}">Salary Retrieve</a></li>
+                            <li><a href="{% url 'eid-bonus-Summary-head-office' %}">Eid Bonus Summary Head Office</a></li>
+                            <li><a href="{% url 'head-office-salary-summary-report' %}">Salary Summary Head Office</a></li>
+                            <li><a href="{% url 'tax-report-index' %}">Tax Report</a></li>
+                        </ul>
+                    </li>
+                    {% endif %}
+
+                    <!-- User Mode -->
+                    <li class="nav-item">
+                        <a href="{% url 'user-mode-index' %}" class="nav-link">
+                            <i class="bi bi-toggles nav-icon"></i>
+                            <span>User Mode</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
 
 
-              <!-- header-area -->
-              <div class="header-area">
-                <div class="row">
-                  <div class="col-4">
-                    <div class="title">
-                        <h2> <span class="mob"><i class="fa fa-bars" aria-hidden="true"></i></span>
-                        <span class="menuwidth"><i class="fa fa-bars" aria-hidden="true"></i></span> </h2>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <button class="hamburger" id="openSidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+            {% block Search %}
+                <div class="search-box">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search">
+                </div>
+             {% endblock Search %}
+
+                <div class="header-right">
+                    {% block meassage %}
+                        {% include 'notifications/notifications.html' %}
+                    {% endblock meassage %}
+
+                    <button class="notif-btn">
+                        <i class="bi bi-bell"></i>
+                    </button>
+
+                    <div class="lang-selector">
+                        <img src="https://flagcdn.com/w40/gb.png" alt="English" class="flag">
+                        <select class="lang-select">
+                            <option>English</option>
+                        </select>
                     </div>
-                  </div>
-                <div class="col-8">
-                    <div class="notification">
-                        <ul>
-                            {% block meassage %}
-                     {% include 'notifications/notifications.html' %}
-                            {% endblock meassage %}
-                            <li class="dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <i class="fa fa-cog" aria-hidden="true"></i> </a>
 
-                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
-                                        <li><a class="dropdown-item" href="{% url 'user_profile' %}"><i class="fa fa-user" aria-hidden="true"></i> profile</a></li>
-                                        <li><a class="dropdown-item" href="{% url 'deshboard-single-employee-monthly-attendance-report-index' %}"><i class="fa fa-info-circle" aria-hidden="true"></i>Job Card</a></li>
-                                        <li><a class="dropdown-item" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Setting</a></li>
-                                        <li><a class="dropdown-item" href="{% url 'change_password' %}"><i class="fa fa-cog" aria-hidden="true"></i> Change Password</a></li>
-                                        <li><a class="dropdown-item" href="{% url 'logout'%}"><i class="fa fa-sign-out" aria-hidden="true"></i> logout</a></li>
-                                    </ul>
-                                </li>
+                    <div class="user-section dropdown">
+                        <button class="user-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="{% static 'assets/img/usericon.png' %}" alt="User profile" class="user-avatar">
+                            <div class="user-info">
+                                <span class="user-name">{{ request.user }}</span>
+                                <span class="user-role">{{ request.user.user_type }}</span>
+                            </div>
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="{% url 'user_profile' %}"><i class="bi bi-person me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="{% url 'deshboard-single-employee-monthly-attendance-report-index' %}"><i class="bi bi-info-circle me-2"></i> Job Card</a></li>
+                            <li><a class="dropdown-item" href="{% url 'change_password' %}"><i class="bi bi-key me-2"></i> Change Password</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="{% url 'logout' %}"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
                         </ul>
                     </div>
                 </div>
+            </header>
+
+            <!-- Page Content -->
+            <section class="page-content">
+                <div class="page-header">
+                    <h2 class="page-title">{% block PageHeader %}Dashboard{% endblock PageHeader %}</h2>
                 </div>
-              </div>
-              <!-- header-area -->
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                {% block MainContent %}{% endblock MainContent %}
+            </section>
+        </main>
+    </div>
 
 
-			  <!-- dashboard-grids -->
-			
-              <!-- month-summary -->
-              {% block MainContent %}
-                  
-              {% endblock MainContent %}
 
-            </div>
-            <!-- main-contents -->
-
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- main-area -->
+    <script src="{% static 'assets/js/code.jquery.com_jquery-3.7.0.min.js' %}"></script>
+    <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/js/chart.umd.min.js' %}"></script>
+    <script src="{% static 'assets/js/script.js' %}"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.all.min.js"></script>
-    <!-- Js script links-->
-    
-      <!-- Js script links-->
-      <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
-      <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
-      <script src="{% static 'js/apexcharts.min.js' %}"></script>
-      <script src="{% static 'js/bootstrap-datetimepicker.min.js' %}"></script>   
-      <script src="{% static 'js/select2.min.js' %}"></script>
-      <script src="{% static 'js/jquery.bootstrap.modal.forms.min.js' %}"></script> 
-      <script src="{% static 'js/script.js' %}"></script>
-      <script src="{% static 'js/jQuery.print.min.js' %}"></script>
-    
-      {% block JS %}
-      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-      {% endblock JS %}
-  </body>
+
+  {% block JS %}
+  {% endblock JS %}
+</body>
+
 </html>

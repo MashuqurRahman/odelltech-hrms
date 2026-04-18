@@ -20,25 +20,15 @@ from django.conf import settings
 
 urlpatterns = [
     path('odelltechmd/', admin.site.urls),
-    path('',include('home_app.urls')),
     path('registration/',include('registration_app.urls')),
     path('mother-organization/',include('mother_organization_app.urls')),
     path('hr/',include('hr_app.urls')),
     path('report/',include('report_app.urls')),
     path('benefit/',include('payroll_app.urls')),
     path('permission/',include('permission_app.urls')),
-    path('support/',include('support.urls')),
-    path('account/',include('accounts_app.urls')),
     path('attendance-log/',include('attendance_app.urls')),
     path('factory/',include('buyer_app.urls')),
-    path('merchant/',include('merchant_app.urls')),
-    path('sample/',include('sample_app.urls')),
-    path('report/',include('merchant_report_app.urls')),
-    path('finance_and_banking/',include('f_nd_b_app.urls')),
-    path('ie/',include('ie_app.urls')),
     path('summernote/', include('django_summernote.urls')),
-    path('commercial/',include('commercial_app.urls')),
-    path('odelltech/', include('odelltech_app.urls')),
 
     # path('__debug__/', include('debug_toolbar.urls')),
     

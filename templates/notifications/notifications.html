@@ -1,20 +1,10 @@
 <li class="dropdown notifica">
-    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa fa-envelope-o" aria-hidden="true"></i> <span class="num">{{notification.all_messages}}</span> </a>
-  {{leave_approvals}}
-    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-    <li><a class="dropdown-item" href="{% url 'leave-manage-index'%}"> leave Approvals<span class="ml-3 fw-bold"> &nbsp &nbsp{{notification.leave_approvals}}</span></a></li>
-    <li><a class="dropdown-item" href="{% url 'movement_manage'  %}">Movement Approvals <span class="ml-3 fw-bold">&nbsp &nbsp{{notification.movement_approvals}}</span></a></li>
-      {% comment %} <li><a class="dropdown-item" href="{% url 'leave_manage_index'%}"> leave Approvals<span class="ml-3 fw-bold"> &nbsp &nbsp{{notification.leave_approvals}}</span></a></li>
-      <li><a class="dropdown-item" href="{% url 'movement_manage'  %}">Movement Approvals <span class="ml-3 fw-bold">&nbsp &nbsp{{notification.movement_approvals}}</span></a></li>
-      <li><a class="dropdown-item" href="{% url 'show_causes_index' %}">ShowCause <span class="ml-3 fw-bold">&nbsp &nbsp{{notification.causes_is_not_ans}}</span></a></li>
-      <li><a class="dropdown-item" href="{% url 'show_causes_index' %}">ShowCause Answered <span class="ml-3 fw-bold">&nbsp &nbsp{{notification.causes_is_answered}}</span></a></li>
-      <li><a class="dropdown-item" href="{% url 'show_causes_index' %}">ShowCause Notification <span class="ml-3 fw-bold">&nbsp &nbsp{{notification.employee_show_causes}}</span></a></li> {% endcomment %}
-      {% comment %} <li><a class="dropdown-item" href="{% url 'movement_manage'  %}">Movement Approvals <span class="ml-3 fw-bold">&nbsp &nbsp{{notification.movement_approvals}}</span></a></li>
-        <li><a class="dropdown-item" href="#">Action</a></li>
-        <li><a class="dropdown-item" href="#">Another action</a></li>
-        <li><a class="dropdown-item" href="#">Action</a></li>
-        <li><a class="dropdown-item" href="#">Another action</a></li>
-        <li class="footer"><a href="#">See All Messages</a></li>  {% endcomment %}
-        
+    <a class="nav-link dropdown-toggle d-inline-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-envelope"></i>
+        <span class="num ms-1">{{ notification.all_messages }}</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+        <li><a class="dropdown-item" href="{% url 'leave-manage-index' %}">Leave Approvals <span class="ms-3 fw-bold">{{ notification.leave_approvals }}</span></a></li>
+        <li><a class="dropdown-item" href="{% url 'movement_manage' %}">Movement Approvals <span class="ms-3 fw-bold">{{ notification.movement_approvals }}</span></a></li>
     </ul>
-  </li> 
+</li>
