@@ -1,0 +1,206 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>File item Revision</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+{% if request.user.is_superuser == True or user_obj.user_type == 'dept_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            File Budget Revision
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                  {{form.file|as_crispy_field}}
+              </div> 
+                <div class="col-md-3">
+                  {{form.budget|as_crispy_field}}
+              </div> 
+              
+            </div>
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Revision</button>
+        </div>
+    </div>
+  </div>
+</form>
+<div class="accordion-item">
+        <div class="tables table-responsive">
+          <table class="table table-hover table-bordered">
+            <thead>
+              <tr>
+                <th class="text-center">SL No</th>
+                <th style="width: 15% !important;">item Name</th>
+                <th>Team</th>
+                <th>Finance Company</th>
+                <th>Mode Of Price</th>
+                <th>File Name</th>
+                <th>Status <br> Comment</th>
+                <th>Management Approvals</th>
+                <th>Preview</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in budget_obj  %}
+              <tr>
+                 <td class="text-center">{{forloop.counter}}</td>
+                 <td>{{ item.name }}</td>   
+                  <td>{{ item.team }}</td>
+                  <td>{{ item.finance_company }}</td> 
+                  <td>{{ item.get_mode_of_price_display}}</td>
+                  {% if item.file_name != 'Not Assigned' %}
+                  <td>{{item.file_name}}({{item.file_budget.order_no}})</td>
+                  {% elif item.management_item_submit_status == 'Approved' %}
+                  <td style="background-color: #48c9b0; color: white;">Not Assigned</td>
+                  {% else %}
+                  <td>Not Assigned</td>
+                  {% endif %} 
+                <td>{{ item.get_budget_submit_status_display }} <br>{% if item.comment %}
+                <span class="fw-bold">Comment:</span> {{item.comment}}
+                {% else %}
+                {% endif %} </td>
+                           <td>{{ item.get_management_budget_submit_status_display }} </td>
+                <td>
+                    <ul class="action">
+                    <li>
+                      <a href="{% url 'consolidated_budget_report_final' item.id %}" target="_blank">
+                            <i aria-hidden="true" class="fa fa-eye"></i>
+                            
+                      </a>
+                    
+                    </li>
+                    </td>
+              </tr>
+              {% endfor %}
+
+              {% comment %} {% for item in budget_obj  %}
+              <tr>
+                <td class="text-center">{{forloop.counter}}</td>
+                <td>{{ item.name }}</td>          
+                <td>{{ item.team }}</td>
+                <td>{{ item.finance_company }}</td> 
+                <td>{{ item.get_mode_of_price_display}}</td>
+
+                {% if item.file_name != 'Not Assigned' %}
+                <td>{{item.file_name}}({{item.file_item.order_no}})</td>
+                {% elif item.management_item_submit_status == 'Approved' %}
+                <td style="background-color: #48c9b0; color: white;">Not Assigned</td>
+                {% else %}
+                <td>Not Assigned</td>
+                {% endif %} 
+
+                <td>{{ item.get_item_submit_status_display }} <br>{% if item.comment %}
+                <span class="fw-bold">Comment:</span> {{item.comment}}
+                {% else %}
+                {% endif %} </td>
+
+                <td>{{ item.get_management_item_submit_status_display }} </td>
+                <td>
+                    <ul class="action">
+                    <li>
+                      <a href="{% url 'consolidated_budget_report_final' item.id %}" target="_blank">
+                            <i aria-hidden="true" class="fa fa-eye"></i>
+                            
+                      </a>
+                    
+                    </li>
+                    <!-- <li>
+                      <a href="{% url 'merchant_budget_update' item.id %}" type="button">
+                        <i aria-hidden="true" class="fa fa-pencil" ></i>
+                    </a>
+                    </li>
+                  {% if item.item_submit_status == 'not_submit' %}
+                    <li>
+                      <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant_budget_delete' item.id %}">
+                          <i class="fa fa-trash" aria-hidden="true"></i>
+                      </a>
+                  </li> -->
+                  
+                  
+                  {% endif %}
+                  
+                    
+                  </ul>
+                </td>
+              </tr>
+              {% endfor %} {% endcomment %}
+            </tbody>
+          </table>
+        </div>
+</div>
+</div>
+</div>
+</div>
+
+{% endif %} 
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+
+    var load_item_file_url = "{% url 'ajax_revision_budget_file' %}"
+
+
+
+  $("#id_file").change(function () {
+      var fileID = $(this).val();  
+      console.log("TEST")
+      $.ajax({                       
+        url: load_item_file_url,
+        
+        data: {
+          'fileID': fileID 
+        },
+        success: function (data) { 
+          console.log(data);
+          $("#id_budget").html(data);  
+          }
+      }); 
+  });
+
+    $(document).ready(function() {
+        $("#id_budget").select2()
+        $("#id_file").select2();
+        $("#id_beneficiary_company").select2();
+        $("#id_replaced_sales_contracts").select2();
+        $("#id_mdr_sales_contracts").select2();
+        $("#id_sub_order").select2();
+
+      });
+
+
+</script>
+<script src="{% static 'js/f_nd_b_app/file/create.js' %} "></script>
+
+{% endblock JS %}

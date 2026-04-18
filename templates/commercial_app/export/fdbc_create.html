@@ -1,0 +1,94 @@
+{% extends "commercial_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>FDBC Create/Update</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+
+{% for field, errors in form.errors.items %}
+    {% for error in errors %}
+      <ul class="errorlist text-danger"><li><ul class="errorlist nonfield"><li> {{error}}</li></ul></li></ul>
+  {%endfor%}
+{%endfor%}
+
+
+
+
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            FDBC
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              {{form.fdbc|as_crispy_field}}
+            </div>
+            
+          </div>
+  
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+
+
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+
+
+{% block JS %}
+<script type=text/javascript>
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  $(document).ready(function(){
+    $("#id_working_type").select2()
+  })
+  $(document).ready(function(){
+    $("#id_productivity").select2()
+  })
+  $(document).ready(function(){
+    $("#id_ot_type").select2()
+  })
+  $(document).ready(function(){
+    $("#id_employee_type").select2()
+  })
+</script>
+
+<script src="{% static 'js/hr_app/designation/create.js' %} "></script>
+
+{% endblock JS %}

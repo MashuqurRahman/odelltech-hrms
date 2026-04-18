@@ -1,0 +1,146 @@
+{% extends "sample_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load custom_filters %}
+{% block title %}
+<title>Production details</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+    .select2-dropdown {
+    
+        z-index: 99999999;
+    }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+
+<div class="contents">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold"> 
+              Production Details
+            </h5>
+          </div>
+          <div class="card-body">
+            <table class="table table-hover align-middle" style="font-size: 10px;">
+              <thead >
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Current Status</th>
+                  <td>{{sample.get_sample_status_sample_end_display}}</td>
+                  <th>Actual Submission Date</th>
+                  <td>{{sample.sample_end_actual_submission_date}}</td>
+                 
+                </tr>
+              </tbody>
+            </table>
+            <table class="table table-hover align-middle" style="font-size: 10px;">
+              <thead >
+                <tr>
+                  <th>Process</th>
+                  <th>Process Date</th>
+                  <th>Production Issues</th>
+                </tr>
+              </thead>
+              <tbody>
+    
+                <tr>
+                  <td>Pattern</td>
+                  <td>{% if sample.actual_pattern_date %}{{sample.actual_pattern_date}}{% else %} N/A{% endif %}</td>
+                  <td>{{sample.pattern_difficultie}}</td>
+                </tr>
+                <tr>
+                  <td>Test Sample</td>
+                  <td>{% if sample.test_sample %}{{sample.get_test_sample_display}} {% else %}N/A{% endif %}</td>
+                  <td>{{sample.test_difficultie}}</td>
+                </tr>
+                <tr>
+                  <td>Cutting</td>
+                  <td>{% if sample.actual_cutting_date %}{{sample.actual_cutting_date}} {% else %}N/A{% endif %}</td>
+                  <td>{{sample.cutting_difficultie}}</td>
+                </tr>
+                <tr>
+                  <td>Sewing</td>
+                  <td>{% if sample.actual_sewing_date %}{{sample.actual_sewing_date}} {% else %}N/A{% endif %}</td>
+                  <td>{{sample.sewing_difficultie}}</td>
+                </tr>
+                <tr>
+                  <td>Print</td>
+                  <td>{% if sample.actual_print_date %}{{sample.actual_print_date}} {% else %}N/A{% endif %}</td>
+                  <td>{{sample.print_difficultie}}</td>
+                </tr>
+                <tr>
+                  <td>Embroidery</td>
+                  <td>{% if sample.actual_embroidery_date %}{{sample.actual_embroidery_date}} {% else %} N/A{% endif %}</td>
+                  <td>{{sample.embroidery_difficultie}}</td>
+                </tr>
+                <tr>
+                  <td>Wash</td>
+                  <td>{% if sample.actual_wash_date %}{{sample.actual_wash_date}} {% else %}N/A{% endif %}</td>
+                  <td>{{sample.wash_difficultie}}</td>
+                </tr>
+                <tr>
+                  <td>Finishing</td>
+                  <td>{% if sample.actual_finishing_date %}{{sample.actual_finishing_date}} {% else %}N/A{% endif %}</td>
+                  <td>{{sample.finishing_difficultie}}</td>
+                </tr>
+                <tr>
+                  <td>Packing</td>
+                  <td>{% if sample.actual_packing_date %}{{sample.actual_packing_date}} {% else %}N/A{% endif %}</td>
+                  <td>{{sample.packing_difficultie}}</td>
+                </tr>
+                <tr>
+                  <td>Other difficulties</td>
+                  <td colspan="2">{{sample.other_difficultie}}</td>
+             
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+     
+  </div>
+ 
+  </div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+
+{% block JS %}
+    <script>
+        $( document ).ready(function() {    
+            $('select').select2();
+          });
+          
+        $("#id_actual_submission_date").attr("type", "date");
+        $("#id_actual_pattern_date").attr("type", "date");
+        $("#id_actual_sewing_date").attr("type", "date");
+        $("#id_actual_wash_date").attr("type", "date");
+        $("#id_actual_print_date").attr("type", "date");
+        $("#id_actual_embroidery_date").attr("type", "date");
+        $("#id_sample_end_actual_submission_date").attr("type", "date");
+      
+    </script>
+ 
+    <script src="{% static 'js/merchant_app/sample/script.js' %}"></script>
+{% endblock JS %}

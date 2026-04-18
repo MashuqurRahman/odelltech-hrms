@@ -1,0 +1,193 @@
+{% extends "odelltech_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Development Reshedule</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="contents">
+<div class="table-area">
+
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4 class='fw-bold'>Reshedule Development and Planning</h4>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+
+    <div class="tables table-responsive">
+      <form action="" method="POST" autocomplete="off">
+        {% csrf_token %}
+        <div class="row">
+          <div class="col-md-3">
+            {{form.up_down|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.days|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            <button type="submit" class="cus-btn" style="margin-top: 32px;">Change</button>
+          </div>
+        </div>
+      <hr>
+        <table class="table table-hover table-responsive">
+            <thead>
+              <tr style="background-color: #e8e8e8;">
+                <th>SL</th>
+                <th>Task</th>
+                <th>Client User</th>
+                <th>Development Start</th>
+                <th>Development End</th>
+                <th>Priority</th>
+                <th>Tentative Release Date</th>
+                <th>Module</th>
+                <th>Status</th>
+                <th>Select</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if obj_list %}
+              {% for item in obj_list  %}
+                <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td>{{ item.development.task }}</td>
+                  <td>{{ item.development.client_user }}</td>
+
+                  {% if item.development.check_dev_start_date == 'yellow' %}
+                  <td style="background-color: yellow;">{{ item.development.dev_start_date }}</td>
+                  {% elif item.development.check_dev_start_date == 'red' %}
+                  <td style="background-color: red; color: white;">{{ item.development.dev_start_date }}</td>
+                  {% else %}
+                  <td>{{ item.development.dev_start_date }}</td>
+                  {% endif %}
+
+                  <td>{{ item.development.dev_end_date|default:"N/A" }}</td>
+                  <td>{{ item.development.get_priority_display|default:"N/A" }}</td>
+                  <td>{{ item.development.tentitive_release_date }}</td>
+                  <td>{{ item.development.get_module_display|default:"N/A" }}</td>
+                  <td>{{ item.development.get_task_status_display|default:"N/A" }}</td>
+                  <td>
+                    <div class="form-check">
+                      <input class="form-check-input" name='development_plans' type="checkbox" value="{{item.development.id}}" id="{{item.development.id}}">
+                    </div>
+                  </td>
+                  <td>
+                    <ul class="action">
+                        <li >
+                          <a type="button" href="{% url 'development_planning_details' item.development.id %}">
+                            
+                              <i class="fa fa-eye" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                        <li>
+                            <a type="button" href="{% url 'reshedule_update' item.development.id %}">
+                              <i class="fa fa-pencil" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                    </ul> 
+                  </td>
+                </tr>
+              {% endfor %}
+              {% else %}
+              <tr class="text-center"><td colspan="11">Data not found</td></tr>
+              {% endif %}
+            </tbody>
+        </table>
+        </form>
+    </div>
+  {% if obj_list.has_other_pages %}
+  <nav aria-label="Page navigation example">
+    <ul class="pagination justify-content-end">
+        {% if obj_list.has_previous %}
+          <li class="page-item" >
+                <a href="?page={{ obj_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+            </li>
+          {% if obj_list.number > 3 %}
+          <li class="page-item">
+            <a class="page-link" href="?page=1">1</a>
+          </li>
+            {% if obj_list.number > 4 %}
+
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+
+        {% for num in obj_list.paginator.page_range %}
+          {% if obj_list.number == num %}
+          <li class="page-item active">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% elif num > obj_list.number|add:'-3' and num < obj_list.number|add:'3' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if obj_list.has_next %}
+          {% if obj_list.number < obj_list.paginator.num_pages|add:'-3' %}
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            <li class="page-item">
+            <a class="page-link" href="?page={{ obj_list.paginator.num_pages }}">{{ obj_list.paginator.num_pages }}</a>
+            </li>
+          {% elif obj_list.number < obj_list.paginator.num_pages|add:'-2' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ obj_list.paginator.num_pages }}">{{ obj_list.paginator.num_pages }}</a>
+          </li>
+          {% endif %}
+          <li class="page-item">
+          <a href="?page={{ obj_list.next_page_number }}" class="page-link">Next</a>
+          </li>
+        {% endif %}
+    </ul>  
+  </nav> 
+{% endif %}  
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+  $(document).ready(function(){
+    $("#id_up_down").select2();
+  })
+</script>
+
+
+{% endblock JS %}
+

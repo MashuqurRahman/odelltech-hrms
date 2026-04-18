@@ -1,0 +1,152 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Fabric Procurement</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Fabric Procurement </h4>
+          </div>
+      </div>
+    </div>
+  <div class="table-header bg-white">
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+      {% csrf_token %}
+      
+      <div class="row">
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-4 fw-bold">
+              {{form.budget|as_crispy_field }}
+            </div>
+            <div class="col-md-4 fw-bold">
+              {{form.item_fabric|as_crispy_field }}
+            </div> 
+            <div class="col-md-1" style="margin-top: 31px;">
+              <button type="submit" class="cus-btn">Show</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+    <div class="tables table-responsive" id="team_List">
+        <table class="table  table-striped table-hover">
+            <thead>
+              <tr>
+                <th class="text-center">SL No</th>
+                <th>Created Date</th>
+                 <th>Amount ($)</th>
+                 <th>Action</th>
+
+              </tr>
+            </thead>
+            <tbody>
+            {% if fabric_list %}
+            {% for booking in fabric_list  %}
+                <tr>
+                  <td class="text-center">{{forloop.counter}}</td>
+                  <td>{{ booking.created_date }}</td>
+                  <td>{{ booking.amount|floatformat:3}}</td>
+                  <td>
+                    <ul class="action">
+                        <li>
+                            <a type="button" href="{% url 'procurement-invoice' booking.id %}" target="_blank">
+                              <i class="fa fa-eye" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                        <li>
+                            <a onclick="SweetDelete(event,this.href)" href="{% url 'fabric-procurement-delete' booking.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    </ul> 
+                  </td>           
+                </tr>
+                {% endfor %}
+                <tr>
+                    <td colspan='2' class="text-center"><strong>Total Booked Amount: ${{ booked_amount|floatformat:3 }}</strong></td>
+                    <td colspan='2' class="text-center"><strong>Total Budget Amount: ${{ budget_amount|floatformat:3 }}</strong></td>
+                </tr>
+            {% else %}
+            <tr><td colspan='4' class="text-center">No Data Found</td></tr>    
+            {% endif %}          
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  var redirect_url = "{% url 'department-index' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var ajax_search_url = "{% url 'marchant-team-search' %}"
+  var loadItemFabric = "{% url 'global-fabric-load' %}"
+</script>
+<script src="{% static 'js/marchant_app/team/index.js' %} "></script>
+<script>
+$(document).ready(function() {
+    $("#id_budget").select2({
+    });
+});
+
+$(document).ready(function() {
+    $("#id_item_fabric").select2({
+    });
+});
+
+$("#id_budget").change(function () { 
+    var budgetID = $(this).val();  
+    console.log(budgetID)
+    $.ajax({                       
+    url: loadItemFabric,
+    
+    data: {
+        'budget': budgetID  
+    },
+    success: function (data) { 
+        console.log(data);
+        $("#id_item_fabric").html(data);  
+        }
+    });
+});
+
+</script>
+
+{% endblock JS %}
+

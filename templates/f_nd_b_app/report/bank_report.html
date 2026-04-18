@@ -1,0 +1,535 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% load custom_filters %}
+{% block title %}
+<title>Bank Application</title>
+{% endblock title %}
+{% block Style %}
+<style>
+@media print {
+  @page {
+    size: 8.5in 14in;
+    margin: 18mm;
+  }
+}
+.table > :not(caption) > * > * {
+  padding: 7px 10px;
+  border: 1px solid black;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #374767;
+}
+
+html, body {
+  min-height: 100%;
+  height: auto;
+  overflow-y: auto;
+  background: #fff;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  color: #041014;
+  scroll-behavior: smooth;
+}
+.warning {
+  background: lightgray;
+  max-width: 1000px;
+  padding: 10px 10px;
+  box-shadow: 0 0 0 6px 0.2;
+  border-radius: 4px;
+  position: relative;
+  text-align: center;
+}
+
+.paper {
+  background: #bfeef3;
+  max-width: 1000px;
+  margin: 18px auto;
+  padding: 22px 28px;
+  box-shadow: 0 0 0 6px 0.2;
+  border-radius: 4px;
+  position: relative;
+}
+
+.top-row { margin-bottom: 6px; }
+.bank-name { font-weight: 800; font-size: 18px; text-align:center; }
+.bank-sub { text-align: center; margin-top: -4px; font-size: 12px; }
+.form-title { font-weight:800; font-size:15px; margin-top:6px; }
+
+.stamp-box {
+  border: 2px solid #000;
+  width: 110px;
+  height: 100px;
+  text-align: center;
+  padding-top: 35px;
+  font-weight: 700;
+  float: right;
+  margin-left: 10px;
+}
+
+label { font-weight: 600; font-size: 13px; }
+.small-muted { font-size: 12px; color: #222; }
+
+.section-heading {
+  background: #004b4b;
+  color: #fff;
+  padding: 5px 8px;
+  font-weight: 700;
+  margin-top: 16px;
+  display: inline-block;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+.input-sm { height: 30px; font-size: 13px; }
+textarea.form-control { font-size: 13px; padding: 8px; resize: none; }
+.checkbox-inline { margin-right: 14px; }
+
+.grid-row { margin-bottom: 10px; }
+hr.border-ghost { border-top: 1px dashed rgba(0,0,0,0.12); }
+
+.signature {
+  margin-top: 28px;
+  text-align: right;
+}
+
+.small-note { font-size: 12px; color: #222; margin-top: 10px; }
+.other_document{
+    position: absolute;
+    top: 79rem;
+    left: 8rem;
+    font-size: 11px;
+    font-weight: 600;
+}
+.partial_allowed {
+    margin-left: -23px;
+}
+.trans_allowed {
+    margin-top: 11px;
+}
+.conform_request {
+    margin-top: 11px;
+}
+
+
+@media print {
+  body * {
+    color: transparent !important;
+    visibility: hidden !important;
+  }
+  span,.icon {
+    color: #000 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .paper, .paper * {
+    visibility: visible;
+  }
+  .country{
+    right: 25rem;
+    position: absolute;
+    top: 58rem;
+
+  }
+
+    .paper {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin-top: 3.7mm;
+        margin-bottom: 7mm;
+        margin-left: 3.5mm;
+        margin-right: 4mm;
+        background: white;
+        box-shadow: none;
+    }
+    .other_document{
+        position: absolute;
+        top: 80.5rem;
+        left: 8rem;
+        font-size: 12px;
+    }
+    .bank-sub.fs-4.fw-bold {
+        margin-top: -30px;
+    }
+    .lc_terms, .days_need {
+        margin-left: 30px;
+    }
+    .goods {
+        margin-left: 45px;
+    }
+    .shipment {
+        margin-left: 15px;
+    }
+    .partial_allowed {
+        margin-left: -15px;
+    }
+    .trans_allowed {
+        margin-left: 122px;
+        margin-top: 28px;
+    }
+    .conform_request {
+        margin-left: 114px; 
+        margin-top: 29px;
+    }
+
+}
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    <div class="table-title">
+        <div class="row">
+            <div class="col-md-3">
+                <h5 class="fw-bold">Bank Application</h5>
+            </div>
+            <div class="col-md-6">
+                <div class="warning">
+                    <p style="color: red; font-weight: bold; font-size: 11px;">
+                        Please ensure the print settings are: Pages - Custom (only page 1); Paper size - Legal; Margins - Minimum; Scale - 80%.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-3 text-end">
+                <h5 class="fw-bold btn cus-btn" id="printPage"><i class="fa fa-print mx-2" aria-hidden="true"></i>Print</h5>
+            </div>
+        </div>
+    </div>
+    <div class="paper">
+        <div class="row top-row align-items-start legal" >
+        <div class="col-3">
+            <div style="display:flex; align-items:center; gap:12px;">
+            <div>
+                {% comment %} <img height="150" src="https://pngtom.com/files/preview/800x800/31691833454auwwmynmdjywwg4gx4uiqg62ofvfaes59xjy4ukczxr3swvpbhdezcivwkqcywozdp3glxchyymfyblqguglefrprpp4ag5fgovp.png" alt=""> {% endcomment %}
+                <div style="margin:0; font-weight:800; font-size: 50px;">EXIM</div>
+                <h6 style="margin:0; font-weight:800; letter-spacing: 20px; background-color: black; color: white;" class="text-center">BANK</h6>
+                <div style="font-size:12px; margin-top:2px;">Shariah Based Islami Bank</div>
+            </div>
+            </div>
+        </div>
+        <div class="col-6 mt-3">
+            <div class="bank-name">
+                <h3>EXPORT IMPORT BANK <br> Of Bangladesh Limited</h3>
+            </div>
+            <div class="bank-sub fs-4 fw-bold"><span>Motijheel</span> Branch</div>
+
+        </div>
+
+        <div class="col-3 text-end mt-3">
+            <div class="stamp-box">Stamp</div>
+        </div>
+        </div>
+        <div class="form-title mt-3 fw-bold"><h3 style="font-weight: 700; font-size: 20px; text-decoration: underline;">APPLICATION AND AGREEMENT FOR OPENING IRREVOCABLE<br>WITHOUT RECOURSE TO DRAWERS LETTER OF CREDIT</h3></div>
+
+        <form>
+            <table class="table table-bordered">
+                <tr>
+                    <td colspan="2" style="width: 50%;">  
+                        <label for="applicant">Applicant (Name & Address):</label><br>
+                        <span style="margin-left: 48px;">{{get_obj.parent_file.beneficiary_company}}</span><br>
+                        <span style="margin-left: 48px;">{{address}}</span>
+                        
+                    </td>
+                    <td style="width: 50%;">
+                        <label for="lc_no">Letter of Credit No.:</label>
+
+                        <label for="lc_date" class="mt-2">Date:</label><br>
+                        
+                        <div class="d-flex justify-content-between align-content-center" style="margin-bottom: 28px">
+                            <label for="amount_words" class="mt-2">Amount (In words & Figures):</label><br>
+                            <div class="mt-2 small-muted">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="cfr">
+                                    <label class="form-check-label" for="cfr">CFR</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="fob">
+                                    <label class="form-check-label" for="fob">FOB</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" id="cif">
+                                    <label class="form-check-label" for="cif">CIF</label>
+                                </div>
+                            </div>
+                        </div>
+                        <span style="margin-left: 30%;">${{get_obj.value|money}}</span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="3">
+                        <label>Credit to be advised by: </label>
+                        <div class="form-check form-check-inline checkbox-inline">
+                            <input class="form-check-input" type="checkbox" id="teletrans">
+                            <label class="form-check-label" for="teletrans">Teletransmission (which shall be operative Credit instrument)</label>
+                        </div>
+                        <div class="mt-1">
+                            <div class="form-check form-check-inline checkbox-inline" style="margin-right: 80px;">
+                                <input class="form-check-input" type="checkbox" id="airmail">
+                                <label class="form-check-label" for="airmail">Airmail</label>
+                            </div>
+                            <div class="form-check form-check-inline checkbox-inline" style="margin-right: 80px;">
+                                <input class="form-check-input" type="checkbox" id="courier">
+                                <label class="form-check-label" for="courier">Courier</label>
+                            </div>
+                            <div class="form-check form-check-inline checkbox-inline">
+                                <input class="form-check-input" type="checkbox" id="airmailcourier">
+                                <label class="form-check-label" for="airmailcourier">Airmail/Courier with brief advice by teletransmission</label>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        {% comment %} <label>Credit available with by:</label> {% endcomment %}
+                        <div class="mt-1">
+                            <div class="form-check form-check-inline checkbox-inline" style="margin-left: -12px; margin-top: -3px;">
+                                {% if get_obj.tenor.terms == 'at_sight' %}
+                                <span class='common'><i class="fa fa-check icon" aria-hidden="true"></i></span>
+                                {% endif %}
+                                <label class="form-check-label" for="sight">Sight payment</label>
+                            </div>
+                            <div class="form-check form-check-inline checkbox-inline" style="margin-left: 46px; margin-top:-2px;">
+                                {% if get_obj.tenor.terms == 'acceptance_date' %}
+                                <span class='common'><i class="fa fa-check icon" aria-hidden="true"></i></span>
+                                {% endif %}
+                                <label class="form-check-label" for="acceptance">Acceptance</label>
+                            </div>
+                            <div class="form-check form-check-inline checkbox-inline">
+                                <input class="form-check-input" type="checkbox" id="negotiation">
+                                <label class="form-check-label" for="negotiation">Negotiation</label>
+                            </div>
+                            <div class="form-check form-check-inline checkbox-inline lc_terms">
+                                <input class="form-check-input" type="checkbox" id="deferred">
+                                <label class="form-check-label" for="deferred">Deferred payment of {% if get_obj.tenor.terms == 'bl_date' or get_obj.tenor.terms == 'delivery_date' %}<span>{{get_obj.tenor.get_terms_display}}</span>{% endif %}<br> against the document detailed herein and</label>
+                            </div>
+                            <div class="form-check form-check-inline checkbox-inline" style="margin-top: 13px;">
+                                <input class="form-check-input" type="checkbox" id="beneficiary">
+                                <label class="form-check-label days_need" for="beneficiary">Beneficiary's draft at <span>{% if get_obj.tenor.terms != 'at_sight' %}{{get_obj.tenor.days_need}} days {% endif %} </span> <br> drawn on us</label>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <label>Beneficiary (Name & Address):</label> <br>
+                        <span style="margin-left: 48px;">{{get_obj.supplier}}</span><br>
+                        {% comment %} <span style="margin-left: 48px;">{{get_obj.supplier.supplier_address}}</span> {% endcomment %}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="3">
+                        <label class="mb-2 goods">Goods (brief description): <span>{{get_obj.get_goods_type_display}} for readymade garments industries.</span></label><br>
+                        <label>as per Indent/Contract/Proforma Invoice No. ................................................... Date ............................................... of Messers ..........................................</label>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="3">
+                        <label style="margin-top: -25px;" class="shipment">Shipment/Despatch from .........<span class='common'>Beneficiary factory</span>..............to .........................................<span class='common'>Applicant's factory</span>..by ............................<span class='common'>{% if get_obj.lc_type == 'foreign' %}{{get_obj.get_lc_type_display}}(Air/Sea) {% elif get_obj.lc_type == 'office' %}Local(Road){% else %} {{get_obj.get_lc_type_display}}(Road) {% endif %}</span></label>
+                        {% comment %} <label>not later than ............................................................ Date of Expiry ..................................................... Place of Expiry ........................................................</label> {% endcomment %}
+                        {% comment %} <label>Documents to be presented within ............................................................ days of transport documents date but within the validity of credit.</label> {% endcomment %}
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label>Partial Shipment/Delivery:</label><br>
+                        <div class="form-check form-check-inline checkbox-inline partial_allowed" style="margin-top: 10px;">
+                            <span><i class="fa fa-check icon" aria-hidden="true"></i></span>
+                            <label class="form-check-label" for="partial_allowed">allowed</label>
+                        </div>
+                        <div class="form-check form-check-inline checkbox-inline">
+                            <input class="form-check-input" type="checkbox" id="partial_not_allowed">
+                            <label class="form-check-label" for="partial_not_allowed">not allowed</label>
+                        </div>
+                    </td>
+                    <td>
+                        <label>Transhipment:</label><br>
+                        <div class="form-check form-check-inline checkbox-inline trans_allowed">
+                            <span><i class="fa fa-check icon" aria-hidden="true"></i></span>
+                            <label class="form-check-label" for="trans_allowed">allowed</label>
+                        </div>
+                        <div class="form-check form-check-inline checkbox-inline">
+                            <input class="form-check-input" type="checkbox" id="trans_not_allowed">
+                            <label class="form-check-label" for="trans_not_allowed">not allowed</label>
+                        </div>
+                    </td>
+                    <td>
+                        <label>Add. Confirmation of Credit to be beneficiary:</label><br>
+                        <div class="form-check form-check-inline checkbox-inline conform_request">
+                        <span><i class="fa fa-check icon" aria-hidden="true"></i></span>
+                        <label class="form-check-label" for="conf_not_requested">not requested</label>
+                        </div>
+                        <div class="form-check form-check-inline checkbox-inline">
+                        <input class="form-check-input" type="checkbox" id="conf_requested">
+                        <label class="form-check-label" for="conf_requested">requested</label>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td colspan="3">
+                        <label>Documents Required:</label><br>
+                        <div class="d-flex justify-content-start align-content-center form-check">
+                            <input class="form-check-input" type="checkbox" id="doc_ben_signed">
+                            <label class="form-check-label" for="doc_ben_signed" style="margin-left: 10px;">
+                                Beneficiary's signed commercial invoice in six copies certifying merchandise to be of ............. <span class="country">{% if get_obj.supplier.supplier_origin == 'aepz' or get_obj.supplier.supplier_origin == 'depz' or get_obj.supplier.supplier_origin == 'cepz' %}
+                                 {{get_obj.supplier.get_supplier_origin_display}}
+                                {% else %}
+                                {{get_obj.supplier.supplier_country}}
+                                {% endif %} </span>............... origin for full invoice value of shipment(s) <br> as per above Indent/proforma Invoice No.
+                            </label>
+                        </div>
+                        <div class="d-flex justify-content-start align-content-center form-check">
+                            <input class="form-check-input" type="checkbox" id="doc_fullset_clean">
+                            <label class="form-check-label" for="doc_fullset_clean" style="margin-left: 10px;">
+                                Full set of clean "Shipped on Board" Ocean Bills of Lading drawn or endorsed to the order of Export Import Bank of Bangladesh Ltd. ..................<br> Showing Freight prepaid/Freight to pay marked notify Applicant and Export Import Bank of Bangladesh Ltd. ....................... Branch.
+                            </label>
+                        </div>
+                        <div class="d-flex justify-content-start align-content-center form-check">
+                            <input class="form-check-input" type="checkbox" id="doc_airway">
+                            <label class="form-check-label" for="doc_airway" style="margin-left: 10px;">
+                                Airway Bill showing flight number endorsed by the carrier with dispatch date marked freight ......................................... and evidencing goods <br> consigned to Export Import Bank of Bangladesh Ltd. ............................... Branch, notify Applicant and issuing Bank.
+                            </label>
+                        </div>
+                        <div class="d-flex justify-content-start align-content-center form-check">
+                            <input class="form-check-input" type="checkbox" id="doc_postal">
+                            <label class="form-check-label" for="doc_postal" style="margin-left: 10px;">
+                                Postal Receipt marked Freight ............................. showing Export Import Bank of Bangladesh Ltd. as consignee and notify applicant.
+                            </label>
+                        </div>
+                        <div class="d-flex justify-content-start align-content-center form-check">
+                            <input class="form-check-input" type="checkbox" id="doc_postal">
+                            <label class="form-check-label" for="doc_postal" style="margin-left: 10px;"> Insurance covered under:</label>
+
+                            <input class="form-check-input" type="checkbox" id="insurance_open" style="margin-left: 10px;">
+                            <label class="form-check-label" for="insurance_open" style="margin-left: 5px;">Open Policy</label>
+
+                            <input class="form-check-input" type="checkbox" id="insurance_policy" style="margin-left: 10px;">
+                            <label class="form-check-label" for="insurance_policy" style="margin-left: 5px;">Policy</label>
+
+                            <input class="form-check-input" type="checkbox" id="insurance_covernote" style="margin-left: 10px;">
+                            <label class="form-check-label" for="insurance_covernote" style="margin-left: 5px;">Cover Note</label>
+                        </div>
+
+                        <div class="d-flex justify-content-start align-content-center form-check">
+                            <label class="form-check-label" for="doc_postal">
+                                Issued by ..................................................................................................................................................................................................................................... <br>
+                                Details of shipment under this L/C must be advised by the beneficiary's immediately after shipment direct to applicant, issuing bank and <br>M/S. ............................................................................................................................................................... referring to above Open Policy/Policy/- <br>cover note No. .......................................... date .......................................... and L/C No. A copy of this advice to accompany each set of document.
+                            </label>
+                        </div>
+                        <div class="d-flex justify-content-start align-content-center form-check">
+                            <input class="form-check-input" type="checkbox" id="packing_list">
+                            <label class="form-check-label" for="packing_list" style="margin-left: 10px;">
+                                Packing List ...................................... copies
+                            </label>
+                        </div>
+                        <br class="d-flex justify-content-start align-content-center form-check" style="padding-bottom: 80px; margin-top: -55px">
+                            <input class="form-check-input" type="checkbox" id="other_document">
+                            <label class="form-check-label" for="other_document" style="margin-left: 10px;">
+                                Other documents:
+                            </label>
+                            
+                            <div class="other_document" style="margin-left: 100px">
+                                <br>
+                                <span>{{get_obj.file_sales_contract}}, &nbsp;&nbsp; Contract Date: {{get_obj.file_sales_contract.sales_contract_date}}</span><br>
+                                <span style="font-size: 12px; line-height: 1px">
+                                    {% if get_obj.lc_type == 'local' and get_obj.goods_type == 'accessories' %}
+                                        Local: Required GP-02
+                                    {% elif get_obj.lc_type == 'local' and get_obj.goods_type == 'fabric' %}
+                                        1. Required GP-02 &nbsp;&nbsp;&nbsp;
+                                        2. Add Cash Incentive <br> 
+                                        3. File Value: ${{get_obj.file_sales_contract.revised_value.sc_value}} &nbsp;&nbsp;&nbsp;
+                                        4. File Qty: {{get_obj.file_sales_contract.order_qty}} Pcs 
+                                    {% elif get_obj.lc_type == 'foreign' and get_obj.goods_type == 'fabric' %}
+                                        1. Bill Value exceed LC Value is not acceptable. &nbsp;&nbsp;&nbsp;
+                                        2. CO Issued by chamber of commerce at benificiary.<br>
+                                        3. Show in details packing list as per rolls, each quantities with net weight & gross weight. <br>
+                                    {% elif get_obj.lc_type == 'foreign' and get_obj.goods_type == 'accessories' %}
+                                        1. Bill Value exceed LC Value is not acceptable. &nbsp;&nbsp;&nbsp; 
+                                        2. CO Issued by chamber of commerce at benificiary.<br>
+                                        3. Show in details packing list as per rolls, each quantities with net weight & gross weight. <br>
+                                    {% elif get_obj.lc_type == 'AEPZ' or get_obj.lc_type == 'DEPZ' %}
+                                        {{get_obj.get_lc_type_display}}
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="3">
+                        <label>Additional Instructions:</label><br>
+                        <div class="d-flex justify-content-start align-content-center form-check">
+                            <input class="form-check-input" type="checkbox" id="this_lc_no_must">
+                            <label class="form-check-label" for="this_lc_no_must" style="margin-left: 10px;">This L/C No. must appear on all documents</label>
+                        </div>
+                        <div class="d-flex justify-content-start align-content-center form-check">
+                            <input class="form-check-input" type="checkbox" id="invoice_transport_documents">
+                            <label class="form-check-label" for="invoice_transport_documents" style="margin-left: 10px;">The following must appear on the Invoice and the Transport Documents:</label>
+                        </div>
+                        <div class="d-flex justify-content-start align-content-center form-check">
+                            <label class="form-check-label" for="doc_postal">
+                                I.R.C. No. ......................................................... LCAF No. ................................................. Shipping mark ...................................................................<br>
+                                Bangladesh Bank Registration No. .............................................................................. H.S. Code No. .......................................................................
+                            </label>
+                        </div>
+                        <div class="d-flex justify-content-start align-content-center form-check" style="padding-bottom: 40px;">
+                            <input class="form-check-input" type="checkbox" id="all_bank">
+                            <label class="form-check-label" for="all_bank" style="margin-left: 10px;"> All bank charges outside Bangladesh on account of</label>
+
+                            <input class="form-check-input" type="checkbox" id="applicant" style="margin-left: 10px;">
+                            <label class="form-check-label" for="applicant" style="margin-left: 5px;">Applicant</label>
+
+                            <input class="form-check-input" type="checkbox" id="beneficiary_all_bank" style="margin-left: 10px;">
+                            <label class="form-check-label" for="beneficiary_all_bank" style="margin-left: 5px;">Beneficiary</label>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3">
+                        <label>
+                            We request, you to issu your irrevocable documentary credit for our account in accordance with the above instruction (marked with an x where appropriate). The credit will be subject to the uniform Customers and Practice for Documentary Credits(2007 Revision, Publication No. 600 of the international Chamber of Commerce, Paris, Franch) in so far as these are applicable. <br> In consideration of your issuing the documentarty credit in accordance with the details set out above we agree to be bound by the abouve terms and conditions and the terms adn conditions overleaf and without prejudice to the generality of the same we specifically instruct you to pay or accept all drafts drawn  pursuant thereto, and if no drafts are called for, to pay or incur a deferred apyment undertaking, as the case may be for our account. This credit shall be deemed to have been issued when advice thereof has been dispatched to the beneficiaries.
+                        </label>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+    document.getElementById('applicant').focus();
+    
+    document.getElementById('printPage').addEventListener('click', function(){
+        const printArea = document.querySelector('.legal');
+        if (printArea){
+            window.print();
+        }
+    })
+</script>
+<script src="{% static 'js/f_nd_b_app/file/create.js' %} "></script>
+
+{% endblock JS %}

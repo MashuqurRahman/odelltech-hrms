@@ -1,0 +1,52 @@
+
+{% load widget_tweaks %}
+{% block title %}
+<title>Add Admin</title>
+{% endblock title %}
+{% block Style %}
+{% load static %}
+<style>
+.invalid{
+    color: red
+}
+</style>
+{% endblock Style %}
+
+<div class="modal-header">
+  <h5 class="modal-title" id="exampleModalLabel"><i class="fa fa-user" aria-hidden="true"></i> User Createing</h5>
+  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body">
+  <div class="form">     
+    <form method="POST" action="">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="mb-3">
+            {{ field.label }}
+            {% render_field field class="form-control" placeholder=field.label %}
+        </div>
+        <div class="{% if field.errors %} invalid{% endif %}">
+          {% for error in field.errors %}
+            <p class="help-block text-danger">{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <div class="modal-footer">   
+        <button type="submit" class="cus-btn" ><i class="fa fa-floppy-o" ></i> Save</button>
+      </div>
+    </form>
+  </div>  
+</div>
+
+
+{% block JS %}
+
+<script type=text/javascript>
+  var redirect_url = "{% url 'sister_admin_user_index' %}"
+</script>
+
+
+<script src="{% static 'js/registration_app/user/mother_admin/create.js' %} "></script>
+
+
+{% endblock JS %}

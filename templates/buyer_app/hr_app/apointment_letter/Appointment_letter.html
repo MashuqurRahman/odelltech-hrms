@@ -1,0 +1,139 @@
+{% extends "factory_base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Appoinment Employee</title>
+  
+{% endblock title %}
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<style>
+    .b{
+        font-weight: bold
+    }
+    .input_style{
+    background-color:transparent;
+    border: 0px solid;
+    border-bottom: 1px dotted black;
+    height:30px;
+              
+    }
+    input:focus {
+    outline:none;
+    }
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+<!-- appointment-letter -->
+{% if employee_list %}
+<div class="right">
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+  </div>
+<div id="appointment-letter">
+    <div class="appointment-letter">
+        <div class="letter-header border-bottom">
+            <p>[ ধারা ৩৪, ৩৬, ৩৭ ও ২৭৭ এরং বিধি ৩৪(১) ও ৩৩৬(৪) দ্রষ্টব্য]</p>
+            <h2>{{employee_list.branch.name_bn}}</h2>
+            <p>{{employee_list.branch.address_details}}</p>
+        </div>
+
+        <div class="aggment">
+            <div class="title">
+                <h3>নিয়োগ পত্র</h3>
+                {% comment %} <div class="d-flex justify-content-between">
+                    <p>সূএ: ............................</p>
+                    <p>সূএ: ............................</p>
+                </div> {% endcomment %}
+            </div>
+
+            <p> নাম:-  <b class="b">{{employee_list.name_bn}}</b>  পিতার নাম/স্বামীর নাম:-  <b class="b">{{employee_list.father_name_bn}}</b> মাতার নাম:-  <b class="b">{{employee_list.mother_name_bn}}</b> 
+            পদবী:<b class="b">{{employee_list.designation.name_bn}}</b> কার্ড নং:{% if employee_list.employee_code %}<b class="b">{{employee_list.employee_code}}</b> {%else%}<b class="b">{{employee_list.auto_employee_code }}</b>{% endif %}  যোগদানের তারিখ : <b class="b">{{employee_list.joining_date}}</b>  </p>
+           
+            <div class="row">
+                <div class="col-6">
+                    <p>স্থায়ী ঠিকানা: গ্রাম: <b class="b">{{employee_list.present_area_name}}</b>  </p>
+                    <p>ডাকঘর : <b class="b">{{employee_list.permanent_PostOffice}}</b> </p>
+                    <p>থানা : <b class="b">{{employee_list.permanent_thana.bn_name}}</b> </p>
+                    <p>জেলা : <b class="b">{{employee_list.permanent_district.bn_name}}</b> </p>
+                </div>
+
+                <div class="col-6">
+                    <p>বর্তমান ঠিকানা: বাড়ী নং:  <b class="b">{{employee_list.present_house_no}}</b> </p>
+                    <p>রোড নং : <b class="b">{{employee_list.present_road_no}}</b> </p>
+                    <p>ব্লক নং :...............................</p>
+                    <p>সেকশন : <b class="b">{{employee_list.present_section_no}}</b> জেলা: <b class="b">{{employee_list.present_district.bn_name}}</b> </p>
+                    <p></p>
+                </div>
+            </div>
+
+            <div class="foroffice">
+                <div class="title">
+                    <h3>নিয়োগের শর্তাবলী</h3>
+                </div>
+            </div>
+            <p>১)  কর্তৃপক্ষ অত্যন্ত আনন্দের সাহিত আপনাকে নিম্নলিখিত শর্ত সাপেক্ষে অত্র কারখানার <b class="b">{{employee_list.depertment.name_bn}}</b> বিভাগে, <b class="b">{{employee_list.designation.name_bn}}</b> পদে নিয়োগ দেওয়ার সিদ্ধান্ত গ্রহণ করিয়াছে, যাহা  <b class="b">{{employee_list.joining_date}}</b>,
+                তারিখ হইতে কার্যকরী হবে।</p>
+            <p>২) আপনি চাকুরীর প্রথম ৩ (তিন) মাস শিক্ষানবিশ হিসাবে থাকিবেন এবং আপনার কাজ সন্তোষজনক না হইলে উক্ত সময় কাল আরো ৩ (তিন) মাস বর্ধিত হইতে পারে। হেলপার/অদক্ষ শ্রমীকের ক্ষেত্রে প্রযোজ্য নয়। হেলপার অদক্ষ শ্রমীকের শিক্ষানবিশ কালের সর্বোচ্চ মেয়াদ ৩ মাস বর্ধিত ৩ (তিন) মাসে যদি আপনার কাজে দক্ষতা দেখাইতে না পারেন কোন বিজ্ঞপ্তি ছাড়াই আপনাকে চাকুরি থেকে অব্যহতি দেয়া হইবে। শিক্ষানবিশ সময় সন্তোষজনক সমাপ্তির পর আপনার চাকুরি কোম্পানির অনুমোদিত মজুরী স্কেলে স্থায়ী করা হইবে।</p>
+            <p>৩) আপনাকে প্রতি মাসে সর্বসাকুল্যে মোট <b class="b">{{employee_list.gross_salary}}</b> টাকা মাত্র বেতন দেওয়া হইবে।</p>
+            <p>৪) অতিরিক্ত সময় (ওটি) ইহা মূল বেতনের দ্বিগুণ। মূলবেতন + ২০৮ x ২ মোট অতিরিক্ত ঘন্টা ।</p>
+            <p>৫) বেতন ভাতার বিবরণী মূলবেতন <input style="width:50px" class="input_style" type="text" id="lname" name="lname">বাড়ী ভাড়া <input style="width:50px" class="input_style" type="text" id="lname" name="lname"><input style="width:50px" class="input_style" type="text" id="lname" name="lname"> +খাদ্য <input style="width:50px" class="input_style" type="text" id="lname" name="lname"> +যাতায়াত <input style="width:50px" class="input_style" type="text" id="lname" name="lname"> +চিকিৎসা <input style="width:50px" class="input_style" type="text" id="lname" name="lname"></p>
+            <p>৬। সাধারণ ছুটি
+                <br> ক) শুক্রবার সাপ্তাহিক ছুটি
+                <br> খ) অন্যান্য ছুটি <br>
+                <br> ১) নৈমিত্তিক ছুটি : ১০ দিন (পূর্ণ বেতনে) <br><br>২। উৎসব ছুটি : ১১ দিন (পূর্ণ বেতনে) </br> <br>৩) বার্ষিক ছুটি ০১ (এক) বৎসরে এই ফ্যা্টরীতে চাকুরী করার পর আপনি প্রতি ১৮ কর্ম দিবসের জন্য ০১ দিন করে পূর্ণ বেতনে বার্ষিক ছুটি ভোগ করিতে পারিবেন। </br> 
+                <br> ৪) চিকিৎসা ছুটি : অসুস্থতাজনিত কারণে আপনি সর্বোচ্চ ১৪ দিন পূর্ণ বেতনে ছুটি ভোগ করিতে পারিবেন । <br> ৫) মাতৃত্বকালীন ছুটি : কোন মহিলা শ্রমিক কারখানায় একনাগাড়ে ০৬ (ছয়) মাস কাজ করিলে ২০০৬ সালের মাতৃত্বকালীন আইনের
+                ধারা অনুযায়ী ১৬ সপ্তাহ পূর্ণ বেতনে ছুটি ভোগ করিতে পারিবেন।</p>
+
+            <p>৭) পরিচয় পত্র : আপনাকে পরিচয় পত্র দেওয়া হইবে। আপনি করাখানায় প্রবেশের পূর্বে এবং বাহির হওয়ার সময় পরিচয় পত্র বৈদ্যুতিক হাজিরা মেশিনের দ্বারা পাঞ্চ করিবেন এবং উক্ত মেশিন থেকে আপনার মাসিক হাজিরা এবং অতিরিক্ত কাজের সময় নির্ধারণ করা হইবে।</p>
+
+            <p>৮) শিক্ষানবিশ কালিন কর্তৃপক্ষ যে কোন সময় যে কোন প্রকার কারণ দর্শানো ব্যতিরেকে বিনা নোটিশে আপনার চাকুরির অবসান করিতে পারিবেন অথবা আপনি চাকুরি থেকে ইস্তফা নিতে পারিবেন।</p>
+            <p>৯) চাকুরী স্থায়ী হইবার পর কর্তৃপক্ষ আপনার চাকুরীর অবসান করিতে চাহিলে কর্তৃপক্ষ ১২০ (একশত বিশ) দিনের লিখিত নোটিশে অথবা নোটিশের পরিবর্তে ১২০ (একশত বিশ)দিনের মূল মজুরী প্রদান করিবেন।</p>
+            <p>১০) চাকুরী স্থায়ী হইবার পর আপনি স্বেচ্ছায়ী চাকুরী হইতে পদত্যাগ করিতে চাহিলে কর্তৃপক্ষকে ৬০ (ষাট) দিন পূর্বে লিখিত নোটিশ দিতে হইবে। অথবা নোটিশের পরিবর্তে ৬০ দিনের মজুরীর সম পরিমাণ টাকা কোম্পানীর অনুকূলে জমা করতঃ অব্যাহতি নিতে পারিবেন । </p>
+
+            <p>১১)আপনার চাকুরী কোম্পানী কর্তৃক জারীকৃত বিধি-বিধান বাংলাদেশ শ্রম আইন দ্বারা পরিচালিত হইবে।</p>
+
+            <p>১২) কর্তৃপক্ষ প্রয়োজনবোধে আপনাকে এই প্রতিষ্ঠানের যে কোন বিভাগে অথবা ৮ কিঃমিঃ মধ্যে অবস্থিত কোম্পানীর যে কোন প্রতিষ্ঠানে/অফিসে বদলি করিতে পারিবেন।</p>
+            <p>১৩) আপনার দৈনিক কর্ম ০৮ (আট) ঘন্টা অতঃপর প্রয়োজনে অতিরিক্ত কর্মঘন্টা।</p>
+            <p>১৪) মূল মজুরীর ৫% হারে বাৎসরিক ভিত্তিতে মজুরী বৃদ্ধি পইবে।</p>
+            <p>১৫) চাকুরীর মেয়ীাদ ১ বৎসর পূর্ণ করিলে মূল বেতনের ১০০% ২টি উৎসব ভাতা প্রদান করা হইবে।</p>
+            <p>১৬) কোন অনুপস্থিতি ছাড়া যথা সময়ে কর্মস্থলে আগমন ও প্রস্থানের ক্ষেত্রে হাজিরা বোনাস প্রযোজ্য।</p>
+            <p>১৭) কোম্পানীর যাবতীয়ী নিয়ীম-কানুন পরিবর্তনযোগ্য এবং আপনি পরিবর্তিত নিয়ীম-কানুন সর্বদা মানিয়া চলিতে বাধ্য থাকিবেন ।</p>
+            <p>এইচ আর, এন্ড এডমিন প্রশাসনিক কর্মকর্তা</p>
+            <p>আমি অত্র নিয়োগ পত্র পাঠ করিয়া এবং ইহাতে বর্ণিত শর্তাদি সম্পূর্ণরূপে অবগত হইয়া এই নিয়োগ পত্র গ্রহণ করিয়া স্বাক্ষর করিলাম।</p>
+
+            <div class="footers text-end">
+                <div class="row">
+                    <div class="offset-md-8 col-md-4">
+                        <br>
+                        <p class="text-end">শ্রমিকের স্বাক্ষর</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    jQuery(document).ready(function(){
+        $('#employee-attendance-general-report-pdf-button').click(function() {
+            console.log('Clicked pdf');
+            $('#appointment-letter').print();
+            return false;
+        });
+    });
+</script>
+<script src="{% static 'js/hr_app/appointment_letter/create.js' %} "></script>
+{% endblock JS %}

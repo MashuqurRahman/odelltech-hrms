@@ -1,0 +1,43 @@
+<table class="table table-hover" id="objectList">
+    <thead>
+        <tr style="background-color: #e8e8e8;">
+            <th>SL</th>
+            <th>Supplier</th>
+            <th>Machine Type</th>
+            <th>Rent(Tk)</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% if obj_list %}
+    {% for item in obj_list  %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{ item.supplier}}</td>
+            <td>{{ item.machine_type|default:"N/A"}}</td>
+            <td>{{ item.rent|floatformat:2}}</td>
+            <td>
+            <ul class="action">
+                
+                <li>
+                <a type="button" href="{% url 'machine_rent_chart_update' item.id %}">
+                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                    
+                </a>
+                </li>
+                <li>
+                <a  onclick="SweetDelete(event,this.href)" href="{% url 'machine_rent_chart_delete' item.id %}">
+                    <i class="fa fa-trash" aria-hidden="true"></i>
+                    
+                </a>
+                </li>
+        
+            </ul>
+        </td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr><td colspan='5' class='text-center'>Data not found</td></tr>
+        {% endif %}
+    </tbody>
+</table>

@@ -1,0 +1,109 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Embroidery Cost</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+    {% if not embroidery_cost_list %}
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+                    <div>
+                        <h4>Style Number : {{style.style_number}}</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if not embroidery_cost_list %}
+            {% if request.user.is_superuser == True or request.user.marchant_user_type == 'mother_admin' or request.user.marchant_user_type == 'sister_admin' or request.user.marchant_user_type == 'admin' or request.user.marchant_user_type == 'regular_user' %}
+                <form method="post" id="personForm" data-cities-url="" novalidate>
+                {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-4">
+                        </div>
+                        <div class="col-md-4">
+                            {{form.embroidery_cost|as_crispy_field}}
+                        </div>
+                        <div class="col-md-4">
+                        </div>
+                    </div>
+                    <div class='row'>
+                        <div class="col-md-6">
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="cus-btn">Add</button>
+                        </div>
+                        <div class="col-md-4">
+                        </div>
+                    </div>
+                </form>
+            {% endif %}
+        {% endif %}
+    </div>
+    {%else%}
+    {% if embroidery_cost_list %}
+    
+    <div class="table-area mt-2">
+        <div class="table-title">
+          <div class="card mt-2">
+            <div class="card-header bg-light fw-bold">
+              <div class="row">
+                  <div class="col-md-10">
+                      Embroidery Cost Details
+                  </div>
+                  
+                  <div class="col-md-1">
+                      <a href="{% url 'embroidery-costing-update' embroidery_cost_list.id %}">
+                          <button type="submit" class="cus-btn">Update</button>
+                      </a>
+                  </div>
+                  <div class="col-md-1">
+                      <a href="{% url 'embroidery-costing-delete' embroidery_cost_list.id %}">
+                          <button type="submit" style="background-color:red !important; color:white;" class="cus-btn">Delete</button>
+                      </a> 
+                  </div>
+              </div>             
+          </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-12 ">
+                  <table class="table table-bordered">
+                    <tbody>
+                      <tr>
+                        <th scope="row" class="fw-bold">Embroidery Cost</th>
+                        <td>{{embroidery_cost_list.embroidery_cost|floatformat:3}}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+    {% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+
+{% endblock JS %}

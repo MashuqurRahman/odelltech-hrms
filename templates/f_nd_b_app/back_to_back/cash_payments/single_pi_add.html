@@ -1,0 +1,81 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Create Cash Payments</title>
+{% endblock title %}
+
+{% block MainContent %}
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+      {% csrf_token %}
+      <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold">Cash Payments</h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-12">
+                {{ form|crispy }} <!-- Renders all form fields -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row my-3">
+        <div class="col-md-12 text-center">
+          <button type="submit" class="cus-btn" id="saveButton">Save</button>
+        </div>
+      </div>
+    </form>
+
+</div>
+{% endblock MainContent %}
+
+{% block meassage %}
+  {% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+// Select2 init (only if elements exist)
+$(document).ready(function() {
+  $("#id_pi").select2();
+});
+
+// Dynamic calculation for conversion
+$("#id_conversion_rate, #id_value_dollar").change(function() {
+    let conversion_rate = parseFloat($("#id_conversion_rate").val()) || 0;
+    let value_dollar = parseFloat($("#id_value_dollar").val()) || 0;
+    let value = (value_dollar * conversion_rate).toFixed(3);
+    $("#id_payble_tk").val(value);
+});
+
+// File → Budget AJAX load
+var ajax_budget_load_url = "{% url 'ajax_budget_load' %}";
+$("#id_file").change(function () {
+    var fileId = $(this).val();
+    $.ajax({
+        url: ajax_budget_load_url,
+        data: { 'fileID': fileId },
+        success: function (data) {
+            $("#id_budget").html(data);
+        }
+    });
+});
+</script>
+{% endblock JS %}

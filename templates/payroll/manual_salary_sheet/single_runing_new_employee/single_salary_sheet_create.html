@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Create SalarySheets</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="depertment-name">
+            <h3>Single New Employee Salary Manual Sheet Create</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% if request.user.is_superuser == True %}
+  {% include 'payroll/manual_salary_sheet/single_runing_new_employee/super_admin_forms.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Mother_Organization_admin' %}
+  {% include 'payroll/manual_salary_sheet/single_runing_new_employee/mother_admin_forms.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Sister_Organization_admin' %}
+  {% include 'payroll/manual_salary_sheet/single_runing_new_employee/sister_admin_forms.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+  {% include 'payroll/manual_salary_sheet/single_runing_new_employee/branch_admin_forms.html' %}
+  {% endif %}
+</div>
+
+{% if salary_sheet %}
+
+<div class="table-header">
+  
+  <div class="row" style="margin-top: 10px;margin-bottom: 8px; ">
+    <div class="col-md-12" style="text-align: right;">
+      <a href="{% url 'salary-sheet-index' %}"></a>
+        <button type="submit" class="cus-btn" >Save</button>
+      </a>
+    </div>
+  </div>
+  <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+    <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th class="text-center" colspan = "7" ></th>
+            <th class="text-center" colspan = "9" >S &nbsp &nbsp A &nbsp &nbsp L &nbsp &nbsp A &nbsp &nbsp R &nbsp &nbsp Y</th>
+            <th class="text-center" colspan = "3">Over Time</th>
+            <th class="text-center" colspan = "2"></th>
+          </tr>
+          <tr>
+            <th class="text-center">Code <br> SL No</th>
+            <th class="">Name <br> Joining Date</th>
+            <th class="text-center">Gra-de</th>
+            <th class="">Designation</th>
+            <th class="text-center">TTL Day <br> Pr, Day</th>
+            <th class="text-center">Weekend <br> GH</th>
+            <th class="text-center">CL <br> ML <br> SL <br> EL <br> OL <br> UL </th>
+            <th class="text-center">Basic</th>
+            <th class="text-center">HR</th>
+            <th class="text-center">Food</th>
+            <th class="text-center">Conveyance</th>
+            <th class="text-center">Medical</th>
+            <th class="text-center">Gross Salary</th>
+            <th class="text-center">Abs-ence-day</th>
+            <th class="text-center">Absent-Penalty amount</th>
+            <th class="text-center">Payable Tk</th>
+            <th class="text-center">Hours</th>
+            <th class="text-center">Rate</th>
+            <th class="text-center">Payable Tk</th>
+            <th class="text-center">Total Salary</th>
+            <th class="text-center">Stamp</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td class="">{{salary_sheet.employee.code}}  <br>{{ forloop.counter }}</td>
+            <td class="">{{salary_sheet.employee.name_en}} <br> {{salary_sheet.employee.joining_date}}</td>
+            <td class="">{{salary_sheet.employee.designation.grade}}</td>
+            <td class="">{{salary_sheet.employee.designation.name_en}}</td>
+            <td class="text-center">{{salary_sheet.total_working_day}} <br> {{salary_sheet.total_present_day}}</td>
+            <td class="text-center">{{salary_sheet.weekly_holiday}} <br> {{salary_sheet.general_holiday}}</td>
+            <td class="text-center">{{salary_sheet.cl}} <br> {{salary_sheet.ml}} <br> {{salary_sheet.ol}} <br> {{salary_sheet.el}} <br> {{salary_sheet.sl}} <br> {{salary_sheet.ul}}</td>
+            <td class="text-center">{{salary_sheet.basic}}</td>
+            <td class="text-center">{{salary_sheet.house_rent}}</td>
+            <td class="text-center">{{salary_sheet.food}}</td>
+            <td class="text-center">{{salary_sheet.conveyance}}</td>
+            <td class="text-center">{{salary_sheet.medical}}</td>
+            <td class="text-center">{{salary_sheet.gross_salary}}</td>
+            <td class="text-center">{{salary_sheet.absent_day}}</td>
+            <td class="text-center">{{salary_sheet.absent_penalty_amount}}</td>
+            <td class="text-center">{{payable_taka|floatformat:2}}</td>
+            <td class="text-center">{{salary_sheet.over_time_hours}}</td>
+            <td class="text-center">{{salary_sheet.over_time_rate|floatformat:2}}</td>
+            <td class="text-center">{{salary_sheet.over_time_payable_taka}}</td>
+            <td class="text-center">{{total_salary |floatformat:2}}</td>
+            <td class="text-center">{{salary_sheet.stamp}}</td>
+          </tr>
+        </tbody>
+    </table>
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+    var load_branch_url = "{% url 'ajax_load_branchs' %}"
+    var load_emp = "{% url 'employee-load' %}"
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+
+  $("#id_branch").change(function () {
+  var branchId = $(this).val();  
+  $.ajax({                       
+    url: load_emp,
+    
+    data: {
+      'branch': branchId   
+    },
+    success: function (data) { 
+      console.log(data);
+      $("#id_employee").html(data);  
+      }
+  }); 
+});
+  </script>
+<script src="{% static 'js/payroll/salary_sheet/create.js' %} "></script>
+{% endblock JS %}

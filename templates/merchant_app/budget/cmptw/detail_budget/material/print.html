@@ -1,0 +1,89 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}<title>CMPTW Print</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+{% include 'merchant_app/budget/cmptw/menubar.html' %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+        <div class="accordion-item mt-2">
+            <div class="card">
+                
+                <div class="card-header">
+                    <h5 class="mb-0 fw-bold">Print</h5>
+                </div>
+
+                <div class="card-body">
+                    
+                    <div class="row">
+                    <div class="col-md-3">
+                            {{form.print_item|as_crispy_field}}
+                        </div>  
+                        <div class="col-md-3">
+                            {{form.style|as_crispy_field}}
+                        </div>  
+                       
+                        <div class="col-md-3">
+                            {{form.name|as_crispy_field}}
+                        </div> 
+                        <div class="col-md-3">
+                            {{form.process_details|as_crispy_field}}
+                        </div> 
+                      
+                       
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            {% comment %} {{form.cost_per_gmt|as_crispy_field}} {% endcomment %}
+                        </div> 
+                        
+                    </div>
+
+
+
+
+                    
+                </div>
+
+               
+                </div>
+      
+                    
+                    
+                </div>
+            </div>
+            
+            <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+                <div class="col-md-12 text-center">
+                    <button type="submit" class="cus-btn" >Submit</button>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+
+  
+    <script>
+    
+    accessory_unit_load_ajax = "{% url 'accessory_unit_load_ajax'  %}"
+    
+    </script>
+    <script src="{% static 'js/merchant_app/budget/cmptw_accessories.js' %}"></script> 
+
+
+{% endblock JS %}

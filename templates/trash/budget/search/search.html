@@ -1,0 +1,41 @@
+<div class="tables table-responsive" id="budget">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th>Budget Name</th>
+          <th>PO</th>
+          <th>Style Number</th>
+          <th>Finance Company</th>
+          <th>Status</th>
+          <th>Preview</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% if budgets_list %}
+        {% for budget in budgets_list  %}
+        
+        <tr>
+          <td class="text-center">{{forloop.counter}}</td>
+          <td>{{ budget.0 }}</td>          
+          <td>{{ budget.1 }}</td>
+          <td>{{ budget.2 }}</td>
+          <td>{{ budget.3.name }}</td>          
+          <td>{{ budget.4.is_cost_submit_status }}</td>
+          <td>
+              <ul class="action">
+              <li>
+                <a href="{% url 'budget-privew-create' budget.4.id %}">
+                  <button type="button" class="cus-btn">Preview</button>
+                </a>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr><td class = 'text-center' colspan='7'>No Data Found</td></tr>
+        {% endif %}
+      </tbody>
+    </table>  
+</div>

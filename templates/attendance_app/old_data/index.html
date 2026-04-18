@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Import File</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+  {% if request.user.is_superuser == True %}
+  {% include 'attendance_app/old_data/super_admin_forms.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Mother_Organization_admin' %}
+  {% include 'attendance_app/old_data/mother_admin_forms.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Sister_Organization_admin' %}
+  {% include 'attendance_app/old_data/sister_admin_forms.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+  {% include 'attendance_app/old_data/branch_admin_forms.html' %}
+  {% endif %}
+
+  
+
+</div>
+
+
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+    var load_branch_url = "{% url 'ajax_load_branchs' %}"
+    var load_emp = "{% url 'salary-employee-load' %}"
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+    var load_attendance_device_url = "{% url 'branch-attendance-device-load' %}"
+  </script>
+<script src="{% static 'js/attendance_app/attendance_device_log/file_import_attendance_log.js' %} "></script>
+{% endblock JS %}

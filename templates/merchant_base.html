@@ -1,0 +1,548 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {% block title %}
+    <title>Merchant Dashboard</title>
+    {% endblock title %}
+
+    <!-- Meta Tag -->
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="ALLY ALLY-MERCHANDISING-SOFTWARE O'DELL TECH ALLY SOFTWARE" name="keywords">
+    <meta content=" O'DELL TECH ALLY SOFTWARE" name="description">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <link rel="icon" type="image/png" href="{% static 'img/logo-s.png' %}">
+    <!-- Google Fonts -->
+    <link href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css' rel='stylesheet'>
+    <link href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    <!-- CSS style  links-->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
+
+
+    <link href="{% static 'css/apexcharts.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap-datetimepicker.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/font-awesome.min.css' %}" rel="stylesheet">
+   
+    <link href="{% static 'css/select2.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/merchant/style.css' %}" rel="stylesheet">
+    <link href="{% static 'css/responsive.css' %}" rel="stylesheet">
+
+
+
+    {% block Style %}
+
+    {% endblock Style %}
+</head>
+<body>
+<!-- loader -->
+<div class="loaders">
+    <div class="loader"></div>
+</div>
+<!-- loader -->
+
+
+<!-- main-area -->
+<section class="main-area">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 p-0">
+                <!-- menu -->
+                <div class="menu-area fixed-menu">
+                    <div class="closes"><i aria-hidden="true" class="fa fa-times"></i></div>
+
+                    <!-- logo -->
+                    <div class="logo desktop-view">
+                        <a href="https://odelltech.com/">
+                            <img alt="logo" class="small-logo" src="{% static 'img/logo-s.png' %}">
+                            <img alt="logo" class="big-logo" src="{% static 'img/logo.png' %}">
+                        </a>
+                    </div>
+                    <!-- logo -->
+                    <!-- user -->
+                    <div class="user">
+                        <h4>{{request.user}}</h4>
+                        <p><span >({{request.user.get_marchant_user_type_display}})</span></p>
+                        <p><span class="dot"></span></p>
+                        
+                    </div>
+                    <!-- user -->
+                    <nav class="menu mt-2">
+                        <ul>
+                            <li><a href="{% url 'home_index' %}"><i aria-hidden="true" class="fa fa-home"></i> <span
+                                    class="hide-item">Home</span></a></li>
+                            <li><a href="{% url 'merchant-dashboard' %}"><i aria-hidden="true"
+                            class="fa fa-tachometer"></i> <span
+                                    class="hide-item">Dashboard</span></a></li>
+                            
+                            {% if  request.user.special_users %}
+
+                            <li><a href="{% url 'merchant_special_user_create' %}"><i aria-hidden="true" class="fa fa-industry"></i> <span
+                                    class="hide-item">User Role Switch</span></a></li>
+                            
+                     
+                            {% endif %}
+
+                            
+
+                            {% if request.user.is_superuser == True  or request.user.special_users == True or request.user.marchant_special_users == True %}
+
+                                <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-cog"></i> <span
+                                        class="hide-item">Settings</span> <span class="drop-icon"><i
+                                        aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                    <ul class="sub-menu">
+                                        <li><a href="{% url 'merchant_department_registration_index' %}">Department Registration</a>
+                                        </li>
+                                        <li><a href="{% url 'merchant_team_index' %}">Teams</a></li>
+                                        <li><a href="{% url 'merchant_team_admin_user_index' %}">Team Admin</a></li>
+                                        <li><a href="{% url 'merchant_team_regular_user_index' %}">Regular user</a></li>
+                                        {% if request.user.is_superuser == True %}
+                                        <li><a href="{% url 'management-user-index-merchnat' %}">Management user</a></li>
+                                        {% endif %}
+                                        {% comment %} <li><a href="{% url 'accessory_unit_conversion_index' %}">Accessory Unit Conversion</a></li> {% endcomment %}
+                                        <li><a href="javascript:void(0)">Fabric Unit<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
+                                            <ul class="sub-sub">
+                                                <li><a href="{% url 'merchant_global_fabric_create_left_panel' %}">Global fabric</a></li>    
+                                                
+                                                <li><a href="{% url 'merchant_app_fabric_unit_index' %}">Units</a></li>                                  
+                                                <li><a href="{% url 'merchant_app_fabric_unit_conversion' %}">Fabric Unit Conversion</a></li>                                  
+                                            </ul>
+                                        </li>
+                                        <li><a href="javascript:void(0)">Accessory Unit<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
+                                            <ul class="sub-sub">
+                                                <li><a href="{% url 'global_unit_index' %}">Global Units</a></li> 
+                                                <li><a href="{% url 'global_unit_conversion_index' %}">Global Unit Conversions(Isolated Database)</a></li> 
+                                                
+                                                
+                                            </ul>
+                                        </li>
+                                        <li><a href="javascript:void(0)">TNA Settings<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
+                                            <ul class="sub-sub">
+                                                {% comment %} <li><a href="{% url 'tna_head_index' %}">TNA HEADS</a></li>                                   {% endcomment %}
+                                                <li><a href="{% url 'tna_calculation_index' %}">Calculations</a></li>                                  
+                                                                                
+                                            </ul>
+                                        </li>
+                                        <li><a href="{% url 'finanace_company_index' %}">Finanace Company</a></li>
+
+                                        {% if request.user.is_superuser or request.user.marchant_special_users %}
+                                        <li><a href="{% url 'destination_port_index' %}">Destination Port</a></li>
+                                        <li><a href="{% url 'destination_country_index' %}">Destination Country</a></li>
+                                        <li><a href="{% url 'buyer_index' %}">Buyer</a></li>
+                                        <li><a href="{% url 'buyer_notifier_index' %}">Buyer Notifier</a></li>
+                                        <li><a href="{% url 'buyer_bank_index' %}">Buyer Banks</a></li>
+                                        {% endif %}
+                                    </ul>
+                                </li>
+                            {% endif %}
+
+
+
+
+                            {% if request.user.is_superuser == True or request.user.special_users == True and request.user.marchant_special_users == True %}
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-cog"></i> <span
+                                class="hide-item">Comprehensive Database</span> <span class="drop-icon"><i
+                                aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                    <ul class="sub-menu">
+                                        <li><a href="javascript:void(0)">Fabric<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
+                                            <ul class="sub-sub">
+                                                <li><a href="{% url 'merchant_global_fabric_create_left_panel' %}">Global fabric</a></li>    
+                                                
+                                                <li><a href="{% url 'merchant_app_fabric_unit_index' %}">Units</a></li>                                  
+                                                <li><a href="{% url 'merchant_app_fabric_unit_conversion' %}">Fabric Unit Conversion</a></li>                                  
+                                            </ul>
+                                        </li>
+                                        
+                                        <li><a href="javascript:void(0)">Accessory<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
+                                            <ul class="sub-sub">
+                                                <li><a href="{% url 'merchant_global_accessory_create_index' %}">Accessories</a></li>    
+                                                
+                                                <li><a href="{% url 'merchant_app_accessory_unit' %}">Add unit to Accessories</a></li>                                  
+                                                                                
+                                            </ul>
+                                        </li>
+                                    
+                                    </ul>
+                            </li>
+                            {% endif %}
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-shirtsinbulk"></i> <span
+                                    class="hide-item">Inquiry</span> <span class="drop-icon"><i
+                                    aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                <ul class="sub-menu">
+                                    <li><a href="{% url 'merchant_style_index' %}">Quotation Costing</a>
+                                    </li>
+                                    {% if request.user.is_superuser == True or request.user.marchant_user_type == 'merchant_mother_admin' or request.user.marchant_user_type == 'merchant_sister_admin' or request.user.marchant_user_type == 'merchant_team_admin' %}
+                                    <li><a href="{% url 'merchant_costing_dashboard_approval' %}">Approvals</a>
+                                    </li>
+                                    {% endif %}
+
+                                    </li>
+                                    {% comment %} <li><a href="javascript:void(0)">Quotation Costing <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
+                                        <ul class="sub-sub">
+                                            <li><a href="{% url 'merchant_costing_dashboard' %}">Dashboard</a></li>
+                                            {% if request.user.is_superuser == True or request.user.marchant_user_type == 'merchant_mother_admin' or request.user.marchant_user_type == 'merchant_sister_admin' or request.user.marchant_user_type == 'merchant_team_admin' %}
+                                                <li><a href="{% url 'merchant_costing_dashboard_approval' %}"> Approvals</a><li>    
+                                            {% endif %}                                         
+                                        </ul> {% endcomment %}
+                                </ul>
+                            </li>
+
+                        
+
+                       
+
+
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-shirtsinbulk"></i> <span
+                                    class="hide-item">Quotations</span> <span class="drop-icon"><i
+                                    aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                <ul class="sub-menu">
+                                    {% comment %} <li><a href="{% url 'quotation-create' %}"><i aria-hidden="true" class="fa fa-industry"></i> <span
+                                class="hide-item">Quotation Create</span></a></li> {% endcomment %}
+                                <li><a href="{% url 'quotation-index' %}"><i aria-hidden="true" class="fa fa-industry"></i> <span
+                                        class="hide-item">Quotation</span></a></li>
+                                <li><a href="{% url 'quotation-adjustment-approval-index' %}"><i aria-hidden="true" class="fa fa-industry"></i> <span
+                                        class="hide-item">Quotation Approvals</span></a></li>
+                                
+                                </ul>
+                            </li>
+
+
+
+
+
+
+
+
+
+
+
+
+                            
+                            
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-columns"></i> <span
+                                    class="hide-item">Confirmed Order</span> <span class="drop-icon"><i
+                                    aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                <ul class="sub-menu">
+                                    <li><a href="{% url 'merchant_purchase_order_index' %}">Purchase Orders(PO)</a></li>
+                                    {% comment %} <li><a href="{% url 'proforma_create' %}">PI Issue</a></li>
+                                    <li><a href="{% url 'proforma_index' %}">PI</a></li> {% endcomment %}
+                                    <li><a href="{% url 'sale_contract_index' %}">Sales Contract</a></li>
+                                    <li><a href="{% url 'size_wise_quantity_index' %}">Sizewise Quantity</a></li>
+                                    <li><a href="{% url 'advance-adjustment-index' %}">Advance Adjustment</a></li>
+                                    <li><a href="{% url 'merchant_budget_index' %}">Cost Budgeting</a></li>
+                                    <li><a href="{% url 'merchant_budget_approvals' %}">Budget Approvals</a></li>
+                                     <li><a href="javascript:void(0)">Management<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
+                                     <ul class="sub-sub">
+                                        
+                                         <li><a href="{% url 'merchant_budget_management_approvals' 'unlock' %}">Unlock Budget</a>   </li>     
+                                        
+                                                                       
+                                    </ul>
+                                </li>
+
+                       
+                                    
+                                    
+                                    
+                                </ul>
+                                
+                            </li>
+                           
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-scissors"></i> <span
+                                    class="hide-item">Sampling</span> <span class="drop-icon"><i
+                                    aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                <ul class="sub-menu">
+                                    <li><a href="{% url 'merchant_app_sample_index' %}">Program Sheet</a></li>
+                                    {% comment %} <li><a href="{% url 'merchant_app_sample_buyer_comment' %}">Buyer Comments</a></li>
+                                    {% if request.user.is_superuser == True or request.user.marchant_user_type == 'merchant_mother_admin' or request.user.marchant_user_type == 'merchant_sister_admin' or request.user.marchant_user_type == 'merchant_team_admin' %}
+                                    <li><a href="{% url 'merchant_app_sample_approval_index' %}">Approvals</a></li>
+                                    {% endif %} {% endcomment %}
+                                </ul>
+                            </li> 
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-compass"></i> <span
+                                    class="hide-item">BTB LCs</span> <span class="drop-icon"><i
+                                    aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                <ul class="sub-menu">
+                                    {% comment %} <li><a href="{% url 'fabric-booking' %}">Work Order</a></li> {% endcomment %}
+                                     {% comment %} <li><a href="{% url 'booking' %}">Work Order</a></li> {% endcomment %}
+                                    {% comment %} <li><a href="#">PI (Supplier)</a></li>     {% endcomment %}
+                                     {% comment %} <li><a href="{% url 'procurement-index' %}">Work Order</a></li>     {% endcomment %}
+                                     <li><a href="{% url 'pi-index' %}">PI Informations</a></li>
+                                     <li><a href="{% url 'btb-opening-index' %}">Payment Request</a></li> 
+                                     {% comment %} <li><a href="{% url 'pi-upload-index' %}">PI Upload</a></li>     {% endcomment %}
+                                     {% comment %} <li><a href="{% url 'btb-opening-index' %}">BTB Opening Create</a></li>     {% endcomment %}
+                                   
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'export_request_index' %}"><i class="fa fa-ship" aria-hidden="true"></i> <span class="hide-item">Export </span></a></li>
+                            <li><a href="{% url 'production_request_index' %}"><i class="fa fa-tasks" aria-hidden="true"></i> <span class="hide-item">Production Request</span></a></li>
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-check"></i> <span
+                                    class="hide-item">Material approvals</span> <span class="drop-icon"><i
+                                    aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                <ul class="sub-menu">
+                                    <li><a href="{% url 'merchant_app_order_checklist_index' %}">Fabric</a></li>
+                                    <li><a href="{% url 'merchant_app_order_checklist_accessory_index' %}">Accessory</a></li>
+                                </ul>
+                            </li> 
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-compass"></i> <span
+                                class="hide-item">Reports</span> <span class="drop-icon"><i
+                                aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                            <ul class="sub-menu">
+                                <li><a href="javascript:void(0)">Planning<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
+                                    <ul class="sub-sub">
+                                        <li><a href="{% url 'tna_index' %}"><span
+                                            class="hide-item">TNA</span></a></li>
+                                        {% comment %} <li><a href="{% url 'fabric-booking' %}">TNA</a></li>                                   {% endcomment %}
+                                        {% comment %} <li><a href="#">Production Plan</a></li>                                   {% endcomment %}
+                                    </ul>
+                                </li>
+                                <li><a href="{% url 'sale-forecasting-report' %}"><span
+                                    class="">Sales Forecasting Report</span></a></li>
+                                <li><a href="{% url 'order-check-list-report' %}"></i> <span>Order Checklist</span></a></li>
+                                <li><a href="javascript:void(0)">Costing Report<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
+                                    <ul class="sub-sub">
+                                        <li><a href="{% url 'budget-costing-report' %}">Budget Costing Report</a></li>
+                                    </ul>
+                                </li>
+                                {% comment %} <li><a href="{% url 'merchant_budget_index_report' %}"></i> <span>Budget Report</span></a></li> {% endcomment %}
+                                {% comment %} <li><a href="{% url 'merchant_budget_details_index_report' %}"></i> <span> Details Budget Costing Report</span></a></li> {% endcomment %}
+                                <li><a href="javascript:void(0)">Inquiry Report<span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
+                                    <ul class="sub-sub">
+                                        <li><a href="{% url 'dxl_costing_report' %}">DXL Costing Report</a></li>
+                                    </ul>
+                                </li>
+
+                                
+                            </ul>
+                        </li>
+                        
+                          
+
+                            <li><a href="{% url 'merchant_supplier_index' %}"><i aria-hidden="true" class="fa fa-industry"></i> <span
+                                    class="hide-item">Supplier</span></a></li>
+                            
+                            
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-shirtsinbulk"></i> <span
+                                    class="hide-item">Buyer Managements</span> <span class="drop-icon"><i
+                                    aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                <ul class="sub-menu">
+                                   
+                                        <li><a href="{% url 'buyer_index' %}">Buyer</a></li>
+                                        <li><a href="{% url 'buyer_notifier_index' %}"> Notifier</a></li>
+                                        <li><a href="{% url 'agent_index' %}">Agents</a></li>
+                                        <li><a href="{% url 'buyer_bank_index' %}">Buyer Banks</a></li>
+                                    
+                                    
+                                </ul>
+                            </li>
+
+                        
+
+                            <li><a href="{% url 'payment_terms_index' %}"><i aria-hidden="true" class="fa fa-industry"></i> <span
+                                        class="hide-item">Payment Terms</span></a></li>
+
+                            
+
+
+
+
+
+
+
+
+                            
+                            {% comment %} <li><a href="{% url 'merchant_budget_index' %}"><i aria-hidden="true" class="fa fa-folder"></i> <span
+                                    class="hide-item">Budget</span></a></li> {% endcomment %}
+                            {% comment %} <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-shirtsinbulk"></i> <span
+                                    class="hide-item">Inquiry</span> <span class="drop-icon"><i
+                                    aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                <ul class="sub-menu">
+                                    <li><a href="{% url 'dev_style_index' %}">Style</a>
+                                    </li>
+                                    <li><a href="{% url 'dev_materials_dashboard' %}">Materials</a></li>
+                                    <li><a href="javascript:void(0)">Quotation Costing <span class="drop-icon"><i class="fa fa-angle-down" aria-hidden="true"></i></span></a>
+                                        <ul class="sub-sub">
+                                            <li><a href="{% url 'dev-merchant-cost-dashboard' %}">Dashboard</a></li>
+                                            {% if request.user.is_superuser == True or request.user.marchant_user_type == 'mother_admin' or request.user.marchant_user_type == 'sister_admin' or request.user.marchant_user_type == 'admin' %}
+                                                <li><a href="{% url 'dev_approval_costing_dashboard' %}"> Approvals</a><li>    
+                                            {% endif %}                                         
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-columns"></i> <span
+                                    class="hide-item">Order Specification</span> <span class="drop-icon"><i
+                                    aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                <ul class="sub-menu">
+                                    <li><a href="{% url 'merchant-purchase-order-index' %}">Purchase Orders(PO)</a></li>
+                                    <li><a href="{% url 'specification_index' %}">Specifications</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-folder"></i> <span
+                                    class="hide-item">Budget Costing</span> <span class="drop-icon"><i
+                                    aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                <ul class="sub-menu">
+                                    <li><a href="{% url 'merchant-budget-index' %}">Budget</a></li>
+                                    <li><a href="{% url 'budget-approval-dashboard' %}">Approvals</a></li>
+                                    <li><a href="#">Final Lock</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-usd"></i> <span
+                                    class="hide-item">Procurement</span> <span class="drop-icon"><i
+                                    aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                <ul class="sub-menu">
+                                    <li><a href="javascript:void(0)">Fabric<span class="drop-icon"><i
+                                            aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                        <ul class="sub-sub">
+                                            <li><a href="{% url 'procurement-create' %}">Create</a></li>
+                                            <li><a href="{% url 'fabric-procurement-index' %}"> Index</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="javascript:void(0)">Trims<span class="drop-icon"><i
+                                            aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                        <ul class="sub-sub">
+                                            <li><a href="{% url 'trim-procurement-create' %}"> create</a></li>
+                                            <li><a href="{% url 'trim-procurement-index' %}">Index</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="javascript:void(0)">Thread<span class="drop-icon"><i
+                                            aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                        <ul class="sub-sub">
+                                            <li><a href="{% url 'thread-procurement-create' %}">create</a></li>
+                                            <li><a href="{% url 'thread-procurement-index' %}">Index</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="javascript:void(0)">Washing<span class="drop-icon"><i
+                                            aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                        <ul class="sub-sub">
+                                            <li><a href="{% url 'washing-procurement-create' %}">create</a></li>
+                                            <li><a href="{% url 'washing-procurement-index' %}">Index</a></li>
+                                        </ul>
+                                    </li>
+
+                                </ul>
+                            </li>
+
+                            <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-life-ring"></i> <span
+                                    class="hide-item">Sample</span> <span class="drop-icon"><i aria-hidden="true"
+                                    class="fa fa-angle-down"></i></span></a>
+                                <ul class="sub-menu">
+                                    <li><a href="#">Dashboard</a></li>
+                                    <li><a href="{% url 'merchant-sample-order-index' %}">Orders</a></li>
+                                    <li><a href="{% url 'merchant-sample-order-approval-index' %}">Approvals</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'wip-index' %}"><i aria-hidden="true" class="fa fa-pie-chart"></i> <span
+                                    class="hide-item">WIP Report</span></a></li> {% endcomment %}
+                            
+                            
+                        </ul>
+                    </nav>
+
+                </div>
+
+                <!-- menu -->
+
+
+                <!-- main-contents -->
+                <div class="main-contents">
+
+                    <!-- logo -->
+                    <div class="logo mobile-view">
+                        <a href="https://odelltech.com/">
+                            <img alt="logo" class="small-logo" src="{% static 'img/logo-s.png' %}">
+                            <img alt="logo" class="big-logo" src="{% static 'img/logo.png' %}">
+                        </a>
+                    </div>
+                    <!-- logo -->
+
+
+                    <!-- header-area -->
+                    <div class="header-area">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="title">
+                                    <h2><span class="mob"><i aria-hidden="true" class="fa fa-bars"></i></span>
+                                        <span class="menuwidth"><i aria-hidden="true" class="fa fa-bars"></i></span>
+                                    </h2>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="notification">
+                                    <ul>
+                                        {% block meassage %}
+                                        {% include 'notifications/notifications.html' %}
+                                        {% endblock meassage %}
+                                        <li class="dropdown">
+                                            <a aria-expanded="false" class="nav-link dropdown-toggle"
+                                               data-bs-toggle="dropdown"
+                                               href="#" id="navbarDropdown1" role="button">
+                                                <i aria-hidden="true" class="fa fa-cog"></i> </a>
+
+                                            <ul aria-labelledby="navbarDropdown1" class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="{% url 'user_profile' %}"><i
+                                                        aria-hidden="true" class="fa fa-user"></i> profile</a></li>
+                                                <li><a class="dropdown-item" href="#"><i aria-hidden="true"
+                                                                                         class="fa fa-cog"></i> Setting</a>
+                                                </li>
+                                                <li><a class="dropdown-item" href="{% url 'change_password' %}"><i
+                                                        aria-hidden="true" class="fa fa-cog"></i> Change Password</a>
+                                                </li>
+                                                <li><a class="dropdown-item" href="{% url 'logout'%}"><i
+                                                        aria-hidden="true" class="fa fa-sign-out"></i> logout</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- header-area -->
+
+
+                    <!-- dashboard-grids -->
+
+                    <!-- month-summary -->
+                    <div class="background-class">
+                    {% block MainContent %}
+                    
+
+                    
+
+                    {% endblock MainContent %}
+                </div>
+
+                </div>
+                <!-- main-contents -->
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- main-area -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.all.min.js"></script>
+<!-- Js script links-->
+
+<!-- Js script links-->
+<script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/apexcharts.min.js' %}"></script>
+<script src="{% static 'js/bootstrap-datetimepicker.min.js' %}"></script>
+<script src="{% static 'js/select2.min.js' %}"></script>
+<script src="{% static 'js/jquery.bootstrap.modal.forms.min.js' %}"></script>
+<script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/jQuery.print.min.js' %}"></script>
+<script src="{% static 'js/jQuery.print.min.js' %}"></script>
+<script src="{% static 'js/merchant_app/base/script.js' %}"></script>
+
+{% block JS %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+{% endblock JS %}
+</body>
+</html>

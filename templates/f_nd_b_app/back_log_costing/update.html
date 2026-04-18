@@ -1,0 +1,325 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load custom_filters %}
+
+{% load custom_filters %}
+
+{% block title %}
+<title>Budget Costing And PI</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+  .cus-btn {
+    background: #FC6736;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .cus-btn:hover {
+    background: #e95a2e;
+    color: white;
+  }
+  thead th, thead td, tbody th, tbody td {
+    font-size: 13px !important;
+    border: 1px solid black !important;
+  }
+  thead tr:first-child th {
+    position: sticky;
+    top: 0;
+    background: #f8f9fa;
+    z-index: 3;
+  }
+  thead tr:nth-child(2) th {
+    position: sticky;
+    top: 38px;
+    background: #f8f9fa;
+    z-index: 4;
+  }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+  <div class="table-area">
+    <!-- Table title -->
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Budget Costing And PI Information</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tables table-responsive" id="deptList">
+      <div>
+        <h3 class="text-center">{{ file.beneficiary_company }}</h3>
+        <h6 class="text-center">{{ file.beneficiary_company.branch.branch.address_details }}</h6>
+      </div>
+      <h5 class="fw-bold m-3 text-center"><u> {{ order_no }}</u></h5>
+    </div>
+    {% if order_no.budget == None %}
+      <div class="row">
+        <div class="mb-3 text-end">
+          <a href="{% url 'old-budget-costing-create' file.id order_no.id %}" class="cus-btn">+ Add New Costing</a> 
+        </div>
+      </div>
+    {% endif %}
+      
+        
+
+        <table class="table  table-hover">
+          {% for material_type, items in grouped_data.items %}
+          <thead class="table-light">
+            <tr>
+              <th colspan=9 style="background-color:black; color:white; text-align: center">{% if material_type %}{{ material_type|title }} {% else %} Fabric {% endif %} </th>
+            </tr>
+            <tr>
+              <th rowspan="2">Good Description</th>
+              <th rowspan="2">Budgeted Supplier</th>
+              <th rowspan="2">Costing Value</th>
+              <th rowspan="2">PI Total</th>
+              <th rowspan="2">Balance</th>
+              <th colspan="3" class="text-center">Corresponding PIs</th>
+              <th rowspan="2">Action</th>
+            </tr>
+            <tr>
+              <th>PI No</th>
+              <th>Manager/Management</th>
+
+              <th>Item Value in PI</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in items %}
+              {% if item.pi_qs %}
+                {% for pi in item.pi_qs %}
+                  <tr>
+                    {% if forloop.first %}
+                      <td rowspan="{{ item.pi_qs|length }}">{{ item.costing.good_description }}</td>
+                      <td rowspan="{{ item.pi_qs|length }}">{{ item.costing.supplier }}</td>
+                      <td rowspan="{{ item.pi_qs|length }}">
+                        ${{ item.costing.costing_value|money }}
+                        {% if order_no.budget == None or request.user.is_superuser %}
+                        <br><br>
+                          <ul class="action">
+                                    <li>
+                                        <a type="button" href="{% url 'old-budget-costing-update' item.costing.id %}" class="edit-click">
+                                            <i class="fa fa-pencil" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a onclick="SweetDelete(event, this.href)" href="{% url 'fnb_backlog_budget_costing_delete' item.costing.id file.id order_no.id %}">
+                                            <i class="fa fa-trash" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                     <a href="{% url 'old-pi-create' file.id order_no.id %}" class="cus-btn btn-sm btn-success">
+                              <i class="fa fa-plus"></i>PI 
+                          </a>
+                          </ul>
+                        
+                         
+                         {% endif %} 
+                      </td>
+                      <td rowspan="{{ item.pi_qs|length }}">${{ item.pi_value|money }}</td>
+                      <td rowspan="{{ item.pi_qs|length }}">${{ item.balance|money }}</td>
+                    {% endif %}
+                    <td>{{ pi }}</td>
+                    <td>{{ pi.pi.get_manager_approval_status_display }}<br>{{ pi.pi.get_management_status_display }}</td>
+
+                    <td>${{ pi.pi_value|money }}</td>
+                   
+                    <td>
+                      {% if order_no.budget == None or request.user.is_superuser %}
+                       <ul class="action">
+                                    <li>
+                                        <a type="button" href="{% url 'old-pi_upload-update' pi.pi.id %}" class="edit-click">
+                                            <i class="fa fa-pencil" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a onclick="SweetDelete(event, this.href)" href="{% url 'fnb_new_backlog_pi_delete' pi.pi.id file.id order_no.id %}">
+                                            <i class="fa fa-trash" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                          </ul>
+                          {% endif %}
+                
+                    </td>
+                  </tr>
+                {% endfor %}
+                
+              {% else %}
+                <tr>
+                  <td>{{ item.costing.good_description }}</td>
+                  <td>{{ item.costing.supplier }}</td>
+                  <td>
+                    ${{ item.costing.costing_value|money }}
+                     {% if order_no.budget == None or request.user.is_superuser %}
+                    <br><br>
+                    
+                     <ul class="action">
+                                    <li>
+                                        <a type="button" href="{% url 'old-budget-costing-update' item.costing.id %}" class="edit-click">
+                                            <i class="fa fa-pencil" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a onclick="SweetDelete(event, this.href)" href="{% url 'fnb_backlog_budget_costing_delete' item.costing.id file.id order_no.id %}">
+                                            <i class="fa fa-trash" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                     <a href="{% url 'old-pi-create' file.id order_no.id %}" class="cus-btn btn-sm btn-success">
+                              <i class="fa fa-plus"></i>PI 
+                          </a>
+                          </ul>
+                        {% endif %}
+                  </td>
+                  <td>${{ item.pi_value|money }}</td>
+                  <td>${{ item.balance|money }}</td>
+                  <td colspan="3" class="text-center">No PIs found</td>
+                  <td>
+
+                  </td>
+                </tr>
+                
+              {% endif %}
+            {% endfor %}
+            <tr class="fw-bold">
+                  <td colspan=2 >Sub Total</td>
+                  <td>${{ group_totals|get_item:material_type|get_item:"costing_total"|money }}</td>
+                  <td>${{ group_totals|get_item:material_type|get_item:"pi_total"|money }}</td>
+                  <td>${{ group_totals|get_item:material_type|get_item:"balance_total"|money }}</td>
+                  <td colspan=4>  </td>
+            </tr>
+          </tbody>
+          {% endfor %}
+          <tr class="fw-bold">
+                  <td colspan=2 >Grand Total</td>
+                  <td>${{grand_total_costing|money }}</td>
+                  <td>${{ grand_pi_value|money }}</td>
+                  <td>${{ grand_balance|money }}</td>
+                  <td > Total Financed (inc. others) ${{grand_total_actual_financed|money}}</td>
+                  
+                  <td colspan=3> Final Balance <span style="color: green"> ${{actual_balance|money}} </span> </td>
+                 
+        
+            </tr>
+            <tr >
+              <td class='fw-bold'>CM</td>
+              <td>${{cm|money}}</td>
+              <td class='fw-bold'>Profit Margin</td>
+              <td>${{profit_margin|money}}</td>
+              <td class='fw-bold' colspan=2>Total Budgeted Value</td>
+              <td>${{total_budget_value|money}}</td>
+              <td class='fw-bold'>GMT Qty</td>
+              <td>{{gmt_qty}}pcs</td>
+
+            </tr>
+        </table>
+      
+    {% if order_no.budget == None %}
+      <div class="row">
+        <div class="mb-3 text-end">
+          <a href="{% url 'old-budget-extra-costing-create' file.id order_no.id %}" class="cus-btn"> + Add New Extra Costing</a> 
+        </div>
+      </div>
+    {% endif %}
+        <table class="table  table-hover">
+          <thead>
+            <tr>
+              <th>SL</th>
+              <th>Head</th>
+              <th>Costing</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for extra in extra_costing %}
+            <tr>
+              <td>{{forloop.counter}}</td>
+              <td>{{extra.heading}}</td>
+              <td>{{extra.heading_value}}</td>
+              <td>
+                <ul class="action">
+                <li>
+                  <a href="{% url 'old-budget-extra-costing-update' file.id order_no.id extra.id %}"> 
+                    <i class="fa fa-pencil"></i>
+                  </a>
+                </li>
+                <li>
+                  <a onclick="SweetDelete(event,this.href)"
+                    href="{% url 'extra-cost-delete' file.id order_no.id extra.id %}">
+                    <i class="fa fa-trash"></i>
+                  </a> 
+                </li>
+              </ul>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% if request.user.is_superuser %}
+          {% for item in budget_extra_info %}
+            {{item.heading}} : {{item.heading_value}} <br>
+          {% endfor %}
+      
+    
+      {% endif %}
+    
+    </div>
+  </div>
+</div>
+
+{% endblock MainContent %}
+
+{% block meassage %}
+  {% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+  function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+          
+        )
+        location.href = href
+    
+      }
+    })
+  }
+</script>
+{% endblock JS %}

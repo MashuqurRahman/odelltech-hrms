@@ -1,0 +1,108 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% block title %}
+<title>Trim Details</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+      <div class="card mt-2">
+        <div class="card-header bg-light fw-bold">
+          Trims Details
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6 ">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr>
+                    <th scope="row" class="fw-bold">Item</th>
+                    <td>{{trim.trim.name}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Description</th>
+                    <td>{{trim.description}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Supplier Name</th>
+                    <td>
+                      {% if trim.supplier %}
+                        {{trim.supplier}}
+                      {% else %}
+                        N/A
+                      {% endif %}
+                    </td>
+                  </tr>
+                   <tr>
+                    <th scope="row" class="fw-bold">Supplier Type</th>
+                    <td>
+                      {% if trim.supplier_type %}
+                        {{trim.supplier_type}}
+                      {% else %}
+                        N/A
+                      {% endif %}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Supplier Origin</th>
+                    <td>
+                      {% if trim.supplier_origin %}
+                        {{trim.supplier_origin}}
+                      {% else %}
+                        N/A
+                      {% endif %}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="col-md-6 ">
+              <table class="table table-bordered">
+                <tbody>
+               
+                  <tr>
+                    <th scope="row" class="fw-bold">Reference</th>
+                    <td>
+                      {% if trim.trim.reference %}
+                        {{trim.trim.reference}}
+                      {% else %}
+                        N/A
+                      {% endif %}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Unit</th>
+                    <td>{{trim.unit}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Consumption</th>
+                    <td>{{trim.consumption|floatformat:3}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Wastage % </th>
+                    <td>{{trim.wastage|floatformat:3}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Usage</th>
+                    <td>{{trim.total_uses|floatformat:3}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+

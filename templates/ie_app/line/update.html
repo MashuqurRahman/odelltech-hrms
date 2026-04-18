@@ -1,0 +1,106 @@
+{% extends "ie_base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Update Line</title>
+{% endblock title %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+  {% comment %} {% if request.user.is_superuser == True %} {% endcomment %}
+  <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="accordion-item">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="mb-0 fw-bold">
+                Update Line
+              </h5>
+            </div>
+          </div>
+          <div>
+            <div class="card-body">
+                            <div class="row">
+                <div class="col-md-4">
+                  {{form.production_unit|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                  {{form.floor|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                  {{form.line|as_crispy_field}}
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4">
+                  {{form.category|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                  {{form.hr_line|as_crispy_field}}
+                </div>
+              </div>
+          </div>
+        </div>
+
+
+      <div class="row" style="margin-top: 7px;margin-bottom: 8px;">
+          <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn" >Update</button>
+          </div>
+      </div>
+    </div>
+  </form>
+  </div>
+{% comment %} {% endif %} {% endcomment %}
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+
+
+<script type=text/javascript>
+  var dept_url="{% url 'ajax_load_hr_line' %}"
+  var floor_load_url = "{% url 'ajax_load_floor' %}"
+  $(document).ready(function(){
+    $("#id_production_unit").select2()
+    $("#id_floor").select2()
+    $("#id_category").select2()
+    $("#id_hr_line").select2()
+  })
+
+  $("#id_production_unit").change(function () {
+  var branchID = $(this).val();  
+    $.ajax({                       
+      url: dept_url,
+      
+      data: {
+        'branch': branchID   
+      },
+      success: function (data) { 
+        $("#id_hr_line").html(data);  
+        }
+    });
+    $.ajax({                       
+      url: floor_load_url,
+      data: {
+        'branch_id': branchID   
+      },
+      success: function (data) { 
+        $("#id_floor").html(data);  
+        }
+    });  
+  });
+</script>
+
+<script src="{% static 'js/mother_organization/branch/create.js' %} "></script>
+{% endblock JS %}

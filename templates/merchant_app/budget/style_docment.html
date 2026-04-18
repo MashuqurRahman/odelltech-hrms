@@ -1,0 +1,305 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load custom_tags %}
+
+{% block title %}
+<title>Style Wise Document</title>
+{% endblock title %}
+{% block Style %}
+<style>
+    tbody td ul li{
+        list-style: circle;
+        margin-left: 7%;
+    }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+{% if messages %}
+{% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+
+  <div class="contents">
+
+    <div>
+        <h3 style = 'text-align: center'>{{budget_info.finance_company.name}}</h3>
+        <h6 style = 'text-align: center'> {{budget_info.finance_company.section_address}}{{budget_info.finance_company.thana}},{{budget_info.finance_company.district}},{{budget_info.finance_company.division}}</h6>
+        <p style = 'font-size: 20px' class="fw-bold py-3 my-3">Budget Name : <span style="font-size: 20px">{{budget_info}}</span></span></p>
+      </div>
+
+    <div class="card mt-2">
+        <div class=" card-header fw-bold" style="background-color: azure;">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="d-flex justify-content-start">
+                        <span>Buyer Sales Contracts/Documents</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex justify-content-end align-items-center">
+                        <form method="GET" id="decimal-form" class="mr-2" style="border: 1px solid gray;">
+                            
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+         
+
+        
+
+
+          <div class="tables table-responsive" id="fabric_list">
+            <div class="row" >
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th class="text-center">SL No</th>
+                            <th>Document Number</th>
+                            <th>Docuememt Type</th>
+                            <th>Value</th>
+                            <th>Terms and Conditions</th>
+                            <th>Action</th>
+                            
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% if SalesContracts %}
+                        {% for contract in SalesContracts %}
+                        <tr>
+                            <td class="text-center" style="vertical-align: middle;">{{forloop.counter}}</td>
+                            <td style="vertical-align: middle;">{{contract.document_no}}</td>
+                            <td style="vertical-align: middle;">  {{contract.document_type.type}} </td>
+                            <td style="vertical-align: middle;">${{contract.sales_contract.total_value}}</td>
+                            <td style="vertical-align: middle;">{{ contract.terms_condition }}</td>
+                        
+                            <td  style="vertical-align: middle;">
+
+                                <ul class="action">
+                                    <li >
+                                        {% if contract.documnent %}
+                                        <a href="{{ contract.documnent.url }}" target="_blank" title="Preview">
+                                            <i class="fa fa-eye"></i>
+                                        </a>
+                                        <a href="{{ style.spec_sheet.url }}" download title="Download">
+                                            <i class="fa fa-download" style="background-color:green;"></i>
+                                        </a>
+                                        {% else %}
+                                            No File
+                                        {% endif %}
+                                    </li>
+                                </ul>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan=6 class="text-center">No Data Found</td>
+                    </tr>
+                    {% endif %}
+                    
+
+                
+                    
+                    </tbody>
+                </table>
+          </div>
+        </div>
+        </div>
+     
+  
+
+
+
+
+
+    <div class="card">
+        <div class="card-header fw-bold" style="background-color: antiquewhite;">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="d-flex justify-content-start">
+                        <span>Style Archives</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex justify-content-end align-items-center">
+                        <form method="GET" id="decimal-form" class="mr-2" style="border: 1px solid gray;">
+                            
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+         
+
+        {% if style_obj %}
+
+
+          <div class="tables table-responsive" id="fabric_list" >
+            <div class="row" style="width:120% !important;">
+                <table class="table table-hover" >
+                    <thead>
+                        <tr>
+                            <th class="text-center">SL No</th>
+                            <th style="width:20% !important;">Style Number</th>
+                            <th style="width:10% !important;">Sketch</th>
+                            <th style="width:10% !important;">Minimarker</th>
+                            <th style="width:10% !important;">Techpack</th>
+                            <th style="width:10% !important;">Consumption</th>
+                            <th style="width:10% !important;">Spec Sheet</th>
+                            <th style="width:50% !important;">POs</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    
+                    {% for style in style_obj %}
+                    <tr>
+                        <td class="text-center" style="vertical-align: middle;">{{forloop.counter}}</td>
+                        <td style="vertical-align: middle;">{{style.style.style_number}}</td>
+                        <td style="vertical-align: middle;">  
+                            {% if style.style.sketch and style.style.sketch.url|lower|slice:"-4:" in ".jpg,.png,.jpeg,.gif,.webp" %}
+                            <a href="{{ style.style.sketch.url }}" download>
+                                <img src="{{ style.style.sketch.url }}" alt="Sketch" width="300" height="100" style="object-fit: cover; cursor: pointer;">
+                            </a>
+                            {% else %}
+                            <ul class="action">
+                                <li >
+                                    {% if style.style.sketch %}
+                                    <a href="{{ style.style.sketch.url }}" target="_blank" title="Preview">
+                                        <i class="fa fa-eye"></i>
+                                    </a>
+                                    <a href="{{ style.style.sketch.url }}" download title="Download">
+                                        <i class="fa fa-download" style="background-color:green;"></i>
+                                    </a>
+                                    {% else %}
+                                        No File
+                                    {% endif %}
+                                </li>
+                            </ul>
+                            {% endif %}
+                    </td>
+                        <td style="vertical-align: middle;">
+                            <ul class="action">
+                                <li >
+                                    {% if style.style.minimarker %}
+                                    <a href="{{ style.style.minimarker.url }}" target="_blank" title="Preview">
+                                        <i class="fa fa-eye"></i>
+                                    </a>
+                                    <a href="{{ style.style.minimarker.url }}" download title="Download">
+                                        <i class="fa fa-download" style="background-color:green;"></i>
+                                    </a>
+                                    {% else %}
+                                        No File
+                                    {% endif %}
+                                </li>
+                            </ul>
+                        </td>
+                        <td style="vertical-align: middle;">
+                            <ul class="action">
+                                <li >
+                                    {% if style.style.techpack %}
+                                    <a href="{{ style.style.techpack.url }}" target="_blank" title="Preview">
+                                        <i class="fa fa-eye"></i>
+                                    </a>
+                                    <a href="{{ style.style.techpack.url }}" download title="Download">
+                                        <i class="fa fa-download" style="background-color:green;"></i>
+                                    </a>
+                                    {% else %}
+                                        No File
+                                    {% endif %}
+                                </li>
+                            </ul>
+                        </td>
+                        <td  style="vertical-align: middle;">
+                            <ul class="action">
+                                <li >
+                                    {% if style.style.consumption %}
+                                    <a href="{{ style.consumption.url }}" target="_blank" title="Preview">
+                                        <i class="fa fa-eye"></i>
+                                    </a>
+                                    <a href="{{ style.consumption.url }}" download title="Download">
+                                        <i class="fa fa-download" style="background-color:green;"></i>
+                                    </a>
+                                    {% else %}
+                                        No File
+                                    {% endif %}
+                                </li>
+                            </ul>
+                        </td>
+                        <td  style="vertical-align: middle;">
+
+                            <ul class="action">
+                                <li >
+                                    {% if style.style.spec_sheet %}
+                                    <a href="{{ style.style.spec_sheet.url }}" target="_blank" title="Preview">
+                                        <i class="fa fa-eye"></i>
+                                    </a>
+                                    <a href="{{ style.style.spec_sheet.url }}" download title="Download">
+                                        <i class="fa fa-download" style="background-color:green;"></i>
+                                    </a>
+                                    {% else %}
+                                        No File
+                                    {% endif %}
+                                </li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul>
+                                {% for po in style.pos %}
+                                <li>
+                                  
+                                    {% if po.purchase_order.purchase_order_files_property %}
+                                        {{po}} -
+                                        {% for doc in po.purchase_order.purchase_order_files_property %}
+                                        <br>    
+                                            <a href="{{ doc.file.url }}" target="_blank" title="Preview">
+                                                 {{doc.file|filename}}
+                                            </a>
+                                        {% endfor %}
+                                    {% else %}
+                                        {{po}}
+                                    {% endif %}
+                                   
+                                </li>
+                                {% endfor %}
+                                
+                            </ul>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                        
+                    
+
+                
+                    
+                    </tbody>
+                </table>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+
+</div>
+
+
+
+
+{% endblock MainContent %}
+
+{% block JS %}
+{% endblock JS %}

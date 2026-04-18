@@ -1,0 +1,301 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Budget Index</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 100%!important;
+  }
+
+  .fa-plus {
+    background: #0077b7!important;
+    color: #fff;
+  
+  }
+  .fa {
+    display: inline-block;
+    font: normal normal normal 14px/1 FontAwesome;
+    font-size: inherit;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .search {
+    width: 94%!important;
+  }
+
+  .hidden-password {
+    font-size: 1em; /* Adjust size to match the input field */
+    color: #ccc; /* Light color to indicate it's hidden */
+  }
+  .search {
+    width: 100%!important;
+  }
+  .cus-btnn {
+    background: #37a000;
+    color: white;
+    padding: 5px 14px;
+  }
+  thead tr th, td {
+    font-size: 11px !important;
+  }
+  .cus-btnn:hover{
+    color: white !important;
+  }
+  .select2-container--default
+  .select2-selection--single
+  .select2-selection__arrow {
+    height: 32px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 22px;
+    background: #37a000;
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+  }
+  .row.align-items-center {
+    margin-top: -26px;
+  }
+  label.col-md-2.col-form-label.fw-bold {
+    margin-top: -8px;
+  }
+  button.cus-btnn {
+    margin-top: -6px;
+  }
+  .col-md-7.fw-bold {
+    margin-top: 10px;
+}
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="sample-name">
+          <h4>Budgets Index</h4>
+        </div>
+      </div>
+      <div class="col-md-8">
+          <div class="add-btn">
+              <a href="{% url 'merchant_budget_create' %}"> 
+                <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                  <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                  Budget Create
+                </button>
+              </a>
+          </div>
+        </div>
+    </div>
+  </div>
+  <!-- table-title -->
+  <div class="table-header">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="data-search">
+          <div class="input-group search">
+            <input type="search" class="form-control" id="search_budgets" placeholder="Search...">
+            <span class="input-group-text" id="search-budget-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-5"></div>
+        <div class="col-md-4">
+          <form method="post" id="statusForm">
+            {% csrf_token %}
+            <div class="table-header">
+                <div class="row align-items-center">
+                  <label for="status" class="col-md-2 col-form-label fw-bold">Status:</label>
+                  <div class="col-md-7 fw-bold">
+                    {{form.status|as_crispy_field}}
+                  </div>
+                  <div class="col-md-3">
+                    <button type="submit" class="btn cus-btnn">Show</button>
+                  </div>
+                </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  <div class="tables table-responsive" id="budget">
+    <table class="table table-hover">
+      <thead>
+        <tr style="background-color: #c7c7c7;">
+          <th class="text-center">SL No</th>
+          <th width=5% >Budget Name</th>
+          <th  >Buyer</th>
+          <th>Revision</th>
+          <th>File Name</th>
+          <th>Team</th>
+          <th>Finance Company</th>
+          <th>Mode Of Price</th>
+          <th>Status <br> Comment</th>
+          <th>Management Approvals</th>
+          {% if request.user.is_superuser == True %}
+          <th>FnB Status</th>
+          {% endif %}
+          <th>Preview</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% if budgets %}
+        {% for budget in budgets  %}
+        <tr>
+          <td class="text-center">{{forloop.counter}}</td>
+          <td>{{ budget.name }}</td>
+          <td>{{ budget.buyer_display.buyer }} {% if budget.buyer_display.agent  %}/ {{budget.buyer_display.agent}} {% endif %}</td>
+          <td {% if budget.revision_number != 0 %}
+                style="background-color:#eaf17d !important;"
+              {% endif %}>
+              {% if budget.revision_number == 0 %}
+                  1st Submission
+              {% else %}
+                  {{ budget.revision_number }}
+              {% endif %}
+          </td>          
+          {% if budget.file_name != 'Not Assigned' %}
+          <td>{{budget.file_name}}({{budget.file_budget.order_no}})</td>
+          {% elif budget.management_budget_submit_status == 'Approved' %}
+          <td style="background-color: #48c9b0; color: white;">Not Assigned</td>
+          {% else %}
+          <td>Not Assigned</td>
+          {% endif %} 
+
+          <td>{{ budget.team }} ({{budget.created_by_employee}})</td>
+          <td>{{ budget.finance_company }}</td> 
+          <td>{{ budget.get_mode_of_price_display}}</td>
+
+          <td>{{ budget.get_budget_submit_status_display }} <br>{% if budget.comment %}
+          <span class="fw-bold">Comment:</span> {{budget.comment}}
+          {% else %}
+          {% endif %} </td>
+
+          <td>{{ budget.get_management_budget_submit_status_display }} </td>
+          {% if request.user.is_superuser == True %}
+          <td>{{ budget.fnb_active }} </td>
+          {% endif %}
+          <td>
+              <ul class="action">
+              <li>
+                <a href="{% url 'merchant_budget_preview' budget.id %}" target="_blank">
+                      <i aria-hidden="true" class="fa fa-eye"></i>
+                      
+                </a>
+              
+              </li>
+              <li>
+                <a href="{% url 'merchant_budget_update' budget.id %}" type="button">
+                  <i aria-hidden="true" class="fa fa-pencil" ></i>
+              </a>
+              </li>
+            {% if budget.budget_submit_status == 'not_submit' %}
+              <li>
+                <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant_budget_delete' budget.id %}">
+                    <i class="fa fa-trash" aria-hidden="true"></i>
+                </a>
+            </li>
+            
+            
+            {% endif %}
+            
+              
+            </ul>
+          </td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr><td colspan="9" class="text-center">No Data Found</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+    {% if budgets.has_other_pages %}
+            <nav aria-label="Page navigation example">
+              <ul class="pagination justify-content-end">
+                  {% if budgets.has_previous %}
+                    <li class="page-item" >
+                          <a href="?page={{ budgets.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+                      </li>
+                    {% if budgets.number > 3 %}
+                    <li class="page-item">
+                      <a class="page-link" href="?page=1">1</a>
+                    </li>
+                      {% if budgets.number > 4 %}
+            
+                      <li class="page-item">
+                      <span class="page-link">...</span>
+                      </li>
+                      {% endif %}
+                    {% endif %}
+                  {% endif %}
+            
+                  {% for num in budgets.paginator.page_range %}
+                    {% if budgets.number == num %}
+                    <li class="page-item active">
+                      <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% elif num > budgets.number|add:'-3' and num < budgets.number|add:'3' %}
+                    <li class="page-item">
+                      <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% endif %}
+                  {% endfor %}
+            
+                  {% if budgets.has_next %}
+                    {% if budgets.number < budgets.paginator.num_pages|add:'-3' %}
+                      <li class="page-item">
+                      <span class="page-link">...</span>
+                      </li>
+                      <li class="page-item">
+                      <a class="page-link" href="?page={{ budgets.paginator.num_pages }}">{{ budgets.paginator.num_pages }}</a>
+                      </li>
+                    {% elif budgets.number < budgets.paginator.num_pages|add:'-2' %}
+                    <li class="page-item">
+                      <a class="page-link" href="?page={{ budgets.paginator.num_pages }}">{{ budgets.paginator.num_pages }}</a>
+                    </li>
+                    {% endif %}
+                    <li class="page-item">
+                    <a href="?page={{ budgets.next_page_number }}" class="page-link">Next</a>
+                    </li>
+                  {% endif %}
+              </ul>  
+            </nav> 
+            {% endif %}  
+</div>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  var ajax_search_url = "{% url 'merchant_budget_search' %}"; 
+</script>
+<script src="{% static 'js/merchant_app/budget/script.js' %}"></script>
+
+{% endblock JS %}

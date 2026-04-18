@@ -1,0 +1,117 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Add Backlog Budget Costing</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+  {% if request.user.is_superuser == True or user_obj.user_type == 'dept_admin' %}
+  <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" id="backlog_budget_costing_form">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold"> 
+              Add Backlog Budget Costing
+            </h5>
+          </div>
+          <div class="card-body">
+                <div class="row">
+                  <div class="col-md-4">
+                      {{ form.parent_file|as_crispy_field }}
+                  </div>
+                  <div class="col-md-4">
+                      {{ form.order_no|as_crispy_field }}
+                  </div>
+                  <div class="col-md-4">
+                      {{ form.root_costing|as_crispy_field }}
+                  </div>
+                  <div class="col-md-4">
+                      {{ form.replace_costing|as_crispy_field }}
+                  </div>
+
+                </div>
+          </div>
+        </div>
+  
+        <div class="row" style="margin-top: 10px; margin-bottom: 8px;">
+          <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn" id="saveButton">Save</button>
+          </div>
+        </div>
+    </div>
+  </form>
+</div>
+{% endif %}
+    
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+
+<script>
+   $(document).ready(function(){
+    $("#id_parent_file").select2()
+    $("#id_order_no").select2()
+    $("#id_supplier").select2()
+    $("#id_material_type").select2()
+    $("#id_replace_costing").select2()
+    $("#id_root_costing").select2()
+   })
+</script>
+<script>
+  var order_no_url = '{% url "ajax_order_no_load_from_parent_file" %}';
+  var load_file_order_no_url = '{% url "ajax_backlog_budget_costing_load_from_parent_order" %}';
+
+  $("#saveButton").click(function(){
+    $(this).prop("disabled", true);
+    $("#backlog_budget_costing_form").submit();
+  })
+
+  $("#id_parent_file").change(function(){
+    var parent_file_id = $(this).val()
+    $.ajax({
+      url: order_no_url,
+      data: {
+        'parent_file_id': parent_file_id
+      },
+      success: function(data){
+        $("#id_order_no").html(data)
+      },
+    });
+  });
+  $("#id_order_no").change(function(){
+    var parent_order_id = $(this).val()
+    $.ajax({
+      url: load_file_order_no_url,
+      data: {
+        'parent_order_id': parent_order_id
+      },
+      success: function(data){
+        $("#id_root_costing").html(data)
+        $("#id_replace_costing").html(data)
+      },
+    });
+  });
+
+</script>
+
+{% endblock JS %}

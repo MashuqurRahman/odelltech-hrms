@@ -1,0 +1,70 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Team Add </title>
+{% endblock title %}
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+{% if request.user.is_superuser == True or request.user.marchant_user_type == 'mother_admin' or request.user.marchant_user_type == 'sister_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Team Add
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+
+            <div class="col-md-3">
+              {{form.department|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{form.team|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{form.team_code|as_crispy_field}}
+            </div>
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'regestration-department' %}"
+    var load_designation_url = "{% url 'ajax-load-designation' %}"  
+</script>
+<!-- <script src="{% static 'js/payroll/intime_outtime_missing/create.js' %} "></script> -->
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script>
+    $("#id_date").attr("type", "date");
+</script>
+{% endblock JS %}

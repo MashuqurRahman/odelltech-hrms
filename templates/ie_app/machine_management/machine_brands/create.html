@@ -1,0 +1,64 @@
+{% extends "ie_base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Add Machines Brand</title>
+{% endblock title %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+  <form id="inputForm" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="accordion-item">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="mb-0 fw-bold">
+               Machine Brand Create
+              </h5>
+            </div>
+          </div>
+          <div>
+            <div class="card-body">
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+          {% for error in form.non_field_errors %}
+            <div>{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+              <div class="row">
+                <div class="col-md-4">
+                  {{form.name|as_crispy_field}}
+                </div>
+                
+                <div class="col-md-4">
+                  {{form.remarks|as_crispy_field}}
+                </div>
+              </div>
+          </div>
+        </div>
+      <div class="row" style="margin-top: 7px;margin-bottom: 8px;">
+          <div class="col-md-12 text-center">
+              <button id="submit_button" type="submit" class="cus-btn" >Submit</button>
+          </div>
+      </div>
+    </div>
+  </form>
+ 
+  </div>
+
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+{% endblock JS %}

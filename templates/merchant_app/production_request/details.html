@@ -1,0 +1,330 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Production Request Details</title>
+{% endblock title %}
+
+
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+  
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    <div class="table-area">
+      <div class="table-title">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="sister-organization-name">
+              <h4 class="fw-bold">Production Request Details</h4>
+            </div>
+          </div>
+          {% if request.user.is_superuser or request.user.marchant_special_users %}
+            <div class="col-md-8">
+              <div class="add-btn">
+                <a href="{% url 'production_request_add_lot_number' get_obj.id %}"><button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                  <i class="fa fa-plus-circle" aria-hidden="true"></i>Add Lot</button>
+                </a>
+              </div>
+            </div>
+          {% else %}
+            {% if get_obj.submit_status == "not_submitted" %}
+              <div class="col-md-8">
+                <div class="add-btn">
+                  <a href="{% url 'production_request_add_lot_number' get_obj.id %}"><button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                    <i class="fa fa-plus-circle" aria-hidden="true"></i>Add Lot</button>
+                  </a>
+                </div>
+              </div>
+            {% endif %}
+          {% endif %}
+          
+        </div>
+      </div>
+
+  <!-- table-title -->
+
+      <div class="row">
+        <div class="col-md-3">
+          
+      </div>
+    </div>
+    <div class="tables table-responsive">
+      <div class="row">
+        <div class="col-md-6">
+          <table class="table table-hover table-responsive">
+            <tr>
+              <th class="fw-bold">Budget</th>
+              <td>{{get_obj.budget|default:"N/A"}}</td>
+            </tr>
+            <tr>
+              <th class="fw-bold">Style</th>
+              <td>{{get_obj.style|default:"N/A"}}</td>
+            </tr>
+            <tr>
+              <th class="fw-bold">Fabric In-House Date</th>
+              <td>{{get_obj.fab_inhouse_date |default:"N/A"}}</td>
+            </tr>
+            <tr>
+              <th class="fw-bold">Fabrication</th>
+              <td>{{fabrication |default:"N/A"}}</td>
+            </tr>
+            <tr>
+              <th class="fw-bold">FOB</th>
+              <td>{{fob |default:"N/A"}}</td>
+            </tr>
+            <tr>
+              <th class="fw-bold">Items</th>
+              <td>{{get_obj.style.style.style_description |default:"N/A"}}</td>
+            </tr>
+            <tr>
+              <th class="fw-bold">Remarks</th>
+              <td>{{get_obj.remarks |default:"N/A"}}</td>
+            </tr>
+          </table>
+        </div>
+        <div class="col-md-6">
+          <table class="table table-hover table-responsive">
+            <tr>
+              <th class="fw-bold">TTL Quantity</th>
+              <td>{{ttl_value |default:"N/A"}}</td>
+            </tr>
+            <tr>
+              <th class="fw-bold">PCD Date</th>
+              <td>{{get_obj.pcd_date|default:"N/A"}}</td>
+            </tr>
+            <tr>
+              <th class="fw-bold">Delivery Date</th>
+              <td>{{get_obj.delivery_date|default:"N/A"}}</td>
+            </tr>
+            <tr>
+              <th class="fw-bold">GMT Order Quantity</th>
+              <td>{{gmt|default:"N/A"}}</td>
+            </tr>
+            <tr>
+              <th class="fw-bold">SMV Value</th>
+              <td>{{get_obj.style.style.cost_cm_style.smv|default:"0"}}</td>
+            </tr>
+            <tr>
+              <th class="fw-bold">Total Value</th>
+              <td>{{total_value|default:"N/A"}}</td>
+            </tr>
+            <tr>
+              <th class="fw-bold">Submission Status</th>
+              {% if request.user.is_superuser or request.user.marchant_special_users %}
+              <td>
+                  <form method="POST" style="display: flex; align-items: center;">
+                      {% csrf_token %}
+                      <select name="submit_status" class="form-control" style="width: auto; display: inline-block; margin-right: 10px;">
+                          {% for key, value in submission_choices %}
+                              <option value="{{ key }}" {% if key == get_obj.submit_status %}selected{% endif %}>
+                                  {{ value }}
+                              </option>
+                          {% endfor %}
+                      </select>
+                        {% if request.user.is_superuser == True or request.user.special_users == True %}
+                        <button type="submit" class="btn btn-sm" style="background: skyblue;">Update</button>
+                        {% else %}
+                      {% if  get_obj.submit_status == 'not_submitted'%}
+                      <button type="submit" class="btn btn-sm" style="background: skyblue;">Update</button>
+                      {% endif %}
+                      {% endif %}
+                  </form>
+              </td>
+              {% else %}
+                {% if get_obj.submit_status == 'not_submitted' %}
+                  <td>
+                    <form method="POST" style="display: flex; align-items: center;">
+                        {% csrf_token %}
+                        <select name="submit_status" class="form-control" style="width: auto; display: inline-block; margin-right: 10px;">
+                            {% for key, value in submission_choices %}
+                                <option value="{{ key }}" {% if key == get_obj.submit_status %}selected{% endif %}>
+                                    {{ value }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                          {% if request.user.is_superuser == True or request.user.special_users == True %}
+                          <button type="submit" class="btn btn-sm" style="background: skyblue;">Update</button>
+                          {% else %}
+                        {% if  get_obj.submit_status == 'not_submitted'%}
+                        <button type="submit" class="btn btn-sm" style="background: skyblue;">Update</button>
+                        {% endif %}
+                        {% endif %}
+                    </form>
+                  </td>
+                {% else %}
+                  <td>{{ get_obj.get_submit_status_display|default:"N/A"}}</td>
+                {% endif %}
+              {% endif %}
+            </tr>
+          </table>
+        </div>
+      </div>
+      
+      <table class="table table-striped table-hover">
+          <thead>
+              <tr>
+                  <th>SL</th>
+                  <th>Lot Number</th>
+                  <th>Action</th>
+              </tr>
+          </thead>
+          <tbody>
+            {% if lot_obj %}
+            {% for item in lot_obj  %}
+              <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td>{{ item.lot_number}}</td>
+                  <td>
+                    <ul class="action">
+                      {% if request.user.is_superuser or request.user.marchant_special_users %}
+                        <li>
+                          <a  onclick="SweetDelete(event,this.href)" href="{% url 'production_request_delete_lot_number' item.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                              
+                          </a>
+                        </li>
+                      {% else %}
+                        {% if item.production_request.submit_status == "not_submitted" %}
+                          <li>
+                            <a  onclick="SweetDelete(event,this.href)" href="{% url 'production_request_delete_lot_number' item.id %}">
+                              <i class="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                        {% else %}
+                          <li>
+                            <a style="pointer-events: none;" onclick="SweetDelete(event,this.href)" href="{% url 'production_request_delete_lot_number' item.id %}">
+                              <i class="fa fa-trash" style="background: gray" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                        {% endif %}
+                      {% endif %}
+                  </ul>
+                </td>
+              </tr>
+              {% endfor %}
+              {% else %}
+              <tr><td colspan='3' class='text-center'>Data is not found</td></tr>
+              {% endif %}
+          </tbody>
+      </table>
+    </div>
+  </div>
+    <div class="table-footer">
+  {% if obj_list.has_other_pages %}
+    <nav aria-label="Page navigation example">
+    <ul class="pagination justify-content-end">
+        {% if obj_list.has_previous %}
+          <li class="page-item" >
+                <a href="?page={{ obj_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+            </li>
+          {% if obj_list.number > 3 %}
+          <li class="page-item">
+            <a class="page-link" href="?page=1">1</a>
+          </li>
+            {% if obj_list.number > 4 %}
+
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+
+        {% for num in obj_list.paginator.page_range %}
+          {% if obj_list.number == num %}
+          <li class="page-item active">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% elif num > obj_list.number|add:'-3' and num < obj_list.number|add:'3' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if obj_list.has_next %}
+          {% if obj_list.number < obj_list.paginator.num_pages|add:'-3' %}
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            <li class="page-item">
+            <a class="page-link" href="?page={{ obj_list.paginator.num_pages }}">{{ obj_list.paginator.num_pages }}</a>
+            </li>
+          {% elif obj_list.number < obj_list.paginator.num_pages|add:'-2' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ obj_list.paginator.num_pages }}">{{ obj_list.paginator.num_pages }}</a>
+          </li>
+          {% endif %}
+          <li class="page-item">
+          <a href="?page={{ obj_list.next_page_number }}" class="page-link">Next</a>
+          </li>
+        {% endif %}
+    </ul>  
+  </nav> 
+  {% endif %}  
+    </div>
+</div>
+<!-- table-area  -->
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}             
+{% endblock meassage %}
+
+
+
+{% block JS %}
+<script type=text/javascript>
+  var search_line_url = "{% url 'machine_type_search' %}"
+  var redirect_url = "{% url 'machine_type_index' %}"
+</script>
+<script src="{% static 'js/mother_organization/branch/index.js' %} "></script>
+<script>
+  $("#searchObject").keypress(function (e) { 
+    if (e.keyCode == 13){
+    $("#searchBtn").click();
+    }
+  });
+  
+$("#searchBtn").click(function () {
+  console.log($("#searchObject").val())
+  if($("#searchObject").val())
+    $.ajax({                       
+    url: search_line_url,                   
+    data: {
+      'search_id': $("#searchObject").val()
+    },
+    success: function (data) {   
+      $("#objectList").html(data);
+    }
+  });
+  else
+  location.href = redirect_url
+});
+
+</script>
+
+
+{% endblock JS %}
+
+
+
+

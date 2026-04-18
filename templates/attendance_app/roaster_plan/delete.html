@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Delete Roster Plan</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .cus-btn-red {
+    background: #FF0000;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #272727;
+    padding: 5px 15px;
+    color: #fff;
+    border-radius: 3px;
+}
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+{% if request.user.user_type == 'Branch'%}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold text-center"> 
+              Delete Roster Plan
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-3">
+          
+                </div>
+                <div class="col-md-3">
+                    {{form.from_date|as_crispy_field}}
+                  </div>
+                  <div class="col-md-3">
+                    {{form.to_date|as_crispy_field}}
+                  </div>
+                  <div class="col-md-3">
+                   
+                  </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+            
+                </div>
+                <div class="col-md-6">
+                    {{form.group|as_crispy_field}}
+             
+                </div>
+                <div class="col-md-3">
+                    
+                </div>
+              </div>
+                </div>
+              </div>
+          </div> 
+        </div>
+    
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+          <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn-red" >Delete</button>
+          </div>
+      </div>
+  </div>
+  </form>
+{% elif request.user.user_type == 'Sister_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold text-center"> 
+              Delete Roster Plan
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-3">
+          
+                </div>
+                <div class="col-md-3">
+                    {{form.from_date|as_crispy_field}}
+                  </div>
+                  <div class="col-md-3">
+                    {{form.to_date|as_crispy_field}}
+                  </div>
+                  <div class="col-md-3">
+                   
+                  </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+            
+                </div>
+                <div class="col-md-3">
+                    {{form.branch|as_crispy_field}}
+             
+                </div>
+                <div class="col-md-3">
+                    {{form.group|as_crispy_field}}
+             
+                </div>
+                <div class="col-md-3">
+                    
+                </div>
+              </div>
+                </div>
+              </div>
+          </div> 
+        </div>
+    
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+          <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn-red" >Delete</button>
+          </div>
+      </div>
+  </div>
+  </form>
+{% elif request.user.user_type == 'Mother_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold text-center"> 
+              Delete Roster Plan
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-3">
+          
+                </div>
+                <div class="col-md-3">
+                    {{form.from_date|as_crispy_field}}
+                  </div>
+                  <div class="col-md-3">
+                    {{form.to_date|as_crispy_field}}
+                  </div>
+                  <div class="col-md-3">
+                   
+                  </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+            
+                </div>
+                <div class="col-md-3">
+                    {{form.sister_organization|as_crispy_field}}
+             
+                </div>
+                <div class="col-md-3">
+                    {{form.branch|as_crispy_field}}
+             
+                </div>
+                <div class="col-md-3">
+                    
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-3">
+            
+                </div>
+     
+                <div class="col-md-3">
+                    {{form.group|as_crispy_field}}
+             
+                </div>
+                <div class="col-md-3">
+                    
+             
+                </div>
+                <div class="col-md-3">
+                    
+                </div>
+              </div>
+                </div>
+              </div>
+          </div> 
+        </div>
+    
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+          <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn-red" >Delete</button>
+          </div>
+      </div>
+  </div>
+  </form>
+  {% elif request.user.is_superuser == True %}
+  <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold text-center"> 
+              Delete Roster Plan
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-3">
+          
+                </div>
+                <div class="col-md-3">
+                    {{form.from_date|as_crispy_field}}
+                  </div>
+                  <div class="col-md-3">
+                    {{form.to_date|as_crispy_field}}
+                  </div>
+                  <div class="col-md-3">
+                   
+                  </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+            
+                </div>
+                <div class="col-md-3">
+                   
+                    {{form.mother_organization|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{form.sister_organization|as_crispy_field}}
+                    
+             
+                </div>
+                <div class="col-md-3">
+                    
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-3">
+            
+                </div>
+     
+                <div class="col-md-3">
+                    {{form.branch|as_crispy_field}}
+                    
+             
+                </div>
+                <div class="col-md-3">
+                    
+                    {{form.group|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-3">
+            
+                </div>
+     
+                <div class="col-md-3">
+                    {{form.log_delete|as_crispy_field}}
+                    
+             
+                </div>
+                <div class="col-md-3">
+                </div>
+                <div class="col-md-3">
+                    
+                </div>
+              </div>
+                </div>
+              </div>
+          </div> 
+        </div>
+    
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+          <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn-red" >Delete</button>
+          </div>
+      </div>
+  </div>
+  </form>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_group_url = "{% url 'load-group' %}"
+
+  $( document ).ready(function() {    
+    $('select').select2();
+});
+
+$("#id_branch").change(function () {
+    var branchId = $(this).val();  
+    $.ajax({                       
+      url: load_group_url,
+      
+      data: {
+        'branch': branchId   
+      },
+      success: function (data) { 
+        console.log(data);
+        $("#id_group").html(data);  
+        }
+    }); 
+  });
+</script>
+
+<script src="{% static 'js/attendance_app/working_shift_setup/create.js' %} "></script>
+
+{% endblock JS %}

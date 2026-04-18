@@ -1,0 +1,99 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Commercial And Other Cost</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+                    <div>
+                        <h4>Commercial And Other Cost</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if not Commercial_costing_list %}
+            {% if request.user.is_superuser == True or request.user.marchant_user_type == 'mother_admin' or request.user.marchant_user_type == 'sister_admin' or request.user.marchant_user_type == 'admin' or request.user.marchant_user_type == 'regular_user' %}
+                {% include 'marchant_app/costing/commercial_and_other/create/super_admin_forms.html' %}
+            {% endif %}
+        {% endif %}
+    </div>
+    {% if Commercial_costing_list %}
+    <div class="tables table-responsive" id="sample_list">
+        <table class="table  table-striped table-hover">
+            <thead>
+            <tr>
+                <th>Agent Commission 1</th>
+                <th>Agent Commission 2</th>
+                <th>Commercial Cost</th>
+                <th>Profit Margin</th>
+                <th>Freight</th>
+                <th>Insurance</th>
+                <th>Duty</th>
+                <th>Others</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% if Commercial_costing_list  %}
+            <tr>
+                
+                <td>{{ Commercial_costing_list.agent_commision1|floatformat:2 }}</td>
+                <td>{{ Commercial_costing_list.agent_commision2|floatformat:2 }}</td>
+                <td>{{ Commercial_costing_list.commercial_cost|floatformat:2 }}</td>
+                <td>{{ Commercial_costing_list.profit_margin|floatformat:2 }}</td>
+                <td>{{ Commercial_costing_list.freight|floatformat:2 }}</td>
+                <td>{{ Commercial_costing_list.insurance|floatformat:2 }}</td>
+                <td>{{ Commercial_costing_list.duty|floatformat:2 }}</td>
+                <td>{{ Commercial_costing_list.others }}</td>
+                <td>
+                    <ul class="action">
+                        {% if Commercial_costing_list.style.is_cost_submit_status == "Not Submit"  %}
+                        <li>
+                            <a type="button" href="{% url 'merchant-commercial-and-other-cost-update' Commercial_costing_list.id %}">
+                                <i class="fa fa-pencil" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </td>
+            </tr>
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+
+</script>
+
+<script src="{% static 'js/marchant_app/materials/Commercial_costing_lists/create.js' %} "></script>
+
+{% endblock JS %}

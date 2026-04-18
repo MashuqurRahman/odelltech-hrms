@@ -1,0 +1,290 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Add Personal Loan Installment</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+  {% if request.user.is_superuser == True %}
+  <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+    <div class="accordion-item">
+      <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold"> 
+              Add Personal Loan Installment
+            </h5>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-4">
+                {{form.employee|as_crispy_field}}
+              </div>
+          </div>
+      </div>
+            <div class="card">
+          {% comment %} <div id="collapseFive" class="collapse" aria-labelledby="headingFive" data-parent="#accordion"> {% endcomment %}
+            <div class="card-body">
+              <div class="card-body  table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Month</th>
+                      <th scope="col">Year</th>
+                      <th scope="col">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="biometric_table">
+                    {{personal_loan_formset.management_form}}
+                    
+                  {% for personal_loan in personal_loan_formset %}
+  
+                      {% for hidden in personal_loan.hidden_fields %}
+                        {{ hidden }}
+                      {% endfor %}
+  
+                    <tr id="biometric_form">                                                                                              
+                      <td>{{personal_loan.month|add_class:"form-control"}}</td>                        
+                      <td> {{personal_loan.year|add_class:"form-control"}}</td> 
+                      <td> {{personal_loan.amount|add_class:"form-control"}}</td>                                                                                      
+                    </tr>    
+                  {% endfor %}
+                    
+                  </tbody>
+                </table>
+                  <div class="col-md-12">
+                    <button class="cus-btn fw-bold right" id="add_biometric_id">Add More</button>
+                  </div>
+          </div>
+        </div>
+      </div>  
+    </div>
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+          <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn" >Submit</button>
+          </div>
+      </div>
+  </div>
+  </form>
+
+
+{% elif request.user.user_type == 'Mother_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+    <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Add Personal Loan Installment
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              {{form.employee|as_crispy_field}}
+            </div>
+        </div>
+    </div>
+          <div class="card">
+        {% comment %} <div id="collapseFive" class="collapse" aria-labelledby="headingFive" data-parent="#accordion"> {% endcomment %}
+          <div class="card-body">
+            <div class="card-body  table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Month</th>
+                    <th scope="col">Year</th>
+                    <th scope="col">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="biometric_table">
+                  {{personal_loan_formset.management_form}}
+                  
+                {% for personal_loan in personal_loan_formset %}
+
+                    {% for hidden in personal_loan.hidden_fields %}
+                      {{ hidden }}
+                    {% endfor %}
+
+                  <tr id="biometric_form">                                                                                              
+                    <td>{{personal_loan.month|add_class:"form-control"}}</td>                        
+                    <td> {{personal_loan.year|add_class:"form-control"}}</td> 
+                    <td> {{personal_loan.amount|add_class:"form-control"}}</td>                                                                                      
+                  </tr>    
+                {% endfor %}
+                  
+                </tbody>
+              </table>
+                <div class="col-md-12">
+                  <button class="cus-btn fw-bold right" id="add_biometric_id">Add More</button>
+                </div>
+        </div>
+      </div>
+    </div>  
+  </div>
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% elif request.user.user_type == 'Sister_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+    <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Add Personal Loan Installment
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              {{form.employee|as_crispy_field}}
+            </div>
+        </div>
+    </div>
+          <div class="card">
+        {% comment %} <div id="collapseFive" class="collapse" aria-labelledby="headingFive" data-parent="#accordion"> {% endcomment %}
+          <div class="card-body">
+            <div class="card-body  table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Month</th>
+                    <th scope="col">Year</th>
+                    <th scope="col">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="biometric_table">
+                  {{personal_loan_formset.management_form}}
+                  
+                {% for personal_loan in personal_loan_formset %}
+
+                    {% for hidden in personal_loan.hidden_fields %}
+                      {{ hidden }}
+                    {% endfor %}
+
+                  <tr id="biometric_form">                                                                                              
+                    <td>{{personal_loan.month|add_class:"form-control"}}</td>                        
+                    <td> {{personal_loan.year|add_class:"form-control"}}</td> 
+                    <td> {{personal_loan.amount|add_class:"form-control"}}</td>                                                                                      
+                  </tr>    
+                {% endfor %}
+                  
+                </tbody>
+              </table>
+                <div class="col-md-12">
+                  <button class="cus-btn fw-bold right" id="add_biometric_id">Add More</button>
+                </div>
+        </div>
+      </div>
+    </div>  
+  </div>
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+
+{% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+    <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Add Personal Loan Installment
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              {{form.employee|as_crispy_field}}
+            </div>
+        </div>
+    </div>
+          <div class="card">
+        {% comment %} <div id="collapseFive" class="collapse" aria-labelledby="headingFive" data-parent="#accordion"> {% endcomment %}
+          <div class="card-body">
+            <div class="card-body  table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Month</th>
+                    <th scope="col">Year</th>
+                    <th scope="col">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="biometric_table">
+                  {{personal_loan_formset.management_form}}
+                  
+                {% for personal_loan in personal_loan_formset %}
+
+                    {% for hidden in personal_loan.hidden_fields %}
+                      {{ hidden }}
+                    {% endfor %}
+
+                  <tr id="biometric_form">                                                                                              
+                    <td>{{personal_loan.month|add_class:"form-control"}}</td>                        
+                    <td> {{personal_loan.year|add_class:"form-control"}}</td> 
+                    <td> {{personal_loan.amount|add_class:"form-control"}}</td>                                                                                      
+                  </tr>    
+                {% endfor %}
+                  
+                </tbody>
+              </table>
+                <div class="col-md-12">
+                  <button class="cus-btn fw-bold right" id="add_biometric_id">Add More</button>
+                </div>
+        </div>
+      </div>
+    </div>  
+  </div>
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_emp = "{% url 'employee-load' %}"
+    $(document).ready(function() {
+    $("#id_employee").select2({
+     
+    });
+  });
+      $(document).ready(function() {
+    $("#id_year").select2({
+     
+    });
+  });
+</script>
+
+<script src="{% static 'js/hr_app/employee/create.js' %} "></script>
+
+{% endblock JS %}

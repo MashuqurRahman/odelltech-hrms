@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Permission Denied</title>
+{% endblock title %}
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+    @media(min-width:768px){
+        .right{
+            text-align:right
+        }
+    }
+     @media(max-width:768px){
+        .right{
+            text-align:center
+        }
+    }
+  </style>
+
+
+{% endblock Style %}
+
+{% block MainContent %}
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="permission-denied">
+
+    <img class="img-fluid" src="{% static 'img/permission_denied/permission.png' %}" alt="">
+    <h3>permission denied</h3>
+    
+</div>
+
+{% endblock MainContent %}
+

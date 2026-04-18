@@ -1,0 +1,198 @@
+{% extends "ie_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Plans Summary</title>
+{% endblock title %}
+
+
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+  
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    <div class="table-area">
+      <div class="table-title">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="sister-organization-name">
+              <h4>Plans Summary</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+      <form method="post" id="planSearchForm" data-cities-url="" novalidate>
+        {% csrf_token %}
+        <div class="table-header">
+          <div class="row">
+            <div class="col-md-2 fw-bold">
+              {{form.month|as_crispy_field }}
+            </div> 
+            <div class="col-md-2 fw-bold">
+                {{form.year|as_crispy_field }}
+              </div> 
+            <div class="col-md-1" style="margin-top: 31px;">
+              <button type="submit" class="cus-btn">Show</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    <div class="tables table-responsive responsive-div">
+      <table id="loadingPlanSection" class="table table-hover align-middle" style="font-size: 10px;">
+        <thead >
+            <tr>
+                <td colspan="21" class="fw-bold text-center"><h4>{{plan_list.branch}}</h4></td>
+            </tr>
+            <tr >
+                <td colspan="21" class="fw-bold text-center" style="background-color:#ccc0d9">Line Plan Summary</td>
+            </tr>
+            <tr>
+                <th class="text-center" scope="col">Line no</th>
+                <th class="text-center" scope="col">Buyer</th>
+                <th class="text-center" scope="col">Items</th>
+                <th class="text-center" scope="col">Style</th>
+                <th class="text-center" scope="col">PO</th>
+                <th class="text-center" scope="col">Order QTY</th>
+                <th class="text-center" scope="col">Plan QTY</th>
+                <th class="text-center" scope="col">SMV</th>
+                <th class="text-center" scope="col">Machine Used</th>
+                <th class="text-center" scope="col">Target Production/Day</th>
+                <th class="text-center" scope="col">Buyer FRI Date</th>
+                <th class="text-center" scope="col">PCD</th>
+                <th class="text-center" scope="col">Input Date</th>
+                <th class="text-center" scope="col">Prod. Com Date</th>
+                <th class="text-center" scope="col">Proposed FRI Date</th>
+                <th class="text-center" scope="col">Sliding Days</th>
+                <th class="text-center" scope="col">No. of Working Days</th>
+                <th class="text-center" scope="col">Plan/Hr</th>
+                <th class="text-center" scope="col">Merchant Head</th>
+                <th class="text-center" scope="col">Buffer Day</th>
+                <th class="text-center" scope="col">Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% if loading_plan_lists %}
+          {% for item in loading_plan_lists  %}
+            {% if item.plan %}
+            {% for plan in item.plan %}
+            <tr>
+              <td class="align-middle">{{ item.line }}</td>
+              <td class="align-middle">{{ plan.style.style.buyer }}</td>
+              <td class="align-middle">{{ plan.style.style.style_description}}</td>
+              <td class="align-middle">{{ plan.style }}</td>
+              <td class="align-middle">
+                {% for po in plan.po_number %}
+                {{po.po}},
+                {% endfor %}
+              </td>
+              <td class="align-middle">{{ plan.order_qty }}</td>
+              <td class="align-middle">{{ plan.planned_qty }}</td>
+              <td class="align-middle">{{ plan.smv }}</td>
+              <td class="align-middle">{{ plan.machine_used }}</td>
+              <td class="align-middle">{{ plan.target_production_per_day }}</td>
+              <td class="align-middle">
+                {% for date in plan.buyer_fri_date %}
+                {{date.fri_date}},
+                {% endfor %}
+              </td>
+              <td class="align-middle">{{ plan.pcd }}</td>
+              <td class="align-middle">{{ plan.input_date }}</td>
+              <td class="align-middle">{{ plan.production_completion_date }}</td>
+              <td class="align-middle">{{ plan.propose_fri_date }}</td>
+              <td class="align-middle">{{ plan.sliding_days }}</td>
+              <td class="align-middle">{{ plan.number_of_working_days }}</td>
+              <td class="align-middle">{{ plan.plan_hr }}</td> 
+              <td class="align-middle">{{ plan.style.style.team }}</td> 
+              <td class="align-middle">{{ plan.buffer_days }}</td> 
+              <td class="align-middle">{{ plan.remarks }}</td> 
+          </tr>
+            {% endfor %}
+
+            <tr>
+              <td colspan="6" class="fw-bold" style="background-color:#B7B7B7; color:#0000FF; text-align: right;padding-right: 40px;">Sub-Total of {{item.line}}</td>
+              <td colspan="15" class="fw-bold" style="background-color:#B7B7B7; color:#0000FF;">{{item.total_planned_quantity}} pcs</td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+        {% else %}
+            <tr><td colspan="21" class="text-center">No Data Is Found</td></tr>
+        {% endif %}
+        </tbody>
+    </table>
+      
+    </div>
+
+    <div class="tables table-responsive responsive-div" id="loadingPlanSection">
+
+      
+    </div>
+    </div>
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}             
+{% endblock meassage %}
+
+
+
+{% block JS %}
+<script type=text/javascript>
+  var loading_plan_url = "{% url 'loading_plan_search' %}"
+</script>
+<script src="{% static 'js/mother_organization/branch/index.js' %} "></script>
+
+<script>
+  $(document).ready(function() {
+      $("#id_month").select2();
+      $("#id_year").select2();
+  });
+</script>
+
+<script>
+  $("#searchStyle").keypress(function (e) { 
+    if (e.keyCode == 13){
+    $("#searchBtn").click();
+    }
+  });
+  
+$("#searchBtn").click(function () {
+  console.log($("#searchStyle").val())
+  if($("#searchStyle").val())
+    $.ajax({                       
+    url: loading_plan_url,                   
+    data: {
+      'plan_list': $("#searchStyle").val()
+    },
+    success: function (data) {   
+      $("#styleList").html(data);
+    }
+  });
+  else
+  location.href = loading_plan_url
+});
+
+</script>
+
+
+{% endblock JS %}
+
+
+
+

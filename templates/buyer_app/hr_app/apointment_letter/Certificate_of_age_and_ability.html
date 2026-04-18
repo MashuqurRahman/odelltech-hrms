@@ -1,0 +1,123 @@
+{% extends "factory_base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Appoinment Employee</title>
+  
+{% endblock title %}
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<style>
+    .b{
+        font-weight: bold
+    }
+    .input_style{
+    background-color:transparent;
+    border: 0px solid;
+    height:30px;
+              
+    }
+    input:focus {
+    outline:none;
+    }
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+<!-- appointment-letter -->
+{% if employee_list %}
+<div class="right">
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+  </div>
+<div id="appointment-letter">
+    <div class="appointment-letter">
+        <div class="letter-header border-bottom">
+            <p>ফরম-১৫</p>
+            <p>[ ধারা ৩৪, ৩৬, ৩৭ ও ২৭৭ এরং বিধি ৩৪(১) ও ৩৩৬(৪) দ্রষ্টব্য]</p>
+            <h2>{{employee_list.branch.name_bn}}</h2>
+            <p>{{employee_list.branch.address_details}}</p>
+        </div>
+
+        <div class="sotota">
+            <div class="title">
+                <h4>বয়স ও সক্ষমতার প্রত্যয়নপত্র</h4>
+            </div>
+
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <td class="text-center">বয়স ও সক্ষমতার প্রত্যয়নপত্র</td>
+                    </tr>
+                    <tr>
+                        <td>১। ক্রমিক নং <input class="input_style" type="text" id="lname" name="lname"> </td>
+                    </tr>
+                    <tr>
+                        <td>তারিখ:- <input class="input_style" type="text" id="lname" name="lname"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>আমি এই মর্মে প্রত্যয়ন কারিতেছি যে (নাম) <b class="b">{{employee_list.name_bn}}</b> পিতা: <b class="b">{{employee_list.father_name_bn}}</b> মাতা: <b class="b">{{employee_list.mother_name_bn}}</b> 
+                ঠিকানা:  ডাকঘর: <b class="b">{{employee_list.present_PostOffice}}</b> উপজেলা: <b class="b">{{employee_list.present_thana.bn_name}}</b> জেলা: <b class="b">{{employee_list.present_district.bn_name}}</b>
+            </p>
+
+            <p>তিনি প্রতিষ্ঠানে নিযুক্ত হইতে ইচ্ছুক, এবং আমার পরিক্ষা হইতে এইরুপ পাওয়া গিয়েছে যে তাহার বয়স <b class="b">{{employee_list.age}}</b> বৎসর এবং তিনি প্রতিষ্ঠানে প্রাপ্ত বয়স্ক/ কিশোর হিসাবে নিযুক্ত হইবার যোগ্য।</p>
+
+
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <td>তাহার সনাক্তকরণ চিহ্ন <input class="input_style" type="text" id="lname" name="lname"></td>
+                    </tr>
+                    <tr>
+                        <td><input class="input_style" type="text" id="lname" name="lname"></td>
+                    </tr>
+                    <tr>
+                        <td><input class="input_style" type="text" id="lname" name="lname"></td>
+                    </tr>
+                    <tr>
+                        <td><input class="input_style" type="text" id="lname" name="lname"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="footers">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>সংশ্লিষ্ট ব্যক্তির</p>
+                        <p>স্বাক্ষর/টিপসহি</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p>রেজিস্টার্ড চিকিৎসকের স্বাক্ষর</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    jQuery(document).ready(function(){
+        $('#employee-attendance-general-report-pdf-button').click(function() {
+            console.log('Clicked pdf');
+            $('#appointment-letter').print();
+            
+            return false;
+        });
+    });
+</script>
+<script src="{% static 'js/hr_app/appointment_letter/create.js' %} "></script>
+{% endblock JS %}

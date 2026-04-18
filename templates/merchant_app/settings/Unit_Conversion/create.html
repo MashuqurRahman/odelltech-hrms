@@ -1,0 +1,144 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Unit Conversion</title>
+{% endblock title %}
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+{% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Unit Conversion Create
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              {{form.unit_type|as_crispy_field}}
+            </div>
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+
+<div class="table-area mt-5">
+
+    <!-- table-title -->
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Unit Conversions</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+  {% if unit_conversions %}
+    <!-- table-title -->
+      <div class="table-header">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="data-search">
+            </div>
+        </div>
+      </div>
+      <div class="tables table-responsive" id="unit_conversions">
+          <table class="table  table-striped table-hover">
+              <thead>
+                <tr>
+                  <th class="text-center">SL No</th>
+                  <th>Type</th>
+                   <th>From</th>
+                   <th>To</th>
+                  {% comment %} <th>Action</th> {% endcomment %}
+                </tr>
+              </thead>
+              <tbody>
+              {% for unit in unit_conversions  %}
+                  <tr>
+                    <td class="text-center">{{forloop.counter}}</td>
+                    <td>{{ unit.type }}</td>
+                    <td class="text-uppercase">1 {{ unit.from_unit }}</td>
+                    <td>{{ unit.co_efficient_multiply_factor }} <p class="text-uppercase">{{ unit.to_unit }}</p></td>
+                
+                    {% comment %} <td>
+                       <ul class="action">
+                          <li>
+                              <a onclick="SweetDelete(event,this.href)" href="{% url 'accessory_unit_conversions_delete' unit.id %}">
+                              <i class="fa fa-trash" aria-hidden="true"></i>
+                              </a>
+                          </li>
+                      </ul> 
+                    </td> {% endcomment %}
+                  </tr>
+                  {% endfor %}
+              </tbody>
+          </table>
+      </div>
+  </div>
+  {% else %}
+  <div class="table-area">
+    <div class="tables table-responsive">
+        <table class="table  table-striped table-hover">
+            <thead>
+              <tr>
+                <th class="text-center">SL No</th>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Action</th>
+              
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center;" colspan="5">No Data Found</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+  </div>
+  
+  {% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+    <script src="{% static 'js/merchant_app/unit/script.js' %} "></script>
+{% endblock JS %}

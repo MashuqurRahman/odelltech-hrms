@@ -1,0 +1,298 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% block title %}
+{% load custom_filters %}
+
+<title>Sales Contract Details</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+{% if messages %}
+{% for message in messages %}
+  <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+{% endfor %}
+{% endif %}
+<div class="contents">
+    <div class="table-area">
+      <div class="table-title">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="sample-name">
+              <h4>Sales Contract Details</h4>
+            </div>
+          </div>
+          <div class="col-md-2"></div>
+          <div class="col-md-2" >
+            <div class="add-btn" style="text-align: right; margin-right:-26px">
+                <a href="{% url 'sale_contract_index' %}"> 
+                  <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                    <i class="fa fa-home" aria-hidden="true"></i>
+                    Index</button>
+                </a>
+            </div>
+          </div>
+          <div class="col-md-2" >
+            <div class="add-btn" style="text-align: right; margin-right:-26px">
+                <a href="{% url 'sale_contract_po_create' sales_contract_obj.id %}"> 
+                  <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                    <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                    PO</button>
+                </a>
+            </div>
+          </div>
+          <div class="col-md-2">
+            <div class="add-btn">
+                <a href="{% url 'sale_contract_doc_create' sales_contract_obj.id %}"> 
+                  <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                    <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                    Document
+                  </button>
+                </a>
+            </div>
+          </div>
+        </div>
+      </div>
+        <!-- table-title -->
+        <div class="table-header">
+          <div class="row">
+            <div class="col-md-3">
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+            <div class="card">
+                
+                <div class="card-header">
+                    <h5 class="mb-0 fw-bold">Sales Contract Details</h5>
+                </div>
+        <div class="tables table-responsive" id="lot_number_list">
+          <table class="table  table-striped table-hover">
+            <thead>
+              <tr>
+                <th class="text-center">SL No</th>
+                <th>Budget</th>
+                <th>Sales Contract No</th>
+                <th>Style</th>
+                <th>PO</th>
+                <th>Value</th>
+                <th>Document Type</th>
+                <th>Delivery Terms</th>
+                <th>Payment Terms</th>
+                <th>Export Date</th>
+                <th>LC Shipment Date</th>
+                <th>LC Expire Date</th>
+                <th>LC Issuing Bank</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+      
+          {% for obj in sales_contract %}
+          <tr>
+            <td class="align-middle">{{forloop.counter}}</td>
+            <td>
+            {% for item  in obj.1 %}
+              {{item}}
+            {% endfor %}
+            </td>
+            <td>
+             {{obj.6.sales_contract_no}}
+      
+            </td>
+               
+            <td>
+            {% for item in po_obj  %}
+              {{item.po.style.style_number}},
+            {% endfor %}
+              </td>
+            <td> 
+              {% for item in obj.3  %}
+              {{item}},
+              {% endfor %}
+            </td>
+            <td>${{obj.0}}</td>
+            <td>{% for item in obj.4  %}
+              {{item}},
+              {% endfor %}</td>
+            <td>{{obj.6.get_delivery_terms_display}}</td>
+            <td>{{obj.6.payment_terms}}</td>
+            <td>{{obj.6.export_date}}</td>
+            <td>{{obj.6.lc_ship_date}}</td>
+            <td>{{obj.6.lc_experty_date|default:"N/A"}}</td>
+            <td>{{obj.6.lc_issuing_bank|default:"N/A"}}</td>
+            <td class="align-middle">
+              <ul class="action">
+                <li>
+                  <a href="{% url 'sales_contract_update' obj.6.id %}"><i aria-hidden="true" class="fa fa-pencil"></i></a>
+                </li>
+              </ul>
+            </td>
+       
+          </tr>
+        {% endfor %}
+      </tbody>
+      </table>
+    </div>
+    </div>
+</div>
+    <div class="table-area">
+    <div class="table-header">
+        <div class="row">
+          <div class="col-md-3">
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+          <div class="card">
+              
+              <div class="card-header">
+                  <h5 class="mb-0 fw-bold">Style</h5>
+              </div>
+      <div class="tables table-responsive" id="lot_number_list">
+        <table class="table  table-striped table-hover">
+          <thead>
+            <tr>
+
+              <th>Style</th>
+              <th>PO</th>
+              
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+        {% regroup po_obj by po_obj.style.style_number as grouped %}
+        {% if grouped %}
+        {% for group in grouped %}
+        
+        {% for obj in group.list %}
+        <tr>
+        
+        <td>{{ obj.po.style.style_number }}</td>
+     
+        <td>{{ obj.po}}</td>
+        <td>
+            <ul class="action">
+               <li>
+                   <a onclick="SweetDelete(event,this.href)" href="{% url 'sale_contract_po_delete' obj.id %}">
+                       <i class="fa fa-trash" aria-hidden="true"></i>
+                   </a>
+               </li>
+               </ul>
+        </td>
+        </tr>
+      {% endfor %}
+        
+      {% endfor %}
+      {% else %}
+        <tr><td colspan="3" class="text-center">No Style Is Found</td></tr>
+      {% endif %}
+    </tbody>
+    </table>
+</div>
+</div>
+    <div class="table-area">
+        <div class="table-header">
+            <div class="row">
+              <div class="col-md-3">
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <div class="card">
+                  
+                  <div class="card-header">
+                      <h5 class="mb-0 fw-bold">Document</h5>
+                  </div>
+          <div class="tables table-responsive" id="lot_number_list">
+            <table class="table  table-striped table-hover">
+              <thead>
+                <tr>
+                  <th>Document Type</th>
+                  <th>Document No</th>
+                  <th>Document</th>
+                  
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+   
+            {% if doc_obj %}
+            {% for obj in doc_obj %}
+            <tr>
+            
+            <td>{{ obj.document_type.type }}</td>
+         
+            <td>{{ obj.document_no}}</td>
+      
+
+              {% if obj.documnent %}
+              <td><a  href="{{obj.documnent.url}}" target="_blank"> Download </a></td>
+              {% else %}
+              <td>N/A</td>
+              {% endif %}
+        
+            <td>
+                <ul class="action">
+                
+             
+                   <li>
+                       <a onclick="SweetDelete(event,this.href)" href="{% url 'sale_contract_doc_delete' obj.id %}">
+                           <i class="fa fa-trash" aria-hidden="true"></i>
+                       </a>
+                   </li>
+                   </ul>
+            </td>
+            </tr>
+          {% endfor %}
+            {% else %}
+            <tr><td colspan="4" class="text-center">No Document Is Found</td></tr>
+            {% endif %}
+
+        </tbody>
+        </table>
+    </div>
+</div>
+  
+
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+{% block JS %}
+  <script>
+    function SweetDelete(e,href){
+        e.preventDefault()
+        var self = $(this)
+        Swal.fire({
+          title: 'Are you sure?',
+          text: "You won't be able to revert this!",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.fire(
+              'Deleted!',
+              'Your file has been deleted.',
+              'success',
+              
+            )
+            location.href = href
+        
+          }
+        })
+      }
+      
+  </script>
+
+{% endblock JS %}
+

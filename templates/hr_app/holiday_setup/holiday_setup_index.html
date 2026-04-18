@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+    @media(min-width:768px){
+        .right{
+            text-align:right
+        }
+    }
+     @media(max-width:768px){
+        .right{
+            text-align:right
+        }
+    }
+  </style>
+
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+<div class="contents">
+{% if messages %}
+{% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+{% endfor %}
+{% endif %}
+{% if request.user.is_superuser == True %}
+
+    <div class="table-area">
+    <div class="table-title">
+        <div class="row">
+        <div class="col-md-4 col-sm-4">
+            <div class="Leave-Allocation-name">
+            <h4>Holiday</h4>
+            </div>
+        </div>
+        <div class="col-md-8 col-sm-8 right">
+            <a href="{% url 'holiday_index'%}">
+            <button type="submit" class="cus-btn" > 
+                <i class='fa fa-plus-circle'></i> 
+                Setup
+            </button>
+            </a>
+        </div>
+        </div>
+    </div>
+<div class="table-header bg-white">
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+    {% csrf_token %}
+    
+    <div class="row">
+        <div class="col-md-12">
+        <div class="row">
+        <div class="col-md-3">
+            {{form.mother_organization|as_crispy_field }}
+        </div> 
+        <div class="col-md-3">
+            {{form.sister_organization|as_crispy_field }}
+        </div> 
+        <div class="col-md-3">
+            {{form.branch|as_crispy_field }}
+        </div> 
+        <div class="col-md-1" style="margin-top: 31px;">
+        <button type="submit" class="cus-btn">Show</button>
+        </div>
+
+        </div>
+    </div>
+
+    </div>
+    </div>
+    </form>
+</div>
+
+{% endif %}
+
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+
+    <div class="table-area">
+    <div class="table-title">
+        <div class="row">
+        <div class="col-md-4">
+            <div class="Leave-Allocation-name">
+            <h4>Holiday</h4>
+            </div>
+        </div>
+        <div class="col-md-8  right">
+            <a href="{% url 'holiday_index'%}">
+            <button type="submit" class="cus-btn" > 
+                <i class='fa fa-plus-circle'></i> 
+                Setup
+            </button>
+            </a>
+        </div>
+        </div>
+    </div>
+<div class="table-header bg-white">
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+    {% csrf_token %}
+    
+    <div class="row">
+        <div class="col-md-12">
+        <div class="row">
+        <div class="col-md-3">
+            {{form.sister_organization|as_crispy_field }}
+        </div> 
+        <div class="col-md-3">
+            {{form.branch|as_crispy_field }}
+        </div> 
+        <div class="col-md-1" style="margin-top: 31px;">
+        <button type="submit" class="cus-btn">Show</button>
+        </div>
+
+        </div>
+    </div>
+
+    </div>
+    </div>
+    </form>
+</div>
+
+{% endif %}
+{% if request.user.user_type == 'Sister_Organization_admin' %}
+
+    <div class="table-area">
+    <div class="table-title">
+        <div class="row">
+        <div class="col-md-4">
+            <div class="Leave-Allocation-name">
+            <h4>Holiday</h4>
+            </div>
+        </div>
+        <div class="col-md-8  right">
+            <a href="{% url 'holiday_index'%}">
+            <button type="submit" class="cus-btn" > 
+                <i class='fa fa-plus-circle'></i> 
+                Setup
+            </button>
+            </a>
+        </div>
+        </div>
+    </div>
+<div class="table-header bg-white">
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+    {% csrf_token %}
+    
+    <div class="row">
+        <div class="col-md-12">
+        <div class="row">
+        <div class="col-md-3">
+            {{form.branch|as_crispy_field }}
+        </div> 
+        <div class="col-md-1" style="margin-top: 31px;">
+        <button type="submit" class="cus-btn">Show</button>
+        </div>
+
+        </div>
+    </div>
+
+    </div>
+    </div>
+    </form>
+</div>
+
+{% endif %}
+
+    <!-- table-area  -->
+    <div class="table-area">
+    <!-- table-title -->
+        <div class="table-title">
+            <div class="row">
+            <div class="col-md-4">
+                <div class="depertment-name">
+                <h4>Holiday</h4>
+                </div>
+            </div>
+            {% if request.user.user_type == 'Branch' or  request.user.user_type == 'Regular' %}
+            <div class="col-md-8 right">
+                <a href="{% url 'holiday_index'%}">
+                <button type="submit" class="cus-btn" > 
+                    <i class='fa fa-plus-circle'></i> 
+                    Setup
+                </button>
+                </a>
+            </div>
+             {% endif %}
+
+            </div>
+        </div>
+    <!-- table-title -->
+   {% if year%}
+        <div class="tables table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>SL</th>
+                        <th>mother_organization</th>
+                        <th>Sister organization</th>
+                        <th>Branch</th>
+                        <th>Year</th>
+                        <th> </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                {% for item in year %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{item.0}}</td>
+                        <td>{{item.1}}</td>
+                        <td>{{item.2}}</td>
+                        <td>{{item.3}}</td>
+                    
+                        <td>
+                        
+                            <ul class="action">
+                                <li><a href="{% url 'holiday_update' item.3 item.2.id %}"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+                            </ul>
+                                  
+                            <ul class="action">
+                                <li><a onclick="SweetDelete(event,this.href)" href="{% url 'holiday_delete' item.3 %}"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+                            </ul>
+                            </td>
+                        
+                    </tr>
+                {% endfor %}
+                    
+                </tbody>
+            </table>
+        </div>
+   
+    </div>
+    {% endif %}
+</div>
+<!-- table-area  -->
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+</script>
+<script src="{% static 'js/hr_app/holiday_setup/index.js' %} "></script>
+<script>
+
+    function SweetDelete(e,href){
+        e.preventDefault()
+        console.log("Event Fired")
+        var self = $(this)
+        Swal.fire({
+          title: 'Are you sure?',
+          text: "You won't be able to revert this!",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.fire(
+              'Deleted!',
+              'Your file has been deleted.',
+              'success',
+              
+            )
+            location.href = href
+        
+          }
+        })
+    }
+  
+
+</script>
+{% endblock JS %}

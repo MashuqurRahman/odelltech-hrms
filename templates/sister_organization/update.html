@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Add Sister Organization</title>
+{% endblock title %}
+{% load widget_tweaks %}
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+  {% if request.user.is_superuser == True %}
+  <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="accordion-item">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="mb-0 fw-bold">
+                
+                  Sister Organization Update
+                
+              </h5>
+            </div>
+        
+            <div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                      {{form.name_en|as_crispy_field}}
+                  </div>
+                  <div class="col-md-6">
+                      {{form.name_bn|as_crispy_field}}
+                  </div>
+              </div>
+              
+              <div class="row">
+                <div class="col-md-3">
+                    {{form.mother_organization|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{form.division|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{form.district|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                  {{form.thana|as_crispy_field}}
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-3">
+                  {{form.address_details|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                  {{form.website_address|as_crispy_field}}
+                </div>
+                <div class="col-md-3 mt-5">
+                  {{form.has_branch_concern|as_crispy_field}}
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+          <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn" >Update</button>
+          </div>
+      </div>
+  </form>
+  {% elif request.user.user_type == 'Mother_Organization_admin' %}
+
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold">
+              
+                Sister Organization Update
+              
+            </h5>
+          </div>
+      
+          <div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6">
+                    {{form.name_en|as_crispy_field}}
+                </div>
+                <div class="col-md-6">
+                    {{form.name_bn|as_crispy_field}}
+                </div>
+            </div>
+            
+            <div class="row">
+             
+              <div class="col-md-4">
+                  {{form.division|as_crispy_field}}
+              </div>
+              <div class="col-md-4">
+                  {{form.district|as_crispy_field}}
+              </div>
+              <div class="col-md-4">
+                {{form.thana|as_crispy_field}}
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-4">
+                {{form.address_details|as_crispy_field}}
+              </div>
+              <div class="col-md-4">
+                {{form.website_address|as_crispy_field}}
+              </div>
+              <div class="col-md-4 mt-5">
+                {{form.has_branch_concern|as_crispy_field}}
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Update</button>
+        </div>
+    </div>
+</form>
+{% endif %}
+ 
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+
+<script type=text/javascript>
+    var district_url = "{% url 'ajax_load_districts' %}"
+    var thana_url = "{% url 'ajax_load_thanas' %}"
+</script>
+
+<script src="{% static 'js/mother_organization/sister_organization/create.js' %} "></script>
+{% endblock JS %}

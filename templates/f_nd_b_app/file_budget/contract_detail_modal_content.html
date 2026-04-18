@@ -1,0 +1,110 @@
+<div class="container mt-4">
+  <div class="row">
+    <!-- Replaced Sales Contract Card -->
+    {% if sales_obj %}
+      <div class="{% if sales_obj and mdr_sales_obj %}col-md-6{% else %}col-md-12{% endif %} mb-4">
+        <div class="card shadow-sm">
+          <div class="card-header bg-primary text-white">
+            Replaced Sales Contract
+          </div>
+          <div class="card-body">
+            <table class="table table-bordered table-hover">
+              <thead>
+                <tr>
+                    <th> Contract</th>
+                    <td>{{ sales_obj.sales_contract_number }}</td>
+                    <th> Value</th>
+                    <td>$ {{ sales_obj.revised_value.sc_value}}</td>
+                </tr>
+                <tr class="table-light">
+                  <th>SL</th>
+                  <th>File</th>
+                  <th>Order</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in sales_queryset %}
+                  <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ item.budget.file }}</td>
+                    <td>{{ item.budget.order_no }}</td>
+                    <td>${{ item.replaced_value }}</td>
+                  </tr>
+                {% empty %}
+                  <tr>
+                    <td colspan="4" class="text-center text-danger">No Replaced Sales Contract data found.</td>
+                  </tr>
+                {% endfor %}
+                <tr>
+                    <td class="text-center" colspan=3> Grand Total </td>
+                    <td class="fw-bold"> ${{sales_contract_value}} </td>
+                </tr>
+                <tr>
+                    <td class="text-center" colspan=3> Total Balance </td>
+                    <td class="fw-bold"> ${{sales_contract_balance}} </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- MDR Sales Contract Card -->
+    {% if mdr_sales_obj %}
+      <div class="{% if sales_obj and mdr_sales_obj %}col-md-6{% else %}col-md-12{% endif %} mb-4">
+        <div class="card shadow-sm">
+          <div class="card-header bg-success text-white">
+            MDR Sales Contract
+          </div>
+          <div class="card-body">
+            <table class="table table-bordered table-hover">
+              <thead>
+                <tr>
+                    <th  class="text-center"> Contract</th>
+                    <td  class="text-center">{{ mdr_sales_obj.sales_contract_no }}</td>
+                    <th  class="text-center"> Value</th>
+                    <td  class="text-center">$ {{ mdr_sales_obj.total_value}}</td>
+                </tr>
+       
+              </thead>
+              <tbody>
+                {% for item in mdr_sales_document_queryset %}
+                <tr>
+                    <td colspan="3" class="text-center">Document</td>
+                    <td colspan="1" class="text-center"> 
+                        <ul class="action">
+                        <li >
+                            {% if item.documnent %}
+                            <a href="{{ item.documnent.url }}" target="_blank" title="Preview">
+                                <i class="fa fa-eye"></i>
+                            </a>
+                            {% else %}
+                                No File
+                            {% endif %}
+                        </li>
+                    </ul>
+                    </td>
+                  </tr>
+                {% empty %}
+                  <tr>
+                    <td colspan="4" class="text-center text-danger">No MDR Sales Contract data found.</td>
+                  </tr>
+                {% endfor %}
+                {% comment %} <tr>
+                    <td class="text-center" colspan=3> Grand Total </td>
+                    <td class="fw-bold"> ${{total_mdr_contract_value}} </td>
+                </tr> {% endcomment %}
+                <tr>
+                    <td class="text-center" colspan=3> Total Balance </td>
+                    <td class="fw-bold"> ${{mdr_sales_contract_balance}} </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>

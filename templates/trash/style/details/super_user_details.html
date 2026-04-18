@@ -1,0 +1,208 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% block title %}
+<title>Style Details</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+<div class="table-area">
+ <div class="table-title">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="style-name">
+        <h4>Style Details</h4>
+      </div>
+    </div>
+  </div>
+  <div class="table-header">
+  <div class="row">
+    <div class="col-md-6 ">
+      <table class="table table-bordered">
+        <tbody>
+         <tr>
+            <th scope="row" class="fw-bold">Style Number</th>
+            {% if style.style_number %}
+            <td>{{style.style_number}}</td>
+            {% else %}
+            <td>N/A</td>
+            {% endif %}
+        </tr>
+         <tr>
+            <th scope="row" class="fw-bold">Style Description</th>
+            {% if style.style_description %}
+            <td>{{style.style_description}}</td>
+            {% else %}
+            <td>N/A</td>
+            {% endif %}
+         </tr>
+         <tr>
+          <th scope="row" class="fw-bold">Buyer</th>
+          {% if style.buyer %}
+          <td>{{style.buyer}}</td>
+          {% else %}
+            <td>N/A</td>
+          {% endif %}
+         </tr>
+        <tr>
+          <th scope="row" class="fw-bold">Agent</th>
+          {% if style.agent %}
+          <td>{{style.agent}}</td>
+          {% else %}
+            <td>N/A</td>
+          {% endif %}
+        </tr>
+         <tr>
+            <th scope="row" class="fw-bold">Season</th>
+            {% if style.season %}
+            <td>{{style.season}}</td>
+            {% else %}
+            <td>N/A</td>
+            {% endif %}
+          </tr>
+          <tr>
+            <th scope="row" class="fw-bold">Production Factory</th>
+            {% if style.production_factory %}
+            <td>{{style.production_factory}}</td>
+            {% else %}
+            <td>N/A</td>
+            {% endif %}
+          </tr>
+          <tr>
+            <th scope="row" class="fw-bold">Indc</th>
+            {% if style.indc %}
+            <td>{{style.indc}}</td>
+            {% else %}
+            <td>N/A</td>
+            {% endif %}
+         </tr>
+        <tr>
+            <th scope="row" class="fw-bold">Remarks</th>
+            {% if style.remarks %}
+            <td>{{style.remarks}}</td>
+            {% else %}
+            <td>N/A</td>
+            {% endif %}
+        </tr>
+        <tr>
+          <th scope="row" class="fw-bold">Consumption</th>
+            {% if style.consumption %}
+            <td><a  href="{{style.consumption.url}}" target="_blank"> Download </a></td>
+            {% else %}
+            <td>N/A</td>
+            {% endif %}
+        </tr>
+      <tr>
+        <th scope="row" class="fw-bold">Team</th>
+        {% if style.team %}
+            <td>{{style.team}}</td>
+        {% else %}
+            <td>N/A</td>
+        {% endif %}
+      </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col-md-6 ">
+      <table class="table table-bordered">
+        <tbody>
+         
+          <tr>
+              <th scope="row" class="fw-bold">Ex Factory</th>
+              {% if style.ex_factory %}
+              <td>{{style.ex_factory}}</td>
+              {% else %}
+              <td>N/A</td>
+              {% endif %}
+          </tr>
+          <tr>
+              <th scope="row" class="fw-bold">Vendor</th>
+              {% if style.vendor %}
+              <td>{{style.vendor}}</td>
+              {% else %}
+              <td>N/A</td>
+              {% endif %}
+          </tr>
+          <tr>
+              <th scope="row" class="fw-bold">Coo</th>
+              {% if style.coo %}
+              <td>{{style.coo}}</td>
+              {% else %}
+              <td>N/A</td>
+              {% endif %}
+          </tr>
+          <tr>
+            <th scope="row" class="fw-bold">Retail</th>
+            {% if style.retail %}
+              <td>{{style.retail}}</td>
+            {% else %}
+              <td>N/A</td>
+            {% endif %}
+          </tr>
+          
+        <tr>
+          <th scope="row" class="fw-bold">Brand</th>
+          {% if style.brand %}
+              <td>{{style.brand}}</td>
+          {% else %}
+              <td>N/A</td>
+          {% endif %}
+        </tr>
+        <tr>
+          <th scope="row" class="fw-bold">Approx Quantity</th>
+          {% if style.approx_quantity %}
+              <td>{{style.approx_quantity}} Gmts</td>
+          {% else %}
+              <td>N/A</td>
+          {% endif %}
+        </tr>
+        <tr>
+          <th scope="row" class="fw-bold">Minimarker</th>
+          {% if style.minimarker %}
+          <td><a  href="{{style.minimarker.url}}" target="_blank"> Download </a></td>
+          {% else %}
+          <td>N/A</td>
+          {% endif %}
+          
+      </tr>
+      <tr>
+        <th scope="row" class="fw-bold">Techpack</th>
+        {% if style.techpack %}
+        <td><a  href="{{style.techpack.url}}" target="_blank"> Download </a></td>
+        {% else %}
+          <td>N/A</td>
+        {% endif %}
+    </tr>
+    {% comment %} <tr>
+      <th scope="row" class="fw-bold">User Lock</th>
+      {% if style.is_user_lock %}
+          <td>{{style.is_user_lock}}</td>
+      {% else %}
+          <td>N/A</td>
+      {% endif %}
+    </tr> {% endcomment %}
+    <tr>
+      <th scope="row" class="fw-bold">Department</th>
+      {% if style.department %}
+          <td>{{style.department}}</td>
+      {% else %}
+          <td>N/A</td>
+      {% endif %}
+    </tr>
+      </tbody>
+      </table>
+    </div>
+  </div>
+  </div>
+</div>
+</div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+

@@ -1,0 +1,80 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Beneficiary Company</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+  {% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Add New Beneficiary Company
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                {{form.department|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                    {{form.company|as_crispy_field}}
+                    </div> 
+            </div>
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Save</button>
+        </div>
+    </div>
+</div>
+</form>
+</div>
+{% endif %}
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+    var load_sister_organization_url = "{% url 'ajax-sister-orgazitaion-load' %}"
+    var load_branch_organization_url = "{% url 'ajax-branch-load' %}"
+    var load_bank_branch_url = "{% url 'load-bank-branch' %}"
+
+    $(document).ready(function() {
+      $("#id_company").select2({
+          
+      });
+    });
+    $(document).ready(function() {
+      $("#id_department").select2({
+          
+      });
+    });
+</script>
+<script src="{% static 'js/f_nd_b_app/file/create.js' %} "></script>
+
+{% endblock JS %}

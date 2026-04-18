@@ -1,0 +1,207 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Size-scale Index</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+    .data-search {
+        float: left;
+    }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+<div class="contents">
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="sample-name">
+                        <h4>Size Scale</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- table-title -->
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="data-search">
+                        <div class="input-group search">
+                            <input type="search" class="form-control" id="search_specification" placeholder="Search...">
+                            <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tables table-responsive" id="sizescale_search">
+            <table class="table table-hover">
+                <thead>
+                    <tr style="background-color: #3fcdbf;">
+                        <th class="text-center">SL No</th>
+                        <th>Inseam</th>
+                        <th>Color</th>
+                        <th>Size</th>
+                        <th>Unit Price</th>
+                        <th>Quantity</th>
+                        <th>SKU</th>
+                        <th class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if obj_list %}
+                    {% for obj in obj_list %}
+                    <tr>
+                        <td class="text-center">{{ forloop.counter }}</td>
+                        <td>{% if obj.inseam %}Inseam-{{ obj.inseam }}{% else %}N/A{% endif %} </td>
+                        <td>{{ obj.color }}</td>
+                        <td>{{ obj.size }}</td>
+                        <td>${{ obj.unit_price|default:"0" }}</td>
+                        <td>{{ obj.quantity|default:"0" }} Pcs</td>
+                        <td>{{ obj.sku_no|default:"N/A" }}</td>
+                        <td class="text-center">
+                            <ul class="action">     
+                                <li>
+                                    <a href="{% url 'size_wise_quantity_update' obj.id %}" type="button">
+                                        <i aria-hidden="true" class="fa fa-pencil"></i>
+                                    </a>
+                                </li>    
+                                <li>
+                                    <a href="{% url 'size_wise_quantity_delete' obj.id %}" onclick="SweetDelete(event,this.href)">
+                                        <i aria-hidden="true" class="fa fa-trash"></i>
+                                    </a>
+                                </li>
+                            </ul> 
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr class="text-center"><td colspan="8">Data not found</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+            {% if obj_list.has_other_pages %}
+            <nav aria-label="Page navigation example">
+              <ul class="pagination justify-content-end">
+                  {% if obj_list.has_previous %}
+                    <li class="page-item" >
+                          <a href="?page={{ obj_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+                      </li>
+                    {% if obj_list.number > 3 %}
+                    <li class="page-item">
+                      <a class="page-link" href="?page=1">1</a>
+                    </li>
+                      {% if obj_list.number > 4 %}
+            
+                      <li class="page-item">
+                      <span class="page-link">...</span>
+                      </li>
+                      {% endif %}
+                    {% endif %}
+                  {% endif %}
+            
+                  {% for num in obj_list.paginator.page_range %}
+                    {% if obj_list.number == num %}
+                    <li class="page-item active">
+                      <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% elif num > obj_list.number|add:'-3' and num < obj_list.number|add:'3' %}
+                    <li class="page-item">
+                      <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% endif %}
+                  {% endfor %}
+            
+                  {% if obj_list.has_next %}
+                    {% if obj_list.number < obj_list.paginator.num_pages|add:'-3' %}
+                      <li class="page-item">
+                      <span class="page-link">...</span>
+                      </li>
+                      <li class="page-item">
+                      <a class="page-link" href="?page={{ obj_list.paginator.num_pages }}">{{ obj_list.paginator.num_pages }}</a>
+                      </li>
+                    {% elif obj_list.number < obj_list.paginator.num_pages|add:'-2' %}
+                    <li class="page-item">
+                      <a class="page-link" href="?page={{ obj_list.paginator.num_pages }}">{{ obj_list.paginator.num_pages }}</a>
+                    </li>
+                    {% endif %}
+                    <li class="page-item">
+                    <a href="?page={{ obj_list.next_page_number }}" class="page-link">Next</a>
+                    </li>
+                  {% endif %}
+              </ul>  
+            </nav> 
+            {% endif %}  
+        </div>    
+    </div>
+{% endblock MainContent %}
+
+{% block meassage %}
+{% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    var sizewise_lot_single_details_search_url = "{% url 'sizewise_lot_single_details_search' lot_id.id  %}"
+
+    $("#search_specification").keypress(function (e) { 
+        if (e.keyCode == 13){
+        $("#search-btn").click();
+        }
+    });
+    $("#search-btn").click(function () { 
+        console.log($("#search_specification").val())
+        if($("#search_specification").val())
+            $.ajax({                       
+                url: sizewise_lot_single_details_search_url,                   
+                data: {
+                    'search_input': $("#search_specification").val()     
+                },
+                success: function (data) {   
+                    $("#sizescale_search").html(data); 
+                    console.log(data) 
+                }
+            });
+        else
+            location.href = ajax_search_url
+    });
+
+    function SweetDelete(e,href){
+        e.preventDefault()
+        var self = $(this)
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+            Swal.fire(
+                'Deleted!',
+                'Your file has been deleted.',
+                'success',
+                
+            )
+            location.href = href
+        
+            }
+        })
+    }
+</script>
+{% endblock JS %}
+

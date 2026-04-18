@@ -1,0 +1,34 @@
+{% if thread_budget_list %}
+  {% for thread_budget in thread_budget_list %}
+  <tr>
+    <td class="text-center">{{forloop.counter}}</td>
+    <td>{{ thread_budget.thread.thread.thread.count }}</td>
+    <td>{{ thread_budget.thread.thread.thread.description }}</td>
+    <td>{{ thread_budget.supplier }}</td>
+    <td>{{ thread_budget.thread.thread.total_uses	 }}</td>
+    <td>{{ thread_budget.thread.thread.unit}}</td> 
+    <td>{{ thread_budget.negotiated_price}}</td> 
+    <td>{{ lot_number_quantity }}</td>
+    <td>{% widthratio thread_budget.total_cost 1 lot_number_quantity %}</td>
+    <td>
+      <ul class="action">
+        <li >
+          <a href="#">
+            <i class="fa fa-eye" aria-hidden="true"></i>
+          </a>
+        </li>
+        {% comment %} <li>
+          <a type="button" href="#">
+            <i class="fa fa-pencil" aria-hidden="true"></i>
+          </a>
+        </li> {% endcomment %}
+        <li>
+          <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant-thread-budget-delete' thread_budget.id %}">
+            <i class="fa fa-trash" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+    </td>
+  </tr>
+  {% endfor %}
+{% endif %}

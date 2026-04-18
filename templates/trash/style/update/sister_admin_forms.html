@@ -1,0 +1,85 @@
+{% load crispy_forms_tags %}
+
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+{% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0 fw-bold">Update Style</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        {{form.style_number|as_crispy_field}}
+                    </div>
+                    <div class="col-md-4">
+                        {{form.style_description|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{form.buyer|as_crispy_field}}
+                    </div> 
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        {{form.agent|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{form.season|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{form.ex_factory|as_crispy_field}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        {{form.vendor|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{form.coo|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{form.retail|as_crispy_field}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        {{form.brand|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{form.indc|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{form.remarks|as_crispy_field}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        {{form.consumption|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{form.minimarker|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{form.techpack|as_crispy_field}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        {{form.department|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{form.team|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{form.is_user_lock|as_crispy_field}}
+                    </div> 
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12 text-center">
+                <button type="submit" class="cus-btn" >Update</button>
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,203 @@
+{% extends "commercial_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Consignment Create</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+  {% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Add New Consignment
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+              {{form.Consignment_no|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{form.supplier|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{form.btb_lc|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{pi_form.pi|as_crispy_field}}
+            </div> 
+       
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+                {{form.doc_rcv_date|as_crispy_field}}
+              </div>
+            <div class="col-md-3">
+              {{form.mail_frm|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{form.com_inv|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{form.bl_date|as_crispy_field}}
+            </div> 
+      
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+                {{form.container_no|as_crispy_field}}
+              </div> 
+            <div class="col-md-3">
+                {{form.on_board_date|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.eta|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.etd|as_crispy_field}}
+            </div> 
+   
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+                {{form.berth_date|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{form.un_stuff_date|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.container_type|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.weight_in_kgs|as_crispy_field}}
+            </div> 
+
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+                {{form.cbm_area|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.mode_of_shipment|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.delivery_point|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.docs_to_c_nd_f|as_crispy_field}}
+            </div> 
+
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+                {{form.edd|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.delivered_date|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.bill_no|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.bill_checked_date|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.consignment_qty|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.remarks|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.od_nn_sg_date|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.bl_no|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{doc_form.file|as_crispy_field}}
+            </div> 
+          </div>
+          <div id="fabric_list"></div>
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+</div>
+{% endif %}
+    
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript >
+
+    var loadbtblc_pi = "{% url 'ajax_pi_load' %}" 
+    var loadPI = "{% url 'ajax_pi_item_load' %}";
+
+    $("#id_pi").change(function() {
+        var loadPIID = $("#id_pi").val();
+        if (loadPIID) {
+          $.ajax({
+            url: loadPI,
+            data: { 'pi': loadPIID },
+            success: function(data) {
+              $("#fabric_list").html(data);
+              addQuantityValidation();
+            }
+          });
+        }
+      });
+    $("#id_btb_lc").change(function () { 
+    
+        btblcID =  $("#id_btb_lc").val(); 
+
+        if (btblcID){
+          console.log(btblcID)
+    
+        $.ajax({                       
+          url: loadbtblc_pi,
+        
+        data: {
+            'btb_lc': btblcID,
+        },
+        success: function (data) { 
+            
+            $("#id_pi").html(data);  
+    
+            }
+        }); 
+        }
+    }); 
+</script>
+<script>
+    $(document).ready(function() {
+        $("#id_supplier").select2();
+        $("#id_btb_lc").select2();
+        $("#id_pi").select2();
+        $("#id_delivery_point").select2();
+        
+      });
+    
+</script>
+
+{% endblock JS %}

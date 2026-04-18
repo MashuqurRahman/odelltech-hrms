@@ -1,0 +1,51 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Supplier Update</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+{% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+            <div class="card-body" id="after-add-more">
+                <div class="row">
+                    <div class="col-md-3">
+                        {{form.supplier_name|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.supplier_address|as_crispy_field}}
+                    </div> 
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12 text-center">
+                <button type="submit" class="cus-btn" >Submit</button>
+            </div>
+        </div>
+    </div>
+</form>
+</div>
+
+{% endblock MainContent %}
+
+{% block meassage %}
+{% endblock meassage %}
+
+{% block JS %}
+{% endblock JS %}

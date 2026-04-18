@@ -1,0 +1,109 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% block title %}
+<title>Accessory Material Details</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+<div class="table-area">
+    <div class="table-title">
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Accessories  Details
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Name</th>
+                <td>{{get_accessory.accesory.name}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Description</th>
+                <td>{{get_accessory.material_description}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Supplier Name</th>
+                <td>
+                  {% if get_accessory.supplier %}
+                    {{get_accessory.supplier}}
+                  {% else %}
+                    N/A
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Supplier Type</th>
+                <td>
+                  {% if get_accessory.supplier_type %}
+                    {{get_accessory.supplier_type}}
+                  {% else %}
+                    N/A
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Supplier Origin</th>
+                <td>
+                  {% if get_accessory.supplier_origin %}
+                    {{get_accessory.supplier_origin}}
+                  {% else %}
+                    N/A
+                  {% endif %}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+
+        
+              <tr>
+                <th scope="row" class="fw-bold">Reference</th>
+                <td>
+                  {% if get_accessory.accesory.reference %}
+                    {{get_accessory.accesory.reference}}
+                  {% else %}
+                    N/A
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Unit</th>
+                <td>{{get_accessory.unit}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Consumption</th>
+                <td>{{get_accessory.consumption|floatformat:3}}</td>
+              </tr>
+            <tr>
+              <th scope="row" class="fw-bold">Wastage(%)</th>
+              <td>{{get_accessory.wastage|floatformat:3}}</td>
+            </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Usage</th>
+                <td>{{get_accessory.total_uses|floatformat:3}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+

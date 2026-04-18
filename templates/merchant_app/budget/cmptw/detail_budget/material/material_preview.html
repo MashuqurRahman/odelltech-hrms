@@ -1,0 +1,661 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Budget Revised Preview</title>
+{% endblock title %}
+{% block Style %}
+<style>
+
+.navmenu {
+  background: #04AA6D;
+  margin-bottom: 10px;
+}
+
+.navmenu ul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+}
+
+.navmenu li {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+}
+
+.navmenu li a {
+  width: 180px;
+  display: inline-block;
+  font-size: 16px;
+  padding: 10px 0;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #fff;
+  text-transform: capitalize;
+  transition: all 0.4s ease;
+  text-align: center;
+}
+
+.navmenu li:hover ul.subitem {
+  display: block;
+  transition: all 0.4s ease;
+}
+
+.navmenu li:hover {
+  background: #A6A6A6;
+}
+
+ul.subitem {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding: 2px 0;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid #2C3135;
+  width: 180px;
+  z-index: 2;
+  transition: all 0.4s ease;
+}
+
+ul.subitem li {
+  display: block;
+}
+
+ul.subitem li a {
+  width: 100%;
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 10px 5px;
+  font-weight: 600;
+  color: #2C3135;
+  text-transform: capitalize;
+  transition: all 0.4s ease;
+}
+
+ul.subitem li a:hover {
+  color: #2C3135;
+  background: #A6A6A6;
+  transition: all 0.4s ease;
+}
+.navmenu li {
+color:#fff;
+}
+a:active {
+  background-color: yellow;
+}
+
+
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+
+<div class="contents">
+{% include 'merchant_app/budget/cmptw/menubar.html' %}
+
+  {% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+  
+
+
+{% if style_wise_commercial_budget_cost_list %}
+<div class="table-area mt-2">
+    <div class="table-title">
+        <div class="card mt-2">
+            <div class="card-header bg-light fw-bold">
+              Commercial And Other
+            </div>
+            <div class="card-body">
+            <div class="row">
+                <div class="col-md-12 table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                    <tr>
+                        <th>SL</th>
+                        <th>Style</th>
+                        <th>Total Cost</th>
+                        <th>Commercial</th>
+                       
+                        <th>Courier</th>
+                        <th>Profit Margin</th>
+                        <th>A C 1</th>
+                       
+                        <th>A C 2</th>
+                        <th>FOB</th>
+                        <th>Freight</th>
+                        <th>CNF</th>
+                        <th>Insurance</th>
+                        <th>CIF</th>
+                        <th>Duty</th>
+                        <th>L Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for item in style_wise_commercial_budget_cost_list %}
+                    <tr>
+                        <th scope="row">{{ forloop.counter }}</th>
+                        <td>{{item.0}}</td>
+                        <td>${{item.1|floatformat:2}}</td>
+                        <td>${{item.2|floatformat:2}}</td>
+                        <td>${{item.3|floatformat:2}}</td>
+                        <td>${{item.4|floatformat:2}}</td>
+                        <td>${{item.5|floatformat:2}}</td>
+                        <td>${{item.6|floatformat:2}}</td>
+                        <td>${{item.7|floatformat:2}}</td>
+                        <td>${{item.8|floatformat:2}}</td>
+                        <td>${{item.9|floatformat:2}}</td>
+                        <td>${{item.10|floatformat:2}}</td>
+                        <td>${{item.11|floatformat:2}}</td>
+                        <td>${{item.12|floatformat:2}}</td>
+                        <td>${{item.13|floatformat:2}}</td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+
+<div class="table-area mt-2">
+  <div class="table-title">
+      <div class="card mt-2">
+          <div class="card-header bg-light fw-bold">
+          Fabrics
+          <div class="fw-bold" style="float: right;">
+          {% if budget_object.budget_submit_status == 'not_submit' %}
+            <a href="{% url 'cmptw-budget-fabric-create' id %}" class="cus-btn" style="background-color:#122766 !important; color: white">
+            <i class="fa fa-plus-circle" aria-hidden="true"></i>
+            Fabric
+            </a>
+          {% endif %}
+        </div> 
+          </div>
+          <div class="card-body">
+          <div class="row">
+              <div class="col-md-12 table-responsive">
+              <table class="table table-bordered">
+                  <thead>
+                  <tr>
+                      <th>SL No</th>
+                      <th>Application</th>
+                      <th>Description</th>
+                      <th>Styles</th>
+                      {% comment %} <th>Unit</th> {% endcomment %}
+                      <th>Consumption</th>
+                      <th>Wastage</th>
+                      <th>Required</th>
+                      <th>Action</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                  {% for fabric in fabric_list%}
+                  <tr>
+                      <th scope="row">{{ forloop.counter }}</th>
+                      <td>{{fabric.base_fabric.base_fabric.fabric.fabric.fabric_application}}</td>
+                      <td>{{fabric.base_fabric.base_fabric.fabric.fabric.fabric}}</td>
+                      <td>
+                          {% for merged_fabric in fabric.merged_fabric  %}
+                            {{merged_fabric.consolidated_fabric.fabric.style}},
+                          {% endfor %}
+                      </td>
+                      
+                      <td>{{fabric.base_fabric.fabric_info.consumption}} {{fabric.base_fabric.fabric_info.base_unit}}</td>
+                      <td>{{fabric.base_fabric.fabric_info.wastage}} {{fabric.base_fabric.fabric_info.base_unit}}</td>
+                      <td>{{fabric.base_fabric.fabric_info.required_qty}} {{fabric.base_fabric.fabric_info.base_unit}}</td>
+                     
+                      <td class="text-center">
+                      
+                          <ul class='action'>
+
+                            <li>
+                            {% if budget_object.budget_submit_status == 'not_submit' %}
+                              <a onclick="SweetDelete(event,this.href)" href="{% url 'cmptw_budget_material_fabric_delete'  fabric.base_fabric.id id  %}">
+                                  <i class="fa fa-trash" aria-hidden="true"></i>
+                              </a>
+                              {% endif %}
+                            </li>
+                          </ul>
+                          
+                
+                      </td>
+   
+                  </tr>
+                  {% endfor %}
+                  </tbody>
+              </table>
+              </div>
+          </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+
+
+<div class="table-area mt-2">
+<div class="table-title">
+    <div class="card mt-2">
+        <div class="card-header bg-light fw-bold">
+        Accessories
+        <div class="fw-bold" style="float: right;">
+        {% if budget_object.budget_submit_status == 'not_submit' %}
+        
+                            <a href="{% url 'cmptw-budget-accessories-create' id %}" class="cus-btn" style="background-color:#122766 !important; color: white">
+                            <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                            Accessories
+                            </a>
+        {% endif %}
+      </div> 
+        </div>
+        <div class="card-body">
+        <div class="row">
+            <div class="col-md-12 table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                <tr>
+                    <th>SL No</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Styles</th>
+                    <th>GMT</th>
+
+                    <th>Consumption</th>
+                    <th>Wastage</th>
+                    <th>Required</th>
+                    <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                {% for accessory in accessory_list%}
+          
+                <tr>
+                    <th scope="row">{{ forloop.counter }}</th>
+                    <td>{{accessory.base_accessory.base_accessory.accessory.accessory.accesory}}</td>
+                    <td>{{accessory.base_accessory.base_accessory.accessory.accessory.material_description}}</td>
+                    <td>
+                        {% for merged_accessory in accessory.merged_accessory  %}
+                          {{merged_accessory.consolidated_accessories.accessory.style}}, - {{merged_accessory.consolidated_accessories.accessory.accessory.consumption}}{{merged_accessory.consolidated_accessories.accessory.accessory.unit}}
+                        {% endfor %}
+                    </td>
+                    <td>{{accessory.base_accessory.accessory_info.gmt_qty}}</td>
+                    
+                    <td> {{accessory.base_accessory.accessory_info.consumption|floatformat:3}} {{accessory.base_accessory.accessory_info.base_unit.base_unit}}</td>
+                    <td> {{accessory.base_accessory.accessory_info.wastage|floatformat:3}} {{accessory.base_accessory.accessory_info.base_unit.base_unit}}</td>
+                    <td> {{accessory.base_accessory.accessory_info.required_qty|floatformat:3}} {{accessory.base_accessory.accessory_info.base_unit.base_unit}}</td>
+                   
+                    <td> 
+                        
+                      
+                          <ul class='action'>
+
+                            <li>
+                            {% if budget_object.budget_submit_status == 'not_submit' %}
+                              <a onclick="SweetDelete(event,this.href)" href="{% url 'cmptw_budget_material_accessory_delete'  accessory.base_accessory.id id  %}">
+                                  <i class="fa fa-trash" aria-hidden="true"></i>
+                              </a>
+                              {% endif %}
+                            </li>
+                          </ul>
+                          
+                
+                      </td>
+
+
+                    
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-area mt-2">
+<div class="table-title">
+    <div class="card mt-2">
+        <div class="card-header bg-light fw-bold">
+        Wash
+        <div class="fw-bold" style="float: right;">
+        {% if budget_object.budget_submit_status == 'not_submit' %}
+            <a href="{% url 'cmptw-budget-wash-create' id %}" class="cus-btn" style="background-color:#122766 !important; color: white">
+            <i class="fa fa-plus-circle" aria-hidden="true"></i>
+            Wash
+            </a>
+          {% endif %}
+        </div>
+        </div>
+        <div class="card-body">
+        <div class="row">
+            <div class="col-md-12 table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                <tr>
+                  <th>SL No</th>
+                  
+                  <th>Styles</th>                        
+                  <th>GMTs</th>                                  
+                  <th>Process</th>                                  
+                  <th>Plant</th>
+                  <th>Plant Type</th>
+                  <th>Plant Origin</th>
+                  <th>Action</th>
+                </tr>
+                </thead>
+              
+                <tbody>
+                
+                  {% for wash in wash_list  %}
+               
+                  <tr>
+                    <td>{{forloop.counter}}</td>
+
+                    <td >
+                     {% for merged_wash in wash.merged_wash  %}
+                    
+                    {{merged_wash.consolidated_wash.style}},
+                    
+                    {% endfor %}
+                    
+                    </td>
+                    <td>{{wash.base_wash.wash_qty_dzn |floatformat:3}} dzn</td>
+                    <td >{{wash.base_wash.base_wash.washing.process_details}}</td>
+
+                    <td>{{wash.base_wash.base_wash.washing.name}}</td>
+                   
+                    <td id="">{{wash.base_wash.base_wash.washing.plant_origin}}</td>
+                    <td id="">{{wash.base_wash.base_wash.washing.plant_type}}</td>
+                    
+                   
+                     
+                        <td class="text-center">
+                      
+                          <ul class='action'>
+
+                            <li>
+                            {% if budget_object.budget_submit_status == 'not_submit' %}
+                              <a onclick="SweetDelete(event,this.href)" href="{% url 'cmptw_budget_material_wash_delete'  wash.base_wash.id id  %}">
+                                  <i class="fa fa-trash" aria-hidden="true"></i>
+                              </a>
+                            {% endif %}
+                            </li>
+                          </ul>
+                          
+                
+                      </td>
+                  </tr>
+                  
+                  {% endfor %}
+                  
+                </tbody>
+            </table>
+            </div>
+        </div>
+        </div>
+    </div>
+    </div>
+</div>
+
+
+
+<div class="table-area mt-2">
+<div class="table-title">
+    <div class="card mt-2">
+        <div class="card-header bg-light fw-bold">
+          Embroidery   
+          <div class="fw-bold" style="float: right;">
+          {% if budget_object.budget_submit_status == 'not_submit' %}
+                <a href="{% url 'cmptw-budget-embroidery-create' id %}" class="cus-btn" style="background-color:#122766 !important; color: white">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                
+                Embroidery</a>
+          {% endif %}
+          </div>
+        </div>
+        <div class="card-body">
+        <div class="row">
+            <div class="col-md-12 table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                <tr>
+                  <th>SL No</th>
+                  <th>Styles</th>
+                  <th>Name</th>
+                  <th>Process</th>
+                               
+                  <th>GMTs</th>
+                  <th>Action</th>
+                  
+                </thead>
+                <tbody>
+              
+                  {% for embroidery in embroidery_list  %}
+                  <tr>
+                    <th scope="row">{{forloop.counter}}</th>
+                    {% comment %} <td>{{embroidery}}</td> {% endcomment %}
+                    <td >{% for merged_item in embroidery.merged_embroidery %}
+                      {{merged_item.consolidated_embroidery.style}},
+                      {% endfor %}</td>
+                    <td >{{embroidery.base_embroidery.base_embroidery.embroidery.name}}</td>
+                    <td >{{embroidery.base_embroidery.base_embroidery.embroidery.process_details}}</td>
+                    <td >{{embroidery.base_embroidery.gmt_qty}} pcs</td>
+                    
+                        <td class="text-center">
+                      
+                          <ul class='action'>
+
+                            <li>
+                            {% if budget_object.budget_submit_status == 'not_submit' %}
+                              <a onclick="SweetDelete(event,this.href)" href="{% url 'cmptw_budget_material_embroidery_delete'  embroidery.base_embroidery.id id  %}">
+                                  <i class="fa fa-trash" aria-hidden="true"></i>
+                              </a>
+                              {% endif %}
+                            </li>
+                          </ul>
+                          
+                
+                      </td>
+                    
+                   
+                  </tr>
+                  
+                  {% endfor %}
+                  
+                </tbody>
+            </table>
+            </div>
+        </div>
+        </div>
+    </div>
+    </div>
+</div>
+
+
+<div class="table-title">
+<div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Print
+      <div class="fw-bold" style="float: right;">
+      {% if budget_object.budget_submit_status == 'not_submit' %}
+        <a href="{% url 'cmptw-budget-print-create' id %}" class="cus-btn" style="background-color:#122766 !important; color: white">
+            <i class="fa fa-plus-circle" aria-hidden="true"></i>
+        
+        Print</a>
+      {% endif %}
+      </div>
+      
+    </div>
+    <div class="card-body">
+    <div class="row">
+        <div class="col-md-12 table-responsive">
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+              <th>SL No</th>
+              <th>Styles</th>  
+              <th>Name</th>  
+              <th>Process</th>  
+              <th>GMTs</th>
+              <th>Action</th>
+              
+            </thead>
+            <tbody>
+      
+              {% for print in print_list %}
+    
+    
+              <tr>
+                <th scope="row">{{forloop.counter}}</th>
+                {% comment %} <td>{{embroidery}}</td> {% endcomment %}
+                <td >{% for merged_item in print.merged_print %}
+                      {{merged_item.consolidated_print.style}},
+                      {% endfor %} </td>
+                <td >{{print.base_print.base_print.print_object.name}}</td>
+                <td >{{print.base_print.base_print.print_object.process_details}}</td>
+                <td >{{print.base_print.gmt_qty}} pcs</td>
+                               
+                <td class="text-center">
+              
+                  <ul class='action'>
+
+                    <li>
+                    {% if budget_object.budget_submit_status == 'not_submit' %}
+                      <a onclick="SweetDelete(event,this.href)" href="{% url 'cmptw_budget_material_print_delete'  print.base_print.id id  %}">
+                          <i class="fa fa-trash" aria-hidden="true"></i>
+                      </a>
+                    {% endif %}
+                    </li>
+                  </ul>
+                  
+        
+              </td>
+              </tr>
+              
+              {% endfor %}
+              
+            </tbody>
+        </table>
+        </div>
+    </div>
+    </div>
+</div>
+</div>
+</div>
+
+
+
+
+<div class="table-title">
+<div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Test
+      <div class="fw-bold" style="float: right;">
+      {% if budget_object.budget_submit_status == 'not_submit' %}
+        <a href="{% url 'cmptw-budget-test-create' id %}" class="cus-btn" style="background-color:#122766 !important; color: white">
+            <i class="fa fa-plus-circle" aria-hidden="true"></i>
+        
+        Test</a>
+        {% endif %}
+      </div>
+      
+    </div>
+    <div class="card-body">
+    <div class="row">
+        <div class="col-md-12 table-responsive">
+        <table class="table table-bordered">
+            <thead>
+            <tr>
+              <th>SL No</th>
+              <th>Styles</th>  
+               
+              <th>GMTs</th>
+              <th>Action</th>
+              
+            </thead>
+            <tbody>
+      
+              {% for test in test_list %}
+    
+    
+              <tr>
+                <th scope="row">{{forloop.counter}}</th>
+                {% comment %} <td>{{embroidery}}</td> {% endcomment %}
+                <td >{% for merged_item in test.merged_test %}
+                      {{merged_item.consolidated_test.style}},
+                      {% endfor %} </td>
+                
+                <td >{{test.base_test.gmt_qty}}</td>
+                
+                               
+                <td class="text-center">
+              
+                  <ul class='action'>
+
+                   <li>
+                   {% if budget_object.budget_submit_status == 'not_submit' %}
+                      <a onclick="SweetDelete(event,this.href)" href="{% url 'cmptw_budget_material_test_delete'  test.base_test.id id  %}">
+                          <i class="fa fa-trash" aria-hidden="true"></i>
+                      </a>
+                      {% endif %}
+                    </li> 
+                  </ul>
+                  
+        
+              </td>
+              </tr>
+              
+              {% endfor %}
+              
+            </tbody>
+        </table>
+        </div>
+    </div>
+    </div>
+</div>
+</div>
+</div>
+
+
+
+
+
+{% endblock MainContent %}
+
+{% block JS %}
+{% endblock JS %}

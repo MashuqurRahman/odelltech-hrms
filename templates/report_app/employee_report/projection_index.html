@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+  <title>Employee Projection Report</title>
+{% endblock title %}
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+ .right{
+    text-align: right !important;
+  }
+  .rowhight{
+    height:5px !important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+{% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+           Employee Projection report
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+                {{form.mother_organization|as_crispy_field}}
+            </div>
+              <div class="col-md-3">
+                {{form.sister_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.branch|as_crispy_field}}
+            </div>
+
+          
+            
+          </div>
+      
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+           Employee Projection report
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+              <div class="col-md-3">
+                {{form.sister_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.branch|as_crispy_field}}
+            </div>
+
+
+          </div>
+         
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Sister_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+           Employee Projection report
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+                {{form.branch|as_crispy_field}}
+            </div>
+
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Branch' %}
+{% comment %} <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+           Employee Projection report
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+              {{form.department|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.designation|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{date_form.status|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{date_form.month|as_crispy_field}}
+            </div> 
+          </div>
+          <div class="row">
+ 
+            <div class="col-md-3">
+              {{date_form.year|as_crispy_field}}
+            </div>
+  
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form> {% endcomment %}
+{% endif %}
+
+
+{% if department_temp %}
+  
+
+  
+<div class="table-area mt-2">
+    <div class="right">
+     <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+    </div>
+    <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+        <div>
+            <h3 style = 'text-align: center'>{{ company_info.name_en }}</h3>
+            <h5 style = 'text-align: center'>{{ company_info.address_details }}</h5>
+            <p style = 'text-align: right'><span>{{report_month}}</span> <span>{{report_year}}{{eid_bonus_list.created_date}}</span></p>
+          </div>
+          <h3>Employee Projection report
+            {% comment %} <small style = 'font-size: 15px; float: right'>{% if department %} {{department}} {% endif %} {% if designation %}  &nbsp - &nbsp {{designation}}{% endif %}</small> </h4> <small style = 'font-size: 15px; float: right; padding-right: 0px;'>{{year}} &nbsp-&nbsp {{month}}</small></h3> {% endcomment %}
+          
+            <small style = 'font-size: 15px; text-transform: capitalize;'>{% if department %}(<b>Department 
+            </b> : {{department}})</small> {% endif %} {% if designation %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Designation</b> : {{designation}})</small> {% endif %}
+            {% if from_date %} <small style = 'font-size: 15px; float: right'>{{from_date}} &nbsp-&nbsp {{to_date}}</small> {% endif %}</h3>
+            {% comment %} {{department_temp}} {% endcomment %}
+        <table class="table   table-hover" id="tbl_absent_export">
+            <thead>
+              <tr>
+                {% comment %} <th class="text-center">SL No</th> {% endcomment %}
+                <th>Designation</th>
+                <th>Authorization</th>
+                <th>Actual</th>
+                <th>Short/Excess</th>
+                <th>Name</th>
+                <th>Designation</th>
+                <th>Joining Date</th>
+                <th>Salary</th>
+                <th>Remarks</th>
+
+              </tr>
+            </thead>
+            <tbody>
+            {% for department_list in department_temp  %}
+              {% if department_list.0.0  %}
+              
+              {% if department_list.0.0 != 'A' %}
+              <td colspan="9" class="text-center fw-bold">{{department_list.0.0}}</td>
+              {% endif %}
+                
+             
+              
+              {% endif %}
+            {% for employee in department_list  %}
+                {% if forloop.last %}
+                
+                {% comment %} {% if department_list.0.0 %}
+                <tr>
+                   
+                    <td class="text-center" colspan="1">sub Total</td>
+                    <td>{{department_list.1.8}} </td>
+                    <td> {{employee}}</td>
+                    
+                    <td></td>
+                    <td colspan="5"></td>
+                 </tr>
+                 {% endif %} {% endcomment %}
+                 {% else %}
+                 <tr>
+                  {% comment %} <td class="text-center">{{forloop.counter}}</td> {% endcomment %}
+                  {% if forloop.first %}
+                  <td rowspan="{{employee.2}}">{{ employee.4 }}</td>
+                  <td rowspan="{{employee.2}}">{{ employee.3 }}</td>
+                  <td rowspan="{{employee.2}}">{{ employee.2 }}</td>
+                  {% if employee.5 > 0 %}
+                  <td rowspan="{{employee.2}}" style="color:red; font-weight:bold;">{{ employee.5 }}</td>
+
+                  
+                  {% else %}
+                  <td rowspan="{{employee.2}}">{{ employee.5 }}</td>
+
+                  {% endif %}
+                  {% endif %}
+                  <td>{{ employee.1 }}</td>
+                  <td>{{ employee.4 }}</td>
+                  <td>{{ employee.6 }}</td>
+                  <td>{{ employee.7 }}</td>
+                  <td> </td>
+      
+                </tr>
+                {% endif %} 
+                {% endfor %}
+                {% comment %} {% if department_list.0.0  %}
+                <td>{{department_list.0.1}}</td>
+                {% endif %} {% endcomment %}
+                {% endfor %}
+                <td></td>
+                <td colspan="2" class="fw-bold">Grand Total</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>{{grant_total}}</td>
+                <td></td>
+            </tbody>
+        </table>
+    </div>
+  </div>
+  {% endif %}
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+    var load_designation_url = "{% url 'ajax-load-designation' %}"  
+
+</script>
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<!-- <script src="{% static 'js/payroll/intime_outtime_missing/create.js' %} "></script> -->
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+<script>
+
+$( document ).ready(function() {    
+    $('select').select2();
+});
+    $("#id_date").attr("type", "date");
+
+    function printDiv(divName) {
+        var originalContents = document.body.innerHTML
+        var printContents = document.getElementById(divName).innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+    }
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('tbl_absent_export');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('bank_salary.' + (type || 'xlsx')));
+        }
+</script>
+{% endblock JS %}

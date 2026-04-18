@@ -1,0 +1,223 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Thread Costing</title>
+{% endblock title %}
+{% block Style %}
+<style>
+.fa-plus {
+  background: #0077b7!important;
+  color: #fff;
+
+}
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="style-name">
+          <h4>{{style.style_number}} <p class="materils-heading">Thread Costing</p> </h4>
+        </div>
+        <div class="mt-2">{{ form.thread|as_crispy_field }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="tables table-responsive" id="">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Count</th>
+          <th>Total Uses</th>
+          <th>Unit</th>
+          <th>Cost Per Unit</th>
+          <th>Cost per gmt</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td id="thread_count"></td>
+          <td id="thread_total_uses"></td>
+          <td id="thread_unit"></td> 
+          <td id="cost_per_unit" class="col-md-2">{% render_field form.cost_per_unit type="number" class="form-control" %}</td> 
+          <td id="total_cost" class="col-md-2">0</td>
+          <td>
+            {% comment %} <button id="submit-cost-thread" class="cus-btn">Add</button> {% endcomment %}
+            <i id="submit-cost-thread" style="padding: 5px 6px!important;border-radius: 3px!important;" class="fa fa-plus" onClick="window.location.reload();" aria-hidden="true"></i>
+          </td>
+        </tr>
+      </thead>
+    </table>
+  </div>
+  <!-- table-title -->
+  <div class="tables table-responsive" id="">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th>Count</th>
+          <th>Total Uses</th>
+          <th>Unit</th>
+          <th>Cost Per Unit</th>
+          <th>Cost per gmt</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id = "thread_cost_list_id">
+        {% if thread_cost_list %}
+          {% for thread_cost in thread_cost_list %}
+            <tr>
+              <td class="text-center">{{forloop.counter}}</td>
+              <td>{{ thread_cost.thread.thread.count }}</td>
+              <td>{{ thread_cost.thread.total_uses|floatformat:4}}</td>
+              <td>{{ thread_cost.thread.unit}}</td> 
+              <td>{{ thread_cost.cost_per_unit|floatformat:4}}</td> 
+              <td>{{ thread_cost.total_cost|floatformat:4}}</td> 
+              <td>
+                <ul class="action">
+                  {% if thread_cost.style.is_cost_submit_status == "Not Submit"  %}
+                  <li >
+                    <a href="{% url 'thread-cost-details' thread_cost.id %}">
+                      <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                  <!-- <li>
+                    <a type="button" href="#">
+                      <i class="fa fa-pencil" aria-hidden="true"></i>
+                    </a>
+                  </li> -->
+                  <li>
+                    <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant-thread-cost-delete' thread_cost.id %}">
+                      <i class="fa fa-trash" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                  {% else %}
+                  <li >
+                    <a href="{% url 'thread-cost-details' thread_cost.id %}">
+                      <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                  {% endif %}
+                </ul>
+              </td>
+            </tr>
+          {% endfor %}
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  
+  var load_thread_url = "{% url 'merchant-load-thread' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var ajax_search_url = "{% url 'style-search' %}"
+  var ajax_thread_costing_url = "{% url 'merchant-costing-thread-index' %}"
+  var ajax_thread_load_url = "{% url 'ajax-thread-load-view' %}"
+
+
+
+  $("#id_cost_per_unit").keypress(function (e) { 
+    if (e.keyCode === 13){
+    $("#submit-cost-thread").click();
+    }
+  });
+
+$("#submit-cost-thread").click(function () { 
+  thread_id = $('#id_thread').val()
+  cost_per_unit_id = $('#id_cost_per_unit').val()
+  if(thread_id && cost_per_unit_id)
+    $.ajax({                       
+    url: ajax_thread_costing_url,                   
+    data: {
+      'cost_per_unit': cost_per_unit_id,
+      'thread_id': thread_id,   
+    },
+    success: function (data) {   
+      $("#thread_cost_list_id").html(data); 
+      
+      $.ajax({                       
+        url: ajax_thread_load_url,                   
+        data: {
+          'thread_id': thread_id,   
+        },
+        success: function (data) {   
+          $("#id_thread").html(data); 
+
+          $("#thread_count").html(`<td></td>`); 
+          $("#thread_total_uses").html(`<td></td>`); 
+          $("#thread_unit").html(`<td></td>`); 
+         // $("#fabric_unit").html(`<td></td>`);
+          $("#total_cost").html(`<td></td>`); 
+        }
+      });
+
+    }
+  });
+  else
+  location.href = redirect_url
+});
+
+document.addEventListener('keyup', function(e){
+  if(e.keyCode == 13)
+    window.location.reload();
+})
+  
+$(document).ready(function(){
+  $('#id_cost_per_unit').keyup(function(){
+    let cost_per_unit = $('#id_cost_per_unit').val()
+    console.log('cost_per_unit', cost_per_unit)
+    var thread_total_uses = document.getElementById ("thread_total_uses").innerHTML;
+    console.log('thread_total_uses', thread_total_uses)
+    let result = thread_total_uses * cost_per_unit
+    $('#total_cost').text(result)
+  })
+});
+
+     var info_messages = document.getElementsByClassName('alert');
+
+    setTimeout(function(){
+        for (var i = 0; i < info_messages.length; i ++) {
+            // Set display attribute as !important, neccessary when using bootstrap
+            info_messages[i].setAttribute('style', 'display:none !important');
+        }
+    }, 5000); 
+</script>
+<script src="{% static 'js/marchant_app/costing/thread/create.js' %} "></script>
+
+{% endblock JS %}
+

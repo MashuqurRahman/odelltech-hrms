@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+        {% if messages %}
+        {% for message in messages %}
+                <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+        {% endfor %}
+        {% endif %}
+        {% if request.user.is_superuser == True %}
+        <div class="contents">
+            <div class="table-area">
+                <div class="table-title">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="benefit-type">
+                            <h4>Attendance Bonus</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-header bg-white">
+                    <form method="post" id="personForm" data-cities-url="" novalidate>
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                    {{form.mother_organization|as_crispy_field }}
+                                    </div> 
+                                    <div class="col-md-3">
+                                    {{form.sister_organization|as_crispy_field }}
+                                    </div> 
+                                    <div class="col-md-3">
+                                    {{form.branch|as_crispy_field }}
+                                    </div> 
+                                    <div class="col-md-3">
+                                        {{form.year|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                    {{form.month|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-1" style="margin-top: 31px;">
+                                    <button type="submit" class="cus-btn">Show</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        {% endif %} 
+        {% if request.user.user_type == 'Mother_Organization_admin'%}
+        <div class="contents">
+            <div class="table-area">
+                <div class="table-title">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="benefit-type">
+                            <h4>Attendance Bonus</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-header bg-white">
+                    <form method="post" id="personForm" data-cities-url="" novalidate>
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                    {{form.sister_organization|as_crispy_field }}
+                                    </div> 
+                                    <div class="col-md-3">
+                                    {{form.branch|as_crispy_field }}
+                                    </div> 
+                                    <div class="col-md-3">
+                                        {{form.year|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-3">
+                                        {{form.month|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-1" style="margin-top: 0px;">
+                                    <button type="submit" class="cus-btn">Show</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        
+        {% endif %} 
+        {% if request.user.user_type == 'Sister_Organization_admin'%}
+        <div class="contents">
+            <div class="table-area">
+                <div class="table-title">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="benefit-type">
+                            <h4>Attendance Bonus</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-header bg-white">
+                    <form method="post" id="personForm" data-cities-url="" novalidate>
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                    {{form.branch|as_crispy_field }}
+                                    </div> 
+                                    <div class="col-md-3">
+                                        {{form.year|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-3">
+                                        {{form.month|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-1" style="margin-top: 0px;">
+                                    <button type="submit" class="cus-btn">Show</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        
+        {% endif %} 
+        {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular'%}
+        <div class="contents">
+            <div class="table-area">
+                <div class="table-title">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="benefit-type">
+                            <h4>Attendance Bonus</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-header bg-white">
+                    <form method="post" id="personForm" data-cities-url="" novalidate>
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        {{form.year|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-3">
+                                        {{form.month|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-1" style="margin-top: 0px;">
+                                    <button type="submit" class="cus-btn">Show</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        
+        {% endif %} 
+        {% if attendance_bonus_all %}
+       
+           <!-- table-area  -->
+           <div class="table-area">
+            <!-- table-title -->
+            <div class="table-title">
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="benefit-type">
+                    <h4>Attendance Bonus List</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- table-title -->
+            
+              <div class="table-header">
+                <div class="row">
+                  {% if attendance_bonus_all %}
+                  <div class="col-md-3">
+                    <div class="data-search">
+                        <div class="input-group search">
+                            <input type="search" class="form-control" id="searchAttendanceBonus" placeholder="Search...">
+                            <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
+                        </div>
+                    </div>
+                    {% endif%}  
+                </div>
+              </div>
+              <div class="tables table-responsive" id="attendance_bonus">
+              <table class="table table-striped table-hover">
+                  <thead>
+                      <tr>
+                        <th>
+                            SL
+                        </th>
+                        <th>
+                            Name
+                        </th>
+                        <th>
+                            Designation
+                        </th>
+                        <th>
+                            Amount
+                        </th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                    {% for item in attendance_bonus_all  %}
+                      <tr>
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+                        <td>
+                            {{ item.0.employee.name_en}}   
+                        </td>
+                         <td>
+                            {{ item.1}}
+                        </td>
+                        <td>
+                            {{ item.2}}
+                        </td>
+                       {% endfor %}
+                  </tbody>
+              </table>
+              </div>
+
+              <div class="table-footer">
+        {% if attendance_bonus_all.has_other_pages %}
+            <nav aria-label="Page navigation example">
+                <ul class="pagination justify-content-end">
+                    {% if attendance_bonus_all.has_previous %}
+                      <li class="page-item" >
+                            <a href="?page={{ attendance_bonus_all.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+                        </li>
+                      {% if attendance_bonus_all.number > 3 %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page=1">1</a>
+                      </li>
+                        {% if attendance_bonus_all.number > 4 %}
+
+                        <li class="page-item">
+                        <span class="page-link">...</span>
+                        </li>
+                        {% endif %}
+                      {% endif %}
+                    {% endif %}
+
+                    {% for num in attendance_bonus_all.paginator.page_range %}
+                      {% if attendance_bonus_all.number == num %}
+                      <li class="page-item active">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                      </li>
+                      {% elif num > attendance_bonus_all.number|add:'-3' and num < attendance_bonus_all.number|add:'3' %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                      </li>
+                      {% endif %}
+                    {% endfor %}
+
+                    {% if attendance_bonus_all.has_next %}
+                      {% if attendance_bonus_all.number < attendance_bonus_all.paginator.num_pages|add:'-3' %}
+                        <li class="page-item">
+                        <span class="page-link">...</span>
+                        </li>
+                        <li class="page-item">
+                        <a class="page-link" href="?page={{ attendance_bonus_all.paginator.num_pages }}">{{ attendance_bonus_all.paginator.num_pages }}</a>
+                        </li>
+                      {% elif attendance_bonus_all.number < attendance_bonus_all.paginator.num_pages|add:'-2' %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page={{ attendance_bonus_all.paginator.num_pages }}">{{ attendance_bonus_all.paginator.num_pages }}</a>
+                      </li>
+                      {% endif %}
+                      <li class="page-item">
+                      <a href="?page={{ attendance_bonus_all.next_page_number }}" class="page-link">Next</a>
+                      </li>
+                    {% endif %}
+                </ul>  
+              </nav> 
+               {% endif %}
+              </div>
+            
+          </div>
+          {% else %}
+
+    </div>
+    {% endif %}
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+   {% include 'notifications/notifications.html' %}              
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    var redirect_url = "{% url 'attendance-bonus-index' %}"
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var ajax_search_url = "{% url 'search-atttendance-bonus' %}"
+  </script>
+<script src="{% static 'js/payroll/attendance_bonus/index.js' %} "></script>
+
+
+{% endblock JS %}

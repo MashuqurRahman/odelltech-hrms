@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+  <title>Salary Arrear Entry</title>
+{% endblock title %}
+{% load widget_tweaks %}
+{% block Style %}
+<style>
+  .right{
+    text-align: right !important;
+  }
+  .table1 td {
+    line-height: 0.5 !important;
+    font-size: 12px !important;
+  }
+  .table1 th {
+    line-height: 0.5 !important;
+    font-size: 12px !important;
+  }
+  .job_card{
+    font-size: 12px !important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endfor %}
+{% endif %}
+<div class="contents">
+   {% if salary_formsets %}
+   <div class="table-area mt-2">
+    <div class="table-title">
+      <div class="card mt-2">
+        <div class="card-header bg-light fw-bold">
+          Salary Arrear Entry
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-12 ">
+              <div class="tables table-responsive" id="">
+                <table class="table  table-striped table-hover">
+                  <thead>
+                    <tr>
+                      <th>SL</th>
+                      <th>Employee</th>
+                      <th>Arrear</th>
+                      <th>Total Salary</th>
+    
+                    </tr>
+                  </thead>
+                  <form method="post"> {% csrf_token %}
+                  <tbody id="fabric_budget_list_id">
+
+                    {% for form in salary_formsets %}
+                    {{ salary_formsets.management_form }}
+                    {% if form.instance.id %}
+                      {{ form.id }}
+                    {% endif %}
+                    <tr>
+                      <td class="text-center">{{forloop.counter}}</td>
+                    
+                      <td>{{ form.instance.employee }}</td>
+                      <td>{{ form.arrear_amount }}</td>
+                      
+                      <td>{{form.instance.payable_taka.total_payable_taka}}</td>
+   
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+                <div class="text-center"><button type="submit" class="cus-btn">Submit</button></div>              
+              </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}       
+{% endblock meassage %}
+{% block JS %}
+
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+  var load_employee_url = "{% url 'designation-wise-employee-load' %}"
+  var load_emp = "{% url 'employee-load' %}"
+  
+
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('single_employee_attendance_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('Daily_Attendance_report.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/include_employee.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+
+{% endblock JS%}
+

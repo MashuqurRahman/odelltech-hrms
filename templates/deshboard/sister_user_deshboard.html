@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script>
+  var present = null
+  var absent =null
+  var movement =null
+  var sister_name = null
+  count =0
+  var id = null
+  const div_ids = []
+  const chart_data=[]
+  function  get_chart_data(sister_name,present,absent,movement){
+    var temp = []
+    temp[0] = present
+    temp[1] = absent
+    temp[2] = movement
+    temp[3] = sister_name
+    chart_data.push(temp)
+    count=count+1
+    id = "chart".concat(count)
+    // console.log(id)
+    const chart_column = `
+         <div id="${id}"  class="col-md-6" style="width:100%; max-width:600px; height:500px;"></div> 
+    `
+    $(chart_column).appendTo('#chart_div');
+    // console.log(present,absent,movement)
+    div_ids.push(id)
+    
+   
+  }
+  
+  function test_function(id){
+  
+  google.charts.load('current', {'packages':['corechart']});
+  google.charts.setOnLoadCallback(drawChart);
+  
+  }
+  
+  
+  
+  function drawChart() {
+    console.log(div_ids.length)
+    console.log(chart_data)
+    
+    for(i=0;i<div_ids.length;i++){
+      console.log(chart_data[i][0])
+      console.log(chart_data[i][1])
+      console.log(chart_data[i][2])
+      console.log(chart_data[i][3])
+      data = google.visualization.arrayToDataTable([
+        ['Status', 'Strength'],
+        ['Present',Number(chart_data[i][0])],
+        ['Absent',Number(chart_data[i][1])],
+        ['Movement',Number(chart_data[i][2])],
+        
+      ]);
+  
+  
+  
+      options = {
+              title: chart_data[i][3],
+              is3D: true,
+              pieSliceText: 'value-and-percentage',
+                  // colors: ['#e0440e', '#e6693e', '#ec8f6e']
+  
+              };
+      
+      console.log(div_ids[i])
+      var chart = new google.visualization.PieChart(document.getElementById(div_ids[i]));
+      chart.draw(data, options);
+      delete data
+      delete options
+  
+    }
+      
+  }
+  test_function()
+  </script> 
+{% endblock Style %}
+
+{% block MainContent %}
+{% if request.user.user_type == 'Sister_Organization_admin' %}
+
+{% comment %} <div class="contents">
+  <div class="table-area table-responsive">
+    <div class="table-title">
+       <div class="row">
+        <img src="{% static 'img/eid_greetings.jpg' %}" class="img-fluid" alt="Responsive image">
+      </div> 
+    </div>     
+  </div>    
+</div> {% endcomment %}
+<div class="contents">
+  <div class="table-area table-responsive">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-8">
+          <div class="depertment-name">
+            {% comment %} <h4>All Mother Organization Information</h4> {% endcomment %}
+          </div>
+        </div>
+        <div class="col-md-8">
+
+        </div>
+      </div>
+    </div>
+    
+    {% if sister_info %}
+    <div id="chart_div" class="row">
+    </div>
+    
+    {% for item in sister_info  %}
+          <script>get_chart_data('{{item.0}}','{{item.3}}','{{item.2}}','{{item.4}}')</script>
+      {% endfor %}
+
+  </div>
+
+    {% endif %}
+  </div>
+{% endif %} 
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+
+{% block JS %}
+
+{% endblock JS %}
+
+
+

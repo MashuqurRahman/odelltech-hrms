@@ -1,0 +1,305 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+    @media(min-width:768px){
+        .right{
+            text-align:right
+        }
+    }
+     @media(max-width:768px){
+        .right{
+            text-align:center
+        }
+    }
+    table, td, th {
+      border: 1px solid black;
+    }
+    .table-responsive table, td, th {
+      border: 1px solid black!important;
+    }
+    .table-responsive table, td{
+      font-size:10px!important;
+      text-align:right!important;
+    }
+    .table-responsive table, tr th{
+      font-size:12px!important;
+      text-align:center!important;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    @page { size: landscape; }
+  .select2-selection__rendered{
+      line-height: 39px !important;
+      margin-top: -4px !important;
+      width:100% !important;
+    }
+    .select2-container {
+      width:100% !important;
+  }
+    .select2-container .select2-selection--single {
+      height: 35px !important;
+    }
+    .select2-selection__arrow {
+      height: 34px !important;
+      
+    }
+    .select2-selection__arrow b{
+      border-color:#FFF transparent transparent transparent !important;
+    }
+  
+  </style>
+{% endblock Style %}
+
+{% block MainContent %}
+  <div class="contents">
+    <div class="right">
+     <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button></div>
+
+        <!-- table-area  -->
+        <div class="table-area">
+            <div class="tables" id="appointment-letter">
+                <div>
+                    {% comment %} <h3 style = 'text-align: center'>{{budget_info.finance_company.name}}</h3>
+                    <h6 style = 'text-align: center'> {{budget_info.finance_company.section_address}},{{budget_info.finance_company.thana}},{{budget_info.finance_company.district}},{{budget_info.finance_company.division}}</h6>
+                    <p style = 'text-align: right'><span>{{report_month}}</span> <span>{{report_year}}{{attendance_bonus_list.created_date}}</span></p> {% endcomment %}
+                  </div>
+          <table class="mt-3" id="tbl_attendance_bonus">
+            {% if consolidated_budgeted_fabrics %}
+              <thead>
+                    <th class="text-center" >Fabric Description</th>
+                    <th>GMTs</th>
+                    <th>Consump.</th>
+                    <th>Wastage</th>
+                    <th>Required</th>
+                    <th>Unit</th>
+                    <th>Boo. Qty</th>
+                    <th>Price/unit</th>
+                    <th>Total Px- Cost</th>
+                    <th>Supplier</th>
+              </thead>
+            {% endif %}
+              <tbody>
+          
+          {% if consolidated_budgeted_fabrics  %}
+
+          {% regroup fabric.0.supplier by fabric.0.base_fabric.base_fabric  as grouped %}
+          {{grouped}}
+          {% for group in grouped %}
+          {% for obj in group.list %}
+          {% comment %} {% for fabric in consolidated_budgeted_fabrics %} {% endcomment %}
+
+          <tr style="background-color:#F5FCEB !important; --bs-table-bg:none!important">
+            <td><p style="width: 300px;text-align:left!important;">{{fabric.0.base_fabric.base_fabric}} </p></td>
+            <td>{{fabric.1.info.fabric_base_info.gmt_qty}}</td>
+            <td id="">{{fabric.1.info.consumption | floatformat:3}}</td>
+            <td id="">{{fabric.1.info.wastage | floatformat:3}}</td>
+            <td id ="">{{fabric.1.info.required | floatformat:3}}</td>
+            <td >{{fabric.1.info.base_unit.name}}</td>
+            <td >{{fabric.0.booking_quantity| floatformat:3}}</td>
+            <td class="right">{{fabric.0.cost_per_unit}}</td>
+            <td class="right">{{fabric.1.info.total_price | floatformat:3}}</td>
+            <td class="supplier">
+              {{fabric.0.supplier}}       
+            </td>
+            
+          </tr>
+
+          {% endfor %}
+          {% endfor %}
+          <tr>
+            <td colspan="9" style="text-align:center!important; font-weight:bold!important;">Total</td>
+            <td style="font-weight:bold!important;">{{fabric_description.fabric_budget_cos_total| floatformat:3}}</td>
+            <td></td>
+          </tr>
+
+          {% endif %}
+
+
+
+          {% if consolidated_budgeted_accessories %}
+
+          <thead>
+            <tr>
+     
+                <th class="text-center">Accessories Description</th>
+              
+                <th>GMTs</th>
+                <th>Consump.</th>
+                <th>Wastage</th>
+                <th>Required</th>
+                <th>Unit</th>
+                <th>Boo. Qty</th>
+                <th>Price/unit</th>
+                <th>Total Px- Cost</th>
+                <th>Supplier</th>
+            </tr>
+        </thead>
+        {% endif %}
+          {% for accessory in consolidated_budgeted_accessories %}
+          
+          <tr style="background-color:#F5FCEB !important; --bs-table-bg:none!important">
+            <td> <p style="width: 300px;text-align:left!important;">{{accessory.0.base_accessory.base_accessory.accessory}} </p></td>
+            <td>{{accessory.1.info.garment_qty}}</td>
+            <td id="">{{accessory.1.info.consumption | floatformat:3}}</td>
+            <td id="">{{accessory.1.info.wastage | floatformat:3}}</td>
+            <td id ="">{{accessory.1.info.required | floatformat:3}}</td>
+            <td class="unit">{{accessory.1.info.unit}}</td>
+            <td>{{accessory.0.booking_quantity}}</td>
+            <td class="unit_price">{{accessory.1.info.cost_per_unit}}</td>
+            <td >{{accessory.0.total_cost| floatformat:3}}</td>
+            <td class="supplier">
+              {{accessory.0.supplier}}
+            </td>
+          </tr>
+          
+          {% endfor %}
+          <tr>
+            <td colspan="9" style="text-align:center!important; font-weight:bold!important;">Total</td>
+            <td style="font-weight:bold!important;">{{fabric_description.accessory_budget_cost_total| floatformat:3}}</td>
+            <td></td>
+          </tr>
+          {% if consolidated_budgeted_wash  %}
+          <tr>
+            <th style="width: 30%">Process Details</th>
+            <th>GMTs</th>               
+            <th>Unit</th>
+            <th>Cost/Unit</th>
+            <th>Total Cost</th>
+            <th>Plant Name</th>
+            <th>Action</th>
+        </tr> 
+        {% endif %}         
+        {% for wash in consolidated_budgeted_wash  %}
+        <tr>
+          <td style="text-align:left!important;">{{wash.process_details}}</td>
+          <td>{{wash.consolidated_base_wash.wash_qty_dzn}}</td>
+          <td id="">DZN</td>
+          <td id="">{{wash.dzn_price}}</td>
+          <td id ="">{{wash.total_price}}</td>
+          <td >{{wash.plant}}</td>
+        </tr>
+        
+        {% endfor %}
+        
+        </tbody>
+      </table>
+
+
+<div class="table-responsive">
+            <table class="table">
+              <thead>
+              <tr>
+                  <th>Style</th>
+                  <th>Total Cost</th>
+                  <th>Commercial</th>
+                 
+                  <th>Courier</th>
+                  <th>Profit Margin</th>
+                  <th>A C 1</th>
+                 
+                  <th>A C 2</th>
+                  <th>FOB</th>
+                  <th>Freight</th>
+                  <th>CNF</th>
+                  <th>Insurance</th>
+                  <th>CIF</th>
+                  <th>Duty</th>
+                  <th>L Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+              {% for item in style_wise_commercial_budget_cost_list %}
+              <tr style="background-color:#F5FCEB !important; --bs-table-bg:none!important">
+                  <td style="text-align:left!important;">{{item.0}}</td>
+                  <td>${{item.1|floatformat:2}}</td>
+                  <td>${{item.2|floatformat:2}}</td>
+                  <td>${{item.3|floatformat:2}}</td>
+                  <td>${{item.4|floatformat:2}}</td>
+                  <td>${{item.5|floatformat:2}}</td>
+                  <td>${{item.6|floatformat:2}}</td>
+                  <td>${{item.7|floatformat:2}}</td>
+                  <td>${{item.8|floatformat:2}}</td>
+                  <td>${{item.9|floatformat:2}}</td>
+                  <td>${{item.10|floatformat:2}}</td>
+                  <td>${{item.11|floatformat:2}}</td>
+                  <td>${{item.12|floatformat:2}}</td>
+                  <td>${{item.13|floatformat:2}}</td>
+              </tr>
+              {% endfor %}
+              <tr>
+                <td  style="text-align:center!important; font-weight:bold!important;">Total</td>
+                <td style="font-weight:bold!important;">{{fabric_description.all_budget_cost| floatformat:3}}</td>
+                <td style="font-weight:bold!important;">{{fabric_description.total_commercial_budget_cost| floatformat:3}}</td>
+                <td style="font-weight:bold!important;">{{fabric_description.total_courier_budget_cost| floatformat:3}}</td>
+                <td style="font-weight:bold!important;">{{fabric_description.total_profit_margin_budget_cost| floatformat:3}}</td>
+                <td style="font-weight:bold!important;">{{fabric_description.total_agent_commision1_budget_cost| floatformat:3}}</td>
+                <td style="font-weight:bold!important;">{{fabric_description.total_agent_commision2_budget_cost| floatformat:3}}</td>
+                <td style="font-weight:bold!important;">{{fabric_description.total_fob_budget_cost| floatformat:3}}</td>
+                <td style="font-weight:bold!important;">{{fabric_description.total_freight_budget_cost| floatformat:3}}</td>
+                <td style="font-weight:bold!important;">{{fabric_description.total_cnf_budget_cost| floatformat:3}}</td>
+                <td style="font-weight:bold!important;">{{fabric_description.total_insurance_budget_cost| floatformat:3}}</td>
+                <td style="font-weight:bold!important;">{{fabric_description.total_cif_budget_cost| floatformat:3}}</td>
+                <td style="font-weight:bold!important;">{{fabric_description.total_duty_budget_cost| floatformat:3}}</td>
+                <td style="font-weight:bold!important;">{{fabric_description.total_landed_cost_budget_cost| floatformat:3}}</td>
+              </tr>
+              </tbody>
+          </table>
+        </div>
+      </div>
+
+
+  
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}              
+{% endblock meassage %}
+{% block JS %}
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+    jQuery(document).ready(function(){
+        $('#employee-attendance-general-report-pdf-button').click(function() {
+            console.log('Clicked pdf');
+            $('#appointment-letter').print();
+            
+            return false;
+        });
+    });
+
+          
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('tbl_attendance_bonus');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('Absent_report.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+
+
+{% endblock JS%}
+

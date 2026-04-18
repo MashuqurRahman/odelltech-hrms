@@ -1,0 +1,105 @@
+{% extends "ie_base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Add Machines</title>
+{% endblock title %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+  {% comment %} {% if if request.user.is_superuser or user_obj.user_type == 'central_user' or request.user.ie_support_user %} {% endcomment %}
+      <div class="accordion-item">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="mb-0 fw-bold">
+                Machines Details
+              </h5>
+            </div>
+          </div>
+          <div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6">
+                    <table class="table table-bordered table-hover table-responsive">
+                        <tr>
+                            <th class="fw-bold">Production Unit</th>
+                            <td>{{get_obj.production_unit}}</td>
+                        </tr>
+                        <tr>
+                            <th class="fw-bold">Brand</th>
+                            <td>{{get_obj.brand}}</td>
+                        </tr>
+                        <tr>
+                            <th class="fw-bold">Machine Type</th>
+                            <td>{{get_obj.type}}</td>
+                        </tr>
+                        <tr>
+                            <th class="fw-bold">Machine Code</th>
+                            <td>{{get_obj.machine_code}}</td>
+                        </tr>
+                        <tr>
+                            <th class="fw-bold">Buying Date</th>
+                            <td>{{get_obj.buying_date|default:"N/A"}}</td>
+                        </tr>
+                        <tr>
+                            <th class="fw-bold">Warranty Finish Date</th>
+                            <td>{{get_obj.warranty_finish_date|default:"N/A"}}</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <table class="table table-bordered table-hover table-responsive">
+                        <tr>
+                            <th class="fw-bold">Supplier</th>
+                            <td>{{get_obj.supplier|default:"N/A"}}</td>
+                        </tr>
+                        <tr>
+                            <th class="fw-bold">SL No</th>
+                            <td>{{get_obj.sl_no|default:"N/A"}}</td>
+                        </tr>
+                        <tr>
+                        <th class="fw-bold">Invoice</th>
+                        {% if get_obj.invoice %}
+                          <td>
+                            <a href="{{ get_obj.invoice.url }}" target="_blank" download>Download</a>
+                          </td>
+                        {% else %}
+                          <td>No Invoice</td>
+                        {% endif %}
+                      </tr>
+                        <tr>
+                            <th class="fw-bold">Buying Price</th>
+                            <td>{{get_obj.buying_price|default:"N/A"}}</td>
+                        </tr>
+                    </table>
+                </div>
+              </div>
+          </div>
+        </div>
+    </div>
+  </div>
+{% comment %} {% endif %} {% endcomment %}
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+<script type='text/javascript'>
+  $(document).ready(function(){
+    $("#id_production_unit").select2();
+    $("#id_type").select2();
+  })
+</script>
+
+
+<script src="{% static 'js/mother_organization/branch/create.js' %} "></script>
+{% endblock JS %}

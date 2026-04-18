@@ -1,0 +1,59 @@
+{% load static %}
+<table class="table table-striped table-hover" id="benefites">
+    <thead>
+        <tr>
+        <th>
+            SL
+        </th>
+        <th>Concern</th>
+        <th>
+            Department
+        </th>
+        <th>
+            Designation
+        </th>
+        <th>OT Type</th>
+        <th>
+            Benefit Type
+        </th>
+        <th>Amount</th>
+        <th>
+            Action
+        </th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for item in benefites_list  %}
+        <tr>
+        <td>
+            {{ forloop.counter }}
+        </td>
+        <td>{{item.branch}}</td>
+        <td>
+            {{ item.designation.department }}
+        </td>
+        <td>
+            {{ item.designation}}   
+        </td>
+        <td>{{ item.designation.get_ot_type_display}}</td>
+            <td>
+            {{ item.benefit_type.get_name_display}}
+        </td>
+        {% if item.benefit_type.is_percent == True %}
+        <td>({{ item.benefit_type.get_which_percent_display}})<span class="fw-bold">*</span>{{item.benefit_type.how_much}}%</td>
+        {% else %}
+        <td>{{ item.benefit_type.amount}}</td>
+        {% endif %}
+        <td>
+                <ul class="action">
+                
+                {% comment %} <li><a type="button" class="update-dept" href="{% url 'benefites-update' item.id %}"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+             {% endcomment %}
+                
+                <li><a  onclick="SweetDelete(event,this.href)" href="{% url 'benefites-delete' item.id %}"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+            
+            </ul> 
+        </td>
+        {% endfor %}
+    </tbody>
+</table>

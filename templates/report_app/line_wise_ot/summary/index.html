@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+  <title>OT Summary Report</title>
+{% endblock title %}
+{% load widget_tweaks %}
+{% block Style %}
+<style>
+  .right{
+    text-align: right !important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-8">
+          <div class="depertment-name">
+            <h3>Line Wise OT Summary Report</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% if request.user.is_superuser == True %}
+    {% include 'report_app/line_wise_ot/summary/super_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    {% include 'report_app/line_wise_ot/summary/mother_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% include 'report_app/line_wise_ot/summary/sister_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    {% include 'report_app/line_wise_ot/summary/branch_admin_forms.html' %}
+    {% endif %}
+    
+</div>
+
+{% if all_employee_dict %}
+{% comment %} {{report}} {% endcomment %}
+<div class="table-area">
+  <div class="right">
+   <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+  </div>
+<div>
+<div class="table-area">
+  <div class="tables table-responsive m-0 p-0" id="employee-attendance-general-report-table-pdf">
+    <div>
+      <h4 class="m-0 p-0" style = 'text-align: center'>{{ branch }} <span>{{work_place.name_en}}</span></h4>
+      <h6 class="m-0 p-0"  style = 'text-align: center'>{{ branch.address_details }}</h6>
+    <h3> <small style = 'font-size: 15px; text-transform: capitalize;'>{% if department %}(<b>Department 
+    </b> : {{department}})</small> {% endif %} {% if designation %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Designation</b> : {{designation}})</small> {% endif %}
+    {% if date %} <small style = 'font-size: 15px; float: right'>{{date}}</small> {% endif %}</h3>
+    </div>
+    <div class="m-auto" style="width: 95%;">
+        {% comment %} <div class="table-title"> {% endcomment %}
+         <div class="row">
+             <div class="col-md-12">
+                {% comment %} <h5 class="job_card"><span class="fw-bold me-2">Name:  </span>{{employee.name_en}} &nbsp;<span class="fw-bold me-2">ID:</span>{{employee.employee_code}}&nbsp; <span class="fw-bold me-2">Line:</span>{{employee.work_place}}&nbsp; <span class="fw-bold me-2">Designation:</span>{{employee.designation}} &nbsp; <span class="fw-bold me-2">Department:</span>{{employee.department}}</h5> {% endcomment %}
+                {% comment %} <h5><span class="fw-bold me-2">Employee Code:</span>{{employee.employee_code}}</h5>
+                <h5><span class="fw-bold me-2">Designation:</span>{{employee.designation}}</h5> {% endcomment %}
+             </div>
+        {% comment %} </div> {% endcomment %}
+    </div>
+
+    <div>
+      {% comment %} <h6 class="job_card">Single Employee Monthly Attendance Report {%if department %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Department 
+      </b> : {{department}})</small> {% endif %} {% if designation %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Designation</b> : {{designation}})</small> {% endif %}
+      {% if month %} <small style = 'font-size: 15px; float: right'>{{month}} &nbsp-&nbsp {{year}}</small> {% endif %}</h6> {% endcomment %}
+    </div>
+    <table class="table table1 table-striped table-hover" id="single_employee_attendance_report">
+        <thead>
+          <tr>
+            <th>SL</th>
+            <th style = 'text-align: center'>Line</th>
+            <th style = 'text-align: center'>OT</th>
+          </tr>
+        </thead>
+        <tbody>
+        
+        {% for employee in all_employee_dict %} 
+        <tr>
+            <td class="text-center">{{forloop.counter}}</td>
+            <td class="text-center"> {{employee.0}}</td>
+            <td class="text-center"> {{employee.1}}</td>
+        </tr>
+        {% endfor %}
+      
+        <tr>
+        <td colspan="2" class="text-center"> Total OT:</td>
+        <td colspan="1" class="text-center">{{grand_ot}} </td>
+        </tr>
+       
+        
+
+
+        </tbody>
+    </table>
+        
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}     
+{% endblock meassage %}
+{% block JS %}
+
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+  var load_work_place_url = "{% url 'work-place-load' %}"
+  
+  $(document).ready(function() {
+    $("#id_work_place").select2({
+     
+    });
+  });
+
+  $("#id_branch").change(function () {
+    var branchId = $(this).val();  
+    $.ajax({                       
+      url: load_work_place_url,
+      
+      data: {
+        'branch': branchId   
+      },
+      success: function (data) { 
+        $("#id_work_place").html(data);  
+        }
+    }); 
+  });
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('employee_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('employee_report.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+
+{% endblock JS%}
+

@@ -1,0 +1,535 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Consignment Report</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+  .cus-btn {
+    background: #FC6736;
+  }
+  .contents {
+    padding: 10px;
+  }
+  .right {
+    text-align: right;
+  }
+  .table > :not(caption) > * > * {
+    padding: 7px 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #374767;
+}
+  thead tr, th, td {
+  font-size: 10px !important;
+  border:1px solid black !important;
+  }
+  tbody tr, th, td {
+  font-size: 10px !important;
+  border:1px solid black !important;
+  }
+
+.table {
+  width: 100% !important;
+}
+a.shipment_date_eye_button button i {
+    display: inline-block;
+    font-size: 20px;
+    padding: 4px 7px;
+    border-radius: 6px;
+}
+@media print {
+    #deptList2 table {
+        width: 100% !important;
+    }
+}
+#deptList2 {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+/* ===== Row 1 ===== */
+#deptList2 thead tr:nth-child(1) th {
+  position: sticky;
+  top: 0;
+  background: #e9ecef;
+  z-index: 30;
+}
+
+/* ===== Row 2 ===== */
+#deptList2 thead tr:nth-child(2) th {
+  position: sticky;
+  top: 30px;   /* row-1 height */
+  background: #f8f9fa;
+  z-index: 25;
+}
+
+/* ===== Row 3 ===== */
+#deptList2 thead tr:nth-child(3) th {
+  position: sticky;
+  top: 60px;   /* row-1 + row-2 height */
+  background: #ffffff;
+  z-index: 20;
+}
+
+
+@media print {
+
+  body {
+    margin: 0;
+  }
+
+  .tables {
+    width: 100%;
+  }
+
+  #deptList2 {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  table {
+    page-break-inside: avoid;
+  }
+
+  tr {
+    page-break-inside: avoid;
+  }
+
+}
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="contents">
+  <div class="table-area">
+  <!-- table-title -->
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4>Consignment Report</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <form method="post" id="reportForm" data-cities-url="" novalidate>
+    {% csrf_token %}
+    <div class="table-header">
+        <div class="row">
+          <div class="col-md-3 fw-bold">
+            {{form.file|as_crispy_field }}
+          </div>
+          <div class="col-md-3 fw-bold">
+            {{form.order_no|as_crispy_field }}
+          </div>
+          <div class="col-md-3 fw-bold">
+            {{form.supplier|as_crispy_field }}
+          </div>
+          <div class="col-md-3 fw-bold">
+            {{form.btb_lc|as_crispy_field }}
+          </div>
+          <div class="col-md-3 fw-bold">
+            {{form.type|as_crispy_field }}
+          </div>
+          <div class="col-md-2 fw-bold">
+            {{form.status|as_crispy_field }}
+          </div>
+          <div class="col-md-3 fw-bold">
+            {{form.from_date|as_crispy_field }}
+          </div>
+          <div class="col-md-3 fw-bold">
+            {{form.to_date|as_crispy_field }}
+          </div>
+          <div class="col-md-1" style="margin-top: 33px;">
+            <button type="submit" class="cus-btn">Show</button>
+          </div>
+        </div>
+    </div>
+  </form>
+
+</div>
+{% if file %}
+  <!-- table-title -->
+  <div class="table-area">
+    <div class="right">
+       <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+      <button type="button" id="print-report-btn" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+    </div>
+    <div class="tables" id="new_consignment_report">
+      <div>
+        <h3 style = 'text-align: center'>{{file.beneficiary_company}}</h3>
+        <h6 style = 'text-align: center'>{{file.beneficiary_company.branch.branch.address_details}}</h6>
+      </div>
+      <h5 class="fw-bold m-3 text-center"><u>Consignment Report - {{file}}</U></h5>
+      <div class="row">
+        <div class="col-lg-6">
+            <table class="table table-striped table-hover" style="color: black;">
+              <thead>
+                <tr>
+                  <th>File Number</th>
+                  <td colspan="7">{{file}}</td>
+                </tr>
+                <tr>
+                  <th>Buyer Name</th>
+                  <td  colspan="7">
+                    {% if buyer_name_list %}
+                    {% for item in buyer_name_list %} {{item}},{% endfor %}
+                    {% else %}
+                    N/A
+                    {% endif %}
+                  </td>
+                </tr>
+                <tr>
+                  <th>Contract/LC No.</th>
+                  <td colspan="7">
+                    {% if sale_contract_obj %}
+                    {{sale_contract_obj.sales_contract_number}}
+                    {% else %}
+                    N/A
+                    {% endif %}
+                  </td>
+                 
+                </tr>
+                <tr>
+                  <th>Order QNTY</th>
+                  <td>
+                    {% if sale_contract_obj %}
+                    {{sale_contract_obj.revised_value.total_order_qty}} Pcs
+                    {% else %}
+                    N/A
+                    {% endif %}
+                  </td>
+                </tr>
+                <tr>
+                  <th>LC/Count. Value</th>
+                  <td colspan="7">
+                    {% if sale_contract_obj %}
+                    ${{sale_contract_obj.revised_value.sc_value|floatformat:2}}
+                    {% else %}
+                    N/A
+                    {% endif %}
+                  </td>
+                </tr>
+                <tr>
+                  <th>Bank COMM. 2%</th>
+                  <td colspan="7">${{bank_com_2|floatformat:2}}</td>
+                </tr>
+                <tr>
+                  <th>{{file.allowed_btb_lc_percent|floatformat:0}}% of LC Value</th>
+                  <td colspan="7">${{lc_value_75|floatformat:2}}</td>
+                </tr>
+                <tr>
+                  <th>Balance of {{file.allowed_btb_lc_percent|floatformat:0}}%</th>
+                  <td colspan="7">${{balance_75|floatformat:2}}</td>
+                </tr>
+                <tr>
+                  <th>BTB Open Value</th>
+                  <td colspan="7">${{btb_open_value|floatformat:2}}</td>
+                </tr>
+                <tr>
+                  <th>Shipment Date</th>
+                  <td colspan="7">{{min_date}} to {{max_date}}</td>
+                </tr>
+              </thead>
+            </table>
+        </div>
+        <div class="col-lg-4">
+          {% comment %} <caption>MDR: HASAN</caption> {% endcomment %}
+          <table class="table table-striped table-hover" style="color: black;">
+            <thead>
+              <tr>
+                <th>Contract Value</th>
+                <td>
+                  {% if sale_contract_obj %}
+                    ${{sale_contract_obj.revised_value.sc_value|floatformat:2}}
+                  {% else %}
+                    N/A
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th>Replace Value</th>
+                <td>${{total_replaced_value|floatformat:2}}</td>
+              </tr>
+              <tr>
+                <th>Shipped Value</th>
+                <td>${{total_shipped_value|floatformat:2}}</td>
+              </tr>
+              <tr>
+                <th>Balance</th>
+                <td>${{balance|floatformat:2}}</td>
+              </tr>
+              <tr>
+                <th>Export Payment Receive</th>
+                <td>${{received_value|floatformat:2}}</td>
+              </tr>
+              <tr>
+                <th>BTB Payment Due</th>
+                <td>${{payment_due|floatformat:2}}</td>
+              </tr>
+              <tr>
+                <th>BTB Payment Allowed</th>
+                <td>${{payment_allowed|floatformat:2}}</td>
+              </tr>
+              <tr>
+                <th>Already BTB Payment Done</th>
+                <td>${{payment_done_consignment_value|floatformat:2}}</td>
+              </tr>
+              <tr>
+                <th>Balance Amount for BTB Payment</th>
+                <td>${{balance_amount|floatformat:2}}</td>
+              </tr>
+              <tr>
+                <th>Payment Terms</th>
+                <td>
+                  {% for terms in payment_terms %}
+                  {% if terms.payment_terms %}
+                  {{terms.payment_terms}},
+                  {% else %}
+                  N/A,
+                  {% endif %}
+                  {% endfor %}
+                </td>
+              </tr>
+            </thead>
+          </table>
+        </div>
+        <div class="col-lg-2">
+          {% comment %} <h6>Date: March 11, 2024</h6> {% endcomment %}
+          {% comment %} <!-- <h4 class="fw-bold">Current File</h4> --> {% endcomment %}
+        </div>
+      </div>
+      <div   style="max-height:600px; overflow:auto; position: relative;" id="deptList2">
+        <table class="table table-striped table-hover w-100" style="width: 100% !important;">
+            <thead>
+                <tr>
+                    <th colspan="8" class="text-center">BTB Position</th>
+                    <th colspan="13" class="text-center">Consignment &amp; Payment Position</th>
+                    <th></th>
+                </tr>
+                <tr>
+                    <th rowspan="2" class="text-center">Or<br>NO.</th>
+                    <th rowspan="2" class="text-center">Name of Supplier</th>
+                    <th rowspan="2" class="text-center">LC Tenor</th>
+                    <th colspan="2" class="text-center">BTB LC</th>
+                    <th rowspan="2" class="text-center">Foreign/ <br>Local</th>
+                    <th rowspan="2" class="text-center">BTB LC Value in $</th>
+                    <th rowspan="2" class="text-center">BL Date</th>
+                    <th rowspan="2" class="text-center">Rcvd Consi. Qty</th>
+                    <th rowspan="2" class="text-center">Docs Rcvd Dt.</th>
+                    <th rowspan="2" class="text-center">Goods Rcvd Dt.</th>
+                    <th rowspan="2" class="text-center">Rcvd Consign. Value in $</th>
+                    <th rowspan="2" class="text-center">Balance Cons. Value</th>
+                    <th colspan="2" class="text-center">Acceptance</th>
+                    <th colspan="2" class="text-center">Maturity</th>
+                    <th colspan="1" class="text-center">Due</th>
+                    <th colspan="2" class="text-center">Payment</th>
+                    <th rowspan="2" class="text-center">Balance Payment</th>
+                    {% comment %} <th rowspan="2" class="text-center">Parents PI</th> {% endcomment %}
+                    <th rowspan="2" class="text-center">Remarks</th>
+                </tr>
+                <tr>
+                    <th class="text-center">Number</th>
+                    <th class="text-center">Date</th>
+                    <th class="text-center">Value</th>
+                    <th class="text-center">Date</th>
+                    <th class="text-center">Value</th>
+                    <th class="text-center">Date</th>
+                    <th class="text-center">Date</th>
+                    <th class="text-center">Value</th>
+                    <th class="text-center">Date</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for data in doc_acceptance_obj %}
+                <tr>
+                    <td class="text-center">{{ data.order_no}}</td>
+                    <td class="text-center">{{ data.btb_lc.supplier|default:"N/A" }}</td>
+                    <td class="text-center">{{data.btb_lc.tenor}}</td>
+                    <td class="text-center">{{data.btb_lc.lc_no}}</td>
+                    <td class="text-center">{{data.btb_lc.opening_date|default:"N/A"}}</td>
+                    <td class="text-center">{{ data.btb_lc.get_lc_type_display }}</td>
+                    <td class="text-center">${{ data.btb_lc.value|floatformat:2}}</td>
+                    <td class="text-center">
+                      {% if data.btb_lc.lc_type == 'foreign' %}
+                      {{ data.bl_date|default:"N/A" }}</td>
+                      {% else %}
+                      N/A
+                      {% endif %}
+                    <td class="text-center">
+                    {% if data.payment_request.receive_qty_unit  %}
+                      {% for item in data.payment_request.receive_qty_unit %}
+                        {{item.received_qty}}{{item.unit}}, <br>
+
+                      {% endfor %} 
+                    {% endif %}
+                    </td>
+                    <td class="text-center">{{data.doc_rcv_date|default:"N/A"}}</td>
+                    <td class="text-center">{{data.good_rcv_date|default:"N/A"}}</td>
+                    <td class="text-center">
+                      ${{ data.payment_request.payment_consignment_value|floatformat:2|default:"0" }}
+                    </td>
+                    <td class="text-center">${{data.balance|floatformat:2}}</td>
+                    <td class="text-center">${{data.acceptance_value|floatformat:2|default:0}}</td>
+                    <td class="text-center">{{data.acceptance_date|default:"N/A"}}</td>
+                    <td class="text-center">${{data.maturity_value|floatformat:2|default:0}}</td>
+                    <td class="text-center">{{data.maturity_date|default:"N/A"}}</td>
+                    <td class="text-center">{{data.due_date|default:"N/A"}}</td>
+                    <td class="text-center">
+                      {% if data.is_payment_done %}
+                        ${{data.payment_value|floatformat:2|default:0}}
+                      {% else %}
+                        $0
+                      {% endif %}
+                    </td>
+                    <td class="text-center">{{data.payment_date|default:"N/A"}}</td>
+                    <td class="text-center">${{data.report_balance|floatformat:2|default:0}}</td>
+                    {% comment %} <td class="text-center">{% for item in budget_obj %}{{item.order_no}},{% endfor %}</td> {% endcomment %}
+                    {% comment %} <td class="text-center">{{data.parents_order_no}}</td> {% endcomment %}
+                    <td class="text-center">{{data.remarks|default:"N/A"}}</td>
+                </tr>
+                {% endfor %}
+                 </tbody>
+                <!-- Data End -->
+                <tr>
+                    <th></th>
+                    <th></th>
+                    <th colspan="3" class="text-center">Total BTB Value</th>
+                    <th></th>
+                    <th class="text-center">${{grand_total_lc_value| floatformat:2}}</th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th class="text-center">${{total_consignment_value| floatformat:2}}</th>
+                    <th class="text-center">${{total_request_value| floatformat:2}}</th>
+                    <th class="text-center">${{total_acceptance_value| floatformat:2}}</th>
+                    <th></th>
+                    <th class="text-center">${{total_maturity_value| floatformat:2}}</th>
+                    <th></th>
+                    <th></th>
+                    <th class="text-center">${{payment_done_consignment_value|floatformat:2}}</th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                </tr>
+                <tr>
+                    <th colspan="5" class="text-center">Total BTB Opened Value</th>
+                    <th></th>
+                    <th class="text-center">${{grand_total_lc_value|floatformat:2}}</th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th  class="text-center">${{total_consignment_value| floatformat:2}}</th>
+                    <th colspan="13" class="text-center"> ABP Due: ${{abp_due|floatformat:2}}</th>
+                </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endif %} 
+  
+  
+  {% endblock MainContent %}
+  {% block meassage %}
+  {% include 'notifications/notifications.html' %}     
+  {% endblock meassage %}
+  {% block JS %}
+  
+  <script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+  
+  <script type=text/javascript>
+    
+
+    
+    $(document).ready(function() {
+      $("#id_file").select2();
+    });
+    $(document).ready(function() {
+      $("#id_supplier").select2();
+    });
+    $(document).ready(function() {
+      $("#id_btb_lc").select2();
+    });
+    $(document).ready(function() {
+      $("#id_type").select2();
+    });
+    $(document).ready(function() {
+      $("#id_order_no").select2();
+    });
+    $(document).ready(function() {
+      $("#id_status").select2();
+    });
+  
+    var order_no_url = '{% url "ajax_order_no_load_from_parent_file" %}';
+    $("#id_file").change(function(){
+    var file_id = $(this).val()
+    $.ajax({
+      url: order_no_url,
+      data: {
+        'parent_file_id': file_id
+      },
+      success: function(data){
+        $("#id_order_no").html(data)
+      },
+    });
+  });
+    var file_no_url = '{% url "ajax_file_wise_btb_lc_load" %}';
+    $("#id_file").change(function(){
+    var file_id = $(this).val()
+    $.ajax({
+      url: file_no_url,
+      data: {
+        'file_id': file_id
+      },
+      success: function(data){
+        $("#id_btb_lc").html(data)
+      },
+    });
+  });
+
+  </script>
+  
+  <script src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<script>
+function ExportToExcel(type, fn, dl) {
+  var elt = document.getElementById('new_consignment_report');
+  var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+  return dl ? XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+              XLSX.writeFile(wb, fn || ('Consignment Report.' + (type || 'xlsx')));
+}
+
+// Print button
+document.getElementById("print-report-btn").addEventListener("click", function () {
+  const printContents = document.getElementById("new_consignment_report").innerHTML;
+  const originalContents = document.body.innerHTML;
+
+  document.body.innerHTML = printContents;
+  window.print();
+  document.body.innerHTML = originalContents;
+  location.reload();
+});
+</script>
+{% endblock JS%}

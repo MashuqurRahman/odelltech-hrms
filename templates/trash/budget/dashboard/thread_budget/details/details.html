@@ -1,0 +1,118 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% block title %}
+<title>Thread Budget Details</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Thread Budget Details
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+            
+              <tr>
+                <th scope="row" class="fw-bold">Mother Organization</th>
+                <td>{{thread_budget_list.thread.thread.mother_organization.name_en}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Sister Organization</th>
+                <td class="text-capitalize">{{thread_budget_list.thread.thread.sister_organization.name_en}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Branch</th>
+                <td>{{thread_budget_list.thread.thread.branch.name_en}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Count</th>
+                <td>{{thread_budget_list.item.count}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Description</th>
+                <td>{{thread_budget_list.item.description}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Supplier Name</th>
+                <td>{{thread_budget_list.thread.thread.supplier}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Supplier Type</th>
+                <td>{{thread_budget_list.thread.thread.supplier_type}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Supplier</th>
+                <td>{{thread_budget_list.supplier}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Unit Price</th>
+                <td>{{thread_budget_list.negotiated_price|floatformat:3}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Supplier Origin</th>
+                <td>{{thread_budget_list.thread.thread.supplier_origin}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Reference</th>
+                <td>
+                  {% if thread_budget_list.item.reference %}
+                  {{thread_budget_list.item.reference}}
+                  {% else %}
+                  N/A 
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Unit</th>
+                <td>{{thread_budget_list.thread.thread.unit}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Consumption</th>
+                <td>{{thread_budget_list.thread.thread.consumption|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Wastage(%)</th>
+                <td>{{thread_budget_list.thread.thread.wastage|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Cost Per Unit</th>
+                <td>{{thread_budget_list.thread.cost_per_unit|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Consumption</th>
+                <td>{{thread_budget_list.negotiated_consumption|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Wastage(%)</th>
+                <td>{{thread_budget_list.negotiated_wastage|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Usage</th>
+                <td>{{thread_budget_list.negotiated_usage|floatformat:3}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+

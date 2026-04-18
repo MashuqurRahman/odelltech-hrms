@@ -1,0 +1,443 @@
+
+<div class="contents" id="print-margin">
+        <div class="accordion-item">
+            <div class="card" >
+                <div class="card-header">
+                <h5 class="mb-0 fw-bold"> 
+                    Material Receiving
+                </h5>
+                </div>
+                <div class="card-body">
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th scope="row" class="fw-bold">Trim Card Received</th>
+                            <td>{{sample.trim_card_rcv}}</td>
+                           
+                        </tr>
+               
+                    </tbody>
+                </table>
+  
+                {% if fabric_item_obj %}
+                <div class="accordion-item">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0 fw-bold"> 
+                                Fabrics
+                            </h5>
+                        </div>
+                        <div class="card-body">
+    
+                            <div class="table-header">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <table class="table table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>SL</th>
+                                                    <th>Application</th>
+                                                    <th class="text-center" >Description</th>
+                                                    <th>ERD</th>
+                                                    <th>Consumption/Pc</th>
+                                                    <th>Deliverable Qty</th>
+                                                    <th>Received Qty</th>
+                                                    <th>Date</th>
+                                                    <th>Remarks</th>
+                                      
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+         
+                                                {% for fabric in fabric_item_obj %}
+                                                        
+                                                {% if fabric.material_receive_date_sample != None %}
+                                                    <tr>
+                                                        <td class="text-center">{{forloop.counter}}</td>
+                                                        <td class="">{{fabric.fabric_application}}</td>
+                                                        <td >{{fabric.fabric}}</td>
+                                                        <td class="text-center">{{fabric.edd}}</td>
+                                                        <td class="text-center">{{fabric.consumption}}</td>
+                                                        <td class="text-center">{{fabric.deliverable_quantity_merchant}}</td>
+                                                        <td class="text-center">{{fabric.received_quantity_sample}}</td>
+                                                        <td class="text-center">{{fabric.material_receive_date_sample}}</td>
+                                                        <td class="text-center">{{fabric.remarks}}</td>
+                                                      
+                                        
+                                                    </tr>
+                                                {% endif %}
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% if accessory_item_obj %}
+                <div class="accordion-item mt-5">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0 fw-bold"> 
+                                Accessory
+                            </h5>
+                        </div>
+                        <div class="card-body">
+    
+                            <div class="table-header">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <table class="table table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>SL</th>
+                                                    <th>Application</th>
+                                                    <th class="text-center" >Description</th>
+                                                    <th>ERD</th>
+                                                    <th>Consumption/Pc</th>
+                                                    <th>Deliverable Qty</th>
+                                                    <th>Received Qty</th>
+                                                    <th>Date</th>
+                                                    <th>Remarks</th>
+                                             
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+
+                                                {% for accessory in accessory_item_obj %}
+                                                        
+                                                {% if accessory.material_receive_date_sample != None %}
+                                                    <tr>
+                                                        <td class="text-center">{{forloop.counter}}</td>
+                                                        <td class="">{{accessory.accessory}}</td>
+                                                        <td >{{accessory.accessory_description}}</td>
+                                                        <td class="text-center">{{accessory.edd}}</td>
+                                                        <td class="text-center">{{accessory.consumption}}</td>
+                                                        <td class="text-center">{{accessory.accessory_deliverable_quantity_merchant}}</td>
+                                                        <td class="text-center">{{accessory.accessory_required_quantity_sample}}</td>
+                                                        <td class="text-center">{{accessory.material_receive_date_sample}}</td>
+                                                        <td class="text-center">{{accessory.remarks}}</td>
+                                                      
+                                        
+                                                    </tr>
+                                                {% endif %}
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+        </div>  
+    
+        </div>
+
+    </div>
+
+    <div class="contents">
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+             
+                        <h4>Planning Details</h4>
+            
+                </div>
+            </div>
+            
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Sample Section</th>
+                                <td>{{sample.sample_section}}</td>
+                            </tr>
+                         
+                            <tr>
+                                <th scope="row" class="fw-bold">Planned Submission Date</th>
+                                <td>{{sample.planned_submission_date }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Planned Pattern Date</th>
+                                <td>
+                                    {% if sample.planned_pattern_date %}
+                                    {{sample.planned_pattern_date }}
+                                    {% else %}
+                                    N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Planned Sewing Date</th>
+                                <td>
+                                    {% if sample.planned_sewing_date %}
+                                    {{sample.planned_sewing_date }}
+                                    {% else %}
+                                    N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Planned Wash Date</th>
+                                <td>
+                                    {% if sample.planned_wash_date %}
+                                        {{sample.planned_wash_date}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Planned Print Date</th>
+                                <td>
+                                    {% if sample.planned_print_date %}
+                                        {{sample.planned_print_date}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Planned Embroidery Date</th>
+                                <td>
+                                    {% if sample.planned_embroidery_date %}
+                                        {{sample.planned_embroidery_date}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <div class="contents">
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+                   
+                        <h4>Production Details</h4>
+                    
+                </div>
+            </div>
+            
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Current Status</th>
+                                <td>{{sample.sample_status_sample_end}}</td>
+                            </tr>
+                         
+                            <tr>
+                                <th scope="row" class="fw-bold">Actual Submission Date</th>
+                                <td>{{sample.actual_submission_date }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Actual Pattern Date</th>
+                                <td>
+                                    {% if sample.actual_pattern_date %}
+                                    {{sample.actual_pattern_date }}
+                                    {% else %}
+                                    N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Actual Sewing Date</th>
+                                <td>
+                                    {% if sample.actual_sewing_date %}
+                                    {{sample.actual_sewing_date }}
+                                    {% else %}
+                                    N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Actual Wash Date</th>
+                                <td>
+                                    {% if sample.actual_wash_date %}
+                                        {{sample.actual_wash_date}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Actual Print Date</th>
+                                <td>
+                                    {% if sample.actual_print_date %}
+                                        {{sample.actual_print_date}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Actual Embroidery Date</th>
+                                <td>
+                                    {% if sample.actual_embroidery_date %}
+                                        {{sample.actual_embroidery_date}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+
+
+
+
+  <div class="contents">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+        {% csrf_token %}
+        <div class="accordion-item">
+            <div class="card">
+              <div class="card-header">
+                <h5 class="mb-0 fw-bold"> 
+             Submission
+                </h5>
+              </div>
+              <div class="card-body">
+                {% if sample.sample_deliver_employee %}
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>  
+                            <th>Sample Deliver To</th>
+                            <th>Submission Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{sample.sample_deliver_employee}}</td>
+                            <td>{{sample.sample_submission_date}}</td>
+                           
+                        </tr>
+                    </tbody>
+                </table>
+                  {% endif %}
+
+                  <div class="table-header">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Color</th>
+                                        <th class="text-center" >Size</th>
+                                        <th class="text-center">Quantity</th>
+                                        <th class="text-center">Submission Qty</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for item in sample_size_obj %}
+                                            
+                                    {% if item.submission_quantity != None %}
+                                        <tr>
+                                            <td class="text-center">{{item.color}}</td>
+                                            <td class="text-center">{{item.size}}</td>
+                                            <td class="text-center">{{item.quantity}}</td>
+                                            <td class="text-center">{{item.submission_quantity}}</td>
+                       
+                            
+                                        </tr>
+                                    {% endif %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="card">
+                      <div class="card-header">
+                        <h5 class="mb-0 fw-bold"> 
+                          Special Comments
+                        </h5>
+                      </div>
+                      <div class="card-body">
+                          
+                        <table class="table table-bordered">
+                            <tbody>
+                                <tr>
+                                    <th scope="row" class="fw-bold">Smooth Production</th>
+                                    <td>
+                                        {{sample.smooth_production_remarks}}
+                                    </td>
+                                </tr>    
+                                <tr>
+                                    <th scope="row" class="fw-bold">Better Workmanship</th>
+                                    <td>
+                                        {{sample.better_workmanship_remarks}}
+                                    </td>
+                                </tr> 
+                                <tr>
+                                    <th scope="row" class="fw-bold">Increasing Output</th>
+                                    <td>
+                                        {{sample.increasing_output_remarks}}
+                                    </td>
+                                </tr> 
+                                <tr>
+                                    <th scope="row" class="fw-bold">Iron Section</th>
+                                    <td>
+                                        {{sample.iron_section_remarks}}
+                                    </td>
+                                </tr> 
+                                <tr>
+                                    <th scope="row" class="fw-bold">Finishing Section</th>
+                                    <td>
+                                        {{sample.finishing_section_remarks}}
+                                    </td>
+                                </tr> 
+                            </tbody>
+                        </table>
+                      </div>
+                    </div>
+                </div>
+              </div>
+              </div>
+            </div>
+          
+      </div>
+      </form>
+      </div>
+    

@@ -1,0 +1,110 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Purchase Order Create</title>
+{% endblock title %}
+{% block Style %}
+
+<style>
+.fa-plus {
+  background: #0077b7!important;
+  color: #fff;
+
+}
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+body {
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Helvetica, Arial, sans-serif; 
+}
+
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+<div class="contents">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+  <form method="post" id="personForm" enctype="multipart/form-data" data-cities-url="" novalidate>
+    {% csrf_token %}
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="style-name">
+          {% comment %} <h4>Style {{style.style_number}}</h4> {% endcomment %}
+          <h5>Lot Create</h5>
+        </div>
+      </div>
+  
+      <div class="col-md-8">
+        <button style="float: right;" type="submit" class="cus-btn">Submit</button>
+      </div>
+    </div>
+  </div>
+
+ 
+    <div class="table-header">
+      <div>
+        <div class="row">
+          <div class="col-md-3 fw-bold">
+            {{ form.lot_number|as_crispy_field }}
+          </div> 
+          <div class="col-md-3 fw-bold">
+            {{ form.fri_date|as_crispy_field }}
+          </div> 
+          <div class="col-md-3 fw-bold">
+            {{ form.shipment_date|as_crispy_field }}
+          </div>
+          <div class="col-md-3 fw-bold">
+            {{ form.quantity|as_crispy_field }}
+          </div>
+        
+        </div>
+      </div>
+    </div>
+ 
+    </div>
+  </div>
+
+</form>
+</div>
+
+
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+
+$("#id_fri_date").attr("type", "date");
+$("#id_po_receive_date").attr("type", "date");
+</script>
+    <script src="{% static 'js/merchant_app/purchase_order/script.js' %}"></script>
+{% endblock JS %}
+

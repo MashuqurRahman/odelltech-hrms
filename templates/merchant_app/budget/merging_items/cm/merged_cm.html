@@ -1,0 +1,82 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Merging CM</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="table-area">
+    <div class="tables table-responsive">        
+        <h4>All merged Items</h4>
+        <hr>
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Serial</th>
+                    <th>Base Item</th>
+                    <th>Merged Item</th>
+                    {% comment %} <th>Action</th> {% endcomment %}
+                </tr>
+            </thead>
+            <tbody>
+            {% if merged_cm %}
+                    {% regroup merged_cm by consolidated_base_cm as grouped %}
+                    {% for group in grouped %}
+                    {% for obj in group.list %}
+                    <tr>
+                    {% ifchanged %}
+                    <td class="text-center align-middle" rowspan="{{ group.list|length }}">{{forloop.parentloop.counter}}</td>
+                    <td rowspan="{{ group.list|length }}" class="text-center align-middle">{{ obj.consolidated_base_cm.base_cm.total_cost_per_gmts }} USD: {{ obj.consolidated_base_cm.base_cm.style.style_number }}</td>
+                    {% endifchanged %}
+                    <td>{{ obj.consolidated_cm.total_cost_per_gmts }} USD: {{ obj.consolidated_cm.style.style_number }}</td>
+                    {% comment %} <td>
+                        <ul class="action">
+                            <li>
+                                <a href="{% url 'merchant_budget_merged_cm_delete' id=obj.id budget_id=budget_id %}" onclick="SweetDelete(event,this.href)">
+                                    <i aria-hidden="true" class="fa fa-trash"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </td> {% endcomment %}
+                    </tr>
+                {% endfor %}
+                {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">No Data is Found</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}   
+ <script src="{% static 'js/merchant_app/budget/script.js' %}"></script>
+{% endblock JS %}

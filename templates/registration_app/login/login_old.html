@@ -1,0 +1,96 @@
+{% load static  %}
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+    <!-- Meta Tag -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="keywords" content="Responsive, Multipurpose, one page, Portfolio, Business" />
+    <meta name="description" content="Responsive HTML Business Template" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+    <!-- CSS style  links-->
+    <link rel="stylesheet" href="{% static 'login/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'login/css/font-awesome.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'login/css/apexcharts.css' %}" />
+    <link rel="stylesheet" href="{% static 'login/css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'login/css/responsive.css' %}" />
+
+    <style>
+        /* CSS style for password dot size */
+        input {
+            font-size: 16px; /* Adjust the size as needed */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- loader -->
+    <div class="loaders">
+        <div class="loader"></div>
+    </div>
+    <!-- loader -->
+    <!-- login-area -->
+    <section class="login-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 col-lg-6 offset-md-2 offset-lg-3">
+                    <div class="logins">
+                        <div class="login-logo logo1">
+                            <img class="img-fluid" src="{% static 'login/img/logo.png' %}" alt="logo" />
+                        </div>
+                        <div class="form-form">
+                            <form method="POST">
+                                    {% csrf_token %}
+                                    {% if form.errors %}
+                                    <p style="color: red; margin-bottom:20px">Invalid Username or password! Please try again.</p>
+                                    {% endif %}
+                                <div class="input-group flex-nowrap">
+                                    <span class="input-group-text" id="addon-email"><i class="fa fa-user-circle-o" aria-hidden="true"></i></span>
+                                    {% comment %} <input type="text" class="form-control" placeholder="Username" aria-label="username" aria-describedby="addon-email"> {% endcomment %}
+                                    {% render_field form.username class="form-control"  placeholder="Username" required=True  style="font-family: Verdana; letter-spacing: 0.125em;" %}
+                                </div>
+
+                                <div class="input-group flex-nowrap">
+                                    <span class="input-group-text" id="addon-password"><i class="fa fa-key" aria-hidden="true"></i></span>
+                                    {% comment %} <input type="password" class="form-control" placeholder="Password" aria-label="password" aria-describedby="addon-password"> {% endcomment %}
+                                    {% render_field form.password class="form-control"  placeholder="Password" style="font-family: Verdana; letter-spacing: 0.125em;" %}
+                                </div>
+
+                                <!-- <div class="mb-3">
+                                    <label class="checks">Remember Me <input type="checkbox" />
+                                        <span class="checkmark"></span>
+                                    </label>
+                                </div> -->
+                                <button type="submit" class="submit mt-3"> Login </button>
+                                <!-- <a class="forgot" href="#">Forgot password ?</a> -->
+                            </form>
+                        </div>
+                        <div class="social-icon">
+                            <ul>
+                                <li><a href="https://www.facebook.com/odelltechbd"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                                <li><a href="https://bd.linkedin.com/company/o-dell-tech"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+                                <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                            </ul>
+                            <p>copyright &copy; Odelltech</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- login-area -->
+
+    <!-- Js script links-->
+    <script src="{% static 'login/js/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'login/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'login/js/apexcharts.min.js' %}"></script>
+    <script src="{% static 'login/js/script.js' %}"></script>
+</body>
+
+</html>

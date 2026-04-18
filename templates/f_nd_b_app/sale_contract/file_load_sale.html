@@ -1,0 +1,4 @@
+<option value="">--SELECT--</option>
+{% for file in file_list %}
+<option value="{{ file.pk }}">{{ file.name }}</option>
+{% endfor %}

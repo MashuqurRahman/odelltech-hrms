@@ -1,0 +1,466 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Export Request Details</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+  .bg-light.card-header.fw-bold.row.px-1 {
+    background: rgb(115 83 184 / 35%) !important;
+  }
+  .right {
+    text-align: right !important;
+  }
+  .cus-btn:hover {
+    color: white;
+  }
+  .rowhight {
+    height: 5px !important;
+  }
+  .highlighted-row {
+    background-color: yellow !important;
+  }
+  .cus-btn {
+    background: #283593;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 7px;
+    font-weight: 400 !important;
+  }
+  .row-right-padding-zero {
+    --bs-gutter-x: 0rem !important;
+    flex-wrap: wrap;
+  }
+    .th-bg {
+    background-color: #F1F0E4 !important;
+}
+  .highlight {
+    background-color: #fff2a8 !important; /* light yellow */
+}
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+
+      <div class="card mt-2">
+        <div class="bg-light card-header fw-bold row px-1 row-right-padding-zero" style="margin-left: 0px; margin-right: 0px;">
+          <div class="col-md-10 px-1"> Bill Collection Archive Details </div>
+        </div>
+        <div class="table-header">
+          <div class="row">
+            <div class="col-md-6">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr><th class="fw-bold">File No</th><td>{{ export_obj.budget.file_budget.file }}({{export_obj.budget.file_budget.order_no}})</td></tr>
+                  <tr><th class="fw-bold"> Bank SL </th><td>{{ export_obj.budget.file_budget.file.bank_sl_no }}</td></tr>
+                  <tr><th class="fw-bold"> Bonder name </th><td>{{ export_obj.budget.file_budget.file.beneficiary_company}}</td></tr>
+                  <tr><th class="fw-bold"> Name of Buyer/Agent</th><td>{{ export_obj.budget.buyer_name|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold"> MDR Name </th><td>{{ export_obj.budget.created_by_employee}}</td></tr>
+                  <tr><th class="fw-bold"> Shipping Bill Sub. Dt.  </th><td>{{ bill_collection_export_obj.shipping_bill_sub_date|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold"> Bill Submitted Value</th><td>{% if bill_collection_export_obj.bill_submitted_value %}${{ bill_collection_export_obj.bill_submitted_value }}{% else %}N/A {% endif %}</td></tr>
+                  <tr><th class="fw-bold"> Bill Not yet Submitted Value </th><td>${{ bill_collection_export_obj.file_info.bill_not_yet_submitted_value }}</td></tr>
+                  <tr><th class="fw-bold"> Final Bills Sub. to Bank Date</th><td>{{ bill_collection_export_obj.filanl_bills_sub_to_bank_date|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold"> Remarks</th><td>{{ bill_collection_export_obj.remarks|default:"N/A" }}</td></tr>
+               
+         
+                </tbody>
+              </table>
+            </div>
+
+            <div class="col-md-6">
+              <table class="table table-bordered">
+                <tbody>
+                    {% if bill_collection_export_obj.fdbc_no == none %}
+                    <tr><th class="fw-bold"> FDBC No. </th><td>{{ fdbc_bill_collection_export_obj.fdbc|default:"N/A"}}</td></tr>
+                    {% endif %}
+                    <tr><th class="fw-bold">Exiting  FDBC No. </th><td>{{ bill_collection_export_obj.fdbc_no|default:"N/A"}}</td></tr>
+                    <tr><th class="fw-bold">Expected Due Date</th><td>{{ bill_collection_export_obj.expected_due_date|default:"N/A"}}</td></tr>
+                    <tr><th class="fw-bold">Bank to Bank Doc Submission Date</th><td>{{ bill_collection_export_obj.bank_to_bank_doc_submission_date|default:"N/A" }}</td></tr>
+                    <tr><th class="fw-bold">Actual Due Date (By Bank)</th><td>{{ bill_collection_export_obj.actual_due_date|default:"N/A" }}</td></tr>
+                    <tr><th class="fw-bold">Maturity Copy</th><td>{{ bill_collection_export_obj.maturity_copy|default:"N/A" }}</td></tr>
+                    <tr><th class="fw-bold">Payment Rcvd Date </th><td>{{ bill_collection_export_obj.payment_rcvd_date|default:"N/A" }}</td></tr>
+                    <tr><th class="fw-bold">Received Value($)</th><td>{% if bill_collection_export_obj.rcvd_value %}${{ bill_collection_export_obj.rcvd_value }}{% else %}N/A{% endif %}</td></tr>
+                    <tr><th class="fw-bold">   Is Archive</th><td>{{ bill_collection_export_obj.is_archive|default:"N/A" }}</td></tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card mt-4">
+            <div class="card-header fw-bold bg-light">
+              Courier Info
+            </div>
+            <div class="card-body">
+              <table class="table table-bordered mb-0">
+                <tbody>
+                  <tr><th class="fw-bold">Courier Name</th><td>{{ bill_collection_export_obj.courier_name|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Courier Date</th><td>{{ bill_collection_export_obj.courier_date|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Courier Details</th><td>{{ bill_collection_export_obj.courier_details|default:"N/A" }}</td></tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div> <!-- .table-header -->
+
+
+      </div> <!-- .card -->
+
+
+
+
+
+ <div class="card mt-2">
+        <div class="bg-light card-header fw-bold row px-1 row-right-padding-zero" style="margin-left: 0px; margin-right: 0px;">
+          <div class="col-md-10 px-1"> Invoicing and Billing  </div>
+        </div>
+        <div class="table-header">
+
+
+          <div class="row">
+            <div class="col-md-6">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr><th class="fw-bold">Invoice Number</th><td>{{ com_export_obj.invoice_number|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold"> O'Dell Truck </th><td>{{ com_export_obj.odell_truck|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">  Out Truck  </th><td>{{ com_export_obj.out_truck|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold"> H/O Date to Forworder </th><td>{{ com_export_obj.ho_date_to_forworder|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">  Forwarder Name </th><td>{{ com_export_obj.forworder_name|default:"N/A" }}</td></tr>
+                  {% comment %} <tr><th class="fw-bold">   Deport Name  </th><td>{{ com_export_obj.deport_name|default:"N/A" }}</td></tr> {% endcomment %}
+                  <tr><th class="fw-bold">   ETA (Estimated time of Arrival) </th><td>{{ com_export_obj.eta|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">   IC Apply Date </th><td>{{ com_export_obj.ic_apply_date|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">   IC Collect Date </th><td>{{ com_export_obj.ic_collect_date|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold"> Shipping Bill No. </th><td>{{ com_export_obj.shipping_bill_no|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold"> S/B Date </th><td>{{ com_export_obj.s_b_date|default:"N/A"}}</td></tr>
+                  <tr><th class="fw-bold">   CNF Req./Bill No.  </th><td>{{ com_export_obj.cnf_req_bill_no|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">   CNF Cost  </th><td>{% if com_export_obj.cnf_cost  %}${{ com_export_obj.cnf_cost }}{% else %}N/A {% endif %}</td></tr>
+                  <tr><th class="fw-bold">   Transport Cost  </th><td>{% if com_export_obj.transport_cost %}${{ com_export_obj.transport_cost }}{% else %}N/A{% endif %}</td></tr>
+
+                {% comment %} <tr><th class="fw-bold th-bg">Dise Freight</th><td {% if changed_fields.dise_freight  %} class="highlight" {% endif %}>{{ com_export_obj.dise_freight|default:"N/A" }}</td></tr> {% endcomment %}
+                <tr><th class="fw-bold th-bg">Mode OF Shipment</th><td {% if changed_fields.mode_of_shipment  %} class="highlight" {% endif %}>{{ com_export_obj.get_mode_of_shipment_display|default:"N/A" }}</td></tr>
+                <tr><th class="fw-bold th-bg">Destination Country</th><td {% if changed_fields.destination_country  %} class="highlight" {% endif %}>{{ com_export_obj.destination_country|default:"N/A" }}</td></tr>
+                <tr><th class="fw-bold th-bg">Destination Port</th><td {% if changed_fields.destination_port  %} class="highlight" {% endif %}>{{ com_export_obj.destination_port|default:"N/A" }}</td></tr>
+                <tr><th class="fw-bold th-bg">Shipment Date</th><td {% if changed_fields.shipment_date  %} class="highlight" {% endif %}>{{ com_export_obj.shipment_date|default:"N/A" }}</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="col-md-6">
+              <table class="table table-bordered">
+                <tbody>
+
+                    <tr><th class="fw-bold"> BL/AWB/LR No </th><td>{{ com_export_obj.bl_awb_lr_no|default:"N/A"}}</td></tr>
+                    <tr><th class="fw-bold"> BL Date</th><td>{{ com_export_obj.bl_date|default:"N/A" }}</td></tr>
+                    <tr><th class="fw-bold">   BL Collect Date   </th><td>{{ com_export_obj.bl_collect_date|default:"N/A" }}</td></tr>
+                    <tr><th class="fw-bold">   Invoice  </th><td>{% if com_export_obj.invoice_number_bill_of_exchange %}<a href="{{com_export_obj.invoice_number_bill_of_exchange.url}}" style="font-size: 12px;">Document</a>{% else %}N/A{% endif %}</td></tr>
+                    <tr><th class="fw-bold">   Bill of Exchange  </th><td>{% if com_export_obj.bill_of_exchange %}<a href="{{com_export_obj.bill_of_exchange.url}}" style="font-size: 12px;">Document</a>{% else %}N/A{% endif %}</td></tr>
+                    <tr><th class="fw-bold">   BL Documents  </th><td>{% if com_export_obj.bl_documents %}<a href="{{com_export_obj.bl_documents.url}}" style="font-size: 12px;">Document</a>{% else %}N/A{% endif %}</td></tr>
+                    
+                    <tr><th class="fw-bold">   CNF Final Bill  </th><td>{% if com_export_obj.final_bill %}${{ com_export_obj.final_bill }}{% else %}N/A {% endif %}</td></tr>
+                    <tr><th class="fw-bold">   Bill Check Dt. </th><td>{{ com_export_obj.bill_check_date|default:"N/A" }}</td></tr>
+                    <tr><th class="fw-bold">   Is Archive</th><td>{{ com_export_obj.is_archive|default:"N/A" }}</td></tr>
+
+
+
+                    <tr><th class="fw-bold th-bg">Cut of Date</th><td {% if changed_fields.cut_of_date  %} class="highlight" {% endif %}>{{ com_export_obj.cut_of_date|default:"N/A" }}</td></tr>
+                    <tr><th class="fw-bold th-bg">Ex Factory</th><td {% if changed_fields.ex_factory  %} class="highlight" {% endif %}>{{ com_export_obj.ex_factory|default:"N/A" }}</td></tr>
+                    <tr><th class="fw-bold th-bg">Inspection Date</th><td {% if changed_fields.inspection_date  %} class="highlight" {% endif %}>{{ com_export_obj.inspection_date|default:"N/A" }}</td></tr>
+                    <tr><th class="fw-bold th-bg">Ex Factory Date</th><td {% if changed_fields.ex_factory_date  %} class="highlight" {% endif %}>{{ com_export_obj.ex_factory_date|default:"N/A" }}</td></tr>
+                    <tr><th class="fw-bold th-bg">Carton QTY</th><td {% if changed_fields.carton_qty  %} class="highlight" {% endif %}>{% if total_carton_qty %}{{ total_carton_qty }} Pcs {% else %}N/A {% endif %}</td></tr>
+                    <tr><th class="fw-bold th-bg">Weight</th><td {% if changed_fields.weight  %} class="highlight" {% endif %}>{% if com_export_obj.invoice_number.total_net_weight %}{{ com_export_obj.invoice_number.total_net_weight }} Kg {% else %}N/A {% endif %}</td></tr>
+                    <tr><th class="fw-bold th-bg">CBM</th><td {% if changed_fields.cbm  %} class="highlight" {% endif %}>{{ com_export_obj.invoice_number.total_cbm|default:"N/A" }}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+            {% if queryset %}
+              <div class="table-responsive">
+                <table class="table table-bordered table-sm">
+                  <thead>
+                    <tr style="background-color: #e8e8e8">
+                      <th>Style</th>
+                      <th>Lot Number</th>
+                      <th>Color</th>
+                      <th>Size</th>
+                      <th>Quantity</th>
+                      <th>Balance</th>
+                      <th>Unit Price</th>
+                      <th>CTN</th>
+                      <th>SKU</th>
+                      <th>HS Code</th>
+                      <th>Export Qty</th>
+                      <th>Export Value</th>
+
+     
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% regroup queryset by size_scales.style_number as grouped_forms %}
+                    {% for group in grouped_forms %}
+                      {% for form in group.list %}
+                        <tr>
+                          {% for hidden in form.hidden_fields %}
+                            {{ hidden }}
+                          {% endfor %}
+                          {% if forloop.first %}
+                          <td rowspan="{{ group.list|length }}">{{ group.grouper }}</td>
+                          {% endif %}
+                          <td>{{ form.size_scales.lot_number }}</td>
+                          <td>{{ form.size_scales.color }}</td>
+                          <td>{{ form.size_scales.size }}</td>
+                          <td>{{ form.size_scales.quantity}}</td>
+                          <td>{{ form.balance }} Pcs</td>
+                          <td>${{ form.size_scales.unit_price }}</td>
+                          <td>{{form.com_ctn|default:"N/A"}}</td>
+                          <td>{{form.com_sku|default:"N/A"}}</td>
+                          <td>{{form.com_hs_code|default:"N/A"}}</td>
+                          <td>{{ form.com_qty }} Pcs</td>
+                          <td>${{ form.com_value }}</td>
+
+                        </tr>
+                      {% endfor %}
+                    {% endfor %}
+                  </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="10" class="text-end fw-bold"><strong>Total:</strong></td>
+                        <td class="fw-bold" id="total_qty_id">{{com_export_obj.shipped_qty}} Pcs</td>
+                        <td class="fw-bold" id="total_value_id">${{total_export_value|floatformat:3}}</td>
+                      </tr>
+                    </tfoot>
+                </table>
+              </div>
+            {% else %}
+              <div class="alert alert-info text-center">No data found.</div>
+            {% endif %}
+
+            {% if extra_cost_obj %}
+              <div class="table-responsive mt-2">
+                <table class="table table-bordered table-sm" style="width: 100%;">
+                  <thead>
+                    <tr style="background-color: #e8e8e8;">
+                      <th>Extra Cost Heading</th>
+                      <th>Cost</th>
+                      <th>Documents</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                 
+                      {% for form in extra_cost_obj %}
+                        <tr>
+                          <td>{{ form.heading }}</td>
+                          <td>${{ form.cost }}</td>
+                          <td>{% if form.documents %}<a href="{{form.documents.url}}" style="font-size: 12px;" target="_blank">{{ form.documents }}</a>{% else %}Document not found{% endif %}</td>
+                        </tr>
+                 
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            {% endif %}
+
+            <div class="com_doc_list mt-2">
+              <div class="row">
+                <div class="col-md-8 offset-2">
+                  <table class="table table-bordered">
+                    <tbody>
+                      <tr style="background-color: #e8e8e8;">
+                        <th colspan="3" class="fw-bold text-center" style="font-size: 14px;">Document Checklist</th>
+                      </tr>
+                      <tr>
+                        <td class="text-center">1</td>
+                        <td>Forwarding Letter</td>
+                        <td class="text-center">{% if commercial_doc_obj.forwarding_letter %}✅{% else %}❌{% endif %}</td>
+                      </tr>
+                      <tr>
+                        <td class="text-center">2</td>
+                        <td>Commercial Invoice</td>
+                        <td class="text-center">{% if commercial_doc_obj.commercial_invoice %}✅{% else %}❌{% endif %}</td>
+                      </tr>
+                      <tr>
+                        <td class="text-center">3</td>
+                        <td>Packing List</td>
+                        <td class="text-center">{% if commercial_doc_obj.packing_list %}✅{% else %}❌{% endif %}</td>
+                      </tr>
+                      <tr>
+                        <td class="text-center">4</td>
+                        <td>Details Packing List</td>
+                        <td class="text-center">{% if commercial_doc_obj.details_packing_list %}✅{% else %}❌{% endif %}</td>
+                      </tr>
+                      <tr>
+                        <td class="text-center">5</td>
+                        <td>Exp</td>
+                        <td class="text-center">{% if commercial_doc_obj.exp %}✅{% else %}❌{% endif %}</td>
+                      </tr>
+                      <tr>
+                        <td class="text-center">6</td>
+                        <td>Bill of Export</td>
+                        <td class="text-center">{% if commercial_doc_obj.bill_of_export %}✅{% else %}❌{% endif %}</td>
+                      </tr>
+                      <tr>
+                        <td class="text-center">7</td>
+                        <td>BL</td>
+                        <td class="text-center">{% if commercial_doc_obj.bl %}✅{% else %}❌{% endif %}</td>
+                      </tr>
+                      <tr>
+                        <td class="text-center">8</td>
+                        <td>CO</td>
+                        <td class="text-center">{% if commercial_doc_obj.co %}✅{% else %}❌{% endif %}</td>
+                      </tr>
+                      <tr>
+                        <td class="text-center">9</td>
+                        <td>Others(IC/Shipping Bill/Reports)</td>
+                        <td class="text-center">{% if commercial_doc_obj.others %}✅{% else %}❌{% endif %}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+
+        </div> <!-- .table-header -->
+      </div> <!-- .card -->
+
+
+
+
+
+
+
+
+
+      <div class="card mt-2">
+        <div class="bg-light card-header fw-bold row px-1 row-right-padding-zero" style="margin-left: 0px; margin-right: 0px;">
+          <div class="col-md-10 px-1"> Merchant Export Request Details</div>
+        </div>
+        <div class="table-header">
+
+
+          <div class="row">
+            <div class="col-md-6">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr><th class="fw-bold">Budget</th><td>{{ export_obj.budget }}</td></tr>
+                  <tr><th class="fw-bold">Sales Contract No</th><td>{{ export_obj.sc_lc_number }}</td></tr>
+                  <tr><th class="fw-bold">Booking Date From MDR</th><td>{{ export_obj.booking_date_from_mdr|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Mode OF Shipment</th><td {% if changed_fields.mode_of_shipment  %} class="highlight" {% endif %}>{{ export_obj.get_mode_of_shipment_display|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Destination Country</th><td {% if changed_fields.destination_country  %} class="highlight" {% endif %}>{{ export_obj.destination_country|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Destination Port</th><td {% if changed_fields.destination_port  %} class="highlight" {% endif %}>{{ export_obj.destination_port|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Shipment Date</th><td {% if changed_fields.shipment_date  %} class="highlight" {% endif %}>{{ export_obj.shipment_date|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Cut of Date</th><td {% if changed_fields.cut_of_date  %} class="highlight" {% endif %}>{{ export_obj.cut_of_date|default:"N/A" }}</td></tr>
+                  <tr>
+                    <th class="fw-bold">Documents</th>
+                    <td>
+                      {% if export_packing_list_obj %}
+                        {% for doc in export_packing_list_obj %}
+                          {% if doc.packing_list %}
+                          <a href="{{ doc.packing_list.url }}" style="font-size: 12px;" target="_blank">{{ forloop.counter }}. {{doc.packing_list.url|cut:"/media/ExportRequests/packing_list/"}}</a><br>
+                          {% else %}
+                          N/A
+                          {% endif %}
+                        {% endfor %}
+                      {% else %}
+                        N/A
+                      {% endif %}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="col-md-6">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr><th class="fw-bold">Ex Factory</th><td {% if changed_fields.ex_factory  %} class="highlight" {% endif %}>{{ export_obj.ex_factory|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Inspection Date</th><td {% if changed_fields.inspection_date  %} class="highlight" {% endif %}>{{ export_obj.inspection_date|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Ex Factory Date</th><td {% if changed_fields.ex_factory_date %} class="highlight" {% endif %}>{{ export_obj.ex_factory_date|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Carton QTY</th><td {% if changed_fields.carton_qty %} class="highlight" {% endif %}>{% if export_obj.carton_qty %}{{ export_obj.carton_qty }} Pcs {% else %}N/A {% endif %}</td></tr>
+                  <tr><th class="fw-bold">Team</th><td>{{ export_obj.budget.team|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Weight</th><td {% if changed_fields.weight %} class="highlight" {% endif %}>{% if export_obj.weight %}{{ export_obj.weight }} Kg {% else %}N/A{% endif %}</td></tr>
+                  <tr><th class="fw-bold">CBM</th><td {% if changed_fields.cbm %} class="highlight" {% endif %}>{{ export_obj.cbm|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Submit To Commercial</th><td>{{ export_obj.get_com_submission_display|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Remarks</th><td>{{ export_obj.remarks|default:"N/A" }}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+            {% if queryset %}
+              <div class="table-responsive">
+                <table class="table table-bordered table-sm">
+                  <thead>
+                    <tr style="background-color: #e8e8e8">
+                      <th>Style</th>
+                      <th>Lot Number</th>
+                      <th>Color</th>
+                      <th>Size</th>
+                      <th>Unit Price</th>
+                      <th>CTN</th>
+                      <th>SKU</th>
+                      <th>HS Code</th>
+                      <th>Export Qty</th>
+                      <th>Export Value</th>
+     
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% regroup queryset by size_scales.style_number as grouped_forms %}
+                    {% for group in grouped_forms %}
+                      {% for form in group.list %}
+                        <tr>
+                          {% for hidden in form.hidden_fields %}
+                            {{ hidden }}
+                          {% endfor %}
+                          {% if forloop.first %}
+                          <td rowspan="{{ group.list|length }}">{{ group.grouper }}</td>
+                          {% endif %}
+                          <td>{{ form.size_scales.lot_number }}</td>
+                          <td>{{ form.size_scales.color }}</td>
+                          <td>{{ form.size_scales.size }}</td>
+                          <td>${{ form.size_scales.unit_price }}</td>
+                          <td>{{form.export_ctn|default:"N/A"}}</td>
+                          <td>{{form.export_sku|default:"N/A"}}</td>
+                          <td>{{form.export_hs_code|default:"N/A"}}</td>
+                          <td>{{ form.export_qty }} Pcs</td>
+                          <td>${{ form.export_value }}</td>
+         
+                        </tr>
+                      {% endfor %}
+                    {% endfor %}
+                  </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="8" class="text-end fw-bold"><strong>Total:</strong></td>
+                        <td id="total_qty_id" class="fw-bold">{{export_obj.shipped_qty}} Pcs</td>
+                        <td id="total_value_id" class="fw-bold">${{export_obj.shipped_value}}</td>
+                      </tr>
+                    </tfoot>
+                </table>
+              </div>
+            {% else %}
+              <div class="alert alert-info text-center">No data found.</div>
+            {% endif %}
+
+
+        </div> <!-- .table-header -->
+      </div> <!-- .card -->
+    </div> <!-- .table-title -->
+  </div> <!-- .table-area -->
+</div> <!-- .contents -->
+{% endblock MainContent %}
+
+{% block meassage %}
+{% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+
+{% block JS %}
+
+
+{% endblock JS %}

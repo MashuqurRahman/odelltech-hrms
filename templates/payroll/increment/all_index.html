@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+  
+    .eye_style{
+        font-size: 27px !important;
+        background:#25AFF3;
+        color:white;
+        border-radius: 5px;
+    }
+    .search {
+      width: 94%!important;
+    }
+  </style>
+  <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+{% if employee_list %}
+<div class="table-area">
+
+  <!-- table-title -->
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="mother-rganization-name">
+          <h4>Increment</h4>
+        </div>
+      </div>
+   
+    </div>
+  </div>
+
+  <!-- table-title -->
+  
+  {% if employee_list %}
+    <div class="tables table-responsive" id="employeeList">
+        <table class="table  table-striped table-hover">
+            <thead>
+                <tr>
+                    <th class="text-center">SL No</th>
+                    <th>Name</th>
+                    <th>Grade</th>
+                    <th>Joining Date</th>
+                    <th>Employee Code</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Amount</th>
+                    <th>Month</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                    <th>Type</th>
+
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for employee in employee_list  %}
+                <tr>
+                    <td class="text-center">{{forloop.counter}}</td>
+                    <td>{{ employee.employee.name_en }}</td>
+                    <td>{{ employee.employee.grade }}</td>
+                    <td>{{ employee.employee.joining_date }}</td>
+                    {% if employee.employee.employee_code  %}
+                    <td>{{ employee.employee.employee_code }}</td>
+                    {% else %}
+                    <td>{{ employee.employee.auto_employee_code }}</td>
+                    {% endif %}
+                    <td>{{ employee.employee.department.name_en }}</td>
+                    <td>{{ employee.employee.designation.name_en }}</td>
+                    <td>{{ employee.increment_amount }}</td>
+                    <td>{{ employee.month }}</td>
+                    <td>{{ employee.year }}</td>
+                    <td>{{ employee.get_status_display }}</td>
+                    <td>{{ employee.increment_type }}</td>
+                    <td>
+                    <ul class="action">
+                        <li>
+                            <a  onclick="SweetDelete(event,this.href)" href="{% url 'increment-delete' employee.id %}">
+                                <i class="fa fa-trash" aria-hidden="true"></i>
+                                
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+</div>
+</div>
+{% endif %}
+{% endif %}
+  <!-- table-area  -->
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}             
+{% endblock meassage %}
+{% block JS %}
+
+<script type=text/javascript>
+    
+    var search_url = "{% url 'ajax_search_employee_increment' %}"
+    var redirect_url = "{% url 'employee-index' %}"
+
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+
+</script>
+<script src="{% static 'js/hr_app/employee/index.js' %} "></script>
+<script>
+$("#searchEmplyee").keypress(function (e) { 
+    console.log('worked')
+    if (e.keyCode == 13){
+    $("#search-btn").click();
+    }
+  });
+  $("#search-btn").click(function () { 
+    
+    console.log($("#searchEmplyee").val())
+    if($("#searchEmplyee").val())
+      $.ajax({                       
+      url: search_url,                   
+      data: {
+        'search_employee': $("#searchEmplyee").val()     
+      },
+      success: function (data) {   
+        $("#employeeList").html(data);  
+      }
+    });
+    else
+    location.href = redirect_url
+  
+  
+  });
+
+
+  function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+          
+        )
+        location.href = href
+    
+      }
+    })
+  }
+
+</script>
+
+
+{% endblock JS %}

@@ -1,0 +1,16 @@
+{% load crispy_forms_tags %}
+
+<tr id = 'load_fabric_data'>
+    {% if get_fabric %}
+    <td>{{ form.style|as_crispy_field }}</td>
+    <td>{{ get_fabric.fabric_name }}</td>
+    <td>{{get_fabric.total_uses}}</td>
+    <td>{{get_fabric.unit}}</td> 
+    <td class="col-md-2">{{ form.cost_per_unit|as_crispy_field }}</td> 
+    <td>
+    <div class="col-md-3" style="margin-top: 31px;">
+        <button type="submit" class="cus-btn">Add</button>
+    </div>
+    </td>
+    {% endif %}
+</tr>

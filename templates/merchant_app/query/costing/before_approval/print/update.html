@@ -1,0 +1,54 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Update Print Costing</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    {% if request.user.is_superuser == True or request.user.marchant_user_type == 'merchant_mother_admin' or request.user.marchant_user_type == 'merchant_sister_admin' or request.user.marchant_user_type == 'merchant_team_admin' or request.user.marchant_user_type == 'merchant_team_regular_user' %}
+        <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+        {% csrf_token %}
+            <div class="accordion-item">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0 fw-bold">Print Costing Update</h5>
+                        <h3 class="mb-0 fw-bold">{{style.style_number}}</h3>
+                    </div>
+                    <div class="card-body" id="after-add-more">
+                        <div class="row">
+                            <div class="col-md-3 fw-bold">
+                                {{form.print_cost|as_crispy_field}}
+                            </div> 
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+                    <div class="col-md-12 text-center">
+                        <button type="submit" class="cus-btn" >Update</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    {% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+
+{% endblock JS %}

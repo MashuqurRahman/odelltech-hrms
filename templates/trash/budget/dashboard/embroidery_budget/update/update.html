@@ -1,0 +1,97 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Update Embroidery Budget</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  {% if messages %}
+      {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+      {% endfor %}
+  {% endif %}
+
+
+<form action="" method="POST" enctype="multipart/form-data" data-cities-url="" id="personForm" autocomplete="off"> {% csrf_token %}
+    <div class="table-area mt-2">
+        <div class="table-title">
+          <div class="card mt-2">
+            <div class="card-header bg-light fw-bold">
+               Embroidery Budget Update
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-12 ">
+                  <div class="tables table-responsive" id="">
+                    <table class="table  table-striped table-hover">
+                      <tbody id="fabric_budget_list_id">
+                        <tr>
+                          <th colspan="2" class="text-center">{{ form.embroidery_cost|as_crispy_field }}</th>
+                        </tr>       
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+
+
+
+<div class="row" style="margin-top: 30px;">
+  <div class="col-md-12 text-center">
+      <button type="submit" class="cus-btn" >UPDATE</button>
+  </div>
+</div>
+</form>
+
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+          
+        )
+        location.href = href
+    
+      }
+    })
+  }
+
+  
+
+</script>
+
+{% endblock JS %}

@@ -1,0 +1,539 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+Add Employee
+{% endblock title %}
+{% block Style %}
+<style>
+  .asteriskField{
+    color:red
+  }
+  .select2-selection__rendered{
+    line-height: 39px !important;
+    margin-top: -4px !important;
+    width:100% !important;
+  }
+  .select2-container {
+    width:100% !important;
+}
+  .select2-container .select2-selection--single {
+    height: 35px !important;
+  }
+  .select2-selection__arrow {
+    height: 34px !important;
+  }
+  .select2-selection__arrow b{
+    border-color:#FFF transparent transparent transparent !important;
+  }
+
+
+</style>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+  <form action="" method="POST" enctype="multipart/form-data" data-cities-url="{% url 'hr-app-load-designation' %}"id="personForm" autocomplete="off">
+  
+    {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold">
+            
+              Basic Information
+            
+          </h5>
+        </div>
+    
+        <div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                  {{form.name_en|as_crispy_field}}
+              </div>
+              <div class="col-md-6">
+                  {{form.name_bn|as_crispy_field}}
+              </div>
+             
+          </div>
+          
+          <div class="row">
+            <div class="col-md-3">
+                {{form.father_name_en|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{form.father_name_bn|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{form.mother_name_en|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.mother_name_bn|as_crispy_field}}
+            </div>
+          </div>
+        
+          <div class="row">
+            <div class="col-md-3">
+                {{form.marital_status|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{form.spouse_name |as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{form.gender|as_crispy_field}}
+            </div>
+            <div class="col-md-3" autocomplete="off">
+              <!-- {{form.birth_date|attr:"type:date"|add_class:"form-control"}}; -->
+              {{form.birth_date|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+                {{form.nationality|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{form.nid |as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{form.mobile|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.email|as_crispy_field}}
+            </div>
+          </div>
+         
+          <div class="row">
+            <div class="col-md-3">
+              {{form.blood_group|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.emergency_contact_no|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.emergency_contact_address|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.image|as_crispy_field}}
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold">     
+            Employment Information  
+                
+          </h5>
+        </div>
+    
+        <div>
+          <div class="card-body">
+            {% if request.user.user_type == 'Mother_Organization_admin' %}
+            <div class="row">
+               
+                <div class="col-md-3">
+                {{form.sister_organization|as_crispy_field}}
+                </div>
+              
+              <div class="col-md-3">
+                  {{form.branch|as_crispy_field}}
+              </div>
+            </div>
+            {% elif request.user.user_type == 'Sister_Organization_admin' %}
+            <div class="row">
+            <div class="col-md-3">
+                {{form.branch|as_crispy_field}}
+            </div>
+          </div>
+          {% elif request.user.user_type == 'Branch' %}
+          <div class="row">
+       
+          </div>
+          {% else %}
+              <div class="row">
+                <div class="col-md-3">
+                  {{form.mother_organization|as_crispy_field}}
+                  </div>
+                  
+                <div class="col-md-3">
+                {{form.sister_organization|as_crispy_field}}
+                </div>
+              
+              <div class="col-md-3">
+                  {{form.branch|as_crispy_field}}
+              </div>
+              <div class="col-md-3">
+                  
+                {{form.department|as_crispy_field}}
+              
+            </div>
+            </div>
+            {% endif %}
+            <div class="row">
+               
+             
+                <div class="col-md-3">
+                    {{form.designation|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                  {{form.employee_code|as_crispy_field}}
+               </div>
+              
+              <div class="col-md-3">
+                  {{form.leave_approver|as_crispy_field}}
+              </div>
+              <div class="col-md-3">
+                {{form.emplyment_status|as_crispy_field}}
+              </div>
+                
+          </div>
+          
+          <div class="row">
+  
+          
+            <div class="col-md-3 ">
+              {{form.grade|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.joining_date|as_crispy_field }}
+            </div>
+            <div class="col-md-3">
+              {{form.committed_operation|as_crispy_field}}
+              </div>
+              <div class="col-md-3">
+                {{form.comitted_production_per_hour|as_crispy_field}}
+             </div>
+            
+          </div>
+            <div class="row">
+          
+            <div class="col-md-3">
+                  
+              {{form.user|as_crispy_field}}
+           </div>
+           <div class="col-md-3">
+            {{form.work_place|as_crispy_field}}
+          </div>
+          </div>
+         
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold">      
+            Payroll Information    
+          </h5>
+        </div>
+    
+        <div>
+          <div class="card-body">
+        
+        
+        
+          <div class="row">
+            <div class="col-md-3">
+            {{form.gross_salary|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.bank_name|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{form.bank_ac |as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.rocket_number|as_crispy_field}}
+            </div>
+          
+            
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+              {{form.over_time|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.attendance_without_salary_status|as_crispy_field}}
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+          <div class="card-header" id="headingsix">
+          <h5 class="mb-0">
+            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapsesix" aria-expanded="false" aria-controls="collapsesix">
+              Address
+            </button>
+          </h5>
+        </div>
+        <div id="collapsesix" class="collapse" aria-labelledby="headingsix" data-parent="#accordion">
+          <div class="card-body">
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="card">
+                  <div class="card-body">
+                    <h5 class="p-2 fw-bold" style="background-color:#37A000; color:#FFF">Present Address</h5>
+                    <!-- card-title -->
+                    <p class="card-text">
+                      <div class="row">
+                        <div class="col-md-6">
+                            {{form.present_house_no |as_crispy_field}}
+                        </div>
+                        <div class="col-md-6">
+                            {{form.present_road_no |as_crispy_field}}
+                        </div>
+                        
+                      </div>
+                      <div class="row">
+                        <div class="col-md-6">
+                            {{form.present_section_no |as_crispy_field}}
+                        </div>
+                        <div class="col-md-6">
+                            {{form.present_sector_no |as_crispy_field}}
+                        </div>
+                        
+                      </div>
+                      <div class="row">
+                        <div class="col-md-6">
+                            {{form.present_division |as_crispy_field}}
+                        </div>
+                        <div class="col-md-6">
+                            {{form.present_district |as_crispy_field}}
+                        </div>
+                        
+                      </div>
+                      <div class="row">
+                        <div class="col-md-6">
+                            {{form.present_thana |as_crispy_field}}
+                        </div>
+                        <div class="col-md-6">
+                            {{form.present_PostOffice |as_crispy_field}}
+                        </div>
+                        
+                      </div>
+                      <div class="row">
+                        <div class="col-md-6">
+                            {{form.present_area_name |as_crispy_field}}
+                        </div>
+                        
+                        
+                      </div>
+                    </p>
+                    
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-sm-6">
+                <div class="card">
+                  <div class="card-body">
+                    <h5 class="p-2 fw-bold" style="background-color:#37A000; color:#FFF" >Permanent Address</h5>
+                    <p class="card-text">
+                      <div class="row">
+                        <div class="col-md-6">
+                            {{form.permanent_house_no |as_crispy_field}}
+                        </div>
+                        <div class="col-md-6">
+                            {{form.permanent_road_no |as_crispy_field}}
+                        </div>
+                        
+                      </div>
+                      <div class="row">
+                        <div class="col-md-6">
+                            {{form.permanent_section_no |as_crispy_field}}
+                        </div>
+                        <div class="col-md-6">
+                            {{form.permanent_sector_no |as_crispy_field}}
+                        </div>
+                        
+                      </div>
+                      <div class="row">
+                        <div class="col-md-6">
+                            {{form.permanent_division |as_crispy_field}}
+                        </div>
+                        <div class="col-md-6">
+                            {{form.permanent_district |as_crispy_field}}
+                        </div>
+                        
+                      </div>
+                      <div class="row">
+                        <div class="col-md-6">
+                            {{form.permanent_thana |as_crispy_field}}
+                        </div>
+                        <div class="col-md-6">
+                            {{form.permanent_PostOffice |as_crispy_field}}
+                        </div>
+                        
+                      </div>
+                      <div class="row">
+                        <div class="col-md-6">
+                            {{form.permanent_area_name |as_crispy_field}}
+                        </div>
+                        
+                        
+                      </div>
+                    </p>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="card">
+        <div class="card-header" id="headingThree">
+          <h5 class="mb-0">
+            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+              Experience
+            </button>
+          </h5>
+        </div>
+        <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordion">
+          <div class="card-body  table-responsive">
+     
+                       
+                  <table class="table table-bordered table-responsive" id="form-container-experience">
+                    <thead>
+                      <th>Position</th>
+                      <th>Organization</th>
+                      <th>Employement Type</th>
+                      <th>Responsibility</th>
+                      <th>Joining Date</th>
+                      <th>Release Date</th>
+                    </thead>
+                  <tbody id="experience_table">
+                  {{ExperienceFormFormset.management_form}}
+  
+                  {% for ExperienceForm in ExperienceFormFormset %}
+                
+                              <tr id="experience_form">
+          
+                                <td>{{ExperienceForm.position|add_class:"form-control"}}</td>
+                                <td> {{ExperienceForm.organization|add_class:"form-control"}}</td>
+                                <td>{{ExperienceForm.employment_type|add_class:"form-control"}}</td>
+                                <td>{{ExperienceForm.responsibility|add_class:"form-control"}}</td>
+                                <td>{% render_field ExperienceForm.joining_date class="form-control" placeholder='mm/dd/yyy'%}</td>
+                                <td>{% render_field ExperienceForm.release_date class="form-control" placeholder='mm/dd/yyy'%}</td>
+                              </tr>
+                             
+                          
+                  
+                  {% endfor %}
+                  </tbody>
+                  </table>
+  
+  
+                  <div class="col-md-12">
+                    <!-- <button class="btn btn-secondary text-right fw-bold" id="add_experience">Add More</button> -->
+                    <button class="cus-btn fw-bold right" id="add_experience" >Add More</button>
+                  </div>
+          </div>
+        </div>
+      </div>
+     <div class="card">
+        <div class="card-header" id="headingFour">
+          <h5 class="mb-0 fw-bold">
+            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+              Education
+            </button>
+          </h5>
+        </div>
+        <div id="collapseFour" class="collapse" aria-labelledby="headingFour" data-parent="#accordion">
+          <div class="card-body  table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Degree</th>
+                      <th scope="col">Group/Department</th>
+                      <th scope="col">Grade Point</th>
+                      <th scope="col">Passing Year</th>
+                    </tr>
+                  </thead>
+                  <tbody id="education_table">
+                    {{EducationFormset.management_form}}
+      
+                    {% for EducationForm in EducationFormset %}                              
+                        <tr id="education_form">  
+                                                                                                                
+                            <td>{{EducationForm.degree|add_class:"form-control"}}</td>                        
+                            <td> {{EducationForm.group_department|add_class:"form-control"}}</td>                            
+                            <td>{{EducationForm.grade_point|add_class:"form-control"}}</td>
+                            <td>{{EducationForm.passing_year|add_class:"form-control"}}</td>                                                         
+                        </tr>                                    
+                    {% endfor %} 
+                    
+                  </tbody>
+                </table>
+                    <div class="col-md-12">
+      
+                          
+                          <button class="cus-btn fw-bold right" id="add_education" >Add More</button>
+                    </div>
+      
+          </div>
+        </div>
+      </div>
+  
+      <div class="card">
+        <div class="card-header" id="headingFive">
+          <h5 class="mb-0">
+            <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+              Attendence Device Update
+            </button>
+          </h5>
+        </div>
+        <div id="collapseFive" class="collapse" aria-labelledby="headingFive" data-parent="#accordion">
+          <div class="card-body">
+
+      
+          </div>
+        </div>
+        </div>
+  </div>
+  
+  
+  <div class="row" style="margin-top: 30px;">
+      <div class="col-md-12 text-center">
+          <button type="submit" class="cus-btn" >Submit</button>
+      </div>
+  </div>
+  </form>
+  </div>
+  
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}          
+{% endblock meassage %}
+{% block JS %}
+
+<script type=text/javascript>
+    var district_url = "{% url 'ajax_load_districts' %}"
+    var thana_url = "{% url 'ajax_load_thanas' %}"
+    var dept_url="{% url 'hr-app-load-designation' %}"
+    $('#id_birth_date').attr("value",'{{form.birth_date.value|date:'c'}}');
+    $('#id_joining_date').attr("value",'{{form.joining_date.value|date:'c'}}');
+    $("#id_birth_date").attr("type", "date");
+    $("#id_joining_date").attr("type", "date");
+</script>
+<script src="{% static 'js/hr_app/employee/create.js' %} "></script>
+
+{% endblock JS %}
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,1 @@
+from permission_app.models import permission_models

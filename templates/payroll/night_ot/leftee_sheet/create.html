@@ -1,0 +1,217 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Ot Deducations</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+
+  {% if request.user.is_superuser == True %}
+  {% include 'payroll/night_ot/leftee_sheet/super_admin_forms.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Mother_Organization_admin' %}
+  {% include 'payroll/night_ot/leftee_sheet/mother_admin_forms.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Sister_Organization_admin' %}
+  {% include 'payroll/night_ot/leftee_sheet/sister_admin_forms.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+  <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+    <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+          Night OT Deducations
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="row mt-2">
+                  <div class="col-md-4">
+                    {{night_ot_form.department.label}}
+                  </div>
+                  <div class="col-md-6">
+                      {{night_ot_form.department}}
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col-md-4">
+                    {{night_ot_form.designation.label}}
+                  </div>
+                  <div class="col-md-6">
+                      {{night_ot_form.designation}}
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col-md-4">
+                    {{night_ot_form.employee.label}}
+                  </div>
+                  <div class="col-md-6">
+                      {{night_ot_form.employee}}
+                  </div>
+                </div>
+                
+              </div>
+  
+            
+              <div class="col-md-6">
+                <div class="row mt-2">
+                  <div class="col-md-4">
+                    {{night_ot_form.date.label}}
+                  </div>
+                  <div class="col-md-6">
+                      {{night_ot_form.date}}
+                  </div>
+                </div>
+                <div class="row mt-2">
+                  <div class="col-md-4">
+                    {{night_ot_form.from_out_time.label}}
+                  </div>
+                  <div class="col-md-6">
+                      {{night_ot_form.from_out_time}}
+                  </div>
+                  
+                </div>
+                <div class="row mt-2">
+                  <div class="col-md-4">
+                    {{night_ot_form.to_out_time.label}}
+                  </div>
+                  <div class="col-md-6">
+                      {{night_ot_form.to_out_time}}
+                  </div>
+                  
+                </div>
+                <div class="row mt-2">
+                  <div class="col-md-4">
+                    {{night_ot_form.deduct_ot_hour.label}}
+                  </div>
+                  <div class="col-md-6">
+                      {{night_ot_form.deduct_ot_hour}}
+                  </div>
+                  
+                </div>
+              </div>
+            </div>
+        </div> 
+      </div>
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px; ">
+        <div class="col-md-12" style="text-align: right;">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+  </form>
+  {% endif %}
+
+{% if employee %}
+  <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+    <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th class="">SL</th>
+            <th class="">Name</th>
+            <th class="">Joining Date</th>
+            <th class="">Line No</th>
+            <th class="">Department</th>
+            <th class="">Designation</th>
+            <th class="text-center">Gra-de</th>
+            <th class="text-center">In Ttime</th>
+            <th class="text-center">Out Ttime</th>
+            <th class="text-center">OT Deducat</th>
+            <th class="text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            {% comment %} {% if employee.employee_code %}
+            <td class="">{{employee.employee_code}}</td>
+            {% else %}
+            <td class="">{{employee.auto_employee_code}}</td>
+            {% endif %} {% endcomment %}
+            <td class="">{{forloop.counter}}</td>
+            <td class="">{{employee.employee.employee}}</td>
+            <td class="">{{employee.employee.employee.joining_date}}</td>
+            <td class="">{{employee.employee.employee.working_place}}</td>
+            <td class="">{{employee.employee.employee.department}}</td>
+            <td class="">{{employee.employee.employee.designation.name_en}}</td>
+            <td class="">{{employee.employee.employee.grade}}</td>
+            <td class="">{{employee.employee.in_time.time}}</td>
+            <td class="">{{employee.employee.out_time.time}}</td>
+            
+    
+            <td class="">
+                <ul class="action"></ul>
+                    {% comment %} <input type="datetime-local" class="form-control" id="leftee_date" name="left_date"></td> {% endcomment %}
+                    <select id="leftee_date" name="left_date">
+                      <option value="no">NO</option>
+                      <option value="yes">YES</option>
+                    </select>
+                </ul>
+              </td> 
+            <td>
+              <ul class="action">
+                <input class="form-check-input" type="checkbox" name="leftee_sheet"  checked="checked"  value="{{employee.employee.employee.id}}" id="flexCheckDefault" style="opacity:0; position:absolute; left:9999px;">
+              </ul>
+            </td>
+          </tr>
+
+        </tbody> 
+    </table>
+  </div>
+  {% endif %}
+</div>
+
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+    var load_employee_url = "{% url 'designation-wise-employee-load' %}"
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+    var load_designation_url = "{% url 'ajax-load-designation' %}"
+    var load_emp = "{% url 'employee-load' %}"
+    $(document).ready(function() {
+      $("#id_deduct_ot_hour").select2({
+          
+      });
+    });
+    $("#id_branch").change(function () {
+      var branchId = $(this).val();  
+      $.ajax({                       
+        url: load_emp,
+        
+        data: {
+          'branch': branchId   
+        },
+        success: function (data) { 
+          console.log(data);
+          $("#id_employee").html(data);  
+          }
+      }); 
+    });
+    
+  </script>
+<script src="{% static 'js/hr_app/employee/leftee_sheet/create.js' %} "></script>
+
+<script>
+
+</script>
+{% endblock JS %}

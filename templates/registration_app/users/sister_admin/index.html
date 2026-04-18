@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Admins</title>
+{% endblock title %}
+
+{% block Style %}
+ <style>
+    .search{
+        width: 227px;
+    }
+ </style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="modal fade"  role="dialog" id="modal">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content"></div>
+  </div>
+</div>
+<div class="modal fade" id="create-sister-organization-admin-modal-form" data-bs-backdrop="static"  role="dialog" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="update-sister-organization-admin-modal-form" data-bs-backdrop="static"  role="dialog" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+    </div>
+  </div>
+</div>
+  
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    <div class="table-area">
+  
+      <!-- table-title -->
+      <div class="table-title">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="mother-rganization-name">
+              <h4>User</h4>
+            </div>
+          </div>
+          <div class="col-md-8">
+            {% if request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+             <div class="add-btn">
+                <ul>
+                  <li>
+                    <button id="create-sister-organization-admin" class="cus-btn"  type="button" name="button">
+                      <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                    Sister Admin
+                  </button>
+                  </li>
+                </ul>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+  
+      <!-- table-title -->
+      
+      {% if users_list %}
+        <div class="table-header">
+          <div class="row">
+  
+            <div class="col-md-3">
+            {% if users_list %}
+            <div class="data-search">
+                <div class="input-group search">
+                  <input type="search" class="form-control" id="searchInput" placeholder="Search...">
+                  <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="tables table-responsive" id="mother-rganization">
+            <table class="table  table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>SL No</th>
+                        <th>Full Name  </th>
+                        <th>User Name </th>
+                        <th>Mother Organization</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for user in  users_list %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{ user.first_name }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.mother_organization }}</td>
+                        <td>
+                          <ul class="action">
+                            <li>
+                              {% if request.user.is_superuser %}
+                                <a type="button" class="update-superuser-user" data-form-url="{% url 'super_admin_update' user.id %}" >
+                                  <i class="fa fa-pencil" aria-hidden="true"></i>
+                                </a>
+                              {% endif %}
+    
+                              {% if request.user.user_type == 'Mother_Organization_admin'%} 
+                                <a type="button" class="update-mother-organization-user" data-form-url="{% url 'mother-organization-admin-update' user.id %}" >
+                                  <i class="fa fa-pencil" aria-hidden="true"></i>
+                                </a>
+                              {% endif %}
+    
+                              {% if request.user.user_type == 'Sister_Organization_admin' %} 
+                                <a type="button" class="update-sister-organization-user" data-form-url="{% url 'sister-organization-admin-update' user.id %}" >
+                                  <i class="fa fa-pencil" aria-hidden="true"></i>
+                                </a>
+                              {% endif %}
+                              
+                              {% if request.user.user_type == 'Branch' %} 
+                                <a type="button" class="update-branch-user" data-form-url="{% url 'user_update' user.id %}" >
+                                  <i class="fa fa-pencil" aria-hidden="true"></i>
+                                </a>
+                              {% endif %}
+    
+                            </li>
+                            <li>
+                              <a  onclick="SweetDelete(event,this.href)" href="{% url 'delete-sister-admin' user.id %}">
+                                <i class="fa fa-trash" aria-hidden="true"></i> 
+                              </a>
+                            </li>
+                        </ul>
+                      </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="tables table-responsive" id="designationList">
+        <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+              <th>SL No</th>
+              <th>Full Name  </th>
+              <th>User Name </th>
+              <th>Mother Organization</th>
+              <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        <td style="text-align: center;" colspan="10">No Data Found</td>
+        </tbody>
+        </table>
+    </div>
+    {% endif %}     
+  
+    <div class="table-footer">
+        {% if  users_list.has_other_pages %}
+        <nav aria-label="Page navigation example">
+            <ul class="pagination justify-content-end">
+                {% if  users_list.has_previous %}
+                <li class="page-item" >
+                    <a href="?page={{  users_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+                </li>
+                {% else %}
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1">Previous</a>
+                </li>
+                {% endif %}
+                {% for i in  users_list.paginator.page_range %}
+                    {% if  users_list.number == i %}
+                        <li class="page-item active">             
+                            <a class="page-link" href="#">{{i}}</a>
+                        </li>
+                    {% else %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+                {% if  users_list.has_next %}
+                
+                <li class="page-item">
+                    <a href="?page={{ users_list.next_page_number }}" class="page-link">Next</a>
+                </li>
+                {% else %}
+                <li class="disabled page-item">
+                    <a href="#" class="page-link">Next</a>
+                    
+                </li>
+                {% endif %}
+            </ul>    
+        </nav>
+        {% endif %}  
+    </div>
+  </div>
+
+<!-- table-area  -->
+
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+
+
+{% block JS %}
+
+<script type=text/javascript>
+  var create = "{% url 'user_create' %}"
+  var create_sister_organization_admin_url = "{% url 'sister_organization_admin_create' %}"
+  var redirect_url = "{% url 'sister_admin_user_index' %}"
+
+</script>
+<script src="{% static 'js/registration_app/user/sister_admin/index.js' %} "></script>
+<script src="{% static 'js/registration_app/user/sister_admin/update.js' %} "></script>
+
+{% endblock JS %}
+
+
+

@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {% block title %}
+    <title>Sample</title>
+    {% endblock title %}
+
+    <!-- Meta Tag -->
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="Responsive, Multipurpose, one page, Portfolio, Business" name="keywords">
+    <meta content="Responsive HTML Business Template" name="description">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <!-- Google Fonts -->
+    <link href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css' rel='stylesheet'>
+    <link href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+    <!-- CSS style  links-->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
+
+
+    <link href="{% static 'css/apexcharts.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap-datetimepicker.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/font-awesome.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <link href="{% static 'css/responsive.css' %}" rel="stylesheet">
+    <link href="{% static 'css/select2.min.css' %}" rel="stylesheet">
+
+
+    {% block Style %}
+
+    {% endblock Style %}
+</head>
+<body>
+<!-- loader -->
+<div class="loaders">
+    <div class="loader"></div>
+</div>
+<!-- loader -->
+
+
+<!-- main-area -->
+<section class="main-area">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 p-0">
+                <!-- menu -->
+                <div class="menu-area fixed-menu">
+                    <div class="closes"><i aria-hidden="true" class="fa fa-times"></i></div>
+
+                    <!-- logo -->
+                    <div class="logo desktop-view">
+                        <a href="https://odelltech.com/">
+                            <img alt="logo" class="small-logo" src="{% static 'img/logo-s.png' %}">
+                            <img alt="logo" class="big-logo" src="{% static 'img/logo.png' %}">
+                        </a>
+                    </div>
+                    <!-- logo -->
+                    <!-- user -->
+                    <div class="user">
+                        <h4>{{request.user}}</h4>
+                        <p><span class="dot"></span></p>
+                    </div>
+                    <!-- user -->
+                    <nav class="menu">
+                        <ul>
+                            <li><a href="{% url 'home_index' %}"><i aria-hidden="true" class="fa fa-home"></i> <span
+                                    class="hide-item">Home</span></a></li>
+                            <li><a href="{% url 'sample_app_dashboard' %}"><i aria-hidden="true"
+                            class="fa fa-tachometer"></i> <span
+                                    class="hide-item">Dashboard</span></a></li>
+                            {% if request.user.is_superuser == True %}
+                                <li><a href="javascript:void(0)"><i aria-hidden="true" class="fa fa-cog"></i> <span
+                                        class="hide-item">Settings</span> <span class="drop-icon"><i
+                                        aria-hidden="true" class="fa fa-angle-down"></i></span></a>
+                                    <ul class="sub-menu">
+                                        <li><a href="{% url 'sample_app_section_index' %}">Section</a>
+                                        </li>
+                                        <li><a href="{% url 'sample_app_user_index' %}">User</a>
+                                        </li>
+                                        <li><a href="{% url 'sample_section_employee_index' %}">Employee</a>
+                                        </li>
+                                        {% comment %} <li><a href="{% url 'sample_app_department_index' %}">Department Registration</a></li>
+                                        <li><a href="{% url 'sample_app_department_admin_index' %}">Sample Department Admin User</a></li>
+                                        <li><a href="{% url 'sample_app_department_regular_index' %}">Sample Department Regular User</a></li>
+                                        <li><a href="{% url 'sample_app_employee_index' %}">Sample Employee Registration</a></li> {% endcomment %}
+                                    </ul>
+                                </li>
+                            {% endif %}
+                            <li><a href="{% url 'sample_app_sample_index' %}"><i aria-hidden="true"
+                            class="fa fa-mixcloud"></i> <span
+                                    class="hide-item">Sample</span></a></li>
+                        </ul>
+                    </nav>
+
+                </div>
+
+                <!-- menu -->
+
+
+                <!-- main-contents -->
+                <div class="main-contents">
+
+                    <!-- logo -->
+                    <div class="logo mobile-view">
+                        <a href="https://odelltech.com/">
+                            <img alt="logo" class="small-logo" src="{% static 'img/logo-s.png' %}">
+                            <img alt="logo" class="big-logo" src="{% static 'img/logo.png' %}">
+                        </a>
+                    </div>
+                    <!-- logo -->
+                    <!-- header-area -->
+                    <div class="header-area">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="title">
+                                    <h2><span class="mob"><i aria-hidden="true" class="fa fa-bars"></i></span>
+                                        <span class="menuwidth"><i aria-hidden="true" class="fa fa-bars"></i></span>
+                                    </h2>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="notification">
+                                    <ul>
+                                        {% block meassage %}
+                                        {% include 'notifications/notifications.html' %}
+                                        {% endblock meassage %}
+                                        <li class="dropdown">
+                                            <a aria-expanded="false" class="nav-link dropdown-toggle"
+                                               data-bs-toggle="dropdown"
+                                               href="#" id="navbarDropdown1" role="button">
+                                                <i aria-hidden="true" class="fa fa-cog"></i> </a>
+
+                                            <ul aria-labelledby="navbarDropdown1" class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="{% url 'user_profile' %}"><i
+                                                        aria-hidden="true" class="fa fa-user"></i> profile</a></li>
+                                                <li><a class="dropdown-item" href="#"><i aria-hidden="true"
+                                                                                         class="fa fa-cog"></i> Setting</a>
+                                                </li>
+                                                <li><a class="dropdown-item" href="{% url 'change_password' %}"><i
+                                                        aria-hidden="true" class="fa fa-cog"></i> Change Password</a>
+                                                </li>
+                                                <li><a class="dropdown-item" href="{% url 'logout'%}"><i
+                                                        aria-hidden="true" class="fa fa-sign-out"></i> logout</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- header-area -->
+
+
+                    <!-- dashboard-grids -->
+
+                    <!-- month-summary -->
+                    {% block MainContent %}
+
+                    {% endblock MainContent %}
+
+                </div>
+                <!-- main-contents -->
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- main-area -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.all.min.js"></script>
+<!-- Js script links-->
+
+<!-- Js script links-->
+<script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/apexcharts.min.js' %}"></script>
+<script src="{% static 'js/bootstrap-datetimepicker.min.js' %}"></script>
+<script src="{% static 'js/select2.min.js' %}"></script>
+<script src="{% static 'js/jquery.bootstrap.modal.forms.min.js' %}"></script>
+<script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/jQuery.print.min.js' %}"></script>
+<script src="{% static 'js/jQuery.print.min.js' %}"></script>
+<script src="{% static 'js/merchant_app/base/script.js' %}"></script>
+
+{% block JS %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+{% endblock JS %}
+</body>
+</html>

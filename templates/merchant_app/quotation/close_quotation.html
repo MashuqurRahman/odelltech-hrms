@@ -1,0 +1,167 @@
+ {% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Quotation</title>
+{% endblock title %}
+{% block Style %}
+<style>
+.quotation-area {
+    display: block;
+    font-family: 'Times New Roman';
+}
+
+.single-page {
+    width: 794px;
+    height: 100%;
+    background-color: #fff;
+    background-image: linear-gradient(#fff, #FCFCFC, #F6F6F6);
+    margin: 0 auto;
+}
+
+tbody {
+    background: #fff;
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    background-position: center;
+    height: 100%;
+}
+
+img {
+    vertical-align: bottom;
+}
+
+@media print {.quotation-img {
+    margin:10px!important;
+    background: none!important;
+
+ }
+
+}
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+        <div class="p-3">
+            <button type="button" class="card-btn card2"><i class="fa fa-print" aria-hidden="true"></i> Print</button>
+        </div>
+        <div class="quotation-area" id="quotation">
+            <table class="table"  >
+                <thead>
+                    <tr>
+                        <th colspan="9" style="padding: 0; border: none; margin-bottom: 5px;">
+                            <img class="img-fluid" src="/static/img/header.png" alt="header">
+                          
+                        </th>
+                    </tr>
+                </thead>
+
+                    
+                    <td colspan="9" style="border:none!important;">
+                        <p style="padding: 8px 0; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 0;margin-left: 26px;">{{quotation.submission_date}}</p>
+                        <p style="padding-top:0px ;color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 0;margin-left: 26px;">To</p>
+                        <p style="padding: 0 0; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 0;margin-left: 26px;"><span class="text-capitalize">{{quotation.buyer}}</span>,</p>
+                        <p style="padding: 0 0; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 0;margin-left: 26px;"><span class="text-capitalize">{{quotation.buyer_address}}.</span></p>
+                        <p style="padding-top: 8px;padding-bottom: 8px; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 0;margin-left: 26px;"><i style="font-weight: 600;font-style: italic;">Subject: Quotation of your inquiries.</i></p>
+                        <p style="padding: 0 0; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 5px;margin-left: 26px;">Dear Mr <span class="text-capitalize">{{quotation.buyer}},</span></p>
+                        <p style="padding: 0 0; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 5px;margin-left: 26px;">Thanks for giving us opportunity to work on your inquiries.We are pleased to quote the following for your kind consideration.</p>
+    
+                    </td>    
+                
+                        <tr>
+                            <th style="border:none !important;"></th>
+                            <th class="fw-bold" style="padding: 6px 8px; color: #231f20;font-size: 16px;line-height: 1.5;margin-bottom: 0;">SL</th>
+                            <th class="fw-bold" style="padding: 6px 8px; color: #231f20;font-size: 16px;line-height: 1.5;margin-bottom: 0;">Item Name</th>
+                            <th class="fw-bold" style="padding: 6px 8px; color: #231f20;font-size: 16px;line-height: 1.5;margin-bottom: 0;">Style</th>
+                            <th class="fw-bold" style="padding: 6px 8px; color: #231f20;font-size: 16px;line-height: 1.5;margin-bottom: 0;">Quantity</th>
+                            <th class="fw-bold" style="padding: 6px 8px; color: #231f20;font-size: 16px;line-height: 1.5;margin-bottom: 0;">Mode of Price</th>
+                            <th class="fw-bold" style="padding: 6px 8px; color: #231f20;font-size: 16px;line-height: 1.5;margin-bottom: 0;">Price</th>
+                            <th class="fw-bold" style="padding: 6px 8px; color: #231f20;font-size: 16px;line-height: 1.5;margin-bottom: 0;">Remarks</th>
+                            <th style="border:none !important;"></th>
+                        </tr>
+                <tbody class="quotation-img m-2">
+                    {% for style in style_info  %}
+                    <tr>
+                        <td style="border:none !important;"></td>
+                        <td style="padding: 6px 8px; color: #231f20;font-size: 14px;line-height: 1.5; margin-bottom: 0;">{{forloop.counter}}</td>
+                        <td style="padding: 6px 8px; color: #231f20;font-size: 14px;line-height: 1.5; margin-bottom: 0;">{{style.style.style_description}}</td>
+                        <td style="padding: 6px 8px; color: #231f20;font-size: 14px;line-height: 1.5; margin-bottom: 0;">{{style.style.style_number}}</td>
+                        {% if style.style.approx_quantity %}
+                        <td style="padding: 6px 8px; color: #231f20;font-size: 14px;line-height: 1.5; margin-bottom: 0;">{{style.style.approx_quantity}}<br>(APPROX)</td>
+                        {% else %}
+                        <td style="padding: 6px 8px; color: #231f20;font-size: 14px;line-height: 1.5; margin-bottom: 0;">0<br>(MOQ)</td>
+                        {% endif %}
+                        <td style="padding: 6px 8px; color: #231f20;font-size: 14px;line-height: 1.5; margin-bottom: 0;">{{style.style.mode_of_price}}</td>
+                        <td style="padding: 6px 8px; color: #231f20;font-size: 14px;line-height: 1.5; margin-bottom: 0;">${{ style.price|floatformat:2}}</td>
+                        <td style="padding: 6px 8px; color: #231f20;font-size: 14px;line-height: 1.5; margin-bottom: 0;">{{ style.style.remarks}}</td>
+                        <td style="border:none !important;"></td>
+                    </tr>
+                    {% endfor %}
+                    <tr>
+                        <td style="border:none !important;"></td>
+                        <td colspan="7" style="border: none; padding: 6px 8px; color: #231f20;font-size: 14px;line-height: 1.5; margin-bottom: 10px;margin-top:5px;" class="fw-bold">Terms and Conditions:</td>
+                        <td style="border:none !important;"></td>
+                    </tr>
+                    {% for item in terms_conditions  %}
+                        <tr>
+                            <td style="border:none !important;"></td>
+                            <td colspan="4" style="border: none; padding: 6px 8px; color: #231f20;font-size: 14px;line-height: 1.5; margin-bottom: 0;">{{forloop.counter}} {{item.term}}</td>
+                            <td colspan="3" style="border: none; padding: 6px 8px; color: #231f20;font-size: 14px;line-height: 1.5; margin-bottom: 0;">: {{item.condition}}</td>
+                            <td style="border:none !important;"></td>
+                        </tr>
+                    
+                    {% endfor %}
+                    
+                    
+                    <tr>
+                        <td style="border:none !important;"></td>
+                        <td colspan="7" style="padding: 0; border: none;">
+                            <p style="padding: 5px 10px; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 5px;">Please note that the prices are subject to change based on order quantity,production space allocation and other situations.Convey your valuable comments on the above mentioned quotations.We value your business and are dedicated to providing you with high-quality products and services.</p>
+                            {% comment %} <p style="padding: 5px 10px; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 5px;">Please convey your valuable comments on the above mentioned quotations.We value your business and are dedicated to providing you with high-quality products and services.</p> {% endcomment %}
+                            <p style="padding: 5px 10px; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 5px;">Thank you for considering O’Dell Group as your partner.We look forward to the possibility of working with you.</p>
+                            {% if employee %}
+
+                            <p style="padding: 5px 10px; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 10px;" class="fw-bold">Warm regards</p>
+                            <p style="padding: 3px 10px; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 0;">{{employee.name_en}}</p>
+                            <p style="padding: 5px 10px; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 0;">{{employee.designation}}, {{employee.department}}</p>
+                            <p style="padding: 5px 10px; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 0;">{{employee.email}}, {{employee.mobile}}</p>
+                            
+                            {% else %}
+                                <p style="padding: 5px 10px; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 10px;" class="fw-bold">Warm regards From</p>
+                                <p style="padding: 3px 10px; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 0;">O'Dell Group</p>
+                                <p style="padding: 5px 10px; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 0;">Contact : +880 9678-335500</p>
+                                <p style="padding: 5px 10px; color: #231f20;font-size: 16px;line-height: 1.5; margin-bottom: 0;">** This is a system-generated quotation and does not require verification. </p>
+                            {% endif %}
+                            
+                        </td>
+                        <td style="border:none !important;"></td>
+                    </tr>
+                </tbody>
+   
+            </table>
+            {% comment %} <tfoot>
+                <th colspan="7" style="padding: 0; border: none;">
+                    <img class="img-fluid" src="/static/img/footer.png" alt="footer">
+                </th>
+            </tfoot> {% endcomment %}
+     
+        </div>
+</div>
+
+{% endblock MainContent %}
+
+{% block JS %}
+<script>
+  $('.card2').click(function() {
+    $('#quotation').print();
+  
+    return false;
+});
+
+</script>
+{% endblock JS %}
+
+
+

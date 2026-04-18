@@ -1,0 +1,223 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Fabric Costing</title>
+{% endblock title %}
+{% block Style %}
+
+<style>
+.fa-plus {
+  background: #0077b7!important;
+  color: #fff;
+
+}
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="style-name">
+          <h4>{{style.style_number}} <p class="materils-heading">Fabric Costing </p> </h4>
+        </div>
+        <div class="mt-2" id = "fabric_forms">{{ form.fabric|as_crispy_field }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="tables table-responsive" id="">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Name</th>
+          <th>Total Uses</th>
+          <th>Unit</th>
+          <th>Cost Per Unit</th>
+          <th>Cost per gmt</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td id="fabric_type"></td>
+          <td id="fabric_name"></td>
+          <td id="fabric_total_uses"></td>
+          <td id="fabric_unit"></td> 
+          <td class="col-md-2" id="cost_per_unit">{% render_field form.cost_per_unit type="number" class="form-control" %}</td> 
+          
+          <td class="col-md-2" id="total_cost">0</td>
+          <td>
+                
+    
+            {% comment %} <i id="submit-cost-fabric" style="padding: 5px 6px!important;border-radius: 3px!important;" class="fa fa-plus" aria-hidden="true"></i> {% endcomment %}
+            {% comment %} <img src="{% static '/images/icons/add_icon.png' %}" style="background: #0077b7!important; color: #fff; height: 25px; width: 25px;"> {% endcomment %}
+            <i id="submit-cost-fabric" style="padding: 5px 6px!important;border-radius: 3px!important;" class="fa fa-plus" onClick="window.location.reload()" aria-hidden="true"></i>
+          </td>
+        </tr>
+      </thead>
+    </table>
+  </div>
+  <!-- table-title -->
+  <div class="tables table-responsive" id="">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th>Type</th>
+          <th>Name</th>
+          <th>Total Uses</th>
+          <th>Unit</th>
+          <th>Cost Per Unit</th>
+          <th>Cost per gmt</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id = "fabric_cost_list_id">
+        {% if fabric_cost_list %}
+          {% for fabric_cost in fabric_cost_list %}
+            <tr>
+              <td class="text-center">{{forloop.counter}}</td>
+              <td>{{ fabric_cost.fabric.fabric.fabric_type }}</td>
+              <td>{{ fabric_cost.fabric.fabric.fabric_name }}</td>
+              <td>{{ fabric_cost.fabric.total_uses|floatformat:4}}</td>
+              <td>{{ fabric_cost.fabric.unit}}</td> 
+              <td>{{ fabric_cost.cost_per_unit|floatformat:4}}</td> 
+              <td>{{ fabric_cost.total_cost|floatformat:4}}</td> 
+              <td>
+                <ul class="action">
+                {% if fabric_cost.style.is_cost_submit_status == "Not Submit"  %}
+                  <li >
+                    <a href="{% url 'fabric-cost-details' fabric_cost.id %}">
+                      <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                  <li>
+                    <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant-fabric-cost-delete' fabric_cost.id %}">
+                      <i class="fa fa-trash" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                  {% else %}
+                  <li >
+                    <a href="{% url 'fabric-cost-details' fabric_cost.id %}">
+                      <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                  {% endif %}
+                </ul>
+              </td>
+            </tr>
+          {% endfor %}
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  
+  var load_fabric_url = "{% url 'merchant-load-fabric' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var ajax_search_url = "{% url 'style-search' %}"
+  var ajax_fabric_costing_url = "{% url 'merchant-costing-fabric-index' %}"
+  var ajax_fabric_load_url = "{% url 'ajax-fabirc-load-view' %}"
+
+  $("#id_cost_per_unit").keypress(function (e) { 
+    if (e.keyCode === 13){
+    $("#submit-cost-fabric").click();
+    }
+  });
+$("#submit-cost-fabric").click(function () { 
+  fabric_id = $('#id_fabric').val()
+  cost_per_unit_id = $('#id_cost_per_unit').val()
+  if(fabric_id && cost_per_unit_id)
+    $.ajax({                       
+    url: ajax_fabric_costing_url,                   
+    data: {
+      'cost_per_unit': cost_per_unit_id,
+      'fabric_id': fabric_id,   
+    },
+    success: function (data) {   
+      $("#fabric_cost_list_id").html(data); 
+      
+      $.ajax({                       
+        url: ajax_fabric_load_url,                   
+        data: {
+          'fabric_id': fabric_id,   
+        },
+        success: function (data) {   
+          $("#id_fabric").html(data); 
+
+          $("#fabric_type").html(`<td></td>`); 
+          $("#fabric_name").html(`<td></td>`); 
+          $("#fabric_total_uses").html(`<td></td>`); 
+          $("#fabric_unit").html(`<td></td>`);
+          $("#total_cost").html(`<td></td>`); 
+        }
+      });
+    }
+  });
+  else
+  location.href = redirect_url
+});
+
+
+$(document).ready(function(){
+  $('#id_cost_per_unit').keyup(function(){
+    let cost_per_unit = $('#id_cost_per_unit').val()
+    var fabric_total_uses = document.getElementById ("fabric_total_uses").innerHTML;
+    let result = fabric_total_uses * cost_per_unit
+    $('#total_cost').text(result)
+
+  })
+});
+
+document.addEventListener('keyup', function(e){
+  if(e.keyCode == 13)
+    window.location.reload();
+})
+  
+    var info_messages = document.getElementsByClassName('alert');
+
+    setTimeout(function(){
+        for (var i = 0; i < info_messages.length; i ++) {
+            // Set display attribute as !important, neccessary when using bootstrap
+            info_messages[i].setAttribute('style', 'display:none !important');
+        }
+    }, 5000);
+</script>
+<script src="{% static 'js/marchant_app/costing/fabrics/create.js' %} "></script>
+
+{% endblock JS %}
+

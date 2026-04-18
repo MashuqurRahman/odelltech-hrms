@@ -1,0 +1,52 @@
+{% load static %}
+
+<div class="tables table-responsive" id="working-shift">
+    <table class="table  table-striped table-hover">
+        <thead>
+          <tr>
+            <th class="text-center">SL No</th>
+            <th>Mother Organization</th>
+            <th>Sister Organization</th>
+            <th>Branch</th>
+            <th>Weekly Max Hour</th>
+            <th> Alert Hour</th>
+            <td> Active </td>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for working_shift in working_hour_controller_list  %}
+            <tr>
+              <td class="text-center">{{forloop.counter}}</td>
+              <td>{{ working_shift.mother_organization }}</td>
+              <td>{{ working_shift.sister_organization }}</td>
+              <td>{{ working_shift.branch }}</td>
+              <td>{{ working_shift.weekly_maximum_hour }}</td>
+              <td>{{ working_shift.alert_hour }}</td>
+              <td>{{ working_shift.active }}</td>
+              <td>
+                <ul class="action">
+                  {% if 'working_shift_setup_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                    <li>
+                        <a type="button" href="{% url 'working-hour-controller-update' working_shift.id %}">
+                          <i class="fa fa-pencil" aria-hidden="true"></i>
+                          
+                        </a>
+                      </li>
+                    {% endif %}
+
+                    {% if 'working_shift_setup_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                    <li>
+                        <a  onclick="SweetDelete(event,this.href)" href="{% url 'working-hour-controller-delete' working_shift.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                            
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+              </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

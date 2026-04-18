@@ -1,0 +1,125 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}<title>Update Fabric</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+            
+            <div class="card-header">
+                <h5 class="mb-0 fw-bold">Update Fabric</h5>
+            </div>
+
+            <div class="card-body">
+           
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        {{update_form.fabric_application|as_crispy_field}}
+                    </div>  
+                    <div class="col-md-4">
+                        {{update_form.fabric|as_crispy_field}}
+                    </div>
+                    <div class="col-md-4">
+                        {{update_form.mill_name|as_crispy_field}}
+                    </div> 
+                </div>
+                
+               <div class="row">
+                    <div class="col-md-4">
+                        {{update_form.mill_type|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{update_form.mill_origin|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{update_form.cuttable_width|as_crispy_field}}
+                    </div>   
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        {{update_form.consumption|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{update_form.unit|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{update_form.wastage|as_crispy_field}}
+                    </div> 
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        {{update_form.cost_per_unit|as_crispy_field}}
+                    </div>
+                    
+                </div>
+                 {% comment %} 
+                <div class="row">
+                    <div class="col-md-4">
+                        {{update_form.production_factory|as_crispy_field}}
+                    </div>
+                    <div class="col-md-4">
+                        {{update_form.folding_method|as_crispy_field}}
+                    </div>
+                    <div class="col-md-4">
+                        {{update_form.remarks|as_crispy_field}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        {{update_form.original_sample_recevied_status|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{update_form.team|as_crispy_field}}
+                    </div>
+                    <div class="col-md-4">
+                        {{update_form.minimarker|as_crispy_field}}
+                    </div> 
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        {{update_form.techpack|as_crispy_field}}
+                    </div>
+     
+                    <div class="col-md-4">
+                        {{update_form.consumption|as_crispy_field}}
+                    </div> 
+
+                    <div class="col-md-4">
+                        {{update_form.spec_sheet|as_crispy_field}}
+                    </div>
+                   
+                </div> {% endcomment %}
+            </div>
+        </div>
+        
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12 text-center">
+                <button type="submit" class="cus-btn" >Submit</button>
+            </div>
+        </div>
+
+    </div>
+    </form>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+    <script src="{% static 'js/merchant_app/query/style/script.js' %} "></script>
+{% endblock JS %}

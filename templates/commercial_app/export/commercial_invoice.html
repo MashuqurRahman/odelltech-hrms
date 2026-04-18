@@ -1,0 +1,301 @@
+{% extends "commercial_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Commercial Invoice</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+  .cus-btn {
+    background: #FC6736;
+  }
+
+  .hidden-password {
+    font-size: 1em;
+    color: #ccc; 
+  }
+  .table > :not(caption) > * > * {
+    padding: 7px 10px;
+    border: 1px solid #ddd;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #374767;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="contents">
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4 class="fw-bold">Commercial Invoice</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align: right;">
+    <button type="button" onclick="printDiv('printableArea')" class="cus-btn" style="width:70px; height:30px">
+      <i class="fa fa-print" style="font-size: 16px; color:#fff"></i>
+    </button>
+  </div>
+  <div class="tables table-responsive" id="printableArea">
+    <div class="row mx-1">
+      <h6 class="fw-bold text-center py-1" style="border: 1px solid rgb(214, 213, 213);">Commercial Invoice</h6>
+      <div class="col-md-6 m-0 p-0">
+        <table class="table table-hover table-bordered table-responsive">
+          <tr>
+            <th class="fw-bold">SHIPPER/SELLER :</th>
+            <td>{{com_obj.export_request.budget.finance_company.name}}<br>
+            {{com_obj.export_request.budget.finance_company.address|default:"N/A"}}<br>
+            BIN NO: {{com_obj.export_request.budget.finance_company.bin_no|default:"N/A"}}</td>
+          </tr>
+          <tr>
+            <th class="fw-bold">ACCOUNT RISK OF:</th>
+            <td>{{com_obj.export_request.budget.buyer_name}}<br>
+            {{com_obj.export_request.budget.buyer_name.address}},<br>
+            {{com_obj.export_request.budget.buyer_name.email}}<br>
+            {% comment %} ATTN: IMPORT DEPARTMENT<br> {% endcomment %}
+            {{com_obj.export_request.budget.buyer_name.contact}}</td>
+          </tr>
+          {% for notif in notif_obj %}
+          <tr>
+            <th class="fw-bold">NOTIFY {{forloop.counter}}:</th>
+            <td>{{notif.name}}.<br>
+            {{notif.contact}}.<br>
+            {{notif.address}} <br>
+            </td>
+          </tr>
+      {% endfor %}
+          
+        </table>
+      </div>
+      <div class="col-md-6 m-0 p-0">
+        <table class="table table-hover table-bordered table-responsive">
+          <tr>
+            <th class="fw-bold" style="border-right: none;">
+              INVOICE NO.: <br>
+              EXPORT L/C NO: <br>
+              EXP NO.: <br>
+              Reference No:
+            </th>
+            <td style="border-left: none; border-right: none;">
+              {{com_obj.invoice_number|default:"N/A"}} <br>
+              {{ com_obj.export_request.budget.mdr_Sales_Contract.sales_contract.sales_contract_no|default:"N/A"  }} <br>
+              {{com_obj.invoice_number.exp_no|default:"N/A"}}
+            </td>
+            <td class="fw-bold" style="border-left: none; border-right: none;">
+              DATE <br>
+              DATE <br>
+              DATE <br>
+            </td>
+            <td style="border-left: none;">
+              {{com_obj.invoice_number.invoice_date|date:"d/m/Y"|default:"N/A"}} <br>
+              {{ com_obj.export_request.budget.mdr_Sales_Contract.sales_contract.export_date|date:"d/m/Y"|default:"N/A"  }} <br> 
+              {{com_obj.invoice_number.exp_date|date:"d/m/Y"|default:"N/A"}}
+            </td>
+          </tr>
+          <tr>
+            <td style="border-right: none;">COUNTRY OF ORIGIN:</td>
+            <td style="border-left: none; border-right: none;">BANGLADESH</td>
+            <td colspan="2" style="border-left: none;"></td>
+          </tr>
+          <tr>
+            <td colspan="4">
+              <span><u class="fw-bold">L/C ISSUING BANK:</u><br>
+              {{com_obj.export_request.buyer_bank}}<br>
+              {{com_obj.export_request.buyer_bank.address}}
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="4">
+              <span><u class="fw-bold">MANUFACTURER NAME & ADDRESS:</u><br>
+              <span class="fw-bold">{{com_obj.export_request.budget.finance_company.name}}</span><br>
+              Address: {{com_obj.export_request.budget.finance_company.address|default:"N/A"}}<br>
+              <br>
+              BIN NO: {{com_obj.export_request.budget.finance_company.bin_no|default:"N/A"}}<br>
+              MANUFACTURER MID NO: {{com_obj.export_request.budget.finance_company.mid_no|default:"N/A"}}
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td style=" border-right: none;" class="fw-bold">EXPORT REG. NO. :</td>
+            <td style="border-left: none; border-right: none;">{{com_obj.export_request.budget.finance_company.export_reg_no|default:"N/A"}}</td>
+            <td colspan="2" style="border-left: none;"></td>
+          </tr>
+          <tr>
+            <td colspan="4">
+              <span><u class="fw-bold">NEGOTIATING BANK:</u><br>
+              <span class="fw-bold">{{com_obj.export_request.budget.file_name.bank}}</span><br>
+              {{com_obj.export_request.budget.file_name.bank_branch.address}},<br>
+              </span>
+              <br>
+              <br>
+            </td>
+          </tr>
+          <tr>
+            <td style="width: 30%; border-right: none;" class="fw-bold">
+              PORT OF LOADING : <br>
+              PORT OF DISCHARGE: <br>
+              MODE OF SHIPMENT: <br>
+              B/L NO. : <br>
+              DT : <br>
+              VIESSEL : <br>
+              PAYMENT: 
+            </td>
+            <td style="border-left: none; border-right: none;">
+              {{com_obj.invoice_number.get_port_of_loading_display}} <br>
+              {{com_obj.destination_port|default:"N/A"}}  <br>
+              {{com_obj.get_mode_of_shipment_display}}  <br>
+              {{com_obj.bl_awb_lr_no|default:"N/A"}} <br>
+              {{com_obj.bl_date|default:"N/A"}} <br>
+              {{com_obj.invoice_number.vessel_info}} <br>
+              {{com_obj.export_request.budget.mdr_Sales_Contract.sales_contract.payment_terms}}
+            </td>
+            <td colspan="2" style="border-left: none;"></td>
+          </tr>
+         
+          
+        </table>
+      </div>
+            {% if size_qty_obj %}
+                <table class="table table-bordered table-sm">
+                  <thead>
+                    <tr style="background-color: #e8e8e8;">
+                      <th>Style</th>
+                      {% comment %} <th>Lot Number</th> {% endcomment %}
+                      <th>Color</th>
+                      <th>Inseam</th>
+                      <th>Size</th>
+                      {% comment %} <th>Quantity</th>
+                      <th>Balance</th> {% endcomment %}
+                      <th>Unit Price</th>
+                      {% comment %} <th>Export Qty</th>
+                      <th>Export Value</th> {% endcomment %}
+                      <th>Qty</th>
+                      <th>CTNS</th>
+                      <th>Value</th>
+     
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% regroup size_qty_obj by size_scales.style_number as grouped_forms %}
+                    {% for group in grouped_forms %}
+                      {% for form in group.list %}
+                        <tr>
+                          {% for hidden in form.hidden_fields %}
+                            {{ hidden }}
+                          {% endfor %}
+                          {% if forloop.first %}
+                          <td rowspan="{{ group.list|length }}">{{ group.grouper }}</td>
+                          {% endif %}
+                          {% comment %} <td>{{ form.size_scales.lot_number }}</td> {% endcomment %}
+                          <td>{{ form.size_scales.color }}</td>
+                          <td>{{ form.size_scales.inseam|default:"N/A" }}</td>
+                          <td>{{ form.size_scales.size }}</td>
+                          {% comment %} <td>{{ form.size_scales.quantity}}</td>
+                          <td>{{ form.balance }}</td> {% endcomment %}
+                          <td>{{ form.billing_unit_price }}</td>
+                          {% comment %} <td>{{ form.export_qty}}</td>
+                          <td>{{ form.export_value}}</td> {% endcomment %}
+                          <td>{{ form.com_qty }}</td>
+                          <td>{{ form.com_ctn }}</td>
+                          <td>{{ form.com_value }}</td>
+
+                        </tr>
+                      {% endfor %}
+
+                    {% endfor %}
+                    {% if extra_cost_obj %}
+                    {% for temp in  extra_cost_obj %}
+                    <tr>
+                      <td colspan="6" class="text-center">{{temp.heading}}</td>
+                      <td colspan="1" class="">${{temp.cost}}</td>
+                    </tr>
+                    {% endfor %}
+                  {% endif %}
+                   
+                      <tr>
+                        <td colspan="5" class="text-end fw-bold"><strong>Total:</strong></td>
+                        <td class="fw-bold" id="total_qty_id">{{com_obj.shipped_qty}} pcs</td>
+                        <td class="fw-bold" id="total_qty_id">{{com_obj.shipped_ctn}} CTN</td>
+                        <td class="fw-bold" id="total_value_id">${{com_obj.shipped_value}}</td>
+                      </tr>
+                    
+
+                  <tr height="25">
+                    <td colspan="8" class="text-center fw-bold" style="border-left: none; font-size: 12px;">({{shipped_value_in_words}})</td>
+                  </tr>
+                    </tbody>
+                </table>
+            {% endif %}
+
+        <table class="table table-hover table-bordered table-responsive">
+ 
+          <tr>
+            <th style="border-right: none;">
+              TOTAL CTN : <br>
+              <span><u class="fw-bold">ORDER QUANTITY:</u></span> <br>
+              TOTAL SHIP QUANTITY : <br>
+              SHORT/OVER QUANTITY : <br>
+              TOTAL NET WT. : <br>
+              TOTAL GROSS WT. : <br>
+              TOTAL CBM : <br>
+            </th>
+            <td style="border-left: none; border-right: none;">
+              {{com_obj.shipped_ctn}} <br>
+              {{order_qty}} PCS <br>
+              {{com_obj.shipped_qty}} PCS <br>
+              {{short_over_qty}} PCS <br>
+              {% if com_obj.invoice_number.total_net_weight %}{{com_obj.invoice_number.total_net_weight}} KGS {% else %} N/A{% endif %} <br>
+              {% if com_obj.invoice_number.total_gross_weight %}{{com_obj.invoice_number.total_gross_weight}} KGS {% else %}N/A{% endif %} <br>
+              {% if com_obj.invoice_number.total_cbm %}{{com_obj.invoice_number.total_cbm}} CBM {% else %}N/A{% endif %} <br>
+            </td>
+          </tr>
+        </table>
+    </div>
+    
+  </div>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+    function printDiv(divName) {
+      var originalContents = document.body.innerHTML
+      var printContents = document.getElementById(divName).innerHTML;
+      document.body.innerHTML = printContents;
+      window.print();
+      document.body.innerHTML = originalContents;
+    }
+</script>
+
+
+{% endblock JS %}
+

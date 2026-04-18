@@ -1,0 +1,172 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Account Type</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+  .cus-btn {
+    background: #FC6736;
+    color: white;
+  }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show 
+      {% if message.tags %}
+        alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}
+      {% endif %}">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+<div class="table-area">
+
+  <!-- table title -->
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4>Account Type Index</h4>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="add-btn text-end">
+          <a href="{% url 'account_type_create' %}">
+            <button class="cus-btn" type="button">
+              <i class="fa fa-plus-circle"></i>
+              Add New
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% if account_types %}
+<div class="tables table-responsive">
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th class="text-center">SL</th>
+        {% comment %} <th class="text-center">Bank</th> {% endcomment %}
+        <th class="text-center">AC Head</th>
+        <th class="text-center">Purpose</th>
+        <th class="text-center">Currency</th>
+        <th class="text-center">Priority</th>
+        <th class="text-center">Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+    {% for obj in account_types %}
+      <tr>
+        <td class="text-center">{{ forloop.counter }}</td>
+        {% comment %} <td class="text-center">{{ obj.bank }}</td> {% endcomment %}
+        <td class="text-center">{{ obj.ac_head }}</td>
+        <td class="text-center">{{ obj.get_purpose_display }}</td>
+        <td class="text-center">{{ obj.currency }}</td>
+        <td class="text-center">{{ obj.priority }}</td>
+
+        <td class="text-center">
+          <ul class="action">
+            <li>
+              <a href="{% url 'account_type_update' obj.id %}">
+                <i class="fa fa-pencil"></i>
+              </a>
+            </li>
+            <li>
+              <a onclick="SweetDelete(event,this.href)"
+                 href="{% url 'account_type_delete' obj.id %}">
+                <i class="fa fa-trash"></i>
+              </a>
+            </li>
+          </ul>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- pagination -->
+{% if account_types.has_other_pages %}
+<nav>
+  <ul class="pagination justify-content-end">
+    {% if account_types.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ account_types.previous_page_number }}">Previous</a>
+      </li>
+    {% endif %}
+
+    {% for num in account_types.paginator.page_range %}
+      {% if account_types.number == num %}
+        <li class="page-item active">
+          <a class="page-link">{{ num }}</a>
+        </li>
+      {% elif num > account_types.number|add:'-3' and num < account_types.number|add:'3' %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+      {% endif %}
+    {% endfor %}
+
+    {% if account_types.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ account_types.next_page_number }}">Next</a>
+      </li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+
+{% else %}
+<p class="text-center mt-3">No data found</p>
+{% endif %}
+
+</div>
+</div>
+
+{% endblock MainContent %}
+
+{% block JS %}
+<script>
+  function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+          
+        )
+        location.href = href
+    
+      }
+    })
+  }
+</script>
+{% endblock JS %}

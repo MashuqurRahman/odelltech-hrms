@@ -1,0 +1,4 @@
+<option value="">--SELECT--</option>
+{% for shift in shifts %}
+<option value="{{shift.id}}">{{shift.shift_name}}</option>
+{% endfor %}

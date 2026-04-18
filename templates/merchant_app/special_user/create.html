@@ -1,0 +1,165 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Special User</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+   
+    <div class="accordion-item">
+        <div class="card">
+            <h4 class="text-center mt-3 text-uppercase">Hi {{request.user}} !! Switch Your Role </h4>
+            <hr>
+            <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+                        {% csrf_token %}
+            <div class="card-body mt-3" id="after-add-more">
+                        <div style="margin-top: 10px;margin-bottom: 8px;">
+                            <div class="col-md-12 text-end">
+                                    <button type="submit" class="cus-btn" >Change Role</button>
+                            </div>
+                        </div> 
+                        <div class="tables table-responsive" id="style_list">
+                            <table class="table   table-hover align-middle">
+                             
+                                <thead>
+                                {% if current_roles.is_management_user_role or current_roles.is_mother_admin_role  %}
+                                
+                               
+                                    <tr style="background-color: #95b3d7">
+                                        <th colspan=4 class="text-center align-middle">Current Management Roles</th>
+                                       
+                                    </tr>
+
+                                     <tr>
+                                        <td colspan=3 >Mother Admin</td>
+                                        <td colspan=3 class="text-center align-middle">{{current_roles.is_mother_admin_role}}</td>
+
+                                       
+                                    </tr>
+                                    <tr>
+                                        <td colspan=3 >Management User</td>
+                                        <td colspan=3 class="text-center align-middle">{{current_roles.is_management_user_role}}</td>
+
+                                       
+                                    </tr>
+                                    
+                                    {% endif %}
+                                    {% if current_roles.role %}
+                                    <tr style="background-color: #95b3d7">
+                                        <th colspan=4 class="text-center align-middle">Current Team Roles</th>
+                                    
+
+                                       
+                                    </tr>
+                                    <tr>
+                                        <th colspan=3 >Team Name </th>
+                                        <th colspan=3 class="text-center align-middle">Role</th>
+
+                                       
+                                    </tr>
+                                    {% for role in current_roles.role  %}
+                                    <tr>
+                                    <td colspan=3>{{role.team}}</td>
+                                    <td class="text-center align-middle">{{role.get_user_type_display}}</td>
+                                    
+                                    </tr>
+                                    
+                                    {% endfor %}
+                                    
+
+                                    
+                                    {% else %}
+                                    {% endif %}
+                                    
+
+                                    <tr>
+                                        <th colspan=4 class="text-center align-middle" style="background-color:#fbd4b4">Change Roles</th>
+                                       
+                                    </tr>
+
+
+                                    <tr>
+                                        <th colspan=3>Management Roles</th>
+                                        <th class="text-center align-middle">Action</th>
+                                    </tr>
+                                    <tr>
+                                        <td colspan=3 >Mother Admin (Management)</td>
+                                        <td class="text-center align-middle">{{special_user_form.is_mother_admin}}</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td colspan=3 >Management (Budget Approvals)</td>
+                                        <td class="text-center align-middle">{{special_user_form.is_management_user}}</td>
+                                    </tr>
+                                    <tr>
+                                        <th colspan=4 >Team Roles</th>
+                                        
+                                    </tr>
+                                    <tr>
+                                    
+                                        <th class="text-center" scope="col">SL</th>
+                                        <th scope="col">Teams</th>
+                                        <th class="text-center" scope="col">Admin</th>
+                                        <th class="text-center" scope="col">Regular User</th>
+                                    
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                              
+  
+                                    {{ team_user_create_formset.management_form }}
+
+                                    {% for form in team_user_create_formset %}
+                                            {% for hidden in form.hidden_fields %}
+                                                {{ hidden }}
+                                            {% endfor %}
+                           
+                                    <tr>
+                                        <td class="text-center align-middle">{{forloop.counter}}</td>
+                                        <td class="align-middle"> {{form.instance.team}}</td>
+                                        <td class="align-middle text-center">{{ form.is_team_admin }}</td>
+                                        <td class="align-middle text-center">{{ form.is_team_reg_user }}</td>
+                                        
+                                    </tr>
+                                    {% endfor %}
+
+                                    <tr>
+                              
+                                        
+                                    </tr>
+                                   
+
+                                </tbody>
+                                
+                            </form>
+                            </table>
+                      
+                </div>
+             
+            </div>
+        </div>
+        
+    </div>
+
+</div>
+
+{% endblock MainContent %}
+
+{% block meassage %}
+{% endblock meassage %}
+
+{% block JS %}
+    {% comment %} <script src="{% static 'js/merchant_app/supplier/script.js' %}"></script> {% endcomment %}
+{% endblock JS %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Appoinment Employee</title>
+  
+{% endblock title %}
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<style>
+    @import url('https://fonts.maateen.me/bangla/font.css');
+    .appointment-letter{
+        font-family: 'Bangla' !important;
+    }
+    .b{
+        font-weight: bold
+    }
+    .input_style{
+    background-color:transparent;
+    border: 0px solid;
+    border-bottom: 1px dotted black;
+    height:30px;
+              
+    }
+    input:focus {
+    outline:none;
+}
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+<!-- appointment-letter -->
+{% if employee_list %}
+<div class="right">
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+  </div>
+<div id="appointment-letter">
+<div class="appointment-letter mt-5">
+        <div class="letter-header border-bottom">
+        <h2>{{employee_list.branch.name_bn}}</h2>
+        <p>{{employee_list.branch.address_details}}</p>
+        </div>
+        <div class="aggment">
+            <div class="title">
+                <h3>অঙ্গীকার পত্র</h3>
+            </div>
+            <p>এই মর্মে আমি <b class="b">{{employee_list.name_bn}}</b> পদবী <b class="b">{{employee_list.designation.name_bn}}</b> কার্ড নং {% if employee_list.employee_code %}<b class="b">{{employee_list.employee_code}}</b> {%else%}<b class="b">{{employee_list.auto_employee_code }}</b>
+            {% endif %} অঙ্গীকার করিতেছে যে, অত্র প্রতিষ্ঠানে কর্তব্যরত অবস্থায় প্রতিষ্ঠানের আইন মোতাবেক
+                সকল নিয়ম-কানুন মানিয়া চলিব । আমার উপরস্থ সকল কর্মকর্তা/কর্মচারী ও অধীনস্ত সকল বিভাগের সকল সহকর্মীর সহিত দুর্ব্যবহার, অমানবিক, অশালীন, ক্ষমতার অপব্যহার, বৈষম্যমূলক আচরণ, মানসিক বা শারীরিকভাবে আঘাত করিব না ।</p>
+            <p>আমি আরও অঙ্গীকার করিতেছি যে, আমার উপরস্থ সকল বিভাগের সকল কর্মকর্তা/কর্মচারী ও অধীনস্ত সকল বিভাগের সকল সহকর্মীদেরকে নিজ পরিবারের সদস্য মনে করিয়া যথাযথ সম্মান, স্নেহ, শাসন ও ভালবাসার মাধ্যমে কার্য সম্পাদন করিব এবং বাংলাদেশ শ্রম আইন-এর যাবতীয় বিধি-বিধান মানিয়া চলিব । আমি এই মর্মে আরও অঙ্গীকার করিতেছি যে, আমার উপর অর্পিত দায়িত্ব স্বেচ্ছায় পালন করিব ।</p>
+            <p>এতদ্বার্থে স্বেচ্ছায় ও স্বজ্ঞানে অত্র অঙ্গীকার পত্রে স্বাক্ষর করিলাম ।</p>
+
+            <div class="footers">
+                <div class="row">
+                    <div style="margin-top:200px;"class="col-6">
+                        <p>........................................</p>
+                        <p>অঙ্গীকারকারী শ্রমিক/কর্মচারী স্বাক্ষর</p>
+                        <p>পদবী:<b class="b">{{employee_list.designation.name_bn}}</b></p>
+                        <p>কার্ড নং:{% if employee_list.employee_code %}<b class="b">{{employee_list.employee_code}}</b> {%else%}<b class="b">{{employee_list.auto_employee_code }}</b>
+                            {% endif %}</p>
+                        <p>তারিখ:<b class="b">{{employee_list.joining_date}}</b></p>
+                    </div>
+                   
+                    <div style="margin-top:200px; text-align:right" class="col-6">
+                        <h4>প্রশাসনিক কর্মকর্তা</h4>
+                        <p style="text-align:right">{{employee_list.branch.name_bn}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+    var load_designation_url = "{% url 'ajax-load-designation' %}"
+    var load_employee_url = "{% url 'designation-wise-employee-load' %}"
+
+    jQuery(document).ready(function(){
+        $('#employee-attendance-general-report-pdf-button').click(function() {
+            console.log('Clicked pdf');
+            $('#appointment-letter').print();
+            
+            return false;
+        });
+    });
+</script>
+<script src="{% static 'js/hr_app/appointment_letter/create.js' %} "></script>
+{% endblock JS %}

@@ -1,0 +1,53 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Buyer Feedback</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+    {% if request.user.is_superuser == True %}
+        {% include 'marchant_app/sample_order/create/feed_back/super_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Mother_Organization_admin' %}
+        {% include 'merchandising/sample_section/create/mother_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Sister_Organization_admin' %}
+        {% include 'merchandising/sample_section/create/sister_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user and  request.user.user_type != 'Sister_Organization_admin'  and request.user.user_type != 'Mother_Organization_admin' and request.user.is_superuser != True %}
+        {% include 'merchandising/sample_section/create/merchant_admin.html' %}
+    {% endif %}
+
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+
+$(document).ready(function() {
+    $("#id_buyer_status").select2({
+        
+    });
+  });
+
+  
+
+</script>
+
+<script src="{% static 'js/merchandising/sample_section/create.js' %} "></script>
+
+{% endblock JS %}

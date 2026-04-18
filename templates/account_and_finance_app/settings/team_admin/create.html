@@ -1,0 +1,96 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title> Add Account Team Admin</title>
+{% endblock title %}
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Account Team Admin user
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+              {{form.department|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.team|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.user|as_crispy_field}}
+            </div>
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+
+<script type=text/javascript>
+    var load_team_url = "{% url 'load-team-account' %}"
+    
+    $(document).ready(function() {
+    $("#id_department").select2({
+        
+    });
+  });
+
+  
+
+  $("#id_department").change(function () {
+    var departmentId = $(this).val();
+    console.log(departmentId)  
+    $.ajax({                       
+      url: load_team_url,
+      
+      data: {
+        'department': departmentId   
+      },
+      success: function (data) { 
+        $("#id_team").html(data);  
+        }
+    }); 
+  });
+
+  $(document).ready(function() {
+    $("#id_user").select2({
+        
+    });
+  });
+
+  $(document).ready(function() {
+    $("#id_team").select2({
+        
+    });
+  });
+
+</script>
+{% endblock JS %}

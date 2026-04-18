@@ -1,0 +1,62 @@
+
+{% load static %}
+<table class="table table-striped table-hover" id="allocation-leave">
+                  <thead>
+                      <tr>
+                        <th>
+                            SL
+                        </th>
+                        <th>
+                          Leave Type
+                        </th>
+                        <th>
+                          Department
+                        </th>
+                        <th>
+                          Designation
+                        </th>
+                        <th>
+                          Allocated
+                        </th>
+                        <th>
+                          Year
+                        </th>
+                        <th>    
+                          Action
+                        </th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                    {% for appli in allocation_list  %}
+                      <tr>
+                        <td>
+                            {{ forloop.counter }}
+                        </td>
+                        <td>
+                            {{ appli.leave_type}}   
+                        </td>
+                         <td>
+                            {{ appli.department}}
+                        </td>
+                        <td>
+                          {{ appli.designation}}
+                      </td>
+                        <td>
+                            {{ appli.allocated}}
+                        </td>
+                        <td>
+                            {{ appli.year}}
+                        </td>
+                        <td>
+                            <ul class="action">
+                              
+                              <li><a type="button" class="update-dept" href="{% url 'allocation-update' appli.id %}"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+                            
+                              
+                             <li><a  onclick="SweetDelete(event,this.href)" href="{% url 'allocation-delete' appli.id %}"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+                            
+                          </ul>
+                        </td>
+                       {% endfor %}
+                  </tbody>
+              </table>

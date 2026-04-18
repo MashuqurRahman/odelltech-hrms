@@ -1,0 +1,48 @@
+
+{% load widget_tweaks %}
+{% block title %}
+<title>Mother Organization</title>
+{% endblock title %}
+{% block Style %}
+<style>
+.invalid{
+    color: red
+}
+
+.radio{
+  display: inline-flex;
+}
+</style>
+{% endblock Style %}
+ 
+<div class="modal-header">
+  <h5 class="modal-title" id="exampleModalLabel"><i class="fa fa-user" aria-hidden="true"></i> Mother Organization Createing</h5>
+  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body">
+  <div class="form">     
+    <form method="POST" action="">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="mb-3">
+            {{ field.label }}
+            {% if field.label != "Has sister concern" %}
+            {% render_field field class="form-control" placeholder=field.label %}
+            {% endif %}
+            {% if field.label == 'Has sister concern' %}
+            {% render_field field class="radio" placeholder=field.label %}
+            {% endif %}
+
+        </div>
+        <div class="{% if field.errors %} invalid{% endif %}">
+          {% for error in field.errors %}
+            <p class="help-block text-danger">{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <div class="modal-footer">   
+        <button type="submit" class="cus-btn" ><i class="fa fa-floppy-o" ></i> Save</button>
+      </div>
+    </form>
+  </div>  
+</div>

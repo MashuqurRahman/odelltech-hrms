@@ -1,0 +1,440 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Create Export</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+  .table > :not(caption) > * > * {
+    padding: 0px 0px;
+    border: 1px solid #231616ff;
+    font-size: 11px;
+    line-height: 1;
+    color: #374767;
+}
+ 
+.form-control-overrided:focus {
+  border-color: #dc3545;
+  outline: 0;
+  box-shadow: inherit;
+}
+ 
+.form-control-overrided {
+    display: block;
+    width: 100%;
+    padding: 0.53rem 0.2rem;
+    font-size: 13px;
+    font-weight: normal;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #000000;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ffffff;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border-radius: 0rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    text-decoration-skip-ink: none;
+}
+.form-control{
+  font-size: 13px !important;
+}
+</style>
+  <style>
+      .export-table td,
+      .export-table th {
+          font-size: 13px !important;
+          padding: 4px !important;
+          text-align: center;
+      }
+      .export-table th {
+          background-color:#e9ecef;
+      }
+  </style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4 class="fw-bold">Export Request Create</h4>
+          </div>
+        </div>
+       
+      </div>
+    </div>
+  <div class="table-header bg-white">
+    <form method="post" enctype="multipart/form-data" id="Form" data-cities-url="" novalidate>
+      <input type="hidden" name="action" id="submit_type" value="">
+      {% csrf_token %}
+      
+      <div class="row">
+        <div class="col-md-12">
+          <div class="row"> 
+            <div class="col-md-3 fw-bold">
+              {{form.budget|as_crispy_field }}
+            </div>  
+            <div class="col-md-3 fw-bold">
+              {{form.style|as_crispy_field }}
+            </div>  
+            <div class="col-md-3 fw-bold">
+              {{form.lot_number|as_crispy_field }}
+            </div>  
+  
+            <div class="col-md-3 fw-bold">
+              {{form.mode_of_shipment|as_crispy_field }}
+            </div>
+            <div class="col-md-3 fw-bold">
+              {{form.buyer_name|as_crispy_field }}
+            </div>
+            <div class="col-md-3 fw-bold">
+              {{form.buyer_bank|as_crispy_field }}
+            </div>  
+            <div class="col-md-3 fw-bold">
+              {{form.destination_country|as_crispy_field }}
+            </div>  
+            <div class="col-md-3 fw-bold">
+              {{form.destination_port|as_crispy_field }}
+            </div>
+            <div class="col-md-3 fw-bold">
+              {{form.fri_date|as_crispy_field }}
+            </div>  
+            {% comment %} <div class="col-md-3 fw-bold">
+              {{form.shipment_date|as_crispy_field }}
+            </div>   {% endcomment %}
+            <div class="col-md-3 fw-bold">
+              {{form.cut_of_date|as_crispy_field }}
+            </div>  
+            <div class="col-md-3 fw-bold">
+              {{form.ex_factory|as_crispy_field }}
+            </div>  
+            {% comment %} <div class="col-md-3 fw-bold">
+              {{form.inspection_date|as_crispy_field }}
+            </div>   {% endcomment %}
+            <div class="col-md-3 fw-bold">
+              {{form.ex_factory_date|as_crispy_field }}
+            </div>  
+            <div class="col-md-3 fw-bold">
+              {{form.carton_qty|as_crispy_field }}
+            </div>  
+            <div class="col-md-3 fw-bold">
+              {{form.weight|as_crispy_field }}
+            </div>  
+            <div class="col-md-3 fw-bold">
+              {{form.cbm|as_crispy_field }}
+            </div>  
+            <div class="col-md-3 fw-bold">
+              {{form.packing_list|as_crispy_field }}
+            </div> 
+            <div class="col-md-3 fw-bold">
+              {{form.com_submission|as_crispy_field }}
+            </div>
+            <div class="col-md-3 fw-bold">
+              {{form.remarks|as_crispy_field }}
+            </div>
+            <div class="col-md-3 fw-bold">
+              {{form.delivery_terms|as_crispy_field }}
+            </div>
+            <div class="col-md-3 fw-bold">
+              {{form.payment_terms|as_crispy_field }}
+            </div>
+            <div class="col-md-3 fw-bold">
+              {{form.lc_ship_date|as_crispy_field }}
+            </div>
+            <div class="col-md-3 fw-bold">
+              {{form.lc_experty_date|as_crispy_field }}
+            </div>
+            <div class="col-md-3 fw-bold">
+              {{form.sales_contract_no|as_crispy_field }}
+            </div>     
+            <div class="col-md-3">
+            <div class="form-group">
+                <label for="total_value_id" class="form-label">Total Export Value</label>
+                <input type="text" id="total_value_id" name="total_value" readonly class="form-control" />
+            </div>
+            </div>
+            <div class="col-md-3">
+            <div class="form-group">
+                <label for="total_qty_id" class="form-label">Total Export QTY</label>
+                <input type="text" id="total_qty_id" name="total_qty" readonly class="form-control" value="$" />
+            </div>
+            </div>
+
+          </div>
+          <div class="mt-4">
+              <table id="lot_number_table" class="table  table-striped table-hover">
+                  <thead>
+                      <tr>
+                          <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;"> Extra Cost Heading</th>
+                          <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">Cost</th>
+                          <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">Documents</th>
+                          <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">Remarks</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      {{ cost_formset.management_form }}
+                      {% for form in cost_formset %}
+                      <tr class="lot_number_form">
+                          <td>{{ form.heading }}</td>
+                          <td>{{ form.cost }}</td>
+                          <td>{{ form.documents }}</td>
+                          <td>{{ form.remarks }}</td>
+                      </tr>
+                      {% endfor %}
+                  </tbody>
+              </table>
+
+              <div class="col-md-12">
+                  <div class="row">
+                      <ul class="action col-md-4">
+                          <li>
+                              <button type="button" id="add_lot_number_form" style="background-color: green; color: white" class="btn">ADD</button>
+                          </li>
+                          <li>
+                              <button type="button" id="remove_lot_number_form" style="background-color: red; color: white" class="btn">Remove</button>
+                          </li>
+                      </ul>
+                  </div>
+              </div>
+          </div>
+
+            <div id="size-scale-formset-container" class="pt-4">
+                <!-- Loaded formset will appear here -->
+            </div>
+            <div class="d-flex justify-content-center align-items-center" style="margin-top: 31px;">
+              <button id="save_btn" type="button" class="cus-btn" onclick="submitForm('save')">Save</button>
+
+              <button id="submit_btn" type="button" class="btn mx-2" onclick="submitForm('submit_to_commercial')" style="background-color: rgb(19, 49, 98); color: white;"> 🚀 Submit To Commercial </button>
+
+            </div>
+        </div>
+      </div>
+    </form>
+    </div>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+<script type="text/javascript">
+  var ajax_style_url = "{% url 'ajax_style_export_budget' %}"
+  var ajax_lot_number_url = "{% url 'ajax_style_export_lot_number' %}"
+  var ajax_size_scale_form_url = "{% url 'ajax_size_scale_form_load' %}"
+  var ajax_load_sales_contract_info_url = "{% url 'ajax_load_sales_contract_info' %}"
+  var ajax_load_buyer_name_from_budget_url = "{% url 'ajax_load_buyer_name_from_budget' %}"
+  var ajax_load_buyer_bank_from_budget_url = "{% url 'load_buyer_from_buget' %}"
+
+  // === Budget change ===
+  $("#id_budget").change(function(){
+    var budget_id = $(this).val()
+    $.ajax({ url: ajax_style_url, data: { 'budget_id': budget_id },
+      success: function(data){ $("#id_style").html(data) }
+    });
+    $.ajax({ url: ajax_load_buyer_name_from_budget_url, data: { 'budget_id': budget_id },
+      success: function(data){ $("#id_buyer_name").val(data.buyer_name) }
+    });
+    $.ajax({ url: ajax_load_buyer_bank_from_budget_url, data: { 'budget_id': budget_id },
+      success: function(data){ $("#id_buyer_bank").html(data) }
+    });
+    $.ajax({ url: ajax_load_sales_contract_info_url, data: { 'budget_id': budget_id },
+      success: function(data){
+        $("#id_delivery_terms").val(data.delivery_terms);
+        $("#id_payment_terms").val(data.payment_terms);
+        $("#id_lc_ship_date").val(data.lc_ship_date);
+        $("#id_lc_experty_date").val(data.lc_experty_date);
+        $("#id_sales_contract_no").val(data.sales_contract_no);
+      }
+    });
+  });
+
+  // === Style change ===
+  $("#id_style").change(function(){
+    var style_id = $(this).val()
+    $.ajax({
+      url: ajax_lot_number_url,
+      data: { 'style[]': style_id },
+      success: function(data){ $("#id_lot_number").html(data) }
+    });
+  });
+
+  // === Lot number change → load size scale formset ===
+  $("#id_lot_number").change(function(){
+    var lot_number_id = $(this).val()
+    $.ajax({
+      url: ajax_size_scale_form_url,
+      data: { 'lot_number[]': lot_number_id },
+      success: function(data){
+        $('#size-scale-formset-container').html(data);
+        updateGrandTotal(); // recalc totals after load
+      }
+    });
+  });
+
+  // === Select2 initialization ===
+  $(document).ready(function() {
+    $("#id_style, #id_lot_number, #id_budget, #id_mode_of_shipment, #id_destination_country, #id_destination_port, #id_ex_factory, #id_team, #id_com_submission, #id_buyer_bank").select2();
+    $("#id_lot_number").trigger('change', true);
+    $("#id_budget").trigger('change', true);
+    $("#id_style").trigger('change', true);
+
+    $("#save_btn").click(function(){ $(this).prop('disabled', true); $("#Form").submit(); });
+    $("#submit_btn").click(function(){ $(this).prop('disabled', true); $("#Form").submit(); });
+  });
+function submitForm(action) {
+  document.getElementById("submit_type").value = action;
+
+  if (action === "submit_to_commercial") {
+    //const requiredFields = ['id_mode_of_shipment', 'id_destination_country', 'id_destination_port','id_shipment_date','id_cut_of_date','id_inspection_date','id_ex_factory_date','id_carton_qty','id_weight','id_cbm','id_dise_freight','id_com_submission'];
+    let valid = true;
+
+    requiredFields.forEach(function(fieldId) {
+      const field = document.getElementById(fieldId);
+      if (field && !field.value.trim()) {
+        field.classList.add("is-invalid");
+        valid = false;
+      } else if (field) {
+        field.classList.remove("is-invalid");
+      }
+    });
+
+    if (!valid) {
+      const firstInvalid = document.querySelector('.is-invalid');
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInvalid.focus();
+      }
+      return false;
+    }
+  }
+
+  document.getElementById("Form").submit();
+}
+// === Calculate Total Extra Cost ===
+function calculateTotalExtraCost() {
+    let total = 0;
+    // only match formset inputs ending with "-cost" (ex: costs-0-cost, costs-1-cost)
+    $("input[name$='-cost']").each(function () {
+        let val = parseFloat($(this).val()) || 0;
+        total += val;
+    });
+    return total;
+}
+
+// === Update Grand Total (Qty, Export, Extra Cost) ===
+function updateGrandTotal() {
+    const totalFormsInput = document.getElementById("id_form-TOTAL_FORMS");
+    let totalQty = 0;
+    let exportTotal = 0;
+
+    if (totalFormsInput) {
+        const totalForms = parseInt(totalFormsInput.value) || 0;
+
+        for (let i = 0; i < totalForms; i++) {
+            const qtyField = document.getElementById(`id_form-${i}-export_qty`);
+            const priceField = document.getElementById(`id_form-${i}-unit_price`);
+            const valueField = document.getElementById(`id_form-${i}-export_value`);
+
+            const qty = qtyField ? parseFloat(qtyField.value) || 0 : 0;
+            const price = priceField ? parseFloat(priceField.value) || 0 : 0;
+            const exportValue = qty * price;
+            if (valueField) {
+                valueField.readOnly = true;  // Make export_value readonly here
+                valueField.classList.add('form-control');
+            }
+            if (qtyField) {
+                qtyField.classList.add('form-control');
+            }
+            if (valueField) {
+                valueField.readOnly = true;
+                valueField.value = exportValue.toFixed(2);
+            }
+
+            totalQty += qty;
+            exportTotal += exportValue;
+        }
+    }
+
+    let extraCostTotal = calculateTotalExtraCost();
+    let grandTotal = exportTotal + extraCostTotal;
+
+    $("#total_qty_id").val(totalQty.toFixed(2));
+    $("#total_value_id").val(`$${grandTotal.toFixed(2)}`);
+}
+
+// === Add new Cost Row ===
+let lot_number_form_num = $("#lot_number_table tbody tr").length;
+
+$("#add_lot_number_form").click(function (event) {
+    event.preventDefault();
+
+    let lastRow = $("#lot_number_table tbody tr:last");
+    let newRow = lastRow.clone();
+
+    // update Django formset index
+    let formRegex = /costs-(\d+)-/g;
+    newRow.html(newRow.html().replace(formRegex, `costs-${lot_number_form_num}-`));
+    newRow.find("input").val("");
+
+    $("#lot_number_table tbody").append(newRow);
+
+    lot_number_form_num += 1;
+    $("#id_costs-TOTAL_FORMS").val(lot_number_form_num);
+
+    updateGrandTotal();
+});
+
+// === Remove Cost Row ===
+$("#remove_lot_number_form").click(function (event) {
+    event.preventDefault();
+    let rowCount = $("#lot_number_table tbody tr").length;
+    if (rowCount > 1) {
+        $("#lot_number_table tbody tr:last").remove();
+        lot_number_form_num -= 1;
+        $("#id_costs-TOTAL_FORMS").val(lot_number_form_num);
+        updateGrandTotal();
+    }
+});
+
+// === Trigger recalculation on any input ===
+$(document).on(
+    "input",
+    "input[name*='export_qty'], input[name*='unit_price'], input[name$='-cost']",
+    function () {
+        updateGrandTotal();
+    }
+);
+
+// === Initial calculation on page load ===
+$(document).ready(function () {
+    updateGrandTotal();
+});
+</script>
+{% endblock JS %}

@@ -1,0 +1,422 @@
+{% extends "central_management_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+ .right{
+    text-align: right !important;
+  }
+  .rowhight{
+    height:5px !important;
+  }
+  tr.red-row {
+        background-color: red;
+        color: white;
+  }
+
+  .checked-row {
+  background-color: red !important;
+  color: white !important;
+}
+.change-btn{
+  background: #ff5e00;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #272727;
+  padding: 5px 15px;
+  color: #fff;
+  border-radius: 3px;
+}
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+{% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+           Bank Salary Report
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+                {{form.mother_organization|as_crispy_field}}
+            </div>
+              <div class="col-md-3">
+                {{form.sister_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.branch|as_crispy_field}}
+            </div>
+
+            <div class="col-md-3">
+              {{form.department|as_crispy_field}}
+            </div>
+            
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+              {{form.designation|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{date_form.month|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{date_form.year|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{date_form.status|as_crispy_field}}
+            </div>  
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Salary Disbursement
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+              <div class="col-md-3">
+                {{form.sister_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.branch|as_crispy_field}}
+            </div>
+
+            <div class="col-md-3">
+              {{form.department|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{date_form.status|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+              {{form.designation|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{date_form.month|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{date_form.year|as_crispy_field}}
+            </div>
+  
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Sister_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+           Bank Salary Report
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+                {{form.branch|as_crispy_field}}
+            </div>
+
+            <div class="col-md-3">
+              {{form.department|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.designation|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{date_form.status|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+              {{date_form.month|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{date_form.year|as_crispy_field}}
+            </div>
+  
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Branch' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+           Bank Salary Report
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+              {{form.department|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.designation|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{date_form.status|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{date_form.month|as_crispy_field}}
+            </div> 
+          </div>
+          <div class="row">
+ 
+            <div class="col-md-3">
+              {{date_form.year|as_crispy_field}}
+            </div>
+  
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+
+</form>
+
+{% if department_temp %}
+  
+
+  
+<div class="table-area mt-2">
+    
+    <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" >
+    {% csrf_token %}
+        
+
+
+            <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+              <div class="col-md-8">
+
+              </div>
+              <div class="col-md-2" style="text-align: center;">
+                {{disbursement_status_form.disbursement_status|as_crispy_field}}
+              </div>
+                     <div class="col-md-2" style="text-align: center; margin-top:31px;" >
+                    <button type="submit" class="change-btn" >Disburse Letter</button>
+                </div>
+            </div>
+    
+        
+        <table class="table" id="tbl_absent_export">
+            <thead>
+              <tr>
+                <th class="text-center">SL No</th>
+                <th>Name</th>
+                <th>Employee code</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Mobile A/C No</th>
+                <th>Bank A/C No</th>
+                <th>Gross</th>
+                <th>EL Amount</th>
+                <th>Amount</th>
+                <th>Final Amount</th>
+                <th>Action<br>Later Disbursement</th>
+                
+                {% comment %} <th>Attendance </th> {% endcomment %}
+              </tr>
+            </thead>
+            <tbody>
+
+            {% for department_list in department_temp  %}
+              {% if department_list.0.0  %}
+              <td colspan="2">{{department_list.0.0}}</td>
+              
+              {% endif %}
+            {% for employee in department_list  %}
+
+                   
+              
+
+                {% if forloop.last %}
+                
+                <tr class="">
+                    <td></td>
+                    <td colspan="8" class="fw-bold">Sub Total</td>
+                   
+                    
+                    <td class="fw-bold"> {{employee}}</td>
+                    <td></td>
+                    <td></td>
+                 </tr>
+                 {% else %}
+
+                 <tr >
+                  
+                  <td class="text-center">{{forloop.counter}}</td>
+                  <td>{{ employee.3.employee.name_en }}</td>
+                  <td>{{ employee.4 }}</td>
+                  <td>{{ employee.5}}</td>
+                  <td>{{ employee.6}}</td>
+                  <td>{{ employee.7}}</td>
+                  <td>{{ employee.8}}</td>
+                  <td>{{ employee.10}}</td>
+                  <td>{{ employee.11}}</td>
+                  <td>{{ employee.2}}</td>
+                  <td>{{ employee.12}}</td>
+                  {% comment %} <td>{{ employee.9}}</td> {% endcomment %}
+                  <td class="text-center">
+                        <div class="form-check">
+                            <input class="form-check-input row-checkbox" type="checkbox" value={{employee.3.id}} name='later_disbursement' id="disbursementID">
+                            <input type="hidden" id="all_salary_ids" name="all_salary_ids" value={{employee.3.id}}>
+                            
+                
+                  </td>
+                           
+                        </div>
+                    </td>
+
+                </tr>
+                {% endif %} 
+                {% endfor %}
+                {% comment %} {% if department_list.0.0  %}
+                <td>{{department_list.0.1}}</td>
+                {% endif %} {% endcomment %}
+                {% endfor %}
+                <td></td>
+                <td colspan="2" class="fw-bold">Grand Total</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td class="fw-bold">{{grant_total}}</td>
+                <td class="fw-bold"> {{mother_total}}</td>
+                <td></td>
+            </tbody>
+        </table>
+    </div>
+  </div>
+  </form>
+  {% endif %}
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+    var load_designation_url = "{% url 'ajax-load-designation' %}"  
+
+</script>
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<!-- <script src="{% static 'js/payroll/intime_outtime_missing/create.js' %} "></script> -->
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+<script>
+
+$( document ).ready(function() {    
+    $('select').select2();
+});
+    $("#id_date").attr("type", "date");
+
+    // Get all checkboxes
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const checkboxes = document.querySelectorAll('.row-checkbox');
+    
+      checkboxes.forEach(function(checkbox) {
+        checkbox.addEventListener('change', function() {
+          // Reset background color of all rows
+          const rows = document.querySelectorAll('#tbl_absent_export tr');
+          rows.forEach(function(row) {
+            row.style.backgroundColor = '';
+          });
+    
+          // Change background color of the row corresponding to the checked checkbox
+          if (this.checked) {
+            const row = this.closest('tr');
+            row.style.backgroundColor = 'red';
+            row.style.color = 'white';
+          }
+        });
+      });
+    });
+
+
+    function printDiv(divName) {
+        var originalContents = document.body.innerHTML
+        var printContents = document.getElementById(divName).innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+      }
+
+
+      
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('tbl_absent_export');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('bank_salary.' + (type || 'xlsx')));
+        }
+</script>
+{% endblock JS %}

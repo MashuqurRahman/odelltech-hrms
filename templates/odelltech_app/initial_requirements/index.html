@@ -1,0 +1,335 @@
+{% extends "odelltech_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>New Requirements</title>
+{% endblock title %}
+{% block Style %}
+
+
+<style>
+  .search {
+    width: 94%!important;
+  }
+
+  .cus-btn {
+    background: #FC6736;
+  }
+  .bordered-table > :not(caption) > * > *{
+    border:  1px solid #120808 !important;
+
+  }
+  
+.form-label {
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #272727;
+}
+.select2-container .select2-selection--single .select2-selection__rendered {
+    display: block;
+    padding-left: 8px;
+    padding-right: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+
+}
+    td div p {
+      margin: 0 0 5px 0;
+    }
+    td div strong {
+      font-weight: bold;
+    }
+    td div em {
+      font-style: italic;
+    }
+    td div u {
+      text-decoration: underline;
+    }
+    .description p {
+      font-size: 11px;
+    }
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="contents">
+<div class="table-area">
+   {% if request.user.is_superuser or request.user.odelltech_user %}
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4 class='fw-bold'>New Requirements</h4>
+        </div>
+      </div>
+         <div class="col-md-8">
+        <div class="add-btn">
+          <a href="{% url 'initial_requirements_create' %}"> <button class="cus-btn"  type="button" name="button">
+              <i class="fa fa-plus-circle" aria-hidden="true"></i>
+              Add New
+          </button></a>
+        </div>
+      </div>
+      
+    </div>
+   
+
+    <hr>
+ <form method="POST" action=''>
+        {% csrf_token %}
+          <table id='reqTable' class="table table-hover table-responsive"  >
+            <tbody>
+              <td>{{filter_form.user|as_crispy_field}}</td>
+              <td> {{filter_form.module|as_crispy_field}}</td>
+              <td> {{filter_form.sub_module|as_crispy_field}}</td>
+              <td>  {{filter_form.task_type|as_crispy_field}}</td>
+              <td> {{filter_form.task_status|as_crispy_field}}</td>
+              <td> {{filter_form.start_date|as_crispy_field}}</td>
+              <td> {{filter_form.end_date|as_crispy_field}}</td>
+           
+              <td style="text-align:center; vertical-align:middle;">
+                    <button class="bg-primary cus-btn"  type="submit" name="button">
+                        <i class="fa fa-filter" aria-hidden="true"></i>
+                        Filter
+                    </button>
+              </td>
+            </body>
+            </table>
+      
+
+            
+        </form>
+
+
+
+
+
+
+
+
+
+
+   
+  </div>
+  {% endif %}
+
+    <div class="tables table-responsive">
+        <table id='reqTable' class="table bordered-table table-hover table-responsive"  >
+            <thead>
+              <tr style="background-color: #e8e8e8;">
+                <th>SL</th>
+                <th>Module</th>
+                <th>Sub Module</th>
+                <th>Code</th>
+                <th>Task</th>
+                <th>Task Type</th>
+                <th>Client User</th>
+                <th>Document</th>
+               
+                <th>Delv Eng</th>
+                <th>Cr </th>
+                <th>Upd.</th>
+                <th>Dev. Code</th>
+                <th>Tent. Rel. Date</th>
+                <th>Act. Rel. Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if obj_list %}
+              {% for item in obj_list  %}
+                <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td>{{ item.module }}</td>
+                  <td>{{ item.sub_module }}</td>
+                  <td>OTR-{{ item.id }}</td>
+                  <td>
+                  {{ item.task|safe }}
+                  </td>
+                  <td>{{ item.get_task_type_display }}</td>
+                  <td>{{ item.support.created_by }}</td>
+                 
+                  {% if item.support_documents %}
+                  <td>
+                  {% for doc in item.support_documents %}
+                    <p><a href="{{doc.document.url}}" style="font-size: 12px;">{{forloop.counter}}. {{doc.document.name|cut:"support/documets/"}}</a></p>
+                  {% endfor %}
+                  </td>
+                  {% else %}
+                  <td>Document not found</td>
+                  {% endif %}
+                   
+                   <td>{{ item.assigned_delivery_engineer|default:"Not Assigned" }}</td>
+                   <td>{{ item.created_by}}</td>
+                   <td>{{ item.updated_by }}</td>
+                   <td>{{ item.dev_planning.id|default:"No Dev Plan" }}</td>
+                   <td>{{ item.tentative_release_date }}</td>
+                   <td>{{ item.actual_release_date|default:"Not Released Yet" }}</td>
+                   {% if item.task_status == 'added_for_dev' %}
+                    <td class="bg-warning ">{{ item.get_task_status_display }}</td>
+                  {% elif item.task_status == 'close' %}
+                    <td class="bg-success text-white">{{ item.get_task_status_display }}</td>
+                  {% elif item.task_status == 'rejected' %}
+                    <td class="bg-danger text-white">{{ item.get_task_status_display }}</td>
+                  {% elif item.task_status == 'open' %}
+                    <td class="bg-primary text-white">{{ item.get_task_status_display }}</td>
+                   {% else %}
+                    <td class="bg-info text-white">{{ item.get_task_status_display }}</td>
+
+                   {% endif %}
+                   
+                  <td>
+                    <ul class="action">
+                        {% if request.user.is_superuser or request.user.odelltech_user %}
+                         <li>
+                            <a type="button" href="{% url 'initial_requirements_details' item.id %}">
+                              <i class="fa fa-eye" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                        <li>
+                            <a type="button" href="{% url 'initial_requirements_update' item.id %}">
+                              <i class="fa fa-pencil" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                        <li>
+                            <a onclick="SweetDelete(event,this.href)" href="{% url 'initial_requirements_delete' item.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul> 
+                  </td>
+                </tr>
+              {% endfor %}
+              {% else %}
+              <tr class="text-center"><td colspan="14">Data not found</td></tr>
+              {% endif %}
+            </tbody>
+        </table>
+    </div>
+  {% if obj_list.has_other_pages %}
+  <nav aria-label="Page navigation example">
+    <ul class="pagination justify-content-end">
+        {% if obj_list.has_previous %}
+          <li class="page-item" >
+                <a href="?page={{ obj_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+            </li>
+          {% if obj_list.number > 3 %}
+          <li class="page-item">
+            <a class="page-link" href="?page=1">1</a>
+          </li>
+            {% if obj_list.number > 4 %}
+
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+
+        {% for num in obj_list.paginator.page_range %}
+          {% if obj_list.number == num %}
+          <li class="page-item active">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% elif num > obj_list.number|add:'-3' and num < obj_list.number|add:'3' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if obj_list.has_next %}
+          {% if obj_list.number < obj_list.paginator.num_pages|add:'-3' %}
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            <li class="page-item">
+            <a class="page-link" href="?page={{ obj_list.paginator.num_pages }}">{{ obj_list.paginator.num_pages }}</a>
+            </li>
+          {% elif obj_list.number < obj_list.paginator.num_pages|add:'-2' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ obj_list.paginator.num_pages }}">{{ obj_list.paginator.num_pages }}</a>
+          </li>
+          {% endif %}
+          <li class="page-item">
+          <a href="?page={{ obj_list.next_page_number }}" class="page-link">Next</a>
+          </li>
+        {% endif %}
+    </ul>  
+  </nav> 
+{% endif %}  
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script>
+
+  $(document).ready(function(){
+      $("#id_user").select2()
+       $("#id_module").select2();
+       $("#id_sub_module").select2();
+       $("#id_task_type").select2();
+       $("#id_task_status").select2();
+  })
+</script>
+
+   
+
+
+<script type=text/javascript>
+  function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+          
+        )
+        location.href = href
+    
+      }
+    })
+  }
+
+
+</script>
+
+
+{% endblock JS %}
+

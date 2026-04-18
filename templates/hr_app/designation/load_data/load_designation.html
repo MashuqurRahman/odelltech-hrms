@@ -1,0 +1,4 @@
+<option value="">--SELECT--</option>
+{% for designation in designations %}
+<option value="{{ designation.pk }}">{{ designation.name_en }}</option>
+{% endfor %}

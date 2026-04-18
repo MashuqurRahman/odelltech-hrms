@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+  <title> Single Employee Attendance Report</title>
+{% endblock title %}
+{% load widget_tweaks %}
+{% block Style %}
+<style>
+  .right{
+    text-align: right !important;
+  }
+  .table1 td {
+    line-height: 0.5 !important;
+    font-size: 12px !important;
+  }
+  .table1 th {
+    line-height: 0.5 !important;
+    font-size: 12px !important;
+  }
+  .job_card{
+    font-size: 12px !important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="depertment-name">
+            <h3>Single Employee Increment Report</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% if request.user.is_superuser == True %}
+    {% include 'report_app/single_employee_increment_report/super_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    {% include 'report_app/single_employee_increment_report/mother_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% include 'report_app/single_employee_increment_report/sister_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    {% include 'report_app/single_employee_increment_report/branch_admin_forms.html' %}
+    {% endif %}
+</div>
+<div class="table-area">
+  {% if increment_list %}
+  <div class="right">
+   <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+  </div>
+  <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+    
+  
+    
+    {% for employee in increment_list  %}
+      
+   
+      
+    <div style="height:550px!important;">
+    <div>
+      <h2 class="m-0 p-0" style = 'text-align: center'>{{ branch }}</h2>
+      <h4 class="m-0 p-0"  style = 'text-align: center'>{{ branch.address_details }}</h4>
+    </div>
+    <div>
+        <h4 style = 'text-align: center !important;border: 2px solid black; margin-top:15px;margin-left:15%;margin-right:15%;'>Salary Update Record </h4>
+        <div class="row">
+          <div class="col-md-8" style ='width:50%;'>
+            <P style = 'font-size: 25px;margin-top:10px;'> Name: {{employee.0.employee.name_en}}</p>
+            <P style = 'font-size: 25px;'> ID: {{employee.0.employee.employee_code}}</p>
+            <P style = 'font-size: 25px;'> Designation: {{employee.0.employee.designation}}</p>
+            <P style = 'font-size: 25px;'> Previous Salary: {{employee.0.previous_gross}} &nbsp&nbsp&nbsp&nbsp Increment: {{employee.0.increment_amount}}</p>
+            <P style = 'font-size: 25px;'> Basic: {{employee.1}}</p>
+            <p style = 'text-align: center;border-top: 2px solid black;margin-top:50px; margin-left:15%;margin-right:15%;'>Worker's Signature</p>
+          </div>
+          <div class="col-md-4" style ='width:50%;'>
+            <p style = 'font-size: 25px;margin-top:10px;'>Month: {{month}} / {{year}}</p>
+            <p style = 'font-size: 25px;'>Joining Date:{{employee.0.employee.joining_date}} </p>
+            <P style = 'font-size: 25px;'> Effect From: </p>
+            <P style = 'font-size: 25px;'> New Salary: {{employee.0.gross}}</p>
+            <P style = 'font-size: 25px;'> House Rent: {{employee.2}}</p>
+            <p style = 'text-align: center;border-top: 2px solid black;margin-top:80px;margin-left:15%;margin-right:15%;'>Approved By</p>
+          </div>
+        </div>
+  </div>
+</div>
+{% endfor %}
+  {% endif %}
+</div>
+</div>
+
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}       
+{% endblock meassage %}
+{% block JS %}
+
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<script type=text/javascript>
+  $(document).ready(function() {
+    $("#id_work_place").select2({
+    });
+  });
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+  var load_employee_url = "{% url 'designation-wise-employee-load' %}"
+  var load_emp = "{% url 'employee-load' %}"
+  
+
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('single_employee_attendance_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('Daily_Attendance_report.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/include_employee.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+
+{% endblock JS%}
+

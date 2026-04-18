@@ -1,0 +1,41 @@
+
+
+{% load crispy_forms_tags %}
+
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+{% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0 fw-bold">Buyer Feedback</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        {{form.extention_date|as_crispy_field}}
+                    </div>
+                    <div class="col-md-4">
+                        {{form.courier_date|as_crispy_field}}
+                    </div>
+                    <div class="col-md-4">
+                        {{form.courier_details|as_crispy_field}}
+                    </div>  
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        {{form.buyer_status|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-4">
+                        {{form.remarks|as_crispy_field}}
+                    </div> 
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12 text-center">
+                <button type="submit" class="cus-btn" >Submit</button>
+            </div>
+        </div>
+    </div>
+</form>
+

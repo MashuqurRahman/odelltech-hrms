@@ -1,0 +1,879 @@
+{% extends "odelltech_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Support</title>
+{% endblock title %}
+{% block Style %}
+<style>
+
+    td div p {
+      margin: 0 0 5px 0;
+    }
+    td div strong {
+      font-weight: bold;
+    }
+    td div em {
+      font-style: italic;
+    }
+    td div u {
+      text-decoration: underline;
+    }
+    .description p {
+      font-size: 11px;
+    }
+    input#id_send_to_requirements {
+        height: 12px;
+    }
+  .search {
+    width: 94%!important;
+  }
+  .cus-btn {
+    background: #FC6736;
+  }
+  .contents {
+    padding: 10px;
+  }
+  .table > :not(caption) > * > * {
+    padding: 7px 10px;
+    border: 1px solid #ddd;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #374767;
+  }
+  .table-container {
+    position: relative;
+    overflow: auto;
+    height: 100vh;
+  }
+  .table-area {
+        padding-bottom: 15px;
+    }
+  .table.table-hover tr th {
+    color: black;
+  }
+
+  #pending_support_table_filter input,
+  #acknowledged_support_table_filter input,
+  #processing_support_table_filter input,
+  #completed_support_table_filter input,
+  #closed_support_table_filter input,
+  #testing_support_table_filter input {
+    width: 280px !important;
+  }
+  #pending_support_table_filter input,
+  #acknowledged_support_table_filter input,
+  #processing_support_table_filter input,
+  #completed_support_table_filter input,
+  #closed_support_table_filter input,
+  #testing_support_table_filter input:focus{
+    outline: none;
+  }
+  #pending_support_table_filter,
+  #acknowledged_support_table_filter,
+  #processing_support_table_filter,
+  #completed_support_table_filter,
+  #closed_support_table_filter,
+  #testing_support_table_filter {
+    float: left !important;
+    text-align: left !important;
+    margin: 15px 0;
+  }
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+<!-- fixed columns datatable css -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/fixedheader/3.4.0/css/fixedHeader.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/4.3.0/css/fixedColumns.dataTables.min.css" />
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="contents">
+<div class="table-area">
+  <!-- table-title -->
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4 class="fw-bold">Support</h4>
+        </div>
+      </div>
+      <div class="col-md-3"></div>
+      <div class="col-md-2"></div>
+      <div class="col-md-3">
+        <div class="add-btn">
+          {% comment %}<a href="{% url 'old-btb-payment-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+              <i class="fa fa-plus-circle" aria-hidden="true"></i>
+               Payment
+          </button></a>{% endcomment %}
+          {% comment %} <a href="{% url 'btb_lc_payment_file_wise_delete' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+              <i class="fa fa-trash-o" aria-hidden="true" style="color:block;"></i>
+               Payment Delete
+          </button></a> {% endcomment %}
+          {% comment %} <a href="{% url 'payment-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+              <i class="fa fa-plus-circle" aria-hidden="true"></i>
+               Payment
+          </button></a> {% endcomment %}
+          
+        </div>
+      </div> 
+ 
+    </div>
+  </div>
+
+
+    {% if pending_support_obj %}
+        <div class="accordion px-2 mt-2" id="pendingSupportAccordionGroup">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingPendingSupport">
+            <button style="font-size: 15px; background: #cfe2ff;"
+                    class="accordion-button collapsed fw-bold {% if pending_support_obj|length > 0 %}text-dark{% endif %}" 
+                    type="button" data-bs-toggle="collapse" data-bs-target="#collapsePendingSupport" 
+                    aria-expanded="false" aria-controls="collapsePendingSupport">
+                Support Pending &nbsp;&nbsp; {{ pending_support_obj|length }}
+            </button>
+            </h2>
+            
+            <div id="collapsePendingSupport" class="accordion-collapse collapse" aria-labelledby="headingPendingSupport" data-bs-parent="#pendingSupportAccordionGroup">
+            <div class="accordion-body p-0">
+                <div class="table-responsive">
+                <table class="table table-hover p-2" id="pending_support_table" style="width: 100%;">
+                    <thead>
+                    <tr style="background-color: #e8e8e8;">
+                        <th>SL</th>
+                        <th>Module Name</th>
+                        <th>Sub Module Name</th>
+                        <th>Support Id</th>
+                        <th>Support Type</th>
+                        <th style="width: 30%;">Description</th> 
+                        <th>Created By/On Behalf Of</th> 
+                        <th>Tentative Release Date</th>  
+                        <th>Comment</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% if pending_support_obj %}
+                        {% for item in pending_support_obj %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ item.module_name}}</td>
+                            <td>{{ item.sub_module_name}}</td>
+                            <td>{{ item.odelltech_id}}</td>
+
+                            {% if item.support_type == 'bug'%}
+                                <td  style="background-color:#DD7E6B;color:black">Bug</td>
+                            {% elif item.support_type == 'new'%}
+                                <td  style="background-color:#B7D7A8;color:black">New Request</td>
+                            {% elif item.support_type == 'change'%}
+                                <td  style="background-color:#B4A7D7;color:black">Change Request</td>
+                            {% else %}
+                                <td  style="background-color:#EAD1DD;color:black">Query</td>
+                            {% endif %}
+
+                            <td style="white-space: normal;">
+                                <div class="description" style="white-space: normal; word-break: break-word; overflow-wrap: anywhere;">
+                                    {{ item.brief_discirption|safe }}
+                                </div>
+                            </td>
+
+                            <td>
+                            {% if item.on_behalf_of %}
+                            {{item.created_by}} / {{item.on_behalf_of}}
+                            {% else %}
+                            {{ item.created_by|default:"N/A" }}
+                            {% endif %}
+                            </td>
+                            <td> {{ item.development_details.tentative_release_date|default:"N/A"}}</td>
+                            <td> {{ item.odelltech_comment|default:"N/A" }}</td>
+
+                            {% if item.status == 'pending'%}
+                                <td style="background-color:#6C9EEB;color:black" class="text-capitalize">{{ item.status }}</td>
+                            {% elif item.status == 'acknowledged'%}
+                                <td style="background-color:#E6B8AF;color:black" class="text-capitalize" >{{ item.status }}</td>
+                            {% elif item.status == 'processing'%}
+                                <td style="background-color:#FFF3CC;color:black" class="text-capitalize">{{ item.status }} </td>    
+                            {% elif item.status == 'testing'%}
+                                <td style="background-color:#D9EAD3;color:black" class="text-capitalize">{{ item.status }}</td>    
+                            {% elif item.status == 'completed'%}
+                                <td style="background-color:#6AA84F;color:black" class="text-capitalize">{{ item.status }}</td>   
+                            {% elif item.status == 'closed'%}
+                                <td style="background-color:#CC4224;color:black" class="text-capitalize">{{ item.status }}</td>   
+                            {% else %}
+                                <td style="background-color:#b273e5;color:black" class="text-capitalize">{{ item.get_status_display }}</td>   
+                            {% endif %}
+                            
+                            <td>
+                                <ul class="action">
+                                    <li >
+                                        <a href="{% url 'support_details' item.id %}?next=support_views">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                    {% if item.status == 'pending' or request.user.is_superuser == True %}
+                                    <li><a type="button" class="update-dept" href="{% url 'support_update' item.id %}?next=support_views"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+                                    <li><a onclick="SweetDelete(event,this.href)" href="{% url 'support_delete' item.id %}?next=support_views"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+                                    {% endif %}
+                                </ul>
+                            </td>
+                            
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr><td colspan="11" class="text-center">Data is not found</td></tr>
+                    {% endif %}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+            </div>
+            
+        </div>
+        </div>
+    {% endif %}
+
+    {% if acknowledged_support_obj %}
+        <div class="accordion px-2 mt-2" id="acknowledgedSupportAccordionGroup">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingAcknowledgedSupport">
+            <button style="font-size: 15px; background: #cfe2ff;"
+                    class="accordion-button collapsed fw-bold {% if acknowledged_support_obj|length > 0 %}text-dark{% endif %}" 
+                    type="button" data-bs-toggle="collapse" data-bs-target="#collapseAcknowledgedSupport" 
+                    aria-expanded="false" aria-controls="collapseAcknowledgedSupport">
+                Support Acknowledged &nbsp;&nbsp; {{ acknowledged_support_obj|length }}
+            </button>
+            </h2>
+            
+            <div id="collapseAcknowledgedSupport" class="accordion-collapse collapse" aria-labelledby="headingAcknowledgedSupport" data-bs-parent="#acknowledgedSupportAccordionGroup">
+            <div class="accordion-body p-0">
+                <div class="table-responsive">
+                <table class="table table-hover p-2" id="acknowledged_support_table">
+                    <thead>
+                    <tr style="background-color: #e8e8e8;">
+                        <th>SL</th>
+                        <th>Module Name</th>
+                        <th>Sub Module Name</th>
+                        <th>Support Id</th>
+                        <th>Support Type</th>
+                        <th>Description</th> 
+                        <th>Created By/On Behalf Of</th> 
+                        <th>Tentative Release Date</th>  
+                        <th>Comment</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% if acknowledged_support_obj %}
+                        {% for item in acknowledged_support_obj %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ item.module_name}}</td> 
+                            <td>{{ item.sub_module_name}}</td>
+                            <td>{{ item.odelltech_id}}</td>
+
+                            {% if item.support_type == 'bug'%}
+                                <td  style="background-color:#DD7E6B;color:black">Bug</td>
+                            {% elif item.support_type == 'new'%}
+                                <td  style="background-color:#B7D7A8;color:black">New Request</td>
+                            {% elif item.support_type == 'change'%}
+                                <td  style="background-color:#B4A7D7;color:black">Change Request</td>
+                            {% else %}
+                                <td  style="background-color:#EAD1DD;color:black">Query</td>
+                            {% endif %}
+
+                            <td style="white-space: normal;">
+                                <div class="description" style="white-space: normal; word-break: break-word; overflow-wrap: anywhere;">
+                                    {{ item.brief_discirption|safe }}
+                                </div>
+                            </td>
+
+                            <td>
+                            {% if item.on_behalf_of %}
+                            {{item.created_by}} / {{item.on_behalf_of}}
+                            {% else %}
+                            {{ item.created_by|default:"N/A" }}
+                            {% endif %}
+                            </td>
+                            <td> {{ item.development_details.tentative_release_date|default:"N/A"}}</td>
+                            <td> {{ item.odelltech_comment|default:"N/A" }}</td>
+
+                            {% if item.status == 'pending'%}
+                                <td style="background-color:#6C9EEB;color:black" class="text-capitalize">{{ item.status }}</td>
+                            {% elif item.status == 'acknowledged'%}
+                                <td style="background-color:#E6B8AF;color:black" class="text-capitalize" >{{ item.status }}</td>
+                            {% elif item.status == 'processing'%}
+                                <td style="background-color:#FFF3CC;color:black" class="text-capitalize">{{ item.status }} </td>    
+                            {% elif item.status == 'testing'%}
+                                <td style="background-color:#D9EAD3;color:black" class="text-capitalize">{{ item.status }}</td>    
+                            {% elif item.status == 'completed'%}
+                                <td style="background-color:#6AA84F;color:black" class="text-capitalize">{{ item.status }}</td>   
+                            {% elif item.status == 'closed'%}
+                                <td style="background-color:#CC4224;color:black" class="text-capitalize">{{ item.status }}</td>   
+                            {% else %}
+                                <td style="background-color:#b273e5;color:black" class="text-capitalize">{{ item.get_status_display }}</td>   
+                            {% endif %}
+                            
+                            <td>
+                                <ul class="action">
+                                    <li >
+                                        <a href="{% url 'support_details' item.id %}?next=support_views">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                    {% if item.status == 'pending' or request.user.is_superuser == True %}
+                                    <li><a type="button" class="update-dept" href="{% url 'support_update' item.id %}?next=support_views"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+                                    <li><a onclick="SweetDelete(event,this.href)" href="{% url 'support_delete' item.id %}?next=support_views"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+                                    {% endif %}
+                                </ul>
+                            </td>
+                            
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr><td colspan="11" class="text-center">Data is not found</td></tr>
+                    {% endif %}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+            </div>
+            
+        </div>
+        </div>
+    {% endif %}
+
+    {% if need_authority_approval_support_obj %}
+        <div class="accordion pb-0 px-2 mt-2" id="completedSupportAccordionGroup">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingCompletedSupport">
+            <button style="font-size: 15px; background: #cfe2ff;"
+                    class="accordion-button collapsed fw-bold {% if completed_support_obj|length > 0 %}text-dark{% endif %}" 
+                    type="button" data-bs-toggle="collapse" data-bs-target="#collapseCompletedSupport" 
+                    aria-expanded="false" aria-controls="collapseCompletedSupport">
+                Need Authority Approval &nbsp;&nbsp; {{ need_authority_approval_support_obj|length }}
+            </button>
+            </h2>
+            
+            <div id="collapseCompletedSupport" class="accordion-collapse collapse" aria-labelledby="headingCompletedSupport" data-bs-parent="#completedSupportAccordionGroup">
+            <div class="accordion-body p-0">
+                <div class="table-responsive">
+                <table class="table table-hover p-2" id="completed_support_table">
+                    <thead>
+                    <tr style="background-color: #e8e8e8;">
+                        <th>SL</th>
+                        <th>Module Name</th>
+                        <th>Sub Module Name</th>
+                        <th>Support Id</th>
+                        <th>Support Type</th>
+                        <th>Description</th> 
+                        <th>Created By/On Behalf Of</th> 
+                        <th>Tentative Release Date</th>  
+                        <th>Comment</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% if need_authority_approval_support_obj %}
+                        {% for item in need_authority_approval_support_obj %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ item.module_name}}</td>
+                            <td>{{ item.sub_module_name}}</td>
+                            <td>{{ item.odelltech_id}}</td>
+
+                            {% if item.support_type == 'bug'%}
+                                <td  style="background-color:#DD7E6B;color:black">Bug</td>
+                            {% elif item.support_type == 'new'%}
+                                <td  style="background-color:#B7D7A8;color:black">New Request</td>
+                            {% elif item.support_type == 'change'%}
+                                <td  style="background-color:#B4A7D7;color:black">Change Request</td>
+                            {% else %}
+                                <td  style="background-color:#EAD1DD;color:black">Query</td>
+                            {% endif %}
+
+                            <td style="white-space: normal;">
+                                <div class="description" style="white-space: normal; word-break: break-word; overflow-wrap: anywhere;">
+                                    {{ item.brief_discirption|safe }}
+                                </div>
+                            </td>
+
+                            <td>
+                            {% if item.on_behalf_of %}
+                            {{item.created_by}} / {{item.on_behalf_of}}
+                            {% else %}
+                            {{ item.created_by|default:"N/A" }}
+                            {% endif %}
+                            </td>
+                            <td> {{ item.development_details.tentative_release_date|default:"N/A"}}</td>
+                            <td> {{ item.odelltech_comment|default:"N/A" }}</td>
+
+                            {% if item.status == 'pending'%}
+                                <td style="background-color:#6C9EEB;color:black" class="text-capitalize">{{ item.status }}</td>
+                            {% elif item.status == 'acknowledged'%}
+                                <td style="background-color:#E6B8AF;color:black" class="text-capitalize" >{{ item.status }}</td>
+                            {% elif item.status == 'processing'%}
+                                <td style="background-color:#FFF3CC;color:black" class="text-capitalize">{{ item.status }} </td>    
+                            {% elif item.status == 'testing'%}
+                                <td style="background-color:#D9EAD3;color:black" class="text-capitalize">{{ item.status }}</td>    
+                            {% elif item.status == 'completed'%}
+                                <td style="background-color:#6AA84F;color:black" class="text-capitalize">{{ item.status }}</td>   
+                            {% elif item.status == 'closed'%}
+                                <td style="background-color:#CC4224;color:black" class="text-capitalize">{{ item.status }}</td>   
+                            {% else %}
+                                <td style="background-color:#b273e5;color:black" class="text-capitalize">{{ item.get_status_display }}</td>   
+                            {% endif %}
+                            
+                            <td>
+                                <ul class="action">
+                                    <li >
+                                        <a href="{% url 'support_details' item.id %}?next=support_views">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                    {% if item.status == 'pending' or request.user.is_superuser == True %}
+                                    <li><a type="button" class="update-dept" href="{% url 'support_update' item.id %}?next=support_views"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+                                    <li><a onclick="SweetDelete(event,this.href)" href="{% url 'support_delete' item.id %}?next=support_views"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+                                    {% endif %}
+                                </ul>
+                            </td>
+                            
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr><td colspan="11" class="text-center">Data is not found</td></tr>
+                    {% endif %}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+            </div>
+            
+        </div>
+        </div>
+    {% endif %}
+
+    {% if processing_support_obj %}
+        <div class="accordion px-2 mt-2" id="processingSupportAccordionGroup">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingProcessingSupport">
+            <button style="font-size: 15px; background: #cfe2ff;"
+                    class="accordion-button collapsed fw-bold {% if processing_support_obj|length > 0 %}text-dark{% endif %}" 
+                    type="button" data-bs-toggle="collapse" data-bs-target="#collapseProcessingSupport" 
+                    aria-expanded="false" aria-controls="collapseProcessingSupport">
+                Support Processing &nbsp;&nbsp; {{ processing_support_obj|length }}
+            </button>
+            </h2>
+            
+            <div id="collapseProcessingSupport" class="accordion-collapse collapse" aria-labelledby="headingProcessingSupport" data-bs-parent="#processingSupportAccordionGroup">
+            <div class="accordion-body p-0">
+                <div class="table-responsive">
+                <table class="table table-hover p-2" id="processing_support_table">
+                    <thead>
+                    <tr style="background-color: #e8e8e8;">
+                        <th>SL</th>
+                        <th>Module Name</th>
+                        <th>Sub Module Name</th>
+                        <th>Support Id</th>
+                        <th>Support Type</th>
+                        <th>Description</th> 
+                        <th>Created By/On Behalf Of</th> 
+                        <th>Tentative Release Date</th>  
+                        <th>Comment</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% if processing_support_obj %}
+                        {% for item in processing_support_obj %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ item.module_name}}</td>
+                            <td>{{ item.sub_module_name}}</td>
+                            <td>{{ item.odelltech_id}}</td>
+
+                            {% if item.support_type == 'bug'%}
+                                <td  style="background-color:#DD7E6B;color:black">Bug</td>
+                            {% elif item.support_type == 'new'%}
+                                <td  style="background-color:#B7D7A8;color:black">New Request</td>
+                            {% elif item.support_type == 'change'%}
+                                <td  style="background-color:#B4A7D7;color:black">Change Request</td>
+                            {% else %}
+                                <td  style="background-color:#EAD1DD;color:black">Query</td>
+                            {% endif %}
+
+                            <td style="white-space: normal;">
+                                <div class="description" style="white-space: normal; word-break: break-word; overflow-wrap: anywhere;">
+                                    {{ item.brief_discirption|safe }}
+                                </div>
+                            </td>
+
+                            <td>
+                            {% if item.on_behalf_of %}
+                            {{item.created_by}} / {{item.on_behalf_of}}
+                            {% else %}
+                            {{ item.created_by|default:"N/A" }}
+                            {% endif %}
+                            </td>
+                            <td> {{ item.development_details.tentative_release_date|default:"N/A"}}</td>
+                            <td> {{ item.odelltech_comment|default:"N/A" }}</td>
+
+                            {% if item.status == 'pending'%}
+                                <td style="background-color:#6C9EEB;color:black" class="text-capitalize">{{ item.status }}</td>
+                            {% elif item.status == 'acknowledged'%}
+                                <td style="background-color:#E6B8AF;color:black" class="text-capitalize" >{{ item.status }}</td>
+                            {% elif item.status == 'processing'%}
+                                <td style="background-color:#FFF3CC;color:black" class="text-capitalize">{{ item.status }} </td>    
+                            {% elif item.status == 'testing'%}
+                                <td style="background-color:#D9EAD3;color:black" class="text-capitalize">{{ item.status }}</td>    
+                            {% elif item.status == 'completed'%}
+                                <td style="background-color:#6AA84F;color:black" class="text-capitalize">{{ item.status }}</td>   
+                            {% elif item.status == 'closed'%}
+                                <td style="background-color:#CC4224;color:black" class="text-capitalize">{{ item.status }}</td>   
+                            {% else %}
+                                <td style="background-color:#b273e5;color:black" class="text-capitalize">{{ item.get_status_display }}</td>   
+                            {% endif %}
+                            
+                            <td>
+                                <ul class="action">
+                                    <li >
+                                        <a href="{% url 'support_details' item.id %}?next=support_views">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                    {% if item.status == 'pending' or request.user.is_superuser == True %}
+                                    <li><a type="button" class="update-dept" href="{% url 'support_update' item.id %}?next=support_views"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+                                    <li><a onclick="SweetDelete(event,this.href)" href="{% url 'support_delete' item.id %}?next=support_views"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+                                    {% endif %}
+                                </ul>
+                            </td>
+                            
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr><td colspan="11" class="text-center">Data is not found</td></tr>
+                    {% endif %}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+            </div>
+            
+        </div>
+        </div>
+    {% endif %}
+
+    {% if testing_support_obj %}
+        <div class="accordion px-2 mt-2" id="testingSupportAccordionGroup">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTestingSupport">
+            <button style="font-size: 15px; background: #cfe2ff;"
+                    class="accordion-button collapsed fw-bold {% if testing_support_obj|length > 0 %}text-dark{% endif %}" 
+                    type="button" data-bs-toggle="collapse" data-bs-target="#collapseTestingSupport" 
+                    aria-expanded="false" aria-controls="collapseTestingSupport">
+                Support Testing &nbsp;&nbsp; {{ testing_support_obj|length }}
+            </button>
+            </h2>
+            
+            <div id="collapseTestingSupport" class="accordion-collapse collapse" aria-labelledby="headingTestingSupport" data-bs-parent="#testingSupportAccordionGroup">
+            <div class="accordion-body p-0">
+                <div class="table-responsive">
+                <table class="table table-hover p-2" id="testing_support_table">
+                    <thead>
+                    <tr style="background-color: #e8e8e8;">
+                        <th>SL</th>
+                        <th>Module Name</th>
+                        <th>Sub Module Name</th>
+                        <th>Support Id</th>
+                        <th>Support Type</th>
+                        <th>Description</th> 
+                        <th>Created By</th> 
+                        <th>Created By/On Behalf Of</th> 
+                        <th>Tentative Release Date</th> 
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% if testing_support_obj %}
+                        {% for item in testing_support_obj %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ item.module_name}}</td>
+                            <td>{{ item.sub_module_name}}</td>
+                            <td>{{ item.odelltech_id}}</td>
+
+                            {% if item.support_type == 'bug'%}
+                                <td  style="background-color:#DD7E6B;color:black">Bug</td>
+                            {% elif item.support_type == 'new'%}
+                                <td  style="background-color:#B7D7A8;color:black">New Request</td>
+                            {% elif item.support_type == 'change'%}
+                                <td  style="background-color:#B4A7D7;color:black">Change Request</td>
+                            {% else %}
+                                <td  style="background-color:#EAD1DD;color:black">Query</td>
+                            {% endif %}
+
+                            <td style="white-space: normal;">
+                                <div class="description" style="white-space: normal; word-break: break-word; overflow-wrap: anywhere;">
+                                    {{ item.brief_discirption|safe }}
+                                </div>
+                            </td>
+
+                            <td>
+                            {% if item.on_behalf_of %}
+                            {{item.created_by}} / {{item.on_behalf_of}}
+                            {% else %}
+                            {{ item.created_by|default:"N/A" }}
+                            {% endif %}
+                            </td>
+                            <td> {{ item.development_details.tentative_release_date|default:"N/A"}}</td>
+                            <td> {{ item.odelltech_comment|default:"N/A" }}</td>
+
+                            {% if item.status == 'pending'%}
+                                <td style="background-color:#6C9EEB;color:black" class="text-capitalize">{{ item.status }}</td>
+                            {% elif item.status == 'acknowledged'%}
+                                <td style="background-color:#E6B8AF;color:black" class="text-capitalize" >{{ item.status }}</td>
+                            {% elif item.status == 'processing'%}
+                                <td style="background-color:#FFF3CC;color:black" class="text-capitalize">{{ item.status }} </td>    
+                            {% elif item.status == 'testing'%}
+                                <td style="background-color:#D9EAD3;color:black" class="text-capitalize">{{ item.status }}</td>    
+                            {% elif item.status == 'completed'%}
+                                <td style="background-color:#6AA84F;color:black" class="text-capitalize">{{ item.status }}</td>   
+                            {% elif item.status == 'closed'%}
+                                <td style="background-color:#CC4224;color:black" class="text-capitalize">{{ item.status }}</td>   
+                            {% else %}
+                                <td style="background-color:#b273e5;color:black" class="text-capitalize">{{ item.get_status_display }}</td>   
+                            {% endif %}
+                            
+                            <td>
+                                <ul class="action">
+                                    <li >
+                                        <a href="{% url 'support_details' item.id %}?next=support_views">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                    {% if item.status == 'pending' or request.user.is_superuser == True %}
+                                    <li><a type="button" class="update-dept" href="{% url 'support_update' item.id %}?next=support_views"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+                                    <li><a onclick="SweetDelete(event,this.href)" href="{% url 'support_delete' item.id %}?next=support_views"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+                                    {% endif %}
+                                </ul>
+                            </td>
+                            
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr><td colspan="11" class="text-center">Data is not found</td></tr>
+                    {% endif %}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+            </div>
+            
+        </div>
+        </div>
+    {% endif %}
+
+
+
+    {% if closed_support_obj %}
+        <div class="accordion pb-3 px-2 mt-2" id="closedSupportAccordionGroup">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingClosedSupport">
+            <button style="font-size: 15px; background: #cfe2ff;"
+                    class="accordion-button collapsed fw-bold {% if closed_support_obj|length > 0 %}text-dark{% endif %}" 
+                    type="button" data-bs-toggle="collapse" data-bs-target="#collapseClosedSupport" 
+                    aria-expanded="false" aria-controls="collapseClosedSupport">
+                Support Closed &nbsp;&nbsp; {{ closed_support_obj|length }}
+            </button>
+            </h2>
+            
+            <div id="collapseClosedSupport" class="accordion-collapse collapse" aria-labelledby="headingClosedSupport" data-bs-parent="#closedSupportAccordionGroup">
+            <div class="accordion-body p-0">
+                <div class="table-responsive">
+                <table class="table table-hover p-2" id="closed_support_table">
+                    <thead>
+                    <tr style="background-color: #e8e8e8;">
+                        <th>SL</th>
+                        <th>Module Name</th>
+                        <th>Sub Module Name</th>
+                        <th>Support Id</th>
+                        <th>Support Type</th>
+                        <th>Description</th> 
+                        <th>Created By/On Behalf Of</th> 
+                        <th>Tentative Release Date</th>  
+                        <th>Comment</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% if closed_support_obj %}
+                        {% for item in closed_support_obj %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ item.module_name}}</td>
+                            <td>{{ item.sub_module_name}}</td>
+                            <td>{{ item.odelltech_id}}</td>
+
+                            {% if item.support_type == 'bug'%}
+                                <td  style="background-color:#DD7E6B;color:black">Bug</td>
+                            {% elif item.support_type == 'new'%}
+                                <td  style="background-color:#B7D7A8;color:black">New Request</td>
+                            {% elif item.support_type == 'change'%}
+                                <td  style="background-color:#B4A7D7;color:black">Change Request</td>
+                            {% else %}
+                                <td  style="background-color:#EAD1DD;color:black">Query</td>
+                            {% endif %}
+
+                            <td style="white-space: normal;">
+                                <div class="description" style="white-space: normal; word-break: break-word; overflow-wrap: anywhere;">
+                                    {{ item.brief_discirption|safe }}
+                                </div>
+                            </td>
+
+                            <td>
+                            {% if item.on_behalf_of %}
+                            {{item.created_by}} / {{item.on_behalf_of}}
+                            {% else %}
+                            {{ item.created_by|default:"N/A" }}
+                            {% endif %}
+                            </td>
+                            <td> {{ item.development_details.tentative_release_date|default:"N/A"}}</td>
+                            <td> {{ item.odelltech_comment|default:"N/A" }}</td>
+
+                            {% if item.status == 'pending'%}
+                                <td style="background-color:#6C9EEB;color:black" class="text-capitalize">{{ item.status }}</td>
+                            {% elif item.status == 'acknowledged'%}
+                                <td style="background-color:#E6B8AF;color:black" class="text-capitalize" >{{ item.status }}</td>
+                            {% elif item.status == 'processing'%}
+                                <td style="background-color:#FFF3CC;color:black" class="text-capitalize">{{ item.status }} </td>    
+                            {% elif item.status == 'testing'%}
+                                <td style="background-color:#D9EAD3;color:black" class="text-capitalize">{{ item.status }}</td>    
+                            {% elif item.status == 'completed'%}
+                                <td style="background-color:#6AA84F;color:black" class="text-capitalize">{{ item.status }}</td>   
+                            {% elif item.status == 'closed'%}
+                                <td style="background-color:#CC4224;color:black" class="text-capitalize">{{ item.status }}</td>   
+                            {% else %}
+                                <td style="background-color:#b273e5;color:black" class="text-capitalize">{{ item.get_status_display }}</td>   
+                            {% endif %}
+                            
+                            <td>
+                                <ul class="action">
+                                    <li >
+                                        <a href="{% url 'support_details' item.id %}?next=support_views">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                        </a>
+                                    </li>
+                                    {% if item.status == 'pending' or request.user.is_superuser == True %}
+                                    <li><a type="button" class="update-dept" href="{% url 'support_update' item.id %}?next=support_views"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+                                    <li><a onclick="SweetDelete(event,this.href)" href="{% url 'support_delete' item.id %}?next=support_views"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+                                    {% endif %}
+                                </ul>
+                            </td>
+                            
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr><td colspan="11" class="text-center">Data is not found</td></tr>
+                    {% endif %}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+            </div>
+            
+        </div>
+        </div>
+    {% endif %}
+
+
+
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<!--Fixheader columns JS -->
+<script src="https://cdn.datatables.net/fixedheader/3.4.0/js/dataTables.fixedHeader.min.js"></script>
+<script src="https://cdn.datatables.net/fixedcolumns/4.3.0/js/dataTables.fixedColumns.min.js"></script>
+
+<script>
+  ["#pending_support_table", "#acknowledged_support_table", "#processing_support_table", "#testing_support_table", "#completed_support_table", "#closed_support_table"].forEach(function(selector){
+    $(selector).DataTable({
+      searching: true,
+      ordering: true,
+      responsive: true,
+      pageLength: 50,
+      info: false,
+      paging: false,
+      autoWidth: false, 
+      columnDefs: [
+        { width: '30%', targets: 5 }
+      ],
+      language: {
+        search: ""
+      },
+      initComplete: function(){
+        $(`${selector}_filter input`).attr('placeholder', 'Search...');
+      },
+    });
+  });
+</script>
+
+<script type=text/javascript>
+  function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+          
+        )
+        location.href = href
+    
+      }
+    })
+  }
+</script>
+
+
+{% endblock JS %}
+

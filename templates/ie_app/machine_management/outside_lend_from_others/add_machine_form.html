@@ -1,0 +1,79 @@
+{% extends "ie_base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Add Machine</title>
+{% endblock title %}
+
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  /* Ensure buttons are always visible */
+  .remove-form, .add-form {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transition: none !important;
+  }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  <form id="inputForm" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Lending Info -->
+    <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold">Add Machine</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              {{ form.machine_code|as_crispy_field }}
+            </div>
+            <div class="col-md-4">
+              {{ form.type|as_crispy_field }}
+            </div>
+          </div>
+
+
+
+        <div class="row mt-4 mb-2">
+          <div class="col-md-12 text-center">
+            <button id="submit_button" type="submit" class="cus-btn">Submit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock MainContent %}
+
+{% block meassage %}
+  {% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+  $(document).ready(function () {
+    $("#id_type").select2();
+
+    $("#submit_button").click(function () {
+      $(this).prop('disabled', true);
+      $("#inputForm").submit();
+    });
+  });
+
+
+</script>
+{% endblock JS %}

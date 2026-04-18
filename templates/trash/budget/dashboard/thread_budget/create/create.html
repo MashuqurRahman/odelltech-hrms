@@ -1,0 +1,288 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Thread Budget</title>
+{% endblock title %}
+{% block Style %}
+<style>
+.fa-plus {
+  background: #0077b7!important;
+  color: #fff;
+
+}
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="style-name">
+         <h4>{{style.style_number}}:<p class="materils-heading">Thread Budget </p> </h4>
+        </div>
+        <div class="mt-2">{{ form.thread|as_crispy_field }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="tables table-responsive" id="">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Count</th>
+          <th>Description</th>
+          <th>Supplier</th>
+          <th>Total Uses</th>
+          <th>Unit</th>
+          <th>Negotiated Price</th>
+          <th>Quantity</th>
+          <th>Total Cost</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td id="trim_name"></td>
+          <td id="description"></td>
+          <td id="supplier">{% render_field form.supplier class="form-control" %}</td>
+          <td id="total_uses"></td> 
+          <td id="unit"></td> 
+          <td class="col-md-2" id="negotiated_price">{% render_field form.negotiated_price type="number" class="form-control" %}</td> 
+          <td id="quantity"></td>
+          <td class="col-md-2" id="total_cost">0</td>
+          <td>
+            <i id="submit-budget-thread" style="padding: 5px 6px!important;border-radius: 3px!important;" class="fa fa-plus" aria-hidden="true"></i>
+          </td>
+        </tr>
+      </thead>
+    </table>
+  </div>
+  <!-- table-title -->
+  <div class="tables table-responsive" id="">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th>SL</th>
+          <th>Count</th>
+          <th>Description</th>
+          <th>Supplier</th>
+          <th>Total Uses</th>
+          <th>Unit</th>
+          <th>Negotiated Price</th>
+          <th>Quantity</th>
+          <th>Total Cost</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id = "thread_budget_list_id">
+        {% if thread_budget_list %}
+          {% for thread_budget in thread_budget_list %}
+          <tr>
+            <td class="text-center">{{forloop.counter}}</td>
+            <td>{{ thread_budget.thread.thread.thread.count }}</td>
+            <td>{{ thread_budget.thread.thread.thread.description }}</td>
+            <td>{{ thread_budget.supplier }}</td>
+            <td>{{ thread_budget.thread.thread.total_uses	 }}</td>
+            <td>{{ thread_budget.thread.thread.unit}}</td> 
+            <td>{{ thread_budget.negotiated_price}}</td> 
+            <td>{{ lot_number_quantity }}</td>
+            <td>{% widthratio thread_budget.total_cost 1 lot_number_quantity %}</td>
+            <td>
+              <ul class="action">
+                <li >
+                  <a href="{% url 'thread-budget-details' thread_budget.id %}">
+                    <i class="fa fa-eye" aria-hidden="true"></i>
+                  </a>
+                </li>
+                {% comment %} <li>
+                  <a type="button" href="#">
+                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                  </a>
+                </li> {% endcomment %}
+                <li>
+                  <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant-thread-budget-delete' thread_budget.id %}">
+                    <i class="fa fa-trash" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+            </td>
+          </tr>
+        {% endfor %}
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  
+  var load_thread_url = "{% url 'merchant-load-thread-cost' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var ajax_search_url = "{% url 'style-search' %}"
+  var ajax_thread_budget_url = "{% url 'merchant-budget-thread-index' %}"
+  var ajax_thread_cost_load_url = "{% url 'ajax-thread-cost-load-view' %}"
+  var budget_id = "{{ budget_id }}"
+
+
+  $("#id_thread").change(function () {
+    var trimId = $(this).val();  
+    $.ajax({                       
+      url: load_thread_url,
+      data: {
+        'thread_cost_id': trimId
+      },
+      success: function (data) { 
+        $("#trim_name").html(`${data['thread_json']['thread_dict_budget'].count}`); 
+        $("#description").html(`${data['thread_json']['thread_dict_budget'].description}`); 
+        document.getElementById("id_supplier").value = `${data['thread_json']['thread_dict'].supplier}`;
+        document.getElementById("id_negotiated_price").value = `${data['thread_json']['thread_cost_dict'].cost_per_unit}`;
+        $("#quantity").html(`${data['thread_json']['thread_number_quantity'].quantity__sum}`); 
+        $("#total_uses").html(`${data['thread_json']['thread_dict_budget'].total_uses}`); 
+        $("#unit").html(`${data['thread_json']['thread_dict'].unit}`);
+    
+        var trim_total_uses = document.getElementById ("total_uses").innerHTML;
+        var quantity = document.getElementById ("quantity").innerHTML;
+        var negotiated_price = document.getElementById("id_negotiated_price").value = `${data['thread_json']['thread_cost_dict'].cost_per_unit}`;
+        let result = trim_total_uses * negotiated_price * quantity
+        $("#total_cost").html(`${result}`);
+        }
+      }); 
+    });
+    
+
+  $(document).ready(function(){
+    $('#id_negotiated_price').keyup(function(){
+      let negotiated_price = $('#id_negotiated_price').val()
+      var trim_total_uses = document.getElementById ("total_uses").innerHTML;
+      var quantity = document.getElementById ("quantity").innerHTML;
+      let result = trim_total_uses * negotiated_price * quantity
+      $('#total_cost').text(result)
+    })
+  });
+
+
+  $("#id_negotiated_price").keypress(function (e) { 
+    if (e.keyCode === 13){
+    $("#submit-budget-thread").click();
+    }
+  });
+$("#submit-budget-thread").click(function () { 
+  thread_cost_id = $('#id_thread').val()
+  supplier = $('#id_supplier').val()
+  negotiated_price = $('#id_negotiated_price').val()
+  total_cost = document.getElementById("total_cost").innerHTML;
+  if(thread_cost_id && supplier && negotiated_price && total_cost)
+    $.ajax({                       
+    url: ajax_thread_budget_url,                   
+    data: {
+      'supplier': supplier, 
+      'negotiated_price': negotiated_price,  
+      'total_cost': total_cost,  
+      'thread_cost_id': thread_cost_id,
+      'budget_id' : budget_id    
+    },
+    success: function (data) {   
+      $("#thread_budget_list_id").html(data); 
+      
+      $.ajax({                       
+        url: ajax_thread_cost_load_url,                   
+        data: {
+          'budget_id' : budget_id   
+        },
+          success: function (data) {   
+          $("#id_thread").html(data); 
+
+
+          $("#trim_name").html(`<td></td>`) 
+          $("#description").html(`<td></td>`)
+          $("#id_negotiated_price").html(`<td></td>`)
+          $("#quantity").html(`<td></td>`) 
+          $("#total_uses").html(`<td></td>`)
+          $("#unit").html(`<td></td>`)
+
+          $("#id_supplier").val("")
+          $("#id_negotiated_price").val("")
+         }
+      });
+    }
+  });
+});
+
+document.addEventListener('keyup', function(e){
+  if(e.keyCode == 13)
+    window.location.reload();
+})
+
+function SweetDelete(e,href){
+  e.preventDefault()
+  var self = $(this)
+  Swal.fire({
+    title: 'Are you sure?',
+    text: "You won't be able to revert this!",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Yes, delete it!'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      Swal.fire(
+        'Deleted!',
+        'Your file has been deleted.',
+        'success',
+        
+      )
+      location.href = href
+    }
+  })
+}
+$(document).ready(function() {
+  $("#id_thread").select2({
+  });
+});
+
+
+
+    var info_messages = document.getElementsByClassName('alert');
+
+    setTimeout(function(){
+        for (var i = 0; i < info_messages.length; i ++) {
+            // Set display attribute as !important, neccessary when using bootstrap
+            info_messages[i].setAttribute('style', 'display:none !important');
+        }
+    }, 3000);
+</script>
+
+
+{% endblock JS %}
+

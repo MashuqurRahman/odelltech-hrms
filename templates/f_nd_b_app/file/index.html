@@ -1,0 +1,249 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Files</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+  .cus-btn {
+    background: #FC6736;
+  }
+
+  .hidden-password {
+    font-size: 1em; /* Adjust size to match the input field */
+    color: #ccc; /* Light color to indicate it's hidden */
+}
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="contents">
+<div class="table-area">
+  <!-- table-title -->
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4>File Index</h4>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="add-btn">
+          <a href="{% url 'file-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+              <i class="fa fa-plus-circle" aria-hidden="true"></i>
+              Add New
+          </button></a>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+
+  <!-- table-title -->
+    <div class="table-header">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="data-search">
+            <div class="input-group search">
+              <input type="search" class="form-control" id="searchDepartment" placeholder="Search...">
+              <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
+            </div>
+          </div>
+      </div>
+    </div>
+    <div class="tables table-responsive" id="deptList">
+        <table class="table  table-striped table-hover">
+            <thead>
+              <tr>
+                <th class="text-center">SL</th>
+                <th class="text-center">File Name</th>
+                <th class="text-center">Opening Date</th>
+                <th class="text-center">Beneficiary Company</th>
+                <th class="text-center">Bank Details</th>
+                <th class="text-center">Bank SL</th>
+                <th class="text-center">Date of Lien</th>
+                <th class="text-center">Permitted BTB</th>
+                <th class="text-center">Remarks</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if file_list %}
+              {% for file in file_list  %}
+                <tr>
+                  <td class="text-center">{{forloop.counter}}</td>
+                  <td class="text-center">{{ file.name }}</td>
+                  <td class="text-center">{{ file.created_date }}</td>
+                  <td class="text-center">{{ file.beneficiary_company }}</td>
+                  <td class="text-center">{{ file.bank }} <br>{{ file.bank_branch }}</td>
+                  <td class="text-center">{{ file.bank_sl_no }}</td>
+                  <td class="text-center">{{ file.bank_lien_date }}</td>
+                  <td class="text-center">{{ file.allowed_btb_lc_percent }}%</td>
+                  <td class="text-center">{{ file.remarks }}</td>
+                  <td class="text-center">
+                    <ul class="action">
+                        <li >
+                          <a type="button" href="{% url 'file-details' file.id %}" class="eye-click" >
+                            
+                              <i class="fa fa-eye" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                        <li>
+                          <a type="button" href="{% url 'file-update' file.id %}" class="edit-click" >
+                              <i class="fa fa-pencil" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                        <li>
+                            <a onclick="SweetDelete(event,this.href)" href="{% url 'file-delete' file.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    </ul> 
+                  </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr><td colspan="9" class="text-center">Data is not found</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+  {% if file_list.has_other_pages %}
+  <nav aria-label="Page navigation example">
+    <ul class="pagination justify-content-end">
+        {% if file_list.has_previous %}
+          <li class="page-item" >
+                <a href="?page={{ file_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+            </li>
+          {% if file_list.number > 3 %}
+          <li class="page-item">
+            <a class="page-link" href="?page=1">1</a>
+          </li>
+            {% if file_list.number > 4 %}
+
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+
+        {% for num in file_list.paginator.page_range %}
+          {% if file_list.number == num %}
+          <li class="page-item active">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% elif num > file_list.number|add:'-3' and num < file_list.number|add:'3' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if file_list.has_next %}
+          {% if file_list.number < file_list.paginator.num_pages|add:'-3' %}
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            <li class="page-item">
+            <a class="page-link" href="?page={{ file_list.paginator.num_pages }}">{{ file_list.paginator.num_pages }}</a>
+            </li>
+          {% elif file_list.number < file_list.paginator.num_pages|add:'-2' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ file_list.paginator.num_pages }}">{{ file_list.paginator.num_pages }}</a>
+          </li>
+          {% endif %}
+          <li class="page-item">
+          <a href="?page={{ file_list.next_page_number }}" class="page-link">Next</a>
+          </li>
+        {% endif %}
+    </ul>  
+  </nav> 
+{% endif %}  
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  var ajax_search_url = "{% url 'file_search' %}"
+  var redirect_url = "{% url 'file-index' %}"
+  $('select').select2();
+
+  function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+          
+        )
+        location.href = href
+    
+      }
+    })
+  }
+  
+  $("#searchDepartment").keypress(function (e) { 
+    console.log('worked')
+    if (e.keyCode == 13){
+    $("#search-btn").click();
+    }
+  });
+  $("#search-btn").click(function () { 
+    console.log('worked')
+    console.log($("#searchDepartment").val())
+    if($("#searchDepartment").val())
+      $.ajax({                       
+      url: ajax_search_url,                   
+      data: {
+        'file_name': $("#searchDepartment").val()     
+      },
+      success: function (data) {   
+        $("#deptList").html(data);  
+      }
+    });
+    else
+    location.href = redirect_url
+  
+  
+  });
+</script>
+
+
+{% endblock JS %}
+

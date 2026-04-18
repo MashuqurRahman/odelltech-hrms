@@ -1,0 +1,685 @@
+{% extends "factory_base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Appoinment Employee</title>
+  
+{% endblock title %}
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<style>
+    .b{
+        font-weight: bold
+    }
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+{% if request.user.is_superuser == True %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold">
+            Apointment Letter create
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-3">
+            {{form.mother_organization|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+          {{form.sister_organization|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+              {{form.branch|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.department|as_crispy_field}}
+          </div>
+        </div>
+        <div class="row">
+
+          <div class="col-md-3">
+              {{form.designation|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+                {{form.employee|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{user_form.Appointment|as_crispy_field}}
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn" >Create</button>
+            </div>
+          </div>
+  </div>
+
+</form>
+{% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold">
+            Apointment Letter create
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-3">
+          {{form.sister_organization|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+              {{form.branch|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.department|as_crispy_field}}
+          </div>
+        </div>
+        <div class="row">
+
+          <div class="col-md-3">
+              {{form.designation|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+                {{form.employee|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+                {{user_form.Appointment|as_crispy_field}}
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn" >Create</button>
+            </div>
+          </div>
+  </div>
+
+</form>
+{% endif %}
+{% if request.user.user_type == 'Sister_Organization_admin' %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold">
+            Apointment Letter create
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-3">
+              {{form.branch|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.department|as_crispy_field}}
+          </div>
+
+          <div class="col-md-3">
+              {{form.designation|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+                {{form.employee|as_crispy_field}}
+              </div>
+        </div>
+        <div class="row">
+            <div class="col-md-3">
+                {{user_form.Appointment|as_crispy_field}}
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn" >Create</button>
+            </div>
+          </div>
+  </div>
+
+</form>
+{% endif %}
+{% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold">
+            Apointment Letter create
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-3">
+            {{form.department|as_crispy_field}}
+          </div>
+
+          <div class="col-md-3">
+              {{form.designation|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+                {{form.employee|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{user_form.Appointment|as_crispy_field}}
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn" >Create</button>
+            </div>
+          </div>
+  </div>
+
+</form>
+{% endif %}
+<!-- appointment-letter -->
+{% if employee_list %}
+<div class="right">
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+  </div>
+<div id="appointment-letter">
+<div class="appointment-letter mt-5">
+        <div class="letter-header border-bottom">
+        <h2>{{employee_list.branch.name_bn}}</h2>
+        <p>{{employee_list.branch.address_details}}</p>
+        </div>
+        <div class="aggment">
+            <div class="title">
+                <h3>অঙ্গীকার পত্র</h3>
+            </div>
+            <p>এই মর্মে আমি <b class="b">{{employee_list.name_bn}}</b> পদবী <b class="b">{{employee_list.designation.name_bn}}</b> কার্ড নং {% if employee_list.employee_code %}<b class="b">{{employee_list.employee_code}}</b> {%else%}<b class="b">{{employee_list.auto_employee_code }}</b>
+            {% endif %} অঙ্গীকার করিতেছে যে, অত্র প্রতিষ্ঠানে কর্তব্যরত অবস্থায় প্রতিষ্ঠানের আইন মোতাবেক
+                সকল নিয়ম-কানুন মানিয়া চলিব । আমার উপরস্থ সকল কর্মকর্তা/কর্মচারী ও অধীনস্ত সকল বিভাগের সকল সহকর্মীর সহিত দুর্ব্যবহার, অমানবিক, অশালীন, ক্ষমতার অপব্যহার, বৈষম্যমূলক আচরণ, মানসিক বা শারীরিকভাবে আঘাত করিব না ।</p>
+            <p>আমি আরও অঙ্গীকার করিতেছি যে, আমার উপরস্থ সকল বিভাগের সকল কর্মকর্তা/কর্মচারী ও অধীনস্ত সকল বিভাগের সকল সহকর্মীদেরকে নিজ পরিবারের সদস্য মনে করিয়া যথাযথ সম্মান, ম়েহ, শাসন ও ভালবাসার মাধ্যমে কার্য সম্পাদন করিব এবং বাংলাদেশ
+                শ্রম আইন-এর যাবতীয় বিধি-বিধান মানিয়া চলিব । আমি এই মর্মে আরও অঙ্গীকার করিতেছি যে, আমার উপর অপপিত দায়িত্ব স্বেচ্ছায় পালন করিব ।</p>
+            <p>এতদ্বার্থে স্বেচ্ছায় ও স্বজ্ঞানে অত্র অঙ্গীকার পত্রে স্বাক্ষর করিলাম ।</p>
+
+            <div class="footers">
+                <div class="row">
+                    <div class="col-md-4">
+                        <p>........................................</p>
+                        <p>অঙ্গীকারকারী শ্রমিক/কর্মচারী স্বাক্ষর</p>
+                        <p>পদবী:<b class="b">{{employee_list.designation.name_bn}}</b></p>
+                        <p>কার্ড নং:{% if employee_list.employee_code %}<b class="b">{{employee_list.employee_code}}</b> {%else%}<b class="b">{{employee_list.auto_employee_code }}</b>
+                            {% endif %}</p>
+                        <p>তারিখ:...................................</p>
+                    </div>
+                   
+                    <div class="offset-md-8 offset-sm-8  col-md-4 col-sm-4">
+                        <h4>প্রশাসনিক কর্মকর্তা</h4>
+                        <p>ও'ডেল প্র্যাপারেলসৃ্‌ লিঃ</p>
+                    </div>
+
+                    <div style="margin-bottom:370px">
+
+
+                    </div>
+                </div>
+            </div>
+            <div style="margin-bottom:20px"></div>
+        </div>
+
+    </div>
+    <div class="appointment-letter">
+        <div class="letter-header border-bottom">
+            <p>ফরম-১৫</p>
+            <p>[ ধারা ৩৪, ৩৬, ৩৭ ও ২৭৭ এরং বিধি ৩৪(১) ও ৩৩৬(৪) দ্রষ্টব্য]</p>
+            <h2>{{employee_list.branch.name_bn}}</h2>
+            <p>{{employee_list.branch.address_details}}</p>
+        </div>
+
+        <div class="sotota">
+            <div class="title">
+                <h4>বয়স ও সক্ষমতার প্রত্যয়নপত্র</h4>
+            </div>
+
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <td class="text-center">বয়স ও সক্ষমতার প্রত্যয়নপত্র</td>
+                    </tr>
+                    <tr>
+                        <td>১. </td>
+                    </tr>
+                    <tr>
+                        <td>তারিখ:-</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>আমি এই মর্মে প্রত্যয়ন কারিতেছি যে (নাম) <b class="b">{{employee_list.name_bn}}</b> পিতা: <b class="b">{{employee_list.father_name_bn}}</b> মাতা: <b class="b">{{employee_list.mother_name_bn}}</b> 
+                ঠিকানা:  ডাকঘর: <b class="b">{{employee_list.present_PostOffice}}</b> উপজেলা: <b class="b">{{employee_list.present_thana.bn_name}}</b> জেলা: <b class="b">{{employee_list.present_district.bn_name}}</b>
+            </p>
+
+            <p>তিনি প্রতিষ্ঠানে নিযুক্ত হইতে ইচ্ছুক, এবং আমার পরিক্ষা হইতে এইরুপ পাওয়া গিয়াছে যে তাহার বয়স <b class="b">{{employee_list.age}}</b> বৎসর এবং তিনি প্রতিষ্ঠানে প্রাপ্ত বয়স্ক/ কিশোর হিসাবে</p>
+
+            <p>নিযুক্ত হইবার যোগ্য।</p>
+
+
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <td>বয়স ও সক্ষমতার প্রত্যয়নপত্র</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="footers">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>সংশ্লিষ্ট ব্যক্তির</p>
+                        <p>স্বাক্ষর/টিপসহি</p>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <p>রেজিস্টার্ড চিকিৎসকের স্বাক্ষর</p>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-bottom:370px">
+
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="appointment-letter">
+        <div class="letter-header text-start border-bottom">
+            <div class="row">
+                <div class="col-md-8 col-sm-8">
+                    <p>পরিচালক,</p>
+                    <h2>{{employee_list.branch.name_bn}}</h2>
+                    <p>{{employee_list.branch.address_details}}</p>
+                    <h4>বিষয় : চাকুরির জন্য আবেদন।</h4>
+                </div>
+                <div class="col-md-4 col-sm-4">
+                    <div class="user-photo mt-0">
+                    {% if employee_list.image  %}
+                   <img  class="user-photo" src =  {{employee_list.image.url}} />
+                   {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sotota">
+            <p>জনাব,</p>
+            <p>বিনীত নিবেদন এই যে, আমি বিশ্বস্ত সূত্রে জানিতে পারিলাম যে, আপনার শিল্প প্রতিষ্ঠানে মে পদে কিছু সংখ্যাক লোক নিয়োগ কর৷ হইবে । উক্ত পদে আমি একজন প্রার্থী । নিয়ে আমার বিস্তারিত তথ্যাদি পেশ করিলাম।</p>
+            <p>১। নাম:- <b class="b">{{employee_list.name_bn}}</b> </p>
+            <p>২। পিতার নাম/স্বামীর নাম:- <b class="b">{{employee_list.father_name_bn}}</b> </p>
+            <p>৩। মাতার নাম:- <b class="b">{{employee_list.mother_name_bn}}</b> </p>
+            <p>৪। স্থায়ী ঠিকানা: গ্রাম: ................................... ডাকঘর : <b class="b">{{employee_list.permanent_PostOffice}}</b> উপ-জেলা: <b class="b">{{employee_list.permanent_thana.bn_name}}</b> জেলা : <b class="b">{{employee_list.permanent_district.bn_name}}</b> </p>
+            <p>৫। বর্তমান ঠিকানা: বাড়ী নং <b class="b">{{employee_list.present_house_no}}</b> রোড নং <b class="b">{{employee_list.present_road_no}}</b> ব্লক নং ................................ সেকশন:<b class="b">{{employee_list.present_section_no}}</b></p>
+
+            <p>৬। জন্ম তারিখ: <b class="b">{{employee_list.birth_date}}</b> এন, আই, ডি নং: <b class="b">{{employee_list.nid}}</b></p>
+            <p>৭। ধর্ম:................................. জাতীয়তা: <b class="b">{{employee_list.nationality}}</b></p>
+            <p>৮। বৈবাহিক অবস্থা : {% if employee_list.marital_status == 'married'%}
+            [&#x2713;]  বিবাহিত [ ] অবিবাহিত {% endif %}{% if employee_list.marital_status == 'unmarried' %}[&#x2713;] অবিবাহিত [ ] বিবাহিত {% endif %}</p>
+
+            <p>অতএব, জনাবের নিকট আকুল আবেদন উপরে উল্লেখিত তথ্যাদি বিবেচনা করিয়৷ আমাকে উক্ত পদে নিয়োগ করিতে আপনার মর্জি হয়।</p>
+            <div class="footers">
+                <div class="row">
+                    <div class="offset-md-6 col-md-6 text-end ">
+                        <p> নিবেদক/নীবেদিকা</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="foroffice">
+                <div class="title">
+                    <h3>অফিস পুরন করিবে</h3>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>পদের নাম: ........................................</p>
+                        <p>আইডি নং: ........................................</p>
+                        <p>যোগদানের তাং: ........................................</p>
+                        <h4>বিভাগীয় প্রধান</h4>
+                    </div>
+                    <div class="col-md-6">
+                        <p>সেকশন : ........................................</p>
+                        <p>ইউনিট : ................................লাইন নং ...............</p>
+                        <p>বেতন: ........................................</p>
+
+                        <h4 class="text-center">অনুমোদনকারী</h4>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="appointment-letter">
+        <div class="letter-header border-bottom">
+            <p>[ ধারা ৩৪, ৩৬, ৩৭ ও ২৭৭ এরং বিধি ৩৪(১) ও ৩৩৬(৪) দ্রষ্টব্য]</p>
+            <h2>{{employee_list.branch.name_bn}}</h2>
+            <p>{{employee_list.branch.address_details}}</p>
+        </div>
+
+        <div class="aggment">
+            <div class="title">
+                <h3>নিয়োগ পত্র</h3>
+                <div class="d-flex justify-content-between">
+                    <p>সূএ: ............................</p>
+                    <p>সূএ: ............................</p>
+                </div>
+            </div>
+
+            <p> নাম:-  <b class="b">{{employee_list.name_bn}}</b>  পিতার নাম/স্বামীর নাম:-  <b class="b">{{employee_list.father_name_bn}}</b> মাতার নাম:-  <b class="b">{{employee_list.mother_name_bn}}</b> 
+            </p>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <p>স্থায়ী ঠিকানা: গ্রাম: ............................ </p>
+                    <p>ডাকঘর : <b class="b">{{employee_list.permanent_PostOffice}}</b> </p>
+                    <p>থানা : <b class="b">{{employee_list.permanent_thana.bn_name}}</b> </p>
+                    <p>জেলা : <b class="b">{{employee_list.permanent_district.bn_name}}</b> </p>
+                </div>
+
+                <div class="col-md-6">
+                    <p>বর্তমান ঠিকানা: বাড়ী নং:  <b class="b">{{employee_list.present_house_no}}</b> </p>
+                    <p>রোড নং : <b class="b">{{employee_list.present_road_no}}</b> </p>
+                    <p>ব্লক নং :...............................</p>
+                    <p>সেকশন : <b class="b">{{employee_list.present_section_no}}</b> জেলা: <b class="b">{{employee_list.present_district.bn_name}}</b> </p>
+                    <p></p>
+                </div>
+            </div>
+
+            <div class="foroffice">
+                <div class="title">
+                    <h3>অফিস পুরন করিবে</h3>
+                </div>
+            </div>
+            <p>১) বত্গদ্ অভাপত আনন্দের সহিত আপনাকে নয়ণিশিত শর্ত সাপেক্ষে অত্র কারখানার <b class="b">{{employee_list.depertment.name_bn}}</b> বিভাগে, <b class="b">{{employee_list.designation.name_bn}}</b> পদে নিয়োগ দেওয়ার সিদ্ধান্ত এ্রংণ করিয়াছে, যাহা  <b class="b">{{employee_list.joining_date}}</b>,
+                তারিখ হইতে কার্যকরী হবে।</p>
+            <p>২) আপনি চাকুরীর প্রথম ৩ (তিন) মাস শিক্ষানবিশ হিসাবে থাকিবেন এবং আপনার কাজ সন্তোষজনক না হইলে উক্ত সময় কাল আরো (৩) ভিন মান বর্ধিত হইতে পারে। হেলপার/অদক্ষ দা গেরে প্রযোজ্য ন্য। হেলপার অদক্ষ শ্রমীকের শিক্ষানবিশ কালের সর্বোচ্চ
+                মেয়াদ ৩ মাস বর্ধিত ৩ (তিন) মাসে যদি আপনার কাজে দক্ষতা দেখাইতে না পারেন কোন বিজ্ঞপ্তি আপনাকে চাকুরী থেকে অব্যংতি দেওয়া হইবে। শিক্ষানবিশ সময় সন্তোযজনকভাবে সমাপ্তির পর আপনার চাকুরী কোম্পানীর অনুমোদিত মন্ত্রী স্কেলে
+                স্থায়ী করা হইবে।</p>
+            <p>৩) আপনাকে প্রতি মাসে সর্বসাকুলো মোট <b class="b">{{employee_list.gross_salary}}</b> টাকা মাত্র বেতন দেওয়া হইবে।</p>
+            <p>৪) গঞ গময় (ও.টি) ইহা মূলবেতনের দ্বিগুন । মূলবেতন + ২০৮ x ২ মোট অতিরিক্ত ঘন্টা ।</p>
+            <p>৫) বেহন ভাতার বিবরণা মূলবেতন ....................... বাড়ী ভাড়া ..................' +খাদ্য ........ তায়াত ........... +চিকিৎসা ....................</p>
+            <p>৬। সাধারণ ছুটি
+                <br> ক) ওভ্রবার সাপ্তাহিক ঢুটি
+                <br> খ) অন্যান্য চুটি অর <br>
+                <br> ১) নৈমিত্তিক চুটি ১০ দিন (পূর্ণ বেতনে) <br> ৩) বার্ধিক চুটি ০১ (এক) বৎসরে এই ফ্যা্টরীতে চাকুরী করার পর আপনি প্রতি ১৮ কর্ম দিবসের জন্য ০১ দিন করে পূর্ণ বেতনে বার্ষিক ছুটি ভোগ করিতে পারিবেন।
+                <br> ৪) চিকিৎসা ছুটি £ অসুস্থতাজনিত কারণে আপনি সর্বোচ্চ ১৪ দিন পূর্ণ বেতনে ছুটি ভোগ করিতে পারিবেন । <br> ৫) মাতৃডুকাণান ছুটি £ কোন মহিলা শ্রমিক কারখানায় একনাগাড়ে ০৬ (ছয়) মাস কাজ করিলে ২০০৬ সালের মাতৃভ্কালীন আইনের
+                ধারা অনুযায়ী ১৬ সপ্তাহ পূর্ণ বেতনে ছুটি ভোগ করিতে পারিবেন।</p>
+
+            <p>৭) পরিচয় পত্র £ আপনাকে পরিচয় পত্র দেওয়া হইবে। আপনি কারখানায় প্রবেশের পূর্বে এবং বাহির হওয়ার সময় পরিচয় পত্র বৈদ্যুতিক হাজিরা মেশিনের দ্বারা পাঞ্চ করিবেন এবং উল্ত মেশিন থেকে আপনার মানিক হাজিরা এবং অতিরিভ্ত কাজের সময়
+                নির্ধারণ করা হইবে।</p>
+
+            <p>৮) শিক্ষানবিশ কাণান কর্তৃলগ্ষ মে কোন সময় যে কোন প্রকার কারণ দর্শানো ব্যতিরেকে বিনা নোটিশে আপনার চাকুরীর অবসান করিতে পারিবেন অথবা আপনি চাকুরী থেকে হও নিতে পারিবেন।</p>
+            <p>৯) চঢাকুরা স্থায়া হইবার পর কর্তৃপক্ষ আপনার ঢাকুরার অবসান করিতে চাহিলে কর্তৃপক্ষ ১২০ (একশত বিশ) দিনের লিখিত নোটিশে অথবা নোটিশের পরিবর্তে ১২০ (একশত বিশ) দিনের মূ মন প্রদান করিবেন।</p>
+            <p>১০) চাকা ছ্বায়া হইবার পর আপনি থেচ্ছায় চাকুরী হইতে পদত্যাগ করিতে চাহিলে কর্তৃপক্ষকে ৬০ (যাট) দিন পূর্বে লিখিত নোটিশ দিতে হইবে। অথবা নোটিশের পরিবর্তে ৬০ দিনের মন্ত্রার মম পরিমাণ টাকা কোম্পানীর অনুকূলে জমা করতঃ অব্যাহতি
+                নিতে পারিবেন 1</p>
+
+            <p>১১) আপনার চঢাকুরা কোম্পানা কর্তৃক আরাবকৃত বিধি-বিধান বাংলাদেশ শ্রম আইন দ্বারা পরিচালিত হইবে।</p>
+
+            <p>১২) কর্তৃপক্ষ প্রয়োজনবোধে আপনাকে এই প্রতিষ্ঠানের যে কোন বিভাগে অথবা ৮ কিঃমিঃ মধ্যে অবস্থিত কোম্পানীর যে কোন প্রতিষ্ঠানে/অফিসে বদলি করিতে পারিবেন।</p>
+            <p>১৩) আপনার দৈনিক কর্ম০৮ (আট) ঘন্টা অতঃপর প্রয়োজনে অতিরিক্ত কর্মঘন্টা।</p>
+            <p>১৪) মূণ মন্ত্রীর ৫% হারে বাৎসরিক ভিডিতে মজুরী বৃদ্ধি পইবে।</p>
+            <p>১৫) ঢাকুযার মেয়াদ ১ বৎসর পূর্ণ করিলে মূল বেতনের ১০০% ২টি উৎসব ভাতা প্রদান করা হইবে।</p>
+            <p>১৬) কোন অনুপস্থিতি ছাড়া মথা সময়ে কর্মস্থলে আগমন ও প্রন্থানের দেত্রে হাজিরা বোনাস প্রয়োজ্য।</p>
+            <p>১৭) কোম্পানার যাবতায় নিয়ম-কানুন পরিবর্তনমোগ্য এবং আপনি পরিবর্তিত নিয়ম-কানুন সর্বদা মানিয়া চলিতে বাধ্য থাকিবেন।</p>
+            <p>এইচ আর, এন্ড এডমিন প্রশাসনিক কর্মকর্তা</p>
+            <p>আমি অত্র নিয়োগ পত্র পাঠ করিয়া এবং ইহাতে বর্ণিত শর্তাদি সম্পূর্ণরূপে অবগত হইয়া এই নিয়োগ পত্র গ্রহণ করিয়া স্বাক্ষর করিলাম।</p>
+
+            <div class="footers text-end">
+                <div class="row">
+                    <div class="offset-md-8 col-md-4">
+                        <br>
+                        <p class="text-end">শ্রমিকের স্বাক্ষর</p>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-bottom:370px">
+
+
+            </div>
+        </div>
+
+    </div>
+    <div class="appointment-letter">
+        <div class="letter-header border-bottom">
+            <h2>{{employee_list.branch.name_bn}}</h2>
+            <p>{{employee_list.branch.address_details}}</p>
+        </div>
+        <div class="text-center">
+            <div class="report">
+                <h4>পশ্চাৎ প্রতিবেদন ও চাকুরী যাচাই রিপোর্ট</h4>
+                <h4>Lorem ipsum dolor sit amet consectetur adipisicing elit.</h4>
+            </div>
+        </div>
+
+        <div class="aggment">
+            <div class="row">
+                <div class="col-md-9">
+                    <p>যাচাইকৃত ব্যক্তিরনাম: ............................ </p>
+                    <p>পদবী :...............................</p>
+                    <p>সেকশন :...............................</p>
+                    <p>কার্ড নং : ......................... </p>
+                    <p>যোগদান তারিখ : ......................... </p>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-6">
+                    <p>স্থায়ী ঠিকানা: গ্রাম: ............................ </p>
+                    <p>ডাকঘর :...............................</p>
+                    <p>থানা :...............................</p>
+                    <p>জেলা : ......................... </p>
+                </div>
+
+                <div class="col-md-6 col-sm-6 col-xs-6">
+                    <p>বর্তমান ঠিকানা: বাড়ী নং: ............................ </p>
+                    <p>রোড নং :...............................</p>
+                    <p>ব্লক নং :...............................</p>
+                    <p>সেকশন : ......................... জেলা: ঢাকা</p>
+                    <p></p>
+                </div>
+                <div class="col-md-9">
+                    <p>যাপুরের প্রতিষঠানের নাম: ............................ </p>
+                    <p>যাচাইকৃত ব্যক্তির নাম:...............................</p>
+                    <p>পদবী :...............................</p>
+                    <p>সেকশন : ......................... </p>
+                    <p>কার্ড নং : ......................... </p>
+                    <p>চাকুরী কাল : ......................... </p>
+                </div>
+                <div class="col-md-12">
+                    <p>সুপারিশকারী (টিউনিক এ্্যাপারেলস যদি থাকে) </p>
+                    <p>নাম :...............................</p>
+                    <p>পদবী :...............................</p>
+                </div>
+            </div>
+            
+            <p>জনাব/জনাবা <b class="b">{{employee_list.name_bn}}</b> পদবী <b class="b">{{employee_list.designation.name_bn}}</b> সেকশন <b class="b">{{employee_list.depertment.name_bn}}</b>কার্ড নং  {% if employee_list.employee_code %}<b class="b">{{employee_list.employee_code}}</b> {%else%}<b class="b">{{employee_list.auto_employee_code }}</b>
+                {% endif %}  গত <b class="b">{{employee_list.joining_date}}</b> তারিখে অত্র প্রতিষ্ঠানে যোগদান করে। উক্ত ব্যক্তির
+                পশ্চাৎ প্রতিবেদন ও চাকুরীর সত্যতা যাচাইয়ের লক্ষ্যে গত ............................. ইং তারিখে আমি / আমরা নিয্ন স্বাক্ষরিত ব্যক্তিগণ তার প্রদত্ত ঠিকানায় এবং পূর্বের প্রতিষ্ঠানে সশরীরে উপস্থিত / ফোনের মাধ্যমে যথাযথ
+                কর্তৃপক্ষের / সুপারিশকারীর নিকট থেকে প্রয়োজনীয় তথ্য সংগ্রহ করি। প্রাপ্ত তথ্য বিবেচনায় / যাচাইকৃত ব্যক্তির প্রদানকৃত তথ্যাবলী সঠিক বলে প্রতীয়মান / প্রমাণিত হয়েছে।</p>
+                <div style="margin-bottom:50px">
+
+
+                </div>
+            <p>যাচাইকারী ব্যক্তিবর্গের বিবরণ :</p>
+            <p>নাম ..............................</p>
+            <p>পদবী ......................... স্বাক্ষর ........................</p>
+
+
+            <div class="foroffice">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4>বিভাগীয় প্রধান</h4>
+                    </div>
+                    <div class="col-md-6">
+                        <h4 class="text-center">অনুমোদনকারী</h4>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="appointment-letter">
+        <div class="letter-header border-bottom">
+            <h2>{{employee_list.branch.name_bn}}</h2>
+            <p>{{employee_list.branch.address_details}}</p>
+        </div>
+
+        <div class="aggment">
+            <div class="title">
+                <h3>নমিনি ফরম</h3>
+                <h4>(ফরম ৪১)</h4>
+            </div>
+            <p>৭। চাকরিতে নিযুক্তির তারিখ :.................................... পদের নামত ডল বিভিন্নথাতে প্রাপ্য টাকা গ্রহণের জন্য আমি নিয়াবর্ণিত ব্যক্তিকে / ব্যক্তিগণকে মনোনয়ন দান করিতেছি এবং নির্দেশ দিচ্ছি যে, উক্ত টাকা নিনবৰর্ণিত
+                পদ্ধতিতে মনোনীত ব্যক্তিদের মধ্যে বন্টন করিতে হইলে:</p>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>First</th>
+                        <th>Last</th>
+                        <th>Last</th>
+                        <th>Handle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Mark</td>
+                        <td>Otto</td>
+                        <td>Otto</td>
+                        <td>Otto</td>
+                        <td>Otto</td>
+                    </tr>
+                    <tr>
+                        <td>Mark</td>
+                        <td>Otto</td>
+                        <td>Otto</td>
+                        <td>Otto</td>
+                        <td>
+                            <table class="table2">
+                                <tr>
+                                    <td>2356</td>
+                                    <td>2356</td>
+                                </tr>
+                                <tr>
+                                    <td>2356</td>
+                                    <td>2356</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+            <p>প্রত্যায়ন করিতেছি মে, আমার উপস্থিতিতে জনাব.....................................: লিপিবদ্ধ বিবরণসমূহ পাঠ করিবার পর উচ্ত ঘোষনা স্থাক্ষর করিয়াছেন ।</p>
+
+            <div class="foroffice">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>..........................</p>
+                        <p>তারিখ </p>
+                        <p>(শ্রমিক কর্তৃক সত্যায়িত ঢবি)</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-end">মনোন্যান প্রদানকারী শ্রমিকের স্বাক্ষর, টিপনহি ও</p>
+                        <p class="text-end">তারিখ.............................</p>
+                        <p class="text-end">মালিকের বা প্রাধিকারপ্রাপ্ত কর্মকর্তার স্বাক্ষর স্থাক্ষর
+                        </p>
+                        <p class="text-end">তারিখ.............................</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="appointment-letter">
+        <div class="letter-header border-bottom">
+            <h2>{{employee_list.branch.name_bn}}</h2>
+            <p>{{employee_list.branch.address_details}}</p>
+
+        </div>
+
+        <div class="aggment">
+            <div class="title text-center">
+                <h4>ফরম-৩৫</h4>
+                <p>[ধারা ১০৯ এবং বিধি ১০৩ (১) দ্রষ্টব্য]</p>
+                <h4>রাত্রিকালীন কাজ করিবার সম্মতিপত্র</h4>
+            </div>
+
+            <p>কারখানা/প্রতিষ্ঠানের নাম: <b class="b">{{employee_list.branch.name_bn}}</b></p>
+            <p>কারখানা/প্রতিষ্ঠানের .........................................</p>
+            <p>পদবি: .....................................কার্ড/টোকেন {% if employee_list.employee_code %}<b class="b">{{employee_list.employee_code}}</b> {%else%}<b class="b">{{employee_list.auto_employee_code }}</b>{% endif %} </p>
+            <p>শাখা.......................................................</p>
+            <p>আমি এতদদ্বারা দ্লোষনা করিতেছি যে, ব্যবস্থাপনা কর্তৃপক্ষ কর্তৃক কাজের সময় যথাযথ নিরাপত্তা নিশ্চিত করিবার শর্তে উক্ত প্রতিষ্ঠানের নৈশ পালায় রাত ১০ সুটিকা হইতে ভোর ৬ ঘটিকা পর্যন্ত কাজ করিতে আমি সম্মভ রহিয়াছি।</p>
+            <p>উক্ত সন্মতিপত্র আমার কর্তৃক বাতিল না কর হইলে উহা আগামী ১ বৎসর পর্যন্ত কার্যকর থাকিবে</p>
+
+            <div class="foroffice">
+                <div class="row">
+                    <div class="offset-md-6 col-md-6">
+                        <p class="text-end">স্বাক্ষর/টিপশহি</p>
+                        <p class="text-end">তারিখ.............................</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+    var load_designation_url = "{% url 'ajax-load-designation' %}"
+    var load_employee_url = "{% url 'designation-wise-employee-load' %}"
+
+    jQuery(document).ready(function(){
+        $('#employee-attendance-general-report-pdf-button').click(function() {
+            console.log('Clicked pdf');
+            $('#appointment-letter').print();
+            
+            return false;
+        });
+    });
+</script>
+<script src="{% static 'js/hr_app/appointment_letter/create.js' %} "></script>
+{% endblock JS %}

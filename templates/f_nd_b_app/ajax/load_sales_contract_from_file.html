@@ -1,0 +1,4 @@
+<option value="">--SELECT--</option>
+{% for item in sales_contracts %}
+<option value="{{ item.pk }}">{{ item }}</option>
+{% endfor %}

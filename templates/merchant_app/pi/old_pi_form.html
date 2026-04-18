@@ -1,0 +1,61 @@
+{% load widget_tweaks %}
+
+        <table class="table table-hover" style="width: 100% !important;">
+                  <thead>
+                        <tr class="text-center" style="background-color: #e4a6a7;">
+                                <th colspan="8" style="font-size: 16px;">Please added at least one item in PI</th>
+                        </tr>
+                    <tr>
+                      <th  class="text-center">SL No</th>
+                      <th class="text-center">Material</th>
+                      <th class="text-center">Item</th>
+                      <th class="text-center">Costing Value</th>
+                      <th class="text-center">Balance</th>
+                      <th  class="text-center">HS Code </th>
+                      <th  class="text-center">PI Quantity </th>
+                      <th  class="text-center">PI Value</th>
+                 
+                 
+                      
+                    </tr>
+                  </thead>
+                  <tbody >
+            
+                      {{ pi_material_formset.management_form }}
+                        {% for form in pi_material_formset %}
+                                {% for hidden in form.hidden_fields %}
+                                        {{ hidden }}
+                                {% endfor %}           
+                        <tr style="width: 150% !important;">
+                                <td >{{forloop.counter}}</td>
+                                <td >{{form.instance.get_material_type_display}}</td>
+                                <td >{{form.instance}}</td>
+                                <td >{{form.instance.costing_value|floatformat:"3"}}</td>
+                                <td >{{form.instance.balance|floatformat:"3"}}</td>
+                                {% comment %} <td >{% render_field form.good_description value=form.instance.good_description class="form-control" oninput="logValueInput(this)" onblur="captureFinalValue()"%}</td> {% endcomment %}
+                              
+                                <td >{% render_field form.hs_code class="form-control" oninput="logValueInput(this)" onblur="captureFinalValue()"%}</td>
+                                <td >
+                                        <div class="input-group mb-3">
+                                                
+                                                 {% render_field form.pi_qty class="form-control" oninput="logValueInput(this)" onblur="captureFinalValue()"%}
+                                                <div class="input-group-append">
+                                                <span class="input-group-text">{{form.instance.unit}}</span>
+                                                </div>
+                                        </div>
+                                        
+                                        
+                                        
+                                        
+                                </td>
+                                <td >{% render_field form.pi_value class="form-control" oninput="logValueInput(this)" onblur="captureFinalValue()"%}</td>
+                                {% render_field form.id type="hidden" value="form.instance.id" %}
+                        
+                        
+
+
+                                
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+</table>

@@ -1,0 +1,261 @@
+{% if sample %}
+
+<div class="tables table-responsive responsive-div" id="styleList">
+    <table class="table table-hover align-middle" style="font-size: 10px;">
+        <thead >
+        <tr>
+            <td colspan="39" class="fw-bold text-center">Program Sheet</td>
+        </tr>
+        
+        <tr >
+            <td colspan="9" class="fw-bold text-center" style="background-color:#ccc0d9">Basic Info</td>
+            <td colspan="5" class="fw-bold text-center" style="background-color:#95b3d7">Merchant Section</td>
+            <td colspan="16" class="fw-bold text-center" style="background-color:#d99594">Sample</td>
+            <td colspan="9" class="fw-bold text-center" style="background-color:#c2d696">Buyer Feedback</td>
+        </tr>
+        
+      
+        
+            <tr  >
+                <th class="text-center" scope="col">SL</th>
+                <th class="text-center" scope="col">Select</th>
+                <th class="text-center" scope="col">Action</th>
+                <th class="text-center" scope="col">Submission Status</th>
+                <th class="text-center" scope="col">Sample status</th>
+                <th class="text-center" scope="col">Production Issues</th>
+                <th class="text-center" scope="col">Material Receive Status</th>
+                <th class="text-center" scope="col">Merchandiser</th>
+                <th class="text-center" scope="col">Sample Category</th>
+                <th class="text-center" scope="col">Buyer</th>
+                <th class="text-center" scope="col">Style</th>
+                <th class="text-center" scope="col">Item</th>
+                <th class="text-center" scope="col">Required Date</th>
+                <th class="text-center" scope="col">Qty</th>
+                <th class="text-center" scope="col">Sample Details</th>
+                <th class="text-center" scope="col">Requisition Raise Date</th>
+                <th class="text-center" scope="col">Sample Section</th>
+                <th class="text-center" scope="col" style="background-color:#e1dcb5;">Planned Submission Date</th>
+                <th class="text-center" scope="col" style="background-color:#e1dcb5;">Planned Pattern Date</th>
+                <th class="text-center" scope="col" style="background-color:#e1dcb5;">Planned Sewing Date</th>
+                <th class="text-center" scope="col" style="background-color:#e1dcb5;">Planned Wash Date</th>
+                <th class="text-center" scope="col" style="background-color:#e1dcb5;">Planned Print Date</th>
+                <th class="text-center" scope="col" style="background-color:#e1dcb5;">Planned Embroidery Date</th>
+                <th class="text-center" scope="col" style="background-color:#A1D6B2;">Actual Submission Date</th>
+                <th class="text-center" scope="col" style="background-color:#A1D6B2;">Actual Pattern Date</th>
+                <th class="text-center" scope="col" style="background-color:#A1D6B2;">Actual Sewing Date</th>
+                <th class="text-center" scope="col" style="background-color:#A1D6B2;">Actual Wash Date</th>
+                <th class="text-center" scope="col" style="background-color:#A1D6B2;">Actual Print Date</th>
+                <th class="text-center" scope="col" style="background-color:#A1D6B2;">Actual Embroidery Date</th>
+                {% comment %} <th class="text-center" scope="col">Variance</th> {% endcomment %}
+                {% comment %} <th class="text-center" scope="col">Material Receive Status</th> {% endcomment %}
+                <th class="text-center" scope="col">Submission Details</th>
+                <th class="text-center" scope="col">Sample Received By</th>
+                <th class="text-center" scope="col">Trim Card Rcv</th>
+                <th class="text-center" scope="col">Courier Date</th>
+                <th class="text-center" scope="col">Courier Details</th>
+                <th class="text-center" scope="col">Buyer Status</th>
+
+                <th class="text-center" scope="col">Buyer Comment</th>
+                <th class="text-center" scope="col">Approved Qty</th>
+                <th class="text-center" scope="col">Rejected Qty</th>
+                {% comment %} <th class="text-center" scope="col">DCN Pending</th> {% endcomment %}
+                <th class="text-center" scope="col">Re-Program Reason</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% if sample %}
+            {% for item in sample_list %}
+            <tr>
+                <td class="align-middle">{{forloop.counter}}</td>
+                <td class="align-middle"><input type="checkbox" class="row-check"></td>
+
+                <td class="align-middle">
+                    <ul class="action">
+                        <li>
+                            <a href="{% url 'merchant_app_sample_details' item.sample.id %}">
+                                <i aria-hidden="true" class="fa fa-eye"></i>
+                            </a>
+                        </li>
+                       
+                        <li>
+                        {% if item.sample.buyer_comment %}
+                            <a style="pointer-events: none; color: black" href="{% url 'merchant_app_sample_buyer_comment_create' item.sample.id %}">
+                                <i aria-hidden="true" class="fa fa-comment" style="background:#dddddd;"></i>
+                            </a>
+                            {% else %}
+                            <a href="{% url 'merchant_app_sample_buyer_comment_create' item.sample.id %}">
+                                <i aria-hidden="true" class="fa fa-comment" style="background:green;"></i>
+                            </a>
+                            
+                        {% endif %}
+                        </li>
+                     
+                       
+                        <li>
+                            <a href="{% url 'merchant_app_sample_delete' item.sample.id %}" onclick="SweetDelete(event,this.href)">
+                                <i aria-hidden="true" class="fa fa-trash"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+                {% if item.sample.sample_status_merchant_end == 'submitted' %}
+                <td class="align-middle" style="background-color:#188351; text-transform: capitalize;" > {{ item.sample.sample_status_merchant_end }}</td>
+                    {% else %}
+                <td class="align-middle" style="background-color:#ECB61C">  Pending {% endif %}</td>
+                {% if item.sample.sample_status_sample_end == 'pending' %}
+                <td class="align-middle" style="background-color:#c77c7c;text-transform: capitalize;">{{ item.sample.get_sample_status_sample_end_display }}</td>
+                {% elif item.sample.sample_status_sample_end == 'completed' %}
+                <td class="align-middle" style="background-color:#bbb3ec;text-transform: capitalize;">{{ item.sample.get_sample_status_sample_end_display }}</td>
+                {% elif item.sample.sample_status_sample_end == 'submitted' %}
+                <td class="align-middle" style="background-color:#c0e1c0;text-transform: capitalize;">{{ item.sample.get_sample_status_sample_end_display }}</td>
+
+                {% else %}
+                <td class="align-middle">{{ item.sample.get_sample_status_sample_end_display }}</td>
+
+                {% endif %}
+                <td class="align-middle">
+                    {% if item.sample.producation_issues == True %}
+                    <ul class="action" >
+                        <li>
+                            <a href="{% url 'sample_app_production_details' item.sample.id %}" target="_blank">
+                                <i aria-hidden="true" class="fa fa-eye" style="background:red;"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    {% else %}
+                    <ul class="action">
+                        <li>
+                            <a href="{% url 'sample_app_production_details' item.sample.id %}" target="_blank">
+                                <i aria-hidden="true" class="fa fa-eye bg-info"></i>
+                            </a>
+                        </li>
+                    </ul>
+                    {% endif %}
+                </td>
+                <td class="align-middle text-center">
+                    {% if item.material_rcv_status == True %}
+                    <ul class="action">
+
+                        <li>
+                                    <a href="#" onclick="SweetModalSamplercvDetails(event,{{item.sample.id}})" data-bs-toggle="modal" data-bs-target="#sampleDetailsRcvModal">
+                                        <i aria-hidden="true" class="fa fa-eye" style="background:red;"></i>
+                                    </a>
+                        </li>
+
+                    </ul>
+        
+                    {% else %}
+                    <ul class="action">
+
+                        <li>
+                                    <a href="#" onclick="SweetModalSamplercvDetails(event,{{item.sample.id}})" data-bs-toggle="modal" data-bs-target="#sampleDetailsRcvModal">
+                                        <i aria-hidden="true" class="fa fa-eye bg-info"></i>
+                                    </a>
+                        </li>
+
+                    </ul>
+                    {% endif %}
+                </td>
+                <td class="align-middle text-center">{{ item.sample.created_by }}<br>({{ item.sample.merchant_team }})</td>
+                <td class="align-middle" style="background-color:{{item.sample.sample_category.background_color}}; {% if item.sample.sample_category.text_color %} color:{{item.sample.sample_category.text_color}}; {% else %} color:black;{% endif %}">{{ item.sample.sample_category }}</td>
+                <td class="align-middle">{{ item.sample.style.buyer }}</td>
+                <td class="align-middle">{{ item.sample.style }}</td>
+                <td class="align-middle">{{ item.sample.style.style_description }}</td>
+                {% if item.sample.req_submission_date == today %}
+                <td class="align-middle" style="background-color:#6CABBC">{{ item.sample.req_submission_date }}</td>
+                {% else %}
+                <td class="align-middle">{{ item.sample.req_submission_date }}</td>
+
+                {% endif %}
+                <td class="align-middle">{{ item.sample.total_ordered_qty }} pcs</td>
+
+                <td class="align-middle text-center">
+                <ul class="action">
+
+                    <li>
+                                <a href="#" onclick="SweetModalSampleDetails(event,{{item.sample.id}})" data-bs-toggle="modal" data-bs-target="#sampleDetailsModal">
+                                    <i aria-hidden="true" class="fa fa-eye bg-info"></i>
+                                </a>
+                    </li>
+
+              </ul>
+                </td>
+          
+                <td class="align-middle">{{ item.sample.requisition_raise_date }}</td>
+                
+                {% if item.sample.sample_section %}
+                  <td class="align-middle bg-warning">  {{ item.sample.sample_section }} </td>
+                {% else %}
+                   <td class="align-middle"> Not Assigned </td>
+                {% endif %}
+                
+                
+                
+                <td class="align-middle">{{ item.sample.planned_submission_date }}</td>
+                <td class="align-middle">{{ item.sample.planned_pattern_date }}</td>
+                <td class="align-middle">{{ item.sample.planned_sewing_date }}</td>
+                <td class="align-middle">{{ item.sample.planned_wash_date }}</td>
+                <td class="align-middle">{{ item.sample.planned_print_date }}</td>
+                <td class="align-middle">{{ item.sample.planned_embroidery_date }}</td>
+                <td class="align-middle">{{ item.sample.sample_end_actual_submission_date }}</td>
+                <td class="align-middle">{{ item.sample.actual_pattern_date }}</td>
+                <td class="align-middle">{{ item.sample.actual_sewing_date }}</td>
+                <td class="align-middle">{{ item.sample.actual_wash_date }}</td>
+                <td class="align-middle">{{ item.sample.actual_print_date }}</td>
+                <td class="align-middle">{{ item.sample.actual_embroidery_date }}</td>
+                {% comment %} <td class="align-middle">{{ item.sample.submission_variance_day }}</td> {% endcomment %}
+                {% comment %} <td class="align-middle text-center">
+                <ul class="action">
+                        
+                        Yes (Dummy)
+                </ul>
+                </td> {% endcomment %}
+                <td class="align-middle text-center">
+                <ul class="action">
+                    <li>
+                        <a href="#" onclick="SweetModalSampleProductaionDetails(event,{{item.sample.id}})" data-bs-toggle="modal" data-bs-target="#sampleDetailsProductionModal">
+                            <i aria-hidden="true" class="fa fa-eye bg-info"></i>
+                        </a>
+                    </li>
+                </ul>
+                </td>
+                <td class="align-middle">{{ item.sample.sample_deliver_employee }}</td>
+                <td class="align-middle">{{ item.sample.trim_card_rcv }}</td>
+                <td class="align-middle">{{ item.sample.courier_date }}</td>
+                <td class="align-middle">{{ item.sample.courier_details }}</td>
+                <td class="align-middle">{{ item.sample.buyer_status }}</td>
+                <td class="align-middle">{{ item.sample.buyer_comment }}</td>
+                <td class="align-middle">{{ item.sample.buyer_approved_qty }} pcs</td>
+                <td class="align-middle">{{ item.sample.buyer_rejected_qty }} pcs</td>
+                {% comment %} <td class="align-middle">{{ item.sample.buyer_dcn_pending_qty }} pcs</td> {% endcomment %}
+                <td class="align-middle">{{ item.sample.get_reprogram_reason_display }}</td>
+                
+                
+            </tr>
+            {% endfor %}
+        {% else %}
+            <tr><td colspan="39" class="text-center">No Data Is Found</td></tr>
+        {% endif %}
+        </tbody>
+    </table>
+</div>
+
+
+
+{% endif %}
+{% block JS%}
+<script>
+  // When checkbox is clicked, toggle row background
+ 
+    document.querySelectorAll(".row-check").forEach(function (checkbox) {
+      checkbox.addEventListener("change", function () {
+        if (this.checked) {
+          this.closest("tr").style.backgroundColor = "#fdff32"; // light red
+        } else {
+          this.closest("tr").style.backgroundColor = ""; // reset
+        }
+      });
+    });
+
+</script>
+{% endblock JS %}

@@ -1,0 +1,65 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Update PO Details</title>
+{% endblock title %}
+
+{% block MainContent %}
+<div class="contents">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <form id="piForm" action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="table-area">
+      <div class="table-title">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="depertment-name">
+              <h4 class="fw-bold">Update PO Details</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+        <div class="table-header bg-white">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-4">{{ form.pi|as_crispy_field }}</div>
+                        <div class="col-md-4">{{ form.budgeted_po|as_crispy_field }}</div>
+                        <div class="col-md-4">{{ form.gmt_qty|as_crispy_field }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" style="margin-top: 10px; margin-bottom: 8px;">
+          <div class="col-md-12" style="text-align: center;">
+            <button type="submit" class="cus-btn">Update</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </form>
+</div>
+{% endblock MainContent %}
+
+{% block JS %}
+<script>
+    $(document).ready(function(){
+        $("#id_pi").select2()
+        $("#id_budgeted_po").select2()
+    })
+</script>
+{% endblock JS %}
+

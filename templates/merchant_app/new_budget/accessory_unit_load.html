@@ -1,0 +1,4 @@
+<option value="">--SELECT--</option>
+{% for item in casting_unit %}
+<option value="{{ item.pk }}">{{ item.name.name }}</option>
+{% endfor %}

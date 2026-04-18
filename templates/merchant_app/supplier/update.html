@@ -1,0 +1,83 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Supplier Update</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+{% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+            <h4 class="text-center mt-3">Supplier Information Update</h4>
+            <hr>
+            <div class="card-body mt-3" id="after-add-more">
+                <div class="row">
+                    <div class="col-md-3">
+                        {{form.supplier_name|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.supplier_origin|as_crispy_field}}
+                    </div>
+                     <div class="col-md-3">
+                        {{form.supplier_country|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.supplier_address|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.contact_person|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.email|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.contact_number|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.supplier_type|as_crispy_field}}
+                    </div>
+                   
+                    {% if is_special_user %}
+                    <div class="col-md-3">
+                        {{form.is_active|as_crispy_field}}
+                    </div>
+                    {% endif %}
+                
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12 text-center">
+                <button type="submit" class="cus-btn" >Update</button>
+            </div>
+        </div>
+    </div>
+</form>
+</div>
+
+{% endblock MainContent %}
+
+{% block meassage %}
+{% endblock meassage %}
+
+{% block JS %}
+  <script src="{% static 'js/merchant_app/supplier/script.js' %}"></script>
+  <script>
+    $(document).ready(function(){
+    
+    $("#id_supplier_country").select2()
+    })
+</script>
+{% endblock JS %}

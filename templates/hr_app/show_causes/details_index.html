@@ -1,0 +1,316 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Show Causes</title>
+{% endblock title %}
+{% load widget_tweaks %}
+
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+{% if messages %}
+  {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+  {% endfor %}
+{% endif %}
+
+
+{% if request.user.is_superuser == True %}
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="show-couses-name">
+          <h5>Show Causes</h5>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="add-btn">
+          {% if request.user.user_type != 'Regular'%}
+          <a href="{% url 'show-causes-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+              <i class="fa fa-plus-circle" aria-hidden="true"></i>
+              Add Show Causes
+          </button></a>
+          {% endif %}
+      </div>
+      </div>
+    </div>
+  </div>
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+      {% csrf_token %}
+    <div class="table-header bg-white">
+      <div class="row">
+        <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-3 fw-bold">
+            {{form.mother_organization|as_crispy_field }}
+              </div> 
+              <div class="col-md-3 fw-bold">
+                {{form.sister_organization|as_crispy_field }}
+              </div> 
+              <div class="col-md-2 fw-bold">
+                {{form.branch|as_crispy_field }}
+              </div> 
+            <div class="col-md-1" style="margin-top: 31px;">
+              <button type="submit" class="cus-btn">Show</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      </form>
+    </div>
+  </div>
+{% endif %} 
+
+
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="show-couses-name">
+            <h4>Show Causes</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          <div class="add-btn">
+            {% if request.user.user_type != 'Regular'%}
+            <a href="{% url 'show-causes-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                Add Show Causes
+            </button></a>
+            {% endif %}
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="table-header bg-white">
+      <form method="post" id="personForm" data-cities-url="" novalidate>
+        {% csrf_token %}
+        
+        <div class="row">
+          <div class="col-md-12">
+            <div class="row">
+              <div class="col-md-3 fw-bold">
+                {{form.sister_organization|as_crispy_field }}
+              </div> 
+              <div class="col-md-2 fw-bold">
+                {{form.branch|as_crispy_field }}
+              </div> 
+              <div class="col-md-1" style="margin-top: 31px;">
+                <button type="submit" class="cus-btn">Show</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+{% endif %} 
+
+
+{% if request.user.user_type == 'Sister_Organization_admin' %}
+<div class="table-area">
+    <div class="table-title">
+          <div class="row">
+        <div class="col-md-4">
+          <div class="show-couses-name">
+            <h4>Show Causes</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          <div class="add-btn">
+            {% if request.user.user_type != 'Regular'%}
+            <a href="{% url 'show-causes-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                Add Show Causes
+            </button></a>
+            {% endif %}
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="table-header bg-white">
+  <form method="post" id="personForm" data-cities-url="" novalidate>
+    {% csrf_token %}
+    
+    <div class="row">
+      <div class="col-md-12">
+      <div class="row">
+        <div class="col-md-2 fw-bold">
+          {{form.branch|as_crispy_field }}
+        </div> 
+      <div class="col-md-1" style="margin-top: 31px;">
+        <button type="submit" class="cus-btn">Show</button>
+      </div>
+    </div>
+
+    </div>
+  </div>
+  </form>
+</div>
+</div>
+{% endif %} 
+
+
+
+<div class="table-area">
+  <div class="table-title mt-0">
+    <div class="row">
+      <div class="col-md-10">
+        Show Causes
+      </div>
+      <div class="col-md-2 mt-0 bt-0">
+        <form action="" method="POST">
+          {% csrf_token %}
+          {% for field in form_status %}
+    
+            {% render_field field class="form-control mt-1" placeholder=field.label %}
+    
+          {% endfor %}
+        
+          <div class="col-md-1" style="margin-top: 10px; padding-bottom: 10px;">
+            <button type="submit" class="cus-btn" id="id_search" hidden>Show</button>
+          </div>
+        </form>
+      </div>
+  </div>
+  {% if show_causes_list  %}
+  <div class="tables table-responsive mt-0" id="mother-rganization">
+    <table class="table  table-hover">
+        <thead>
+            <tr>
+              <th>SL No</th>
+              <th>Employee </th>
+              <th>Subject </th>
+              <th>Causes Date</th>
+              <th>Ans Date</th>
+              <th>Type</th>
+              
+              <th>Status </th>
+              <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {{show_causes_list.ans_date}}
+        {% for show_causes in show_causes_list  %}
+            <tr>
+              <td>{{forloop.counter}}</td>
+              <td>{{ show_causes.employee.name_en }}</td>
+              <td>{{ show_causes.subject }}</td>
+              {% if show_causes.status == 'answered' %}
+              <td style="">{{show_causes.ans_date}}</td>
+                {% elif show_causes.status != 'answered' %}
+                <td>Not Ans</td>
+              {% endif %}
+              <td> {{show_causes.date_time}}</td>
+              <td>{{ show_causes.get_type_display}}</td>
+              {% if show_causes.status == 'answered' %}
+              <td style="background-color:green;color:white;text-transform: capitalize;"> {{show_causes.status}}</td>
+              {% elif show_causes.status != 'answered' %}
+              <td style="background-color:red;color:white;text-transform: capitalize;">{{show_causes.status}}</td>
+              {% endif %}
+            
+              <td>
+                <ul class="action">
+                 <li>
+                    <a type="button" href="{% url 'show-causes-ans-update' show_causes.id %}">
+                      <i class="fa fa-eye" aria-hidden="true"></i>
+                      
+                    </a> 
+                  </li> 
+              </ul>
+            </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+  </div>
+
+  <div class="table-footer">
+    {% if show_causes_list.has_other_pages %}
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-end">
+            {% if show_causes_list.has_previous %}
+            <li class="page-item" >
+                <a href="?page={{ show_causes_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+            </li>
+            {% else %}
+            <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1">Previous</a>
+            </li>
+            {% endif %}
+            {% for i in show_causes_list.paginator.page_range %}
+                {% if show_causes_list.number == i %}
+                    <li class="page-item active">             
+                        <a class="page-link" href="#">{{i}}</a>
+                    </li>
+                {% else %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+            {% if show_causes_list.has_next %}
+            
+            <li class="page-item">
+                <a href="?page={{ show_causes_list.next_page_number }}" class="page-link">Next</a>
+            </li>
+            {% else %}
+            <li class="disabled page-item">
+                <a href="#" class="page-link">Next</a>
+                
+            </li>
+            {% endif %}
+        </ul>    
+    </nav>
+    {% endif %}  
+  </div>
+  {% endif %} 
+</div>
+</div>
+</div>
+</div>
+
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  var redirect_url = "{% url 'show-causes-index' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+
+  $('#id_action').change(function(){
+    $('#id_search').click();
+    
+ })
+ 
+
+</script>
+
+<script src="{% static 'js/hr_app/show_causes/index.js' %} "></script>
+
+{% endblock JS %}

@@ -1,0 +1,9 @@
+env
+venv
+__pycache__
+media
+.env.f_nd_b
+.VSCodeCounter
+attendance_app/row_data
+leftee_log
+nohup.out

@@ -1,0 +1,1145 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Quotation Preview</title>
+{% endblock title %}
+{% block Style %}
+<style>
+
+
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+<div class="contents">
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+{% endif %}
+<div class="table-area">
+  <div class="table-title">
+    <p class="text-center mb-3 mt-3 text-danger">Quotation Name: {{ quotation_list.quotation_number }}</p>
+  {% include 'merchant_app/quotation/menubar.html' %}
+
+   
+
+    <h1 class="text-center text-primary">Welcome to Quotation</h1>
+    <div class="contents">
+  {% if style %} 
+
+    <div class="table-area mt-2">
+        <div class="table-title">
+            <div class="card mt-2">
+                <div class="card-header bg-light fw-bold">
+              Style
+               
+              <a href="{% url 'style_quotation_style_update_view' quotation_list.id style_id %}"> 
+                    <button style="float: right;"  id="fabric" class="cus-btn"  type="button" name="button">
+                      <i class="fa fa-pencil" aria-hidden="true"></i>
+                        Update
+                    </button>
+                </a>
+              
+
+                
+
+
+
+
+
+             <div class="table-header">
+             <div class="row">
+               <div class="col-md-6 ">
+                 <table class="table table-bordered">
+                   <tbody>
+                    <tr>
+                       <th scope="row" class="fw-bold">Style Number</th>
+                       <td>{{style.style_number}}</td>
+                   </tr>
+                   <tr>
+                       <th scope="row" class="fw-bold">Inquiry Recevie Date</th>
+                       <td>{{style.inquiry_recevie_date}}</td>
+                   </tr>
+                   <tr>
+                       <th scope="row" class="fw-bold">Buyer</th>
+                       <td>{{style.buyer}}</td>
+                      </tr>
+                   <tr>
+                       <th scope="row" class="fw-bold">Brand</th>
+                       <td>
+                         {% if style.brand %}
+                             {{style.brand}}
+                         {% else %}
+                             N/A
+                         {% endif %}
+                       </td>
+                   </tr>
+                   <tr>
+                       <th scope="row" class="fw-bold">Style Description</th>
+                       <td>{{style.style_description}}</td>
+                   </tr>
+                   <tr>
+                       <th scope="row" class="fw-bold">Approximate Quantity</th>
+                       <td>{{style.approx_quantity}}</td>
+                   </tr>
+                   <tr>
+                       <th scope="row" class="fw-bold">Buyer target price</th>
+                       <td>{{style.buyer_target_price}}</td>
+                   </tr>
+                   <tr>
+                     <th scope="row" class="fw-bold">Agent</th>
+                     <td>
+                       {% if style.agent %}
+                           {{style.agent}}
+                       {% else %}
+                           N/A
+                       {% endif %}
+                     </td>
+                   </tr>
+                   <tr>
+                     <th scope="row" class="fw-bold">Season</th>
+                     <td>{{style.season}}</td>
+                   </tr>
+           
+           
+                   <tr>
+                       <th scope="row" class="fw-bold">Ex Factory</th>
+                       <td>
+                           {% if style.ex_factory %}
+                               {{style.ex_factory}}
+                           {% else %}
+                               N/A
+                           {% endif %}
+                       </td>
+                   </tr>
+           
+                   </tbody>
+                 </table>
+               </div>
+           
+               <div class="col-md-6 ">
+                 <table class="table table-bordered">
+                   <tbody>
+           
+                       <tr>
+                           <th scope="row" class="fw-bold">Beneficiary Factory</th>
+                           <td>
+                               {% if style.factory %}
+                                   {{style.factory}}
+                               {% else %}
+                                   N/A
+                               {% endif %}
+                           </td>
+                       </tr>
+                       <tr>
+                           <th scope="row" class="fw-bold">MOQ</th>
+                           <td>{{style.moq}}</td>
+                       </tr>
+                       <tr>
+                           <th scope="row" class="fw-bold">Production Factory</th>
+                           <td>{{style.production_factory}}</td>
+                       </tr>
+                       <tr>
+                           <th scope="row" class="fw-bold">Folding Method</th>
+                           <td>
+                               {% if style.folding_method %}
+                                   {{style.folding_method}}
+                               {% else %}
+                                   N/A
+                               {% endif %}
+                           </td>
+                       </tr>
+                       <tr>
+                           <th scope="row" class="fw-bold">Remarks</th>
+                           <td>
+                               {% if style.remarks %}
+                               {{style.remarks}}
+                           {% else %}
+                               N/A
+                           {% endif %}
+                           </td>
+                       </tr>
+                       <tr>
+                           <th scope="row" class="fw-bold">Team</th>
+                           <td>
+                             {% if style.team %}
+                                 {{style.team}}
+                             {% else %}
+                                 N/A
+                             {% endif %}
+                           </td>
+                         </tr>
+           
+                       <tr>
+                           <th scope="row" class="fw-bold">Minimarker</th>
+                           {% if style.minimarker %}
+                           <td><a  href="{{style.minimarker.url}}" target="_blank"> Download </a></td>
+                           {% else %}
+                           <td>N/A</td>
+                           {% endif %}
+                           
+                       </tr>
+                       <tr>
+                           <th scope="row" class="fw-bold">Techpack</th>
+                           {% if style.techpack %}
+                           <td><a  href="{{style.techpack.url}}" target="_blank"> Download </a></td>
+                           {% else %}
+                           <td>N/A</td>
+                           {% endif %}
+                       </tr>
+                       <tr>
+                           <th scope="row" class="fw-bold">Consumption</th>
+                           {% if style.consumption %}
+                           <td><a  href="{{style.consumption.url}}" target="_blank"> Download </a></td>
+                           {% else %}
+                           <td>N/A</td>
+                           {% endif %}
+                           
+                       </tr>
+                       <tr>
+                           <th scope="row" class="fw-bold">Spec Sheet</th>
+                           {% if style.spec_sheet %}
+                           <td><a  href="{{style.spec_sheet.url}}"> Download </a></td>
+                           {% else %}
+                           <td>N/A</td>
+                           {% endif %}
+                       </tr>
+                   </tbody>
+                 </table>
+               </div>
+           
+             </div>
+             </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+     
+        
+        {% endif %}
+
+        
+
+        <div class="table-area mt-2">
+          <div class="table-title">
+                <div class="card mt-2">
+                
+                  <div class="card-header bg-light fw-bold">
+                  Style Costing
+                  </div>
+           
+                    <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 ">
+                        <table class="table table-bordered">
+                            <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Fabrics</th>
+                                <td>$ {{fabric_description.total_fabric_cost|floatformat:3}}</td> 
+                            </tr>
+                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Accessories</th>
+                                <td class="text-capitalize">$ {{fabric_description.grand_total_accessory_cost|floatformat:3}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Washing</th>
+                                <td>$ {{fabric_description.total_washing_cost|floatformat:3}}</td>
+                            </tr>
+                            <tr>
+                              <th scope="row" class="fw-bold">Embroidery Cost</th>
+                              <td>$ {{embroidery_cost_list.embroidery_cost|floatformat:3}}</td>
+                            </tr>
+                            <tr>
+                              <th scope="row" class="fw-bold">Print Cost</th>
+                              <td>$ {{print_cost_list.print_cost|floatformat:3}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">CM</th>
+                                <td>$ {{fabric_description.total_cm_cost|floatformat:3}}</td>
+                            </tr>
+                            <tr>
+                              <th scope="row" class="fw-bold">Commercial Cost</th>
+                              <td>$ {{fabric_description.commercial_cost|floatformat:3}}</td>
+                            </tr>
+      
+                            <tr>
+                              <th scope="row" class="fw-bold">Courier Cost</th>
+                              <td>$ {{fabric_description.courier_cost|floatformat:3}}</td>
+                            </tr>
+
+                             <tr>
+                              <th scope="row" class="fw-bold">Total Test Cost</th>
+                              <td>$ {{material_test_cost.total_test_cost|floatformat:3}}</td>
+                            </tr>
+      
+                           
+                
+                            
+                            </tbody>
+                        </table>
+                        </div>
+                        <div class="col-md-6 ">
+                        <table class="table table-bordered">
+                            <tbody>
+                              <tr>
+                                <th scope="row" class="fw-bold">Profit Margin</th>
+                                <td>$ {{fabric_description.profit_margin|floatformat:3}}</td>
+                              </tr>
+                              <tr>
+                                <th scope="row" class="fw-bold">Agent Commission 1</th>
+                                <td>$ {{fabric_description.agent_commision1|floatformat:3}}</td>
+                            </tr>
+                            <tr>
+                            <th scope="row" class="fw-bold">Agent Commission 2</th>
+                            <td>$ {{fabric_description.agent_commision2|floatformat:3}}</td>
+                            </tr>
+                            
+                            <tr>
+                                <th scope="row" class="fw-bold">FOB</th>
+                                <td>$ {{fabric_description.fob|floatformat:3}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">CIF</th>
+                                <td>$ {{fabric_description.cif|floatformat:3}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">CNF</th>
+                                <td>$ {{fabric_description.cnf|floatformat:3}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Landed Cost</th>
+                                <td>$ {{fabric_description.landed_cost|floatformat:3}}</td>
+                            </tr>
+                            <tr>
+                            
+                        </tbody>
+                        </table>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+  </div>
+  
+</div>
+
+
+
+<div class="table-area mt-2">
+    <div class="table-title">
+        <div class="card mt-2">
+            <div class="card-header bg-light fw-bold">
+            Fabrics Costing
+            
+            <a href="{% url 'quotation-style-fabric-cteate' quotation_id style_id %}"> 
+                <button style="float: right;"  id="fabric" class="cus-btn"  type="button" name="button">
+                    <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                    Fabric
+                </button>
+            </a>
+            
+            </div>
+            
+            <div class="card-body">
+            <div class="row">
+                <div class="col-md-12 table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                    <tr>
+                        <th class="text-center">SL No</th>
+                        <th>Type</th>
+                        <th>Name</th>
+                        <th>Usages</th>
+                        <th>Unit</th>
+                        <th>Cost Per Unit</th>
+                        <th>Cost per gmt</th>
+                        <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for fabric_cost in fabric_cost_list %}
+                    <tr>
+                        <th scope="row">{{ forloop.counter }}</th> 
+                        <td>{{fabric_cost.fabric_application}}</td>
+                        <td>{{fabric_cost.fabric.fabric_name}}</td>
+                        <td>{{fabric_cost.total_uses|floatformat:3}}</td>
+                        <td>{{fabric_cost.unit}}</td>
+                        <td>{{fabric_cost.cost_per_unit|floatformat:3}}</td>
+                        <td>{{fabric_cost.total_cost|floatformat:3}}</td>
+                        <td>
+                            <ul class="action">
+                              {% if style.is_cost_submit_status == "Not Submit" %}
+                              <li >
+                                <a href="{% url 'quotation-style-fabric-update'  quotation_id style_id  fabric_cost.id %}" target="_blank">
+                                  <i class="fa fa-pencil" aria-hidden="true"></i>
+                                </a>
+                              </li>
+                              <li >
+                                <a href="{% url 'quotation-style-fabric-details' fabric_cost.id %}" target="_blank">
+                                  <i class="fa fa-eye" aria-hidden="true"></i>
+                                </a>
+                              </li>
+                              
+                              
+                              
+                              <li>
+                                <a onclick="SweetDelete(event,this.href)" href="{% url 'quotation-style-fabric-delete' quotation_id style_id fabric_cost.id %}">
+                                  <i class="fa fa-trash" aria-hidden="true"></i>
+                                </a>
+                              </li>
+                              {% else %}
+                              <li >
+                                <a href="{% url 'quotation-style-fabric-details' fabric_cost.id %}" target="_blank">
+                                  <i class="fa fa-eye" aria-hidden="true"></i>
+                                </a>
+                              </li>
+                              {% endif %}
+                            </ul>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="table-area mt-2">
+  <div class="table-title">
+      <div class="card mt-2">
+          <div class="card-header bg-light fw-bold">
+          Accessory Costing
+         
+          <a href="{% url 'quotation-style-accessory-create'  quotation_id style_id %}"> 
+              <button style="float: right;"  id="fabric" class="cus-btn"  type="button" name="button">
+                  <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                  Accessory
+              </button>
+          </a>
+         
+          </div>
+          <div class="card-body">
+          <div class="row">
+              <div class="col-md-12 table-responsive">
+              <table class="table table-bordered">
+                  <thead>
+                  <tr>
+                      <th class="text-center">SL No</th>
+                      <th>Name</th>
+                      <th>Description</th>
+                      <th>Usage</th>
+                      <th>Unit</th>
+                      <th>Cost Per Unit</th>
+                      <th>Cost per gmt</th>
+                      <th>Action</th>
+                  </tr>
+                  </thead>
+                  <tbody>
+                  {% for item in accessory_cost_list %}
+                  <tr>
+                      <th scope="row">{{ forloop.counter }}</th>
+                      <td>{{item.accesory.name}}</td>
+                      <td>{{item.material_description}}</td>
+                      <td>{{item.total_uses|floatformat:3}}</td>
+                      <td>{{item.unit}}</td>
+                      <td>{{item.cost_per_unit|floatformat:3}}</td>
+                      <td>{{item.total_cost|floatformat:3}}</td>
+                      <td>
+                        <ul class="action">
+                          {% if style.is_cost_submit_status == "Not Submit" %}
+                          <li >
+                                <a href="{% url 'quotation-style-accessory-update'  quotation_id style_id  item.id %}">
+                                  <i class="fa fa-pencil" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                            <li >
+                              <a href="{% url 'quotation_accessory_details' item.id %}" target="_blank">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                              </a>
+                            </li>
+                          <li>
+                            <a onclick="SweetDelete(event,this.href)" href="{% url 'quotation-style-accessory-delete'  quotation_id style_id  item.id %}">
+                              <i class="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                          </li> 
+                          {% else %}
+                            <li >
+                              <a href="{% url 'quotation_accessory_details' item.id %}" target="_blank">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                              </a>
+                          </li>
+                          {% endif %}
+                        </ul>
+                      </td>
+                  </tr>
+                  {% endfor %}
+                  </tbody>
+              </table>
+              </div>
+          </div>
+          </div>
+      </div>
+      </div>
+</div>
+
+
+<div class="table-area mt-2">
+  <div class="table-title">
+    <div class="card mt-2">
+      <div class="card-header bg-light fw-bold">
+        <div class="row">
+          <div class="col-md-12">
+            Washing costing
+          
+          {% if style.is_cost_submit_status == 'Not Submit' %}
+          <a href="{% url 'quotation-style-wash-create'  quotation_id style_id %}"> 
+            <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                Washing
+            </button>
+          </a>
+          {% endif %}
+          {% if washing %}
+            <a href="{% url 'quotation-style-wash-update'  quotation_id style_id  washing.id %}">
+              
+              <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-pencil" aria-hidden="true"></i>
+                UPDATE
+            </button>
+            </a>
+            <a href="{% url 'quotation-style-wash-delete'  quotation_id style_id  washing.id %}">
+              
+              <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                {% comment %} <i class="fa fa-trash" aria-hidden="true"></i> {% endcomment %}
+                DELETE
+            </button>
+            </a>
+          </div>
+          
+          {% comment %} <div class="col-md-1">
+            <a href="{% url 'merchant_costing_preview_wash_cost_delete' washing.id %}">
+              DELETE
+            </a>
+          </div> {% endcomment %}
+          {% endif %}
+        </div>
+      </div>
+      
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-6 ">
+            <table class="table table-bordered">
+              <tbody>
+                <tr>
+                  <th scope="row" class="fw-bold">Process Cost</th>
+                  <td>{{washing.process_cost|floatformat:3}}</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="fw-bold">3D Crinkle</th>
+                  <td class="text-capitalize">{{washing.d_crinkle|floatformat:3}}</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="fw-bold">Whisker</th>
+                  <td>{{washing.whisker|floatformat:3}}</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="fw-bold">Destroy</th>
+                  <td>{{washing.destroy|floatformat:3}}</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="fw-bold">Sand Blasting</th>
+                  <td>{{washing.sand_blasting|floatformat:3}}</td>
+                </tr>
+                
+              </tbody>
+            </table>
+          </div>
+          <div class="col-md-6 ">
+            <table class="table table-bordered">
+              <tbody>
+                <tr>
+                  <th scope="row" class="fw-bold">PP Spray</th>
+                  <td>{{washing.pp_spray|floatformat:3}}</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="fw-bold">Tagging</th>
+                  <td>{{washing.tagging|floatformat:3}}</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="fw-bold">Other</th>
+                  <td>{{washing.other|floatformat:3}}</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="fw-bold">Over Dye</th>
+                  <td>{{washing.over_dye|floatformat:3}}</td>
+                </tr>
+                <tr>
+                  <th scope="row" class="fw-bold">Cost per gmt</th>
+                  <td>{{washing.total_cost|floatformat:3}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+<div class="table-area mt-2">
+  <div class="table-title">
+    <div class="card mt-2">
+      <div class="card-header bg-light fw-bold">
+        <div class="row">
+
+
+
+
+
+
+
+        <div class="col-md-12">
+            Embroidery costing
+   
+          
+
+          <a href="{% url 'quotation-style-embroidery-create'  quotation_id  style_id   %}"> 
+            <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                Embroidery
+            </button>
+          </a>
+         
+
+           {% if embroidery_cost_list %}
+            <a href="{% url 'quotation-style-embroidery-update'  quotation_id  style_id  embroidery_cost_list.id %}">
+              
+              <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-pencil" aria-hidden="true"></i>
+                UPDATE
+            </button>
+            </a>
+
+            <a href="{% url 'quotation-style-embroidery-delete'  quotation_id  style_id  embroidery_cost_list.id %}">
+              <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                DELETE
+            </button>
+            </a>
+              {% endif %}
+            
+          </div>
+         
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12 ">
+            <table class="table table-bordered">
+              <tbody>
+                <tr>
+                  <th scope="row" class="fw-bold">Embroidery Cost</th>
+                  <td>{{embroidery_cost_list.embroidery_cost|floatformat:3}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+
+
+<div class="table-area mt-2">
+  <div class="table-title">
+    <div class="card mt-2">
+      <div class="card-header bg-light fw-bold">
+        <div class="row">
+          <div class="col-md-12">
+            Print costing
+   
+          
+
+          <a href="{% url 'quotation-style-print-create'  quotation_id style_id %}"> 
+            <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                Print
+            </button>
+          </a>
+         
+
+          {% if print_cost_list %}
+            <a href="{% url 'quotation-style-print-update' quotation_id style_id print_cost_list.id %}">
+              
+              <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-pencil" aria-hidden="true"></i>
+                UPDATE
+            </button>
+            </a>
+
+            <a href="{% url 'quotation-style-print-delete' quotation_id style_id print_cost_list.id %}">
+              <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                DELETE
+            </button>
+            </a>
+            
+          </div>
+            
+           
+          </div>
+          {% endif %}
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12 ">
+            <table class="table table-bordered">
+              <tbody>
+                <tr>
+                  <th scope="row" class="fw-bold">Print Cost</th>
+                  <td>{{print_cost_list.print_cost|floatformat:3}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+    <div class="table-area mt-2">
+      <div class="table-title">
+        <div class="card mt-2">
+          <div class="card-header bg-light fw-bold">
+            <div class="row">
+
+
+
+
+
+
+
+            <div class="col-md-12">
+            Material Test Cost
+   
+          
+
+          <a href="{% url 'quotation-style-material-test-create' quotation_id  style_id %}"> 
+            <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                Test Cost
+            </button>
+          </a>
+         
+
+           {% if material_test_cost_list %}
+            <a href="{% url 'quotation-style-material-test-update' quotation_id  style_id material_test_cost_list.id %}">
+              
+              <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-pencil" aria-hidden="true"></i>
+                UPDATE
+            </button>
+            </a>
+
+            <a href="{% url 'quotation-style-material-test-delete' quotation_id  style_id material_test_cost_list.id %}">
+              <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                DELETE
+            </button>
+            </a> 
+              {% endif %}
+            
+          </div>
+
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6 ">
+                <table class="table table-bordered">
+                  <tbody>
+                    <tr>
+                      <th scope="row" class="fw-bold">Fabric Test</th>
+                      <td>{{material_test_cost_list.fabric_test_description}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="fw-bold">Fabric Test Cost</th>
+                      <td class="text-capitalize">{{material_test_cost_list.fabric_test_cost|floatformat:3}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="fw-bold">Trim Test</th>
+                      <td>{{material_test_cost_list.trim_test_description}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="fw-bold">Trim Test Cost</th>
+                      <td>{{material_test_cost_list.trim_test_cost|floatformat:3}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="fw-bold">Thread Test</th>
+                      <td>{{material_test_cost_list.thread_test_description}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="fw-bold">Thread Test Cost</th>
+                      <td>{{material_test_cost_list.thread_test_cost|floatformat:3}}</td>
+                    </tr>
+                    
+                  </tbody>
+                </table>
+              </div>
+              <div class="col-md-6 ">
+                <table class="table table-bordered">
+                  <tbody>
+                    <tr>
+                      <th scope="row" class="fw-bold">Wash Test</th>
+                      <td>{{material_test_cost_list.wash_test_description}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="fw-bold">Wash Test Cost</th>
+                      <td class="text-capitalize">{{material_test_cost_list.wash_test_cost|floatformat:3}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="fw-bold">Embroidery Test</th>
+                      <td>{{material_test_cost_list.embroidery_test_description}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="fw-bold">Embroidery Test Cost</th>
+                      <td>{{material_test_cost_list.embroidery_test_cost|floatformat:3}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="fw-bold">Print Test</th>
+                      <td>{{material_test_cost_list.print_test_description}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="fw-bold">Print Test Cost</th>
+                      <td>{{material_test_cost_list.print_test_cost|floatformat:3}}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row" class="fw-bold">Total Cost Per Gmt ($)</th>
+                      <td>{{material_test_cost_list.total_cost_per_gmts|floatformat:3}}</td>
+                    </tr>
+                    
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-area mt-2">    
+<div class="table-title">
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      <div class="row">
+        <div class="col-md-12">
+          CM costing
+  
+        
+          <a href="{% url 'quotation-style-cm-create'  quotation_id style_id %}"> 
+            <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+               CM
+            </button>
+          </a>
+         
+
+          {% if cm_cost %}
+          <a href="{% url 'quotation-style-cm-update' quotation_id style_id cm_cost.id %}">
+            
+            <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+              <i class="fa fa-pencil" aria-hidden="true"></i>
+              UPDATE
+          </button>
+          </a>
+          <a href="{% url 'quotation-style-cm-delete' quotation_id style_id cm_cost.id %}">
+            
+            <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+              DELETE
+          </button>
+          </a>
+          
+          </div>
+          {% comment %} <div class="col-md-1">
+            <a href="{% url 'merchant_costing_preview_cm_cost_delete' cm_cost.id %}">
+              DELETE
+            </a>
+            </div> {% endcomment %}
+          {% endif %}
+        </div>
+    </div>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">SMV</th>
+                <td>{{cm_cost.smv|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Efficiency</th>
+                <td class="text-capitalize">{{cm_cost.efficiency|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Number Of Machine</th>
+                <td>{{cm_cost.number_of_machine|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Man Power</th>
+                <td>{{cm_cost.man_power|floatformat:3}}</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+            
+              <tr>
+                <th scope="row" class="fw-bold">Target Production Per Minute</th>
+                <td>{{cm_cost.target_production_per_minute|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Machine Cost Per Minute</th>
+                <td>{{cm_cost.machine_cost_per_minute|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Others Cost</th>
+                <td>{{cm_cost.others|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Cost per gmt Per GMTS</th>
+                <td>{{cm_cost.total_cost_per_gmts|floatformat:3}}</td>
+              </tr>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+          
+
+
+
+
+
+<div class="table-area mt-2">
+    <div class="table-title">
+      <div class="card mt-2">
+        <div class="card-header bg-light fw-bold">
+          <div class="row">
+            <div class="col-md-12">
+              Commercial and Other Costing
+          
+            
+            <a href="{% url 'quotation-style-commercial-create'  quotation_id style_id %}"> 
+              <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                  <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                  Commercial and Other
+              </button>
+            </a>
+
+            {% if fabric_description.commercial_and_other_cost %}
+              <a href="{% url 'quotation-style-commercial-update' quotation_id style_id fabric_description.commercial_and_other_cost.id %}">
+                <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                  <i class="fa fa-pencil" aria-hidden="true"></i>
+                  UPDATE
+              </button>
+              </a>
+          {% endif %}
+
+              {% if fabric_description.commercial_and_other_cost %}
+              <a href="{% url 'quotation-style-commercial-delete' quotation_id style_id fabric_description.commercial_and_other_cost.id %}">
+                <button style="float: right; margin-right:10px;"  id="fabric" class="cus-btn"  type="button" name="button">
+                  DELETE
+              </button>
+              </a>
+              
+              </div>
+              {% comment %} <div class="col-md-1">
+                <a href="{% url 'merchant_costing_preview_commercial_cost_delete' fabric_description.commercial_and_other_cost.id %}">
+                  
+                </a>
+                </div> {% endcomment %}
+                {% endif %}
+            </div>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6 ">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr>
+                    <th scope="row" class="fw-bold">Agent Commision 1</th>
+                    <td>
+                      $ {{ fabric_description.agent_commision1|floatformat:3 }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Agent Commision 2</th>
+                    <td>
+                      $ {{ fabric_description.agent_commision2|floatformat:3 }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Commercial cost</th>
+                    <td>
+                      $ {{ fabric_description.commercial_cost|floatformat:3 }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Profit margin</th>
+                    <td>$ {{ fabric_description.profit_margin|floatformat:3 }}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Freight</th>
+                    <td>$ {{ fabric_description.commercial_and_other_cost.freight|floatformat:3 }}</td>
+                  </tr>
+                  
+                </tbody>
+              </table>
+            </div>
+            <div class="col-md-6 ">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr>
+                    <th scope="row" class="fw-bold">Insurance</th>
+                    <td>$ {{ fabric_description.commercial_and_other_cost.insurance|floatformat:3 }}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Duty</th>
+                    <td>$ {{ fabric_description.commercial_and_other_cost.duty|floatformat:3 }}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Courier Cost</th>
+                    <td>$ {{ fabric_description.commercial_and_other_cost.courier_cost }}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Others</th>
+                    <td>$ {{ fabric_description.commercial_and_other_cost.others|floatformat:3 }}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Remarks</th>
+                    <td>
+                      {% if fabric_description.commercial_and_other_cost.remarks %}
+                        {{ fabric_description.commercial_and_other_cost.remarks }}
+                      {% else %}
+                        N/A
+                      {% endif %}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+        
+        
+
+      
+
+
+{% endblock MainContent %}
+
+{% block JS %}
+<script>
+function SweetDelete(e,href){
+  e.preventDefault()
+  var self = $(this)
+  Swal.fire({
+    title: 'Are you sure?',
+    text: "You won't be able to revert this!",
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Yes, delete it!'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      Swal.fire(
+        'Deleted!',
+        'Your file has been deleted.',
+        'success',
+        
+      )
+      location.href = href
+  
+    }
+  })
+}
+</script>
+{% endblock JS %}

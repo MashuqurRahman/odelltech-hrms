@@ -1,0 +1,54 @@
+{% if obj_list %}
+  <table class="table  table-striped table-hover" id="style_specification">
+    <thead>
+        <tr style="background-color: #3fcdbf;">
+            <th>SL No</th>
+            <th>Budget</th>
+            <th>Style Number</th>
+            <th>Purchase Order</th>
+            <th>Lot Number</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for obj in obj_list %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ obj.budget_names|default:"N/A" }}</td>
+            <td>{{ obj.purchase_number.style.style_number }}</td>
+            <td>{{ obj.purchase_number.purchase_order_number }}</td>
+            <td>{{ obj.lot_number }}</td>
+            <td>
+                <ul class="action">     
+                    <li>
+                        <a href="{% url 'sizewise_lot_single_details' obj.id %}" type="button">
+                            <i aria-hidden="true" class="fa fa-eye"></i>
+                        </a>
+                    </li>    
+                </ul> 
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+  </table>
+{%else%}
+  <table class="table  table-striped table-hover"  id="style_specification">
+    <thead>
+      <tr style="background-color: #3fcdbf;">
+          <th>SL No</th>
+          <th>Style Number</th>
+          <th>Purchase Order</th>
+          <th>Lot Number</th>
+          <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+      <td colspan="7" class="text-center">No Data Found </td>
+      </tr>
+    </tbody>
+  </table>
+{% endif %}
+
+
+

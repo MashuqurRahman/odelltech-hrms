@@ -1,0 +1,390 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load humanizelib %}
+{% load custom_filters %}
+{% block title %}
+
+<title>Performance Report</title>
+{% endblock title %}
+
+{% block Style %}
+
+<style>
+    table th{
+        font-size:13px;
+        white-space:nowrap;
+    }
+
+    table td{
+        font-size:13px;
+    }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  <div class="table-area">
+  <!-- table-title -->
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4> Performance Report </h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<form method="POST">
+      {% csrf_token %}
+<div class="table-header">
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+            {{ form.company.label_tag }}
+            {{ form.company }}
+        </div>
+
+        <div class="col-md-4">
+            {{ form.file.label_tag }}
+            {{ form.file }}
+        </div>
+
+        <div class="col-md-2 mt-4">
+       <button type="submit" name="action" value="filter" class="cus-btn">
+            Filter
+        </button>
+
+        <button type="submit" name="action" value="load" class="cus-btn bg-success">
+            Load
+        </button>
+        </div>
+
+    </div>
+    </div>
+</form>
+{% if data_list %}
+
+
+
+<div class="table-responsive p-2">
+    <div class="right">
+       <button onclick="ExportToExcel('xlsx')" class="cus-btn mb-2" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+      {% comment %} <button type="button" id="print-report-btn" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button> {% endcomment %}
+    </div>
+    <table class="table table-bordered table-sm text-center" id="new_consignment_report">
+
+        <!-- ================= HEADER ================= -->
+        <thead>
+
+            <!-- Row 1 -->
+            <tr class="table-secondary">
+                <th rowspan="3">Sl No</th>
+                <th rowspan="3">Bank Sl.No</th>
+                <th rowspan="3">File No</th>
+                <th rowspan="3">First Date of Lien</th>
+                <th rowspan="3">Buyer Name</th>
+
+                <th colspan="4">CONTRACT / LC VALUE</th>
+                <th colspan="5">STATUS OF BTB LC</th>
+                <th colspan="5">EXPORT & REALIZATION STATUS</th>
+                <th colspan="15">LIABILITY</th>
+
+                <th rowspan="3">Balance Assets / (Liability)</th>
+                <th rowspan="3">(%) Liability / Assets</th>
+                <th rowspan="3">(Short)/ Excess Shipment</th>
+                <th rowspan="3">Status</th>
+                <th rowspan="3">Last Updated Time</th>
+            </tr>
+
+            <!-- Row 2 -->
+            <tr class="table-light">
+
+                <!-- CONTRACT -->
+                <th rowspan="2">FOB Value</th>
+                <th rowspan="2">Actual Value</th>
+                <th rowspan="2">Commission</th>
+                <th rowspan="2">Net FOB</th>
+
+                <!-- BTB STATUS -->
+                <th colspan="2">Declared to Bank</th>
+                <th colspan="2">As per Costing</th>
+                <th rowspan="2">Balance</th>
+                {% comment %} <th colspan="2">BTB Opened</th>
+                <th colspan="2">BTB Payment</th> {% endcomment %}
+
+                <!-- EXPORT -->
+                <th colspan="3">EXPORT</th>
+                <th colspan="2">REALIZATION</th>
+
+                <!-- LIABILITY -->
+                <th colspan="6">BTB</th>
+                <th colspan="9">Other</th>
+
+            </tr>
+
+            <!-- Row 3 -->
+            <tr class="table-light">
+
+                <th>%</th>
+                <th>Value</th>
+
+                <th>%</th>
+                <th>Value</th>
+
+                {% comment %} <th>%</th>
+                <th>Value</th>
+
+                {% endcomment %}
+
+                <th>Already Exported</th>
+                <th>To be Exported</th>
+                <th>Total</th>
+
+                <th>Realised</th>
+                <th>Unrealised</th>
+
+                <th>BTB Opened</th>
+                <th>To be Opened</th>
+                <th>Extra BTB</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Due</th> 
+
+                <th>ECC Bills</th>
+                <th>ECC Salary</th>
+                <th>Special ECC</th>
+                <th>Revolving ECC</th>
+                <th>ECC Adjustment</th>
+                <th>ECC Others</th>
+                <th>ECC Force Loan</th>
+                <th>Total ECC</th>
+                {% comment %} <th>Fund Realisation</th> {% endcomment %}
+                <th>PCC Salary</th>
+
+            </tr>
+
+        </thead>
+
+
+        <!-- ================= DATA ================= -->
+        <tbody>
+
+            {% for d in data_list %}
+            <tr>
+
+                <td>{{forloop.counter}}</td>
+                <td>{{ d.bank_sl_no }}</td>
+                <td>{{ d.file_no }}</td>
+                <td>{{ d.first_date_of_lien }}</td>
+                <td>{{ d.buyer_name }}</td>
+
+                <td>${{ d.fob_value|money }}</td>
+                <td>${{ d.actual_value|money }}</td>
+                <td>${{ d.commission_interest|money }}</td>
+                <td>${{ d.net_fob|money }}</td>
+
+                <td>{{ d.declared_to_bank_percent }}</td>
+                <td>${{ d.declared_to_bank_value|money }}</td>
+
+                <td>{{ d.as_per_costing_percent }}</td>
+                <td>${{ d.as_per_costing_value|money }}</td>
+
+                <td>${{ d.balance_value|money }}</td>
+
+                {% comment %} <td>{{ d.btb_opened_percent }}</td>
+                <td>{{ d.btb_opened_value }}</td>
+
+                <td>{{ d.btb_payment_value }}</td>
+                <td>{{ d.btb_due_value }}</td> {% endcomment %}
+
+                <td>${{ d.already_exported|money }}</td>
+                <td>${{ d.to_be_exported|money }}</td>
+                <td>${{ d.total_export|money }}</td>
+
+                <td>${{ d.realised|money }}</td>
+                <td>${{ d.unrealised|money }}</td>
+
+                <td>${{ d.btb_opened|money }}</td>
+                <td>${{ d.btb_to_be_opened|money }}</td>
+                <td>${{ d.extra_btb_opened|money }}</td>
+                <td>${{ d.total_btb|money }}</td>
+                <td>${{ d.btb_payment_value|money }}</td>
+                <td>${{ d.btb_due_value|money }}</td>
+
+                <td>${{ d.ecc_against_bills_nego|default:0|money }}</td>
+                <td>${{ d.ecc_against_salary|default:0|money }}</td>
+                <td>${{ d.special_ecc|default:0|money }}</td>
+                <td>${{ d.revolving_ecc|default:0|money }}</td>
+                <td>${{ d.ecc_adjustment|default:0|money }}</td>
+                <td>${{ d.ecc_others|default:0|money }}</td>
+                <td>${{ d.ecc_force_loan|default:0|money }}</td>
+                <td>${{ d.ecc_total|default:0|money }}</td>
+                {% comment %} <td>${{ d.fund_from_realisation }}</td> {% endcomment %}
+                <td>${{ d.pcc_against_salary|money }}</td>
+
+                <td>${{ d.balance_assets_liability|default:0|money }}</td>
+                <td>${{ d.liability_assets_percentage|default:0|money }}</td>
+                <td>${{ d.short_or_excess_shipment|default:0|money }}</td>
+                <td>{{ d.status }}</td>
+                <td>{{ d.last_updated_time }}</td>
+
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+         <tfoot class="text-center">
+        <tr class="fw-bold">
+            <td colspan="5"><b>Grand Total</b></td>
+
+            <td>${{ totals.total_fob|default:0|money }}</td>
+            <td>${{ totals.total_actual|default:0|money }}</td>
+            <td>${{ totals.total_commission|default:0|money }}</td>
+            <td>${{ totals.total_net_fob|default:0|money }}</td>
+
+            <td></td>
+            <td>${{ totals.total_declared_value|default:0|money }}</td>
+
+            <td></td>
+            <td>${{ totals.total_costing_value|default:0|money }}</td>
+
+            <td>${{ totals.total_balance|default:0|money }}</td>
+
+            <td>${{ totals.total_exported|default:0|money }}</td>
+            <td>${{ totals.total_to_export|default:0|money }}</td>
+            <td>${{ totals.total_export|default:0|money }}</td>
+
+            <td>${{ totals.total_realised|default:0|money }}</td>
+            <td>${{ totals.total_unrealised|default:0|money }}</td>
+
+            <td>${{ totals.total_btb_opened|default:0|money }}</td>
+            <td>${{ totals.total_btb_to_open|default:0|money }}</td>
+            <td>${{ totals.total_extra_btb|default:0|money }}</td>
+            <td>${{ totals.total_btb|default:0|money }}</td>
+            <td>${{ totals.total_btb_payment|default:0|money }}</td>
+            <td>${{ totals.total_btb_due|default:0|money }}</td>
+
+            <td>${{ totals.total_ecc_bills|default:0|money }}</td>
+            <td>${{ totals.total_ecc_salary|default:0|money }}</td>
+            <td>${{ totals.total_special_ecc|default:0|money }}</td>
+            <td>${{ totals.total_revolving_ecc|default:0|money }}</td>
+            <td>${{ totals.total_ecc_adjustment|default:0|money }}</td>
+            <td>${{ totals.total_ecc_others|default:0|money }}</td>
+            <td>${{ totals.total_ecc_force_loan|default:0|money }}</td>
+
+            <td>${{ totals.total_ecc|default:0|money }}</td>
+            <td>${{ totals.total_pcc|default:0|money }}</td>
+
+            <td>${{ totals.total_balance_assets|default:0|money }}</td>
+
+            <td colspan="4"></td>
+        </tr>
+        </tfoot> 
+    </table>
+
+</div>
+{% endif %}
+
+</div>
+</div>
+{% endblock MainContent %}
+
+{% block meassage %}
+{% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+$(document).ready(function(){
+
+    // 🔥 INIT SELECT2
+    initSelect2();
+
+});
+
+// 🔥 function
+function initSelect2() {
+
+    $("#id_company").select2({
+        placeholder: "All Company",
+        width: '100%',
+        closeOnSelect: false
+    });
+
+    $("#id_file").select2({
+        placeholder: "All File",
+        width: '100%',
+        closeOnSelect: false
+    });
+}
+
+
+// 🔥 COMPANY CHANGE
+$("#id_company").on("change", function () {
+
+    var companyIds = $(this).val();
+
+    $.ajax({
+        url: "{% url 'get_many_file_ajax' %}",
+        type: "GET",
+        data: {
+            company_id: companyIds
+        },
+        traditional: true,
+
+        success: function (data) {
+
+            let $file = $("#id_file");
+
+            // 🔥 DESTROY OLD SELECT2
+            $file.select2('destroy');
+
+            // 🔥 UPDATE OPTIONS
+            $file.empty().html(data);
+
+            // 🔥 RE-INIT SELECT2
+            $file.select2({
+                placeholder: "Select File",
+                width: '100%',
+                closeOnSelect: false
+            });
+
+            // 🔥 CLOSE COMPANY DROPDOWN (MAIN FIX)
+            $("#id_company").select2('close');
+        }
+    });
+
+});
+
+
+// 🔥 FORCE FOCUS FIX (VERY IMPORTANT)
+$(document).on('select2:open', () => {
+    document.querySelector('.select2-container--open .select2-search__field').focus();
+});
+</script>
+
+  <script src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<script>
+function ExportToExcel(type, fn, dl) {
+  var elt = document.getElementById('new_consignment_report');
+  var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+  return dl ? XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+              XLSX.writeFile(wb, fn || ('Consignment Report.' + (type || 'xlsx')));
+}
+
+// Print button
+document.getElementById("print-report-btn").addEventListener("click", function () {
+  const printContents = document.getElementById("new_consignment_report").innerHTML;
+  const originalContents = document.body.innerHTML;
+
+  document.body.innerHTML = printContents;
+  window.print();
+  document.body.innerHTML = originalContents;
+  location.reload();
+});
+</script>
+{% endblock JS %}

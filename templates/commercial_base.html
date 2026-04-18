@@ -1,0 +1,231 @@
+
+
+{% load static %}
+{% comment %} {% load compress %} {% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {% block title %}
+    <title>Commercial</title>
+    {% endblock title %}
+
+    <!-- Meta Tag -->
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="Responsive, Multipurpose, one page, Portfolio, Business" name="keywords">
+    <meta content="Responsive HTML Business Template" name="description">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <link rel="icon" type="image/png" href="{% static 'img/logo-s.png' %}">
+
+    <!-- Google Fonts -->
+    <!-- CSS style  links-->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    
+    <link rel="stylesheet" href="{% static 'css/apexcharts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datetimepicker.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"> 
+    <link href="{% static 'css/finance_and_banking/style.css' %}" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+    <style>
+        .tabs-menus{
+            margin: 0px 10px 0px 10px;
+        }
+        .alert-success {
+            color: #0f5132;
+            background-color: #d1e7dd;
+            border-color: #badbcc;
+            margin: 0px 10px 0 10px;
+        }
+    </style>
+    {% block Style %}
+    
+    {% endblock Style %}
+</head>
+<body>
+<!-- loader -->
+<div class="loaders">
+    <div class="loader"></div>
+</div>
+<!-- loader -->
+
+
+<!-- main-area -->
+<section class="main-area">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 p-0">
+                <div class="">
+                    <!-- header-area -->
+                    <div class="header-area" style="width:100% !important">
+                      <div class="row">
+                        <div class="col-4">
+                        </div>
+                        <div class="col-4 mt-2">
+                          <div class="log desktop-view">
+                              <a href="https://odelltech.com/">
+                                <img class="big-logo" src="/static/img/logo.png" alt="logo">
+                              </a>
+                            </div>
+                        </div>
+                      <div class="col-4">
+                          <div class="notification">
+                              <ul>
+                                  <li class="dropdown">
+                                      <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                              <i class="fa fa-cog" aria-hidden="true"></i> </a>
+      
+                                          <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
+                                              <li><a class="dropdown-item" href="/factory/factory-employee/employee-user-profile"><i class="fa fa-user" aria-hidden="true"></i> profile</a></li>
+                                              
+                                              <li><a class="dropdown-item" href="/registration/user/change-password/"><i class="fa fa-cog" aria-hidden="true"></i> Change Password</a></li>
+                                              <li><a class="dropdown-item" href="/registration/logout/"><i class="fa fa-sign-out" aria-hidden="true"></i> logout</a></li>
+                                          </ul>
+                                      </li>
+                              </ul>
+                          </div>
+                      </div>
+                    </div>
+                </div>
+                <div class="tabs-menus">
+                    <ul>
+                        <li><a href="{% url 'home_index' %}" class="">Home</a>
+                            <!-- sub -->
+                            
+                            <!-- sub -->
+                            
+                        </li>
+                        
+                        <li><a href="{% url 'commercial-deshboard'%}"  class="" >Dashboard</a>
+                            
+                        </li>
+                       
+                            
+                        </li>
+                        
+                        {% if request.user.is_superuser == True %}
+                            
+                   
+                            
+                        <li><a href="#" class="">Settings</a>
+                            <!-- sub -->
+                            <ul class="dropd-menu">
+                                <li><a href="{% url 'module-index'%}" >Modules</a></li>
+                                <li><a href="{% url 'com-user-index'%}" >Users</a></li>
+                                <li><a href="#" >Special User</a></li>
+                  
+                            </ul>
+                            <!-- sub -->
+                        </li>
+                        {% endif %}
+                        {% if 'UD' in user_module_list %}
+                        <li><a href="#">UD</a>
+
+                            <ul class="dropd-menu">
+                                    <li><a href="{% url 'consignment_index' %}">Consignment</a></li> 
+                                    {% comment %} <li><a href="#">Budgets</a></li> {% endcomment %}
+              
+                            </ul>
+                        </li>
+                        {% endif %}
+                        {% if 'Courier' in user_module_list %}
+                            <li><a href="#">Courier</a></li>
+                        {% endif %}
+                        {% if 'Bond' in user_module_list %}
+                            <li><a href="#">Bond</a></li>
+                        {% endif %}
+                        {% if 'Customs' in user_module_list %}
+                        <li><a href="#">Customs</a></li>
+                        {% endif %}
+                        {% if 'Export' in user_module_list %}
+                        <li><a href="#">Approvals</a>
+                            <ul class="dropd-menu">
+                                <li><a href="{% url 'forwarder_name_index'%}" >Forwarder Name</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Order Management</a>
+                            <ul class="dropd-menu">
+                                <li><a href="{% url 'new_order_list'%}" >order</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Export and Invoicing</a>
+                            <ul class="dropd-menu">
+                                <li><a href="{% url 'commercial_export_request_index'%}" >Export Request</a></li>
+                                <li><a href="{% url 'export_invoicing_index'%}" >Invoicing</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#">Bill of Exchange</a>
+                            <ul class="dropd-menu">
+                                {% comment %} <li><a href="{% url 'export_archive_index'%}" >Export Archive</a></li> {% endcomment %}
+                               
+                                <li><a href="{% url 'bill_of_exchange_list'%}" >Bill of Exchange</a></li>
+                                {% comment %} <li><a href="{% url 'bill_of_exchange_archive_list'%}" >Bill of Exchange Archive</a></li> {% endcomment %}
+                            </ul>
+                        </li>
+                       
+                        {% comment %} {% if 'Report' in user_module_list %} {% endcomment %}
+                        <li><a href="#">Report</a>
+                            <ul class="dropd-menu">
+                                {% comment %} <li><a href="{% url 'export_file_wise_summary_report'%}" >File Wise Summary Report</a></li> {% endcomment %}
+                                <li><a href="{% url 'document_pending_report'%}" >Docs. Pending / Completed Report</a></li>
+                                <li><a href="{% url 'bl_pending_report'%}" >BL Pending / Completed Report</a></li>
+                                <li><a href="{% url 'bl_collect_pending_report'%}" >BL Collect Pending / Completed Report</a></li>
+                                <li><a href="{% url 'bill_of_export_pending_report'%}" >Bill Of Export Pending / Completed Report</a></li>
+                                <li><a href="{% url 'fdbc_pending_report'%}" >FDBC Pending / Completed Report</a></li>
+                                <li><a href="{% url 'maturity_pending_pending_report'%}" >Maturity Pending / Completed Report</a></li>
+                                <li><a href="{% url 'payment_pending_report'%}" >Payment Pending / Completed Report</a></li>
+                            </ul>
+                        </li>
+                         {% endif %}
+                        {% comment %} {% endif %} {% endcomment %}
+                        
+                        {% if 'Incentive' in user_module_list %}
+                        <li><a href="#">Incentive</a></li>
+                        {% endif %}
+                        
+                    </ul>
+
+                </div>
+                {% block MainContent %}
+                
+                {% endblock MainContent %}
+                
+                <div class="main-contents">
+
+
+                </div>
+                <!-- main-contents -->
+
+            </div>
+        </div>
+    </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.all.min.js"></script>
+<!-- Js script links-->
+
+<!-- Js script links-->
+<script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/apexcharts.min.js' %}"></script>
+<script src="{% static 'js/bootstrap-datetimepicker.min.js' %}"></script>
+<script src="{% static 'js/select2.min.js' %}"></script>
+<script src="{% static 'js/jquery.bootstrap.modal.forms.min.js' %}"></script>
+<script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/jQuery.print.min.js' %}"></script>
+<script src="{% static 'js/jQuery.print.min.js' %}"></script>
+<script src="{% static 'js/merchant_app/base/script.js' %}"></script>
+
+{% block JS %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+{% endblock JS %}
+</body>
+</html>

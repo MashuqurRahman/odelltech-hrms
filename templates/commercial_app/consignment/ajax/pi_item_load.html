@@ -1,0 +1,95 @@
+<div class="tables table-responsive" id="fabric_list">
+    {% if  FabricFormset %}
+    <table  class="table table-hover">
+
+        <thead>
+            <tr>
+                <th colspan=6>Fabric</th>
+            </tr>
+          <tr>
+            <th class="text-center">Item</th>
+            <th class="text-center">Unit Price</th>
+            <th class="text-center">Total QTY</th>
+            <th class="text-center">Prev Rcv QTY</th>
+
+            <th class="text-center">Receivable Qty</th>
+          </tr>
+        </thead>
+        <tbody>
+            
+            {{ FabricFormset.management_form }}
+            {% for form in FabricFormset %}
+            {% for hidden in form.hidden_fields %}
+                   {{ hidden }}
+            {% endfor %}
+                <tr>
+                    <td class="">{{form.instance.fabric.fabric_item}}</td>
+                    <td class="text-center">{{form.instance.fabric.cost_per_unit}}</td>
+                    <td class="text-center">{{form.instance.fabric.fabric_item.booking_quantity}}</td>
+                    <td class="text-center">{{form.instance.fabric.booking_qty.booking_qty|default:"0"}}{{form.instance.fabric_booking.fabric_item.converted_unit}}</td>
+                    <td class="text-center">
+                        <div class="input-group">
+                   
+                            {{form.received_qty}}
+                            <div class="input-group-prepend">
+                              <span class="input-group-text" id="validationTooltipUsernamePrepend">{{form.instance.fabric.fabric_item.converted_unit}}</span>
+                            </div>
+                          </div>
+                    </td>
+       
+                </tr>
+            {% endfor %}
+           
+
+         
+        </tbody>
+    </table>
+    {% endif %}
+    {% if  AccessoryFormset %}
+    <table  class="table table-hover">
+
+        <thead>
+            <tr>
+                <th colspan=6>Accessories</th>
+            </tr>
+          <tr>
+            <th class="text-center">Item</th>
+            <th class="text-center">Unit Price</th>
+            <th class="text-center">Total QTY</th>
+            <th class="text-center">Prev Rcv QTY</th>
+
+            <th class="text-center">Receivable Qty</th>
+          </tr>
+        </thead>
+        <tbody>
+            
+            {{ AccessoryFormset.management_form }}
+            {% for form in AccessoryFormset %}
+            {% for hidden in form.hidden_fields %}
+                   {{ hidden }}
+            {% endfor %}
+                <tr>
+                    <td class="">{{form.instance.accessory.accessory_item}}</td>
+                    <td class="text-center">{{form.instance.accessory.cost_per_unit}}</td>
+                    <td class="text-center">{{form.instance.accessory.accessory_item.booking_quantity}}</td>
+                    <td class="text-center">{{form.instance.accessory.booking_qty.booking_qty|default:"0"}}{{form.instance.accessory_booking.accessory_item.converted_unit}}</td>
+                    <td class="text-center">
+                        <div class="input-group">
+                   
+                            {{form.received_qty}}
+                            <div class="input-group-prepend">
+                              <span class="input-group-text" id="validationTooltipUsernamePrepend">{{form.instance.accessory.accessory_item.converted_unit}}</span>
+                            </div>
+                          </div>
+                    </td>
+       
+                </tr>
+            {% endfor %}
+           
+
+         
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+

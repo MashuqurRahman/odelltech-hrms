@@ -1,0 +1,214 @@
+{% load static  %}
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+    <!-- Meta Tag -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="keywords" content="Responsive, Multipurpose, one page, Portfolio, Business" />
+    <meta name="description" content="Responsive HTML Business Template" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+    <!-- CSS style  links-->
+    <link rel="stylesheet" href="{% static 'login/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'login/css/font-awesome.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'login/css/apexcharts.css' %}" />
+    <link rel="stylesheet" href="{% static 'login/css/style.css' %}" />
+    <link rel="stylesheet" href="{% static 'login/css/responsive.css' %}" />
+</head>
+
+<body>
+    <!-- loader -->
+    <div class="loaders">
+        <div class="loader"></div>
+    </div>
+    <!-- loader -->
+    <!-- login-area -->
+    <section class="login-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 col-lg-6 offset-md-2 offset-lg-3">
+                    <div class="logins">
+                        <div class="login-logo logo1">
+                            <img class="img-fluid" src="{% static 'login/img/logo.png' %}" alt="logo" />
+                        </div>
+                        <div class="form-form">
+                            <form>
+                                <div class="input-group flex-nowrap">
+                                    <span class="input-group-text" id="addon-email"><i class="fa fa-user-circle-o" aria-hidden="true"></i></span>
+                                    {% comment %} <input type="text" class="form-control" placeholder="Username" aria-label="username" aria-describedby="addon-email"> {% endcomment %}
+                                    {% render_field form.username class="form-control"  placeholder="Username" required=True %}
+                                </div>
+
+                                <div class="input-group flex-nowrap">
+                                    <span class="input-group-text" id="addon-password"><i class="fa fa-key" aria-hidden="true"></i></span>
+                                    {% comment %} <input type="password" class="form-control" placeholder="Password" aria-label="password" aria-describedby="addon-password"> {% endcomment %}
+                                    {% render_field form.password class="form-control"  placeholder="Password" %}
+                                </div>
+
+                                <!-- <div class="mb-3">
+                                    <label class="checks">Remember Me <input type="checkbox" />
+                                        <span class="checkmark"></span>
+                                    </label>
+                                </div> -->
+                                <button type="submit" class="submit mt-3"> Login </button>
+                                <!-- <a class="forgot" href="#">Forgot password ?</a> -->
+                            </form>
+                        </div>
+                        <div class="social-icon">
+                            <ul>
+                                <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>
+                                <li><a href="#"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
+                                <li><a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a></li>
+                            </ul>
+                            <p>copyright &copy; Odelltech</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- login-area -->
+
+    <!-- Js script links-->
+    <script src="{% static 'login/js/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'login/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'login/js/apexcharts.min.js' %}"></script>
+    <script src="{% static 'login/js/script.js' %}"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <!-- Meta Tag -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="keywords" content="Responsive, Multipurpose, one page, Portfolio, Business">
+    <meta name="description" content="Responsive HTML Business Template">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@300;400;500;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- CSS style  links-->
+    <link rel="stylesheet" href="{% static 'css/apexcharts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datetimepicker.min.css' %}">
+    
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
+   
+
+</head>
+
+<body>
+    <!-- loader -->
+    <div class="loaders">
+        <div class="loader"></div>
+    </div>
+    <!-- loader -->
+    
+
+    <!-- login-area -->
+    <section class="login-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-10 col-lg-8 offset-md-1 offset-lg-2">
+                    <div class="logins">
+                    <div class="login-logo">
+                        <img class="img-fluid" src="{% static 'img/logo.png' %}" alt="logo">
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="login-img">
+                                <img class="img-fluid" src="{% static 'img/2.png' %}" alt="">
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-form">
+                                <div class="login-content">
+                                    
+                                <form method="POST">
+                                    {% csrf_token %}
+                                    {% if form.errors %}
+                                    <p style="color: red; margin-bottom:20px">Invalid email or password! Please try again.</p>
+                                    {% endif %}
+                                    <div class="form-floating mb-3">
+                                        {% render_field form.username class="form-control" id="floatingInput" placeholder="Username" required=True %}
+                                        {% comment %} <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com"> {% endcomment %}
+                                        <label for="floatingInput">Username</label>
+                                    </div>
+                                    <div class="form-floating mb-3">
+                                        {% render_field form.password class="form-control" id="floatingPassword" placeholder="Password" %}
+                                        {% comment %} <input type="password" class="form-control" id="floatingPassword" placeholder="Password"> {% endcomment %}
+                                        <label for="floatingPassword">Password</label>
+                                    </div>
+                                    <div class="mb-3">
+                                        {% comment %} <label class="checks">Remember Me
+                                            <input type="checkbox">
+                                            <span class="checkmark"></span>
+                                        </label> {% endcomment %}
+                                    </div>
+
+                                    <button type="submit" class="submit mt-3">Login</button>
+                                    <a class="forgot" href="{% url 'password_reset' %}">Forgot password ?</a> 
+                                </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- login-area -->
+
+
+    <!-- Js script links-->
+    <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'js/apexcharts.min.js' %}"></script>
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

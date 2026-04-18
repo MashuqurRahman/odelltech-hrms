@@ -1,0 +1,118 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Fabric Unit converstions </title>
+{% endblock title %}
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Fabric Unit Conversions Add
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              {{form.from_unit|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+                {{form.to_unit|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+                {{form.measurement|as_crispy_field}}
+            </div>
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+
+
+<div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="style-name">
+                        <h4>Fabric Unit Conversion Index</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tables table-responsive" id="styleList">
+            <table class="table  table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th class="text-center" scope="col">SL</th>
+                        <th class="text-center" scope="col">From Unit</th>
+                        <th class="text-center" scope="col">To Unit</th>
+                        <th class="text-center" scope="col">Measurement</th>
+                        <th class="text-center" scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% if unit_conversions %}
+                    {% for item in unit_conversions %}
+                    <tr>
+                        <td class="align-middle">{{forloop.counter}}</td>
+                        <td class="align-middle">{{ item.from_unit }}</td>
+                        <td class="align-middle">{{ item.to_unit }}</td>
+                        <td class="align-middle">{{ item.measurement }}</td>
+                        <td class="align-middle">
+                            <ul class="action">
+                                <li>
+                                    <a href="{% url 'merchant_app_fabric_unit_conversion_delete' item.id %}" onclick="SweetDelete(event,this.href)">
+                                        <i aria-hidden="true" class="fa fa-trash"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr><td colspan="5" class="text-center">No Data Is Found</td></tr>
+                {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+    <script src="{% static 'js/merchant_app/unit/script.js' %} "></script>
+{% endblock JS %}

@@ -1,0 +1,191 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% block title %}
+<title>fabric_budget_list Details</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Fabric Bubget Details
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Mother Organization</th>
+                <td>{{fabric_budget_list.fabric.fabric.mother_organization.name_en}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Sister Organization</th>
+                <td class="text-capitalize">{{fabric_budget_list.fabric.fabric.sister_organization.name_en}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Branch</th>
+                <td>{{fabric_budget_list.fabric.fabric.branch.name_en}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Fabric Type</th>
+                <td>{{fabric_budget_list.item.fabric_type}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Fabric Name</th>
+                <td>{{fabric_budget_list.item.fabric_name}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Mill Name</th>
+                <td>
+                  {% if fabric_budget_list.fabric.fabric.mill_name %}
+                  {{fabric_budget_list.fabric.fabric.mill_name}}
+                  {% else %}
+                  N/A 
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Mill Type</th>
+                <td>
+                  {% if fabric_budget_list.fabric.fabric.mill_type %}
+                  {{fabric_budget_list.fabric.fabric.mill_type}}
+                  {% else %}
+                  N/A 
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Mill Origin</th>
+                <td>
+                  {% if fabric_budget_list.fabric.fabric.mill_origin %}
+                  {{fabric_budget_list.fabric.fabric.mill_origin}}
+                  {% else %}
+                  N/A 
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Reference</th>
+                <td>
+                  {% if fabric_budget_list.fabric.fabric.reference %}
+                  {{fabric_budget_list.fabric.fabric.reference}}
+                  {% else %}
+                  N/A 
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Composition</th>
+                <td>{{fabric_budget_list.item.composition}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Supplier</th>
+                <td>{{fabric_budget_list.supplier}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Unit Price</th>
+                <td>{{fabric_budget_list.neotiated_price|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Consumption</th>
+                <td>{{fabric_budget_list.negotiated_consumption|floatformat:3}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Construction</th>
+                <td>{{fabric_budget_list.item.construction}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Before Wash Weight</th>
+                <td>
+                  {% if fabric_budget_list.item.before_wash_weight %}
+                  {{fabric_budget_list.item.before_wash_weight}}
+                  {% else %}
+                  N/A 
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">After Wash Weight</th>
+                <td>
+                  {% if fabric_budget_list.item.after_wash_weight %}
+                  {{fabric_budget_list.item.after_wash_weight}}
+                  {% else %}
+                  N/A 
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Shrinkage Length</th>
+                <td>
+                  {% if fabric_budget_list.item.shrinkage_length %}
+                  {{fabric_budget_list.item.shrinkage_length|floatformat:3}}
+                  {% else %}
+                  N/A 
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Shrinkage Width</th>
+                <td>
+                  {% if fabric_budget_list.item.shrinkage_width %}
+                  {{fabric_budget_list.item.shrinkage_width|floatformat:3}}
+                  {% else %}
+                  N/A 
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Cuttable Width</th>
+                <td>{{fabric_budget_list.fabric.fabric.cuttable_width}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Unit</th>
+                <td>{{fabric_budget_list.fabric.fabric.unit}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Consumption</th>
+                <td>{{fabric_budget_list.fabric.fabric.consumption|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Wastage(%)</th>
+                <td>{{fabric_budget_list.fabric.fabric.wastage|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Cost Per Unit</th>
+                <td>{{fabric_budget_list.fabric.cost_per_unit|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Wastage(%)</th>
+                <td>{{fabric_budget_list.negotiated_wastage|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Usage</th>
+                <td>{{fabric_budget_list.negotiated_usage|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Budget Name</th>
+                <td>{{fabric_budget_list.budget_name.name}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+

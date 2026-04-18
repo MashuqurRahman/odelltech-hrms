@@ -1,0 +1,189 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Fabric Material Approval Create</title>
+{% endblock title %}
+{% block Style %}
+
+
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+<div class="contents">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="style-name">
+          <h5>Fabric Material Approval Create</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <form method="post" id="personForm" enctype="multipart/form-data" data-cities-url="" novalidate>
+    {% csrf_token %}
+    <div class="table-header">
+        <div class="row">
+            <div class="col-md-6">
+                {{ form.style|as_crispy_field }}
+            </div> 
+            <div class="col-md-6">
+                {{ form.item|as_crispy_field }}
+            </div>
+        </div>
+    </div> 
+
+  <div class="tables table-responsive" id="">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Color <span style="color: red;">*</span></th>
+          <th>Development<span style="color: red;">*</span></th>
+          <th>Buyer Status <span style="color: red;">*</span> </th>
+          <th>Buyer Feedback</th>
+          <th>Buyer Feedback Date</th>
+          <th>Tentative Feedback Date<span style="color: red;">*</span> </th>
+        </tr>
+      </thead>
+        <tbody id="materialTable">
+          {{feed_back_form.management_form}}
+          {% for item in feed_back_form %}
+          <tr id="materialForm">
+            <td>{{item.color|add_class:"form-control"}}</td>
+            <td>{{item.development_status|add_class:"form-control"}}</td>
+            <td>{{item.buyer_status|add_class:"form-control"}}</td>
+            <td>{{item.buyer_feedback|add_class:"form-control"}}</td>
+            <td>{{item.buyer_feedback_date|add_class:"form-control"}}</td>
+            <td>{{item.tentative_feedback_date|add_class:"form-control"}}</td>
+          </tr>
+          {% endfor %}
+      </tbody>
+    </table>
+    <div class="col-md-12">
+      <div class="row">
+        <ul class="action col-md-4">
+          <li >
+            <button type="button" id ="addMaterialForm"  style="background-color: green; color: white" class="btn">ADD</button>
+          </li>
+          <li>
+            <button type="button" id ="removeMaterialForm" style="background-color: red; color: white" class="btn">Remove</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="add-btn text-center">
+        <button class="cus-btn" type="submit">
+            Submit
+        </button>
+    </div>
+
+</form>
+</div>
+
+
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+    <script>
+        let fabricItemLoadURL = "{% url 'merchant_app_fabric_item_load' %}";
+
+        $(document).ready(function() {
+          $("#id_style").select2({
+              
+          });
+      
+          $("#id_item").select2({
+              
+          });
+      });
+      
+      function SweetDelete(e,href){
+          e.preventDefault()
+          var self = $(this)
+          Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+          }).then((result) => {
+            if (result.isConfirmed) {
+              Swal.fire(
+                'Deleted!',
+                'Your file has been deleted.',
+                'success',
+                
+              )
+              location.href = href
+          
+            }
+          })
+        }
+      
+      let lot_number_form_num = 0
+      
+        $('#addMaterialForm').click(
+          function(event){
+            event.preventDefault()
+            lot_number_form_num += 1  
+            console.log(lot_number_form_num)         
+            let cloned_node=$("#materialForm").clone()
+            let formRegex = RegExp(`form-(\\d){1}-`,'g')
+            cloned_node.html(cloned_node.html().replace(formRegex, `form-${lot_number_form_num}-`))
+            cloned_node.appendTo("#materialTable")     
+            
+            $('#materialTable #id_form-TOTAL_FORMS').attr('value', `${lot_number_form_num+1}`)
+          }
+        )
+        
+        $('#removeMaterialForm').click(
+          function(event){
+            event.preventDefault()
+            const list = document.getElementById("materialTable");
+            if (list.firstElementChild < list.lastElementChild){
+              list.removeChild(list.lastElementChild);
+            }
+            
+          }
+        )
+      
+        $("#id_style").change(function () {
+          var styleId = $(this).val();
+          $.ajax({
+            url: fabricItemLoadURL,
+            data: {
+              style: styleId,
+            },
+            success: function (data) {
+              $("#id_item").html(data);
+            },
+          });
+        });
+    </script>
+{% endblock JS %}
+

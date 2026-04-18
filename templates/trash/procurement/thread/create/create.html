@@ -1,0 +1,295 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>procurement thread</title>
+{% endblock title %}
+{% block Style %}
+
+
+{% endblock Style %}
+
+{% block MainContent %}
+<form method="POST">
+{% csrf_token %}
+<div class="contents">
+
+    <div class="table-area">
+        <div class="table-title">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="depertment-name">
+                        <h4>Thread Procurement</h4>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="table-header bg-white">
+        <marquee class='text-danger'>**Note: If you set the amount to zero, you will be able to purchase the product in budget negotiated unit price.**</marquee>
+        <div class="row">
+         <div class="col-md-12">
+        <div class="row">
+            <div class="col-md-3">
+              {{booking_form.budget|as_crispy_field}}
+            </div>            
+            <div class="col-md-3">
+              {{booking_form.item_thread|as_crispy_field}}
+            </div>
+            {% comment %} <div class="col-md-3">
+                {{booking_form.item|as_crispy_field}}
+            </div> {% endcomment %}
+             <div class="col-md-3">
+                {{booking_form.unit|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{booking_form.supplier_address|as_crispy_field}}
+            </div>
+        </div>
+        <div class="row">            
+            <div class="col-md-3">
+                {{booking_form.pi_address|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{booking_form.factory|as_crispy_field}}
+            </div>
+
+            <div class="col-md-3">
+                {{booking_form.remarks|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{booking_form.team|as_crispy_field}}
+            </div>
+        </div>
+        <div class="row">            
+            <div class="col-md-3">
+                {{booking_form.amount|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{booking_form.currancy|as_crispy_field}}
+            </div>
+        </div>
+    </div>
+        <div class="col-md-4" id="inventory-card">
+
+        </div>
+    </div>
+    <div class="tables table-responsive" id="team_List">
+            <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th class="text-center">Color</th>
+                    <th>Description</th>
+                     
+                     <th>Quantity</th>
+                     <th>Delivery Date</th>
+                    
+                  </tr>
+                </thead>
+                <tbody id='specification-table'>
+                {{specifications_formset.management_form}}
+                    {% for specifications_form in specifications_formset %}
+                    <tr id ="specification_form">
+                      <td class="text-center">{{specifications_form.color|add_class:"form-control"}}</td>
+                      <td>{{ specifications_form.description |add_class:"form-control" }}</td>
+                      
+                      <td>{{ specifications_form.quantity|add_class:"form-control"}}</td>
+                      <td>{{ specifications_form.delivery_date|add_class:"form-control"}}</td>
+                      
+                    {% endfor %}
+                
+                    </tr>
+                </tbody>
+            </table>
+
+
+            
+                <div class="row text-right">
+                  <ul class="action   col-md-2 offset-md-10">
+                    <li >
+                      <button type="button" id ="add_specification_form"  style="background-color: green; color: white" class="btn">ADD</button>
+                    </li>
+                    <li>
+                      <button type="button" id ="remove_specification_form" style="background-color: red; color: white" class="btn">Remove</button>
+                    </li>
+                  </ul>
+                </div>                 
+    </div> 
+    </div>
+
+<div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_item_url = "{% url 'item-load' %}"
+  var load_po_url = "{% url 'po-load' %}"
+  var load_inventory_url = "{% url 'inventory' %}"
+  var loadItemThread = "{% url 'global-thread-load' %}"
+  
+  
+</script>
+<script>
+$("#id_budget").change(function () { 
+    var budgetID = $(this).val();  
+    console.log(budgetID)
+    $.ajax({                       
+    url: loadItemThread,
+    
+    data: {
+        'budget': budgetID  
+    },
+    success: function (data) { 
+        console.log(data);
+        $("#id_item_thread").html(data);  
+        }
+    });
+});
+
+    $(document).ready(function() {
+        $("#id_style").select2({
+            
+        });
+      });
+
+      $(document).ready(function() {
+        $("#id_budget").select2({
+            
+        });
+      });
+
+      $(document).ready(function() {
+        $("#id_item_thread").select2({
+            
+        });
+      });
+
+      $(document).ready(function() {
+        $("#id_currancy").select2({
+            
+        });
+      });
+
+      $(document).ready(function() {
+        $("#id_po").attr('multiple',"multiple")
+         //$("#id_po").attr('name',"po[]")
+        $("#id_po").select2({
+        placeholder: "--SELECT--"
+        });
+      });
+      $(document).ready(function() {
+        $("#id_item").select2({
+          
+        });
+      });
+
+      $(document).ready(function() {
+        $("#id_name_of_suuplier").select2({
+          
+        });
+      });
+      $(document).ready(function() {
+        $("#id_pi_address").select2({
+          
+        });
+      });
+      $(document).ready(function() {
+        $("#id_factory").select2({
+          
+        });
+      });
+        $(document).ready(function() {
+        $("#id_team").select2({
+          
+        });
+      });
+        $(document).ready(function() {
+        $("#id_unit").select2({
+          
+        });
+      });
+      
+
+    $("#id_style").change(function () { 
+    var styleId = $(this).val();  
+    $.ajax({                       
+    url: load_item_url,
+    
+    data: {
+        'style': styleId  
+    },
+    success: function (data) { 
+        console.log(data);
+        $("#id_item").html(data);  
+        }
+    });
+});
+
+
+ $("#id_style").change(function () { 
+    var styleId = $(this).val();  
+    $.ajax({                       
+    url: load_po_url,
+    
+    data: {
+        'style': styleId  
+    },
+    success: function (data) { 
+        console.log(data);
+        $("#id_po").html(data);  
+        }
+    });
+});
+
+let specification_form_num = 0
+$("#id_form-0-delivery_date").attr("type", "date");
+
+
+$('#add_specification_form').click(
+  function(event){
+    event.preventDefault()
+    console.log(specification_form_num)
+    specification_form_num += 1  
+            
+    let cloned_node=$("#specification_form").clone() 
+      
+    let formRegex = RegExp(`form-(\\d){1}-`,'g')
+    cloned_node.html(cloned_node.html().replace(formRegex, `form-${specification_form_num}-`))
+    cloned_node.appendTo("#specification-table")     
+    
+    $('#specification-table #id_form-TOTAL_FORMS').attr('value', `${specification_form_num+1}`)
+
+  }
+)
+
+$('#remove_specification_form').click(
+  function(event){
+    event.preventDefault()
+    specification_form_num -= 1  
+
+    const list = document.getElementById("specification-table");
+    if (list.firstElementChild < list.lastElementChild){
+      list.removeChild(list.lastElementChild);
+    }
+    $('#specification-table #id_form-TOTAL_FORMS').attr('value', `${specification_form_num+1}`)
+    
+  }
+)
+
+
+</script>
+
+{% endblock JS %}
+

@@ -1,0 +1,360 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+ .right{
+    text-align: right !important;
+  }
+  .rowhight{
+    height:5px !important;
+  }
+  .oval{
+    width: 50%;
+    height: 40px;
+    color: black;
+    border: 2px solid black;
+    text-align: center;
+    border-radius: 50%;
+    font-weight: 700;
+}
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+    <div class="table-area">
+        <div class="table-title">
+          <div class="row">
+            <div class="col-md-8">
+              <div class="depertment-name">
+                <h3> Employee Leave Application Form</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% if request.user.is_superuser == True %}
+        <form method="post" id="personForm" data-cities-url="" novalidate>
+            {% csrf_token %}
+            <div class="table-header">
+                <div class="row">
+                  <div class="col-md-4 fw-bold">
+                    {{search_form.mother_organization|as_crispy_field }}
+                  </div> 
+                  <div class="col-md-4 fw-bold">
+                    {{search_form.sister_organization|as_crispy_field }}
+                  </div> 
+                  <div class="col-md-4 fw-bold">
+                    {{search_form.branch|as_crispy_field }}
+                  </div> 
+                </div>
+                <div class="row">
+                  <div class="col-md-2 fw-bold">
+                    {{search_form.department|as_crispy_field }}
+                  </div> 
+                  <div class="col-md-2 fw-bold">
+                    {{search_form.designation|as_crispy_field }}
+                  </div> 
+                  <div class="col-md-2 fw-bold">
+                      {{search_form.employee|as_crispy_field }}
+                    </div> 
+                  {% comment %} <div class="col-md-2 fw-bold">
+                    {{year_wise_form.month|as_crispy_field }}
+                  </div>  {% endcomment %}
+                  <div class="col-md-2 fw-bold">
+                      {{year_wise_form.year|as_crispy_field }}
+                    </div> 
+                  <div class="col-md-1" style="margin-top: 31px;">
+                    <button type="submit" class="cus-btn">Show</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        {% endif %}
+    
+        {% if request.user.user_type == 'Mother_Organization_admin' %}
+        <form method="post" id="personForm" data-cities-url="" novalidate>
+            {% csrf_token %}
+            <div class="table-header">
+                <div class="row"> 
+                  <div class="col-md-4 fw-bold">
+                    {{search_form.sister_organization|as_crispy_field }}
+                  </div> 
+                  <div class="col-md-4 fw-bold">
+                    {{search_form.branch|as_crispy_field }}
+                  </div> 
+                </div>
+                <div class="row">
+                  <div class="col-md-2 fw-bold">
+                    {{search_form.department|as_crispy_field }}
+                  </div> 
+                  <div class="col-md-2 fw-bold">
+                    {{search_form.designation|as_crispy_field }}
+                  </div> 
+                  <div class="col-md-2 fw-bold">
+                      {{search_form.employee|as_crispy_field }}
+                    </div> 
+                  {% comment %} <div class="col-md-2 fw-bold">
+                    {{year_wise_form.month|as_crispy_field }}
+                  </div>  {% endcomment %}
+                  <div class="col-md-2 fw-bold">
+                      {{year_wise_form.year|as_crispy_field }}
+                    </div> 
+                  <div class="col-md-1" style="margin-top: 31px;">
+                    <button type="submit" class="cus-btn">Show</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        {% endif %}
+    
+        {% if request.user.user_type == 'Sister_Organization_admin' %}
+        <form method="post" id="personForm" data-cities-url="" novalidate>
+            {% csrf_token %}
+            <div class="table-header">
+                <div class="row">
+                  <div class="col-md-4 fw-bold">
+                    {{search_form.branch|as_crispy_field }}
+                  </div> 
+                </div>
+                <div class="row">
+                  <div class="col-md-2 fw-bold">
+                    {{search_form.department|as_crispy_field }}
+                  </div> 
+                  <div class="col-md-2 fw-bold">
+                    {{search_form.designation|as_crispy_field }}
+                  </div> 
+                  <div class="col-md-2 fw-bold">
+                      {{search_form.employee|as_crispy_field }}
+                    </div> 
+                  {% comment %} <div class="col-md-2 fw-bold">
+                    {{year_wise_form.month|as_crispy_field }}
+                  </div>  {% endcomment %}
+                  <div class="col-md-2 fw-bold">
+                      {{year_wise_form.year|as_crispy_field }}
+                    </div> 
+                  <div class="col-md-1" style="margin-top: 31px;">
+                    <button type="submit" class="cus-btn">Show</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        {% endif %}
+    
+        {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+        <form method="post" id="personForm" data-cities-url="" novalidate>
+            {% csrf_token %}
+            <div class="table-header">
+              <div class="row">
+                <div class="col-md-2 fw-bold">
+                  {{search_form.department|as_crispy_field }}
+                </div> 
+                <div class="col-md-2 fw-bold">
+                  {{search_form.designation|as_crispy_field }}
+                </div> 
+                <div class="col-md-2 fw-bold">
+                    {{search_form.employee|as_crispy_field }}
+                  </div> 
+                <div class="col-md-2 fw-bold">
+                    {{year_wise_form.year|as_crispy_field }}
+                  </div> 
+                <div class="col-md-1" style="margin-top: 31px;">
+                  <button type="submit" class="cus-btn">Show</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        {% endif %}
+    </div>
+    
+
+{% if leave_application %}
+
+<div class="table-area mt-2">
+    <div class="right">
+     <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+    </div>
+    <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+        <div>
+            <h3 style = 'text-align: center'>{{ leave_application.branch.name_en }}</h3>
+            <p style = 'text-align: center'>{{ leave_application.branch.address_details }}</p>
+            <h5 style = 'text-align: center;margin:auto;border-bottom:2px solid black;width:30%'>LEAVE APPLICATION</h5>
+            <p style="text-align: right;"> Print Date: &nbsp &nbsp{{print_date}}</p>
+        </div>
+        <div class="col-12 ">
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <th style="width:30%; border:none; margin:0px;padding:0px;">  1. ID No :</th>
+                        <td style="border:none; margin:0px;padding:0px;">{{ leave_application.employee_code}}</td>
+                    </tr>
+                    <tr>
+                        <th style="width:30%; border:none; margin:0px;padding:0px;">  2. Name :</th>
+                        <td style="border:none; margin:0px;padding:0px;">{{ leave_application.name_en}}</td>
+                    </tr>
+                    <tr>
+                        <th style="width:30%; border:none; margin:0px;padding:0px;">  3. Designation :</th>
+                        <td style="border:none; margin:0px;padding:0px;">{{ leave_application.designation.name_en}}</td>
+                    </tr>
+                    <tr>
+                        <th style="width:30%; border:none; margin:0px;padding:0px;">  4. Section :</th>
+                        <td style="border:none; margin:0px;padding:0px;">{{ leave_application.department.name_en}}</td>
+                    </tr>
+                    <tr>
+                        <th style="width:30%; border:none; margin:px;padding:0px;">  5. Join Date :</th>
+                        <td style="border:none; margin:0px;padding:0px;">{{ leave_application.joining_date}}</td>
+                    </tr>
+                    <tr> 
+                        <th style="width:30%; border:none; color:none; margin:0px;padding:0px;">&nbsp</th>
+                        <td style="border:none; margin:0px;padding:0px;"></td>
+                    </tr>
+                    <tr>
+                        <th style="width:30%; border:none; margin:0px;padding:0px;">  6. Nature Of Leave :</th>
+                        <td style="border:none; margin:0px;padding:0px;"> <span class="fw-bold">{{leave_application.leave_type}}</span></td>
+                    </tr>
+                    <tr> 
+                        <th style="width:30%; border:none; color:none; margin:0px;padding:0px;">&nbsp</th>
+                        <td style="border:none; margin:0px;padding:0px;"></td>
+                    </tr>
+                    <tr>
+                        <th style="width:30%; border:none; margin:0px;padding:0px;">  7. Required For :</th>
+                        <td style="border:none; margin:0px;padding:0px;"> {{leave_application.allocated_day}} &nbsp Day(s) &nbsp &nbsp From:&nbsp &nbsp &nbsp &nbsp &nbsp &nbsp &nbsp  &nbsp &nbsp  &nbsp &nbsp &nbsp &nbsp  &nbsp &nbsp  &nbsp &nbsp &nbsp &nbsp  &nbsp &nbsp To:&nbsp {{leave_application.to_date}} </td>
+                    </tr>
+                    <tr> 
+                        <th style="width:30%; border:none; color:none; margin:0px;padding:0px;">&nbsp</th>
+                        <td style="border:none; margin:0px;padding:0px;"></td>
+                    </tr>
+                    <tr>
+                        <th style="width:30%; border:none; margin:0px;padding:0px;">  8. Reason(s) For Leave :</th>
+                        <td style="border:none; margin:0px;padding:0px;"> {{leave_application.reason}} </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="row">
+                <div class="col-9"></div>
+   
+               
+                <div class="col-3">
+                     <p style="text-align:center;border-top:1px solid black;">Signature Of Applicant</p>
+                </div>
+            </div>
+            <table class="table table-hover mt-5" id="tbl_absent_export">
+                <thead>
+                  <tr>
+                    <th> Leave Type</th>
+                    <th>Total Leave</th>
+                    <th>Spent Leave</th>
+                    <th>Leave Balance</th>
+                    <th>Year</th>
+                  </tr>
+                </thead>
+                <tbody>
+                {% for in_out in leave_balance  %}
+                    <tr>
+                      <td>{{ in_out.0 }}</td>
+                      <td>{{in_out.1}}</td>
+                      
+                      <td>{{ in_out.3 }}</td>
+                      <td>{{ in_out.4 }}</td>
+                      <td>{{ in_out.2}}</td>
+                    </tr>
+                    {% endfor %}
+                    {% if balance_el %}
+                    {% for in_out in balance_el  %}
+                        <tr>
+                        <td>{{ in_out.0 }}</td>
+                        <td>{{in_out.1 |floatformat:2}}</td>
+                        
+                        <td>{{ in_out.3 }}</td>
+                        <td>{{ in_out.4 |floatformat:2 }}</td>
+                        <td>{{ in_out.2}}</td>
+                      </tr>
+                      {% endfor %}
+                      {% else %}
+                      <tr>
+                        <td>EL</td>
+                        <td>0</td>
+                        
+                        <td>{{spent_leave}}</td>
+                        {% if spent_leave  %}
+                        <td>{{spent_leave}}</td>
+                        {% else %}
+                        <td>0</td>
+                        {% endif %}
+                        <td>{{year}}</td>
+                      </tr>
+                    {% endif %}
+                </tbody>
+                <tr> 
+                  <th style="width:30%; border:none; color:none; margin:0px;padding:0px;">&nbsp</th>
+                  <td style="border:none; margin:0px;padding:0px;"></td>
+              </tr>
+              <tr> 
+                <th style="width:30%; border:none; color:none; margin:0px;padding:0px;">&nbsp</th>
+                <td style="border:none; margin:0px;padding:0px;"></td>
+            </tr>
+            </table>
+            {% comment %} <div style="margin-left:30%">
+             <p class="oval"> OFFICIAL USE ONLY </p>
+            </div> {% endcomment %}
+            <div class="row mt-5">
+              <div class="col-3">
+                <p style="text-align:center;border-top:1px solid black;">Prepared by</p>
+              </div>
+              <div class="col-3">
+                <p style="text-align:center;border-top:1px solid black;">Department Head</p>
+              </div>
+              <div class="col-3">
+                <p style="text-align:center;border-top:1px solid black;">GM</p>
+              </div>
+                <div class="col-3">
+                     <p style="text-align:center;border-top:1px solid black;">Approved by</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+  </div>
+{% endif %}
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+
+<script type=text/javascript>
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+    var load_designation_url = "{% url 'ajax-load-designation' %}"
+    var load_employee_url = "{% url 'designation-wise-employee-load' %}"
+    var load_emp = "{% url 'employee-load' %}"
+
+
+    function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+    }
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('tbl_absent_export');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('Leave.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/include_employee.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+{% endblock JS %}

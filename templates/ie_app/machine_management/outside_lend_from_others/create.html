@@ -1,0 +1,202 @@
+{% extends "ie_base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>From Other Lending Information</title>
+{% endblock title %}
+
+{% block Style %}
+
+<style>
+</style>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  <form id="inputForm" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Lending Info -->
+    <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold">From Other Lending Information</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            {% if request.user.is_superuser or request.user.ie_support_user or user_obj.user_type == "central_user" %}
+              <div class="col-md-4">
+                {{ lending_form.lended_to|as_crispy_field }}
+              </div>
+            {% endif %}
+            <div class="col-md-4">
+              {{ lending_form.lend_from_others|as_crispy_field }}
+            </div>
+            <div class="col-md-4">
+              {{ lending_form.rent_per_day|as_crispy_field }}
+            </div>
+            <div class="col-md-4">
+              {{ lending_form.hand_over_date|as_crispy_field }}
+            </div>
+            <div class="col-md-4">
+              {{ lending_form.tentative_return_date|as_crispy_field }}
+            </div>
+            <div class="col-md-4">
+              {{ lending_form.actual_return_date|as_crispy_field }}
+            </div>
+            <div class="col-md-12">
+              {{ lending_form.terms_conditions|as_crispy_field }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Machines Table -->
+    <div class="card mt-3">
+      <div class="card-header">
+        <h5 class="fw-bold">Machines</h5>
+      </div>
+      <div class="card-body">
+        {{ formset.management_form }}
+        <table class="table table-bordered" id="machine-table">
+          <thead>
+            <tr>
+              <th>Machine Code</th>
+              <th>Type</th>
+              <th style="width: 160px;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="machine-forms">
+            {% for form in formset %}
+            <tr class="machine-form">
+              <td>
+                {{ form.machine_code }}
+                {% for error in form.machine_code.errors %}
+                  <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+              </td>
+              <td>
+                {{ form.type }}
+                {% for error in form.type.errors %}
+                  <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+              </td>
+              <td class="text-center align-middle">
+                    <button type="button" class="btn btn-sm remove-form" style="background-color: #D4403A !important;" title="Remove">
+                  <i class="fa fa-minus"></i>
+                </button>
+                {% if forloop.last %}
+                <button type="button" class="btn btn-sm add-form ms-2" style="background-color: #5459AC !important;" title="Add">
+                  <i class="fa fa-plus"></i> Add
+                </button>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+          <div class="row mt-4 mb-4">
+      <div class="col-md-12 text-center">
+        <button id="submit_button" type="submit" class="cus-btn">Submit</button>
+      </div>
+    </div>
+    </div>
+
+    <!-- Submit -->
+
+  </form>
+</div>
+{% endblock MainContent %}
+
+{% block meassage %}
+  {% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+  $(document).ready(function () {
+    $("#id_lended_to").select2();
+    function initializeSelect2(context) {
+      $(context).find('.machine-type-select').each(function () {
+        if ($(this).hasClass('select2-hidden-accessible')) {
+          $(this).select2('destroy');
+        }
+        $(this).select2();
+      });
+    }
+
+    function updateActionButtons() {
+      const rows = document.querySelectorAll('#machine-forms tr');
+      rows.forEach((row, index) => {
+        const actionCell = row.querySelector('td:last-child');
+        actionCell.innerHTML = `
+          <button type="button" class="btn btn-danger btn-sm remove-form" style="background-color: #D4403A !important; color:#fff;" title="Remove">
+            <i class="fa fa-minus"></i>
+          </button>
+          ${index === rows.length - 1 ? `
+            <button type="button" class="btn btn-success btn-sm add-form ms-2" style="background-color: #5459AC !important; color:#fff;" title="Add">
+              <i class="fa fa-plus"></i> Add
+            </button>` : ''}
+        `;
+      });
+
+      document.getElementById('id_form-TOTAL_FORMS').value = rows.length;
+    }
+
+    const cleanTemplate = (() => {
+      const originalRow = document.querySelector('#machine-forms tr');
+      const clone = originalRow.cloneNode(true);
+
+      $(clone).find('.select2-container').remove();
+      $(clone).find('.machine-type-select').each(function () {
+        if ($(this).hasClass('select2-hidden-accessible')) {
+          $(this).select2('destroy');
+        }
+      });
+      $(clone).find('input, select').val('');
+      return clone;
+    })();
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.add-form')) {
+        const formContainer = document.getElementById('machine-forms');
+        const totalForms = document.getElementById('id_form-TOTAL_FORMS');
+        const currentCount = parseInt(totalForms.value);
+
+        const newRow = cleanTemplate.cloneNode(true);
+        $(newRow).find('input, select').each(function () {
+          if (this.name) this.name = this.name.replace(/form-(\d+)-/, `form-${currentCount}-`);
+          if (this.id) this.id = this.id.replace(/form-(\d+)-/, `form-${currentCount}-`);
+        });
+        formContainer.appendChild(newRow);
+        initializeSelect2(newRow);
+
+        updateActionButtons();
+      }
+
+      if (e.target.closest('.remove-form')) {
+        const rows = document.querySelectorAll('#machine-forms tr');
+        if (rows.length > 1) {
+          e.target.closest('tr').remove();
+          updateActionButtons();
+        }
+      }
+    });
+
+    initializeSelect2(document);
+    updateActionButtons();
+  });
+
+</script>
+
+
+
+{% endblock JS %}

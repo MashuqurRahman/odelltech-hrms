@@ -1,0 +1,229 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Trim Costing</title>
+{% endblock title %}
+{% block Style %}
+<style>
+.fa-plus {
+  background: #0077b7!important;
+  color: #fff;
+
+}
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="style-name">
+          <h4>{{style.style_number}} <p class="materils-heading">Trims Costing</p> </h4>
+        </div>
+        <div class="mt-2">{{ form.trim|as_crispy_field }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="tables table-responsive" id="">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Total Uses</th>
+          <th>Unit</th>
+          <th>Cost Per Unit</th>
+          <th>Cost per gmt</th>
+          <th>Action</th>
+        </tr>
+        <tr>
+          <td id="trim_name"></td>
+          <td id="trim_total_uses"></td>
+          <td id="trim_unit"></td> 
+          
+          <td id="cost_per_unit" class="col-md-2">{% render_field form.cost_per_unit type="number" class="form-control" %}</td> 
+          <td id="total_cost" class="col-md-2">0</td>
+          <td>
+            {% comment %} <button id="submit-cost-trim" class="cus-btn">Add</button> {% endcomment %}
+            <i id="submit-cost-trim" onClick="window.location.reload();" style="padding: 5px 6px!important;border-radius: 3px!important;" class="fa fa-plus" aria-hidden="true"></i>
+          </td>
+        </tr>
+      </thead>
+    </table>
+  </div>
+  <!-- table-title -->
+  <div class="tables table-responsive" id="">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Total Uses</th>
+          <th>Unit</th>
+          <th>Cost Per Unit</th>
+          <th>Cost per gmt</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id = "trim_cost_list_id">
+        {% if trim_cost_list %}
+          {% for trim_cost in trim_cost_list %}
+            <tr>
+              <td class="text-center">{{forloop.counter}}</td>
+              <td>{{ trim_cost.trim.trim.name }}</td>
+              <td>{{ trim_cost.trim.description }}</td>
+              <td>{{ trim_cost.trim.total_uses|floatformat:4}}</td>
+              <td>{{ trim_cost.trim.unit}}</td> 
+              <td>{{ trim_cost.cost_per_unit|floatformat:4}}</td> 
+              <td>{{ trim_cost.total_cost|floatformat:4}}</td> 
+              <td>
+                <ul class="action">
+                {% if trim_cost.style.is_cost_submit_status == "Not Submit"  %}
+                  <li >
+                    <a href="{% url 'trim-cost-details' trim_cost.id %}">
+                      <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                  </li>
+
+                  <li>
+                    <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant-trim-cost-delete' trim_cost.id %}">
+                      <i class="fa fa-trash" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                {% else %}
+                  <li >
+                    <a href="{% url 'trim-cost-details' trim_cost.id %}">
+                      <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                {% endif %}
+                </ul>
+              </td>
+            </tr>
+          {% endfor %}
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  
+  var load_trim_url = "{% url 'merchant-load-trim' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var ajax_search_url = "{% url 'style-search' %}"
+  var ajax_trim_costing_url = "{% url 'merchant-costing-trim-index' %}"
+  var ajax_trim_load_url = "{% url 'ajax-trim-load-view' %}"
+
+
+  $("#id_cost_per_unit").keypress(function (e) { 
+    if (e.keyCode === 13){
+    $("#submit-cost-trim").click();
+    }
+  });
+
+$("#submit-cost-trim").click(function () { 
+  trim_id = $('#id_trim').val()
+  cost_per_unit_id = $('#id_cost_per_unit').val()
+  if(trim_id && cost_per_unit_id)
+    $.ajax({                       
+    url: ajax_trim_costing_url,                   
+    data: {
+      'cost_per_unit': cost_per_unit_id,
+      'trim_id': trim_id,   
+    },
+    success: function (data) {   
+      $("#trim_cost_list_id").html(data); 
+      
+      $.ajax({                       
+        url: ajax_trim_load_url,                   
+        data: {
+          'trim_id': trim_id,   
+        },
+        success: function (data) {   
+          $("#id_trim").html(data); 
+
+          $("#trim_name").html(`<td></td>`); 
+          $("#trim_total_uses").html(`<td></td>`); 
+          $("#trim_unit").html(`<td></td>`); 
+         // $("#fabric_unit").html(`<td></td>`);
+          $("#total_cost").html(`<td></td>`); 
+        }
+      });
+
+    }
+  });
+  else
+  location.href = redirect_url
+});
+
+
+$(document).ready(function(){
+  $('#id_cost_per_unit').keyup(function(){
+    let cost_per_unit = $('#id_cost_per_unit').val()
+    console.log('cost_per_unit', cost_per_unit)
+    var trim_total_uses = document.getElementById ("trim_total_uses").innerHTML;
+    console.log('trim_total_uses', trim_total_uses)
+    let result = trim_total_uses * cost_per_unit
+    $('#total_cost').text(result)
+    
+  })
+});
+
+$("#submit-cost-trim").keypress(function (e) { 
+    window.location.reload();
+  });
+
+document.addEventListener('keyup', function(e){
+  if(e.keyCode == 13)
+    window.location.reload();
+})
+  
+</script>
+<script src="{% static 'js/marchant_app/costing/trim/create.js' %} "></script>
+<script>
+    // Get all info messages
+    var info_messages = document.getElementsByClassName('alert');
+
+    setTimeout(function(){
+        for (var i = 0; i < info_messages.length; i ++) {
+            // Set display attribute as !important, neccessary when using bootstrap
+            info_messages[i].setAttribute('style', 'display:none !important');
+        }
+    }, 5000);
+</script>
+{% endblock JS %}
+

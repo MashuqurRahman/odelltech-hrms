@@ -1,0 +1,159 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Washing Cost</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+                    <div>
+                        <h4>Style Number : {{washing_budget_list.budget.style.style_number}}</h4>
+                        {% comment %} <h5>Washing Cost</h5> {% endcomment %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if not washing_budget_list %}
+            {% if request.user.is_superuser == True or request.user.marchant_user_type == 'mother_admin' or request.user.marchant_user_type == 'sister_admin' or request.user.marchant_user_type == 'admin' or request.user.marchant_user_type == 'regular_user' %}
+                {% include 'marchant_app/costing/washing_cost/create/super_admin_forms.html' %}
+            {% endif %}
+        {% endif %}
+    </div>
+    {% if washing_budget_list %}
+    <div class="card mt-2">
+        <div class="card-header bg-light fw-bold">
+            Washing Budget Details
+            {% if washing_cost.style.is_cost_submit_status == "Not Submit"  %}
+            <div class="col-md-1" style="float: right; padding-right: 5%;">
+                <a href="{% url 'merchant-washing-cost-update' washing_cost.id %}">
+                    <button type="submit" class="cus-btn">Update</button>
+                </a>
+                {% comment %} <a href="{% url 'merchant-washing-cost-delete' washing_cost.id %}">
+                    <button type="submit" style="background-color:red !important; color:white;" class="cus-btn">Delete</button>
+                </a> {% endcomment %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Mother Organization</th>
+                                <td>{{washing_budget_list.mother_organization.name_en}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Sister Organization</th>
+                                <td class="text-capitalize">{{washing_budget_list.sister_organization.name_en}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Branch</th>
+                                <td>{{washing_budget_list.branch.name_en}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Plant name</th>
+                                <td>{{washing_budget_list.washing.name}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Plant type</th>
+                                <td>{{washing_budget_list.washing.plant_type}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Plant drigin</th>
+                                <td>{{washing_budget_list.washing.plant_orgin}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Process details</th>
+                                <td>{{washing_budget_list.washing.process_details}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Process cost</th>
+                                <td>{{washing_budget_list.process_cost}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">3D crinkle</th>
+                                <td>{{washing_budget_list.d_crinkle}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+
+                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Whisker</th>
+                                <td>{{washing_budget_list.whisker}}</td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row" class="fw-bold">Destroy</th>
+                                <td>{{washing_budget_list.destroy}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Sand blasting</th>
+                                <td>{{washing_budget_list.sand_blasting}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">PP Spray</th>
+                                <td>{{washing_budget_list.pp_spray}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Tagging</th>
+                                <td>{{washing_budget_list.tagging}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Other</th>
+                                <td>{{washing_budget_list.other}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Over dye</th>
+                                <td>{{washing_budget_list.over_dye}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Total Cost</th>
+                                <td>{{washing_budget_list.total_cost}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var budget_id = "{{ budget_id }}"
+</script>
+
+<script src="{% static 'js/marchant_app/materials/washing_costs/create.js' %} "></script>
+
+{% endblock JS %}

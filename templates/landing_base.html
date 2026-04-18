@@ -1,0 +1,143 @@
+{% load static %}
+{% comment %} {% load compress %} {% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    {% block title %}
+    <title>Dashboard</title>
+    {% endblock title %}
+    
+    <!-- Meta Tag -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="keywords" content="O'DELL TECH ALLY SOFTWARE">
+    <meta name="description" content="ERP Software Aiming to Automate the RMG Industries">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="icon" type="image/png" href="{% static 'img/logo-s.png' %}">
+
+    <!-- Google Fonts -->
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    
+    <!-- CSS style  links-->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    
+    <link rel="stylesheet" href="{% static 'css/apexcharts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datetimepicker.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    
+    
+    {% block Style %}
+     <style>
+
+     </style>
+    {% endblock Style %}
+  </head>
+  <body class="">
+    <!-- loader -->
+    <div class="loaders">
+      <div class="loader"></div>
+    </div>
+    <!-- loader -->
+
+
+    <!-- main-area -->
+    <section class="main-area">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-12 p-0">
+         
+            <div class="">
+
+              <!-- header-area -->
+              <div class="header-area" style="width:100% !important">
+                <div class="row">
+                  <div class="col-4">
+                  </div>
+                  <div class="col-4 mt-2">
+                    <div class="log desktop-view">
+                        <a href="https://odelltech.com/">
+                          <img class="big-logo" src="{% static 'img/logo.png' %}" alt="logo">
+                        </a>
+                      </div>
+                  </div>
+                <div class="col-4">
+                    <div class="notification">
+                        <ul>
+                            
+                            <li class="dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        {% if request.user.image %}
+                                        <img src="{{request.user.image.url}}" height="45" alt="image">
+                                        {% else %}
+                                        <img src="{% static 'img/avater3.png' %}" height="45" alt="">
+                                        {% endif %}
+                                      </a>
+                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
+                                        <div class="users text-center">
+                                          <p class="text-center text-uppercase fw-bold pt-2" style="color:rgb(41, 26, 26); font-size: 14px;">{{request.user}}</p>
+                                          {% if request.user != request.user.employee %}
+                                          <p class="text-center text-uppercase pt-1" style="color:rgb(41, 26, 26); font-size: 8px;">{{request.user.employee.name_en}}</p>
+                                          {% endif %}
+                                        </div>
+                                        <hr>
+                                        <li><a class="dropdown-item" href="{% url 'user_profile' %}"><i class="fa fa-user" aria-hidden="true"></i> profile</a></li>
+                                        {% comment %} <li><a class="dropdown-item" href="#"><i class="fa fa-cog" aria-hidden="true"></i> Setting</a></li> {% endcomment %}
+                                        <li><a class="dropdown-item" href="{% url 'change_password' %}"><i class="fa fa-cog" aria-hidden="true"></i> Change Password</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'user_change_picture' %}"><i class="fa fa-picture-o" aria-hidden="true"></i> Change Picture</a></li>
+                                        <li><a class="dropdown-item" href="{% url 'logout'%}"><i class="fa fa-sign-out" aria-hidden="true"></i> logout</a></li>
+                                    </ul>
+                                </li>
+                        </ul>
+                    </div>
+                </div>
+                </div>
+              </div>
+              <!-- header-area -->
+
+
+			  <!-- dashboard-grids -->
+			
+              <!-- month-summary -->
+              <div style="min-height:100vh; background: url('{% static 'img/login-bg.jpeg' %}') no-repeat center center !important;">
+              
+              {% block MainContent %}
+            
+                  
+              {% endblock MainContent %}
+              
+
+              </div>
+            <!-- main-contents -->
+
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- main-area -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.all.min.js"></script>
+    <!-- Js script links-->
+    
+      <!-- Js script links-->
+      <script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+      <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+      <script src="{% static 'js/apexcharts.min.js' %}"></script>
+      <script src="{% static 'js/bootstrap-datetimepicker.min.js' %}"></script>   
+      <script src="{% static 'js/select2.min.js' %}"></script>
+      <script src="{% static 'js/jquery.bootstrap.modal.forms.min.js' %}"></script> 
+      <script src="{% static 'js/script.js' %}"></script>
+      <script src="{% static 'js/jQuery.print.min.js' %}"></script>
+    
+      {% block JS %}
+      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+      {% endblock JS %}
+  </body>
+</html>

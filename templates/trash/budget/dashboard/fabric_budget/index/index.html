@@ -1,0 +1,33 @@
+{% for fabric_budget in fabric_budget_list %}
+  <tr>
+   
+    <td class="text-center">{{forloop.counter}}</td>
+    <td>{{ fabric_budget.fabric.fabric.fabric.fabric_name }}</td>
+    <td>{{ fabric_budget.fabric.fabric.fabric.composition }}</td>
+    <td>{{ fabric_budget.supplier }}</td>
+    <td>{{ fabric_budget.fabric.fabric.total_uses	}}</td>
+    <td>{{ fabric_budget.fabric.fabric.unit}}</td> 
+    <td>{{ fabric_budget.neotiated_price}}</td> 
+    <td>{{ lot_number_quantity }}</td>
+    <td>{% widthratio fabric_budget.total_cost 1 lot_number_quantity %}</td>
+    <td>
+      <ul class="action">
+        <li >
+          <a href="#">
+            <i class="fa fa-eye" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a type="button" href="#">
+            <i class="fa fa-pencil" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant-fabric-budget-delete' fabric_budget.id %}">
+            <i class="fa fa-trash" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+    </td>
+  </tr>
+{% endfor %}

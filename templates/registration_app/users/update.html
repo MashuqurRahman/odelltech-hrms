@@ -1,0 +1,179 @@
+
+{% load widget_tweaks %}
+{% block title %}
+<title>Update Admin</title>
+{% endblock title %}
+{% load static %}
+{% block Style %}
+<style>
+.invalid{
+    color: red
+}
+</style>
+{% endblock Style %}
+
+<div class="modal-header">
+  <h5 class="modal-title" id="exampleModalLabel"><i class="fa fa-user" aria-hidden="true"></i> User Update</h5>
+  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body">
+  <div class="form">     
+    <form method="POST" enctype="multipart/form-data" action="">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="mb-3">
+            {{ field.label }}
+            {% render_field field class="form-control" placeholder=field.label %}
+          {% comment %} <input type="text" class="form-control" id="Department" > {% endcomment %}
+        </div>
+        <div class="{% if field.errors %} invalid{% endif %}">
+          {% for error in field.errors %}
+            <p class="help-block text-danger">{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <div class="modal-footer">   
+        <button type="submit" class="cus-btn" ><i class="fa fa-floppy-o" ></i> Save</button>
+      </div>
+    </form>
+  </div>  
+</div>
+
+{% block JS %}
+
+
+<script type=text/javascript>
+  // var load_sister_organization_url = "{% url 'create-sister-organization-load' %}"
+  // var load_branch_organization_url = "{% url 'create-load-branch-organization' %}"
+  // var redirect_url = "{% url 'user_index' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+
+
+$( document ).ready(function() {
+  $('#id_sister_organization_update_super_admin_list').hide();
+  $('#id_branch_update_super_admin_list').hide();
+  $("#id_sister_organization_update_super_admin_list, level[for='id_sister_organization_update_super_admin_list']").parent().hide();
+  $("#id_branch_update_super_admin_list, level[for='id_branch_update_super_admin_list']").parent().hide();
+});
+
+
+  $('#id_user_type').click(function(){
+    if($(this).val().trim() == 'Mother_Organization_admin'){
+      console.log('Mother Organization')
+
+     $('#id_sister_organization_update_super_admin_list').hide();
+     $('#id_branch_update_super_admin_list').hide();
+
+     $("#id_sister_organization_update_super_admin_list, level[for='id_sister_organization_update_super_admin_list']").parent().hide();
+     $("#id_branch_update_super_admin_list, level[for='id_branch_update_super_admin_list']").parent().hide();
+     $('#id_sister_organization_update_super_admin_list').prop('selectedIndex', '');
+    }
+  })
+
+  $('#id_user_type').click(function(){
+    if($(this).val().trim() == 'Sister_Organization_admin'){
+      console.log('Sister Organization')
+     // $('#id_branch_update_super_admin_list').attr('readonly',true);
+     // $('#id_branch_update_super_admin_list').attr('value','no');
+    // $('#id_branch_update_super_admin_list').hide();
+    // $("#id_branch_update_super_admin_list, level[for='id_branch_update_super_admin_list']").parent().hide();
+
+    $("#id_sister_organization_update_super_admin_list, level[for='id_sister_organization_update_super_admin_list']").parent().show();
+    $('#id_sister_organization_update_super_admin_list').show();
+ 
+    }
+  })
+
+  $('#id_user_type').click(function(){
+    if($(this).val().trim() == 'Branch'){
+      console.log('Branch Organization')
+     // $('#id_branch_update_super_admin_list').attr('readonly',true);
+     // $('#id_branch_update_super_admin_list').attr('value','no');
+    // $('#id_branch_update_super_admin_list').hide();
+    // $("#id_branch_update_super_admin_list, level[for='id_branch_update_super_admin_list']").parent().hide();
+
+    $("#id_sister_organization_update_super_admin_list, level[for='id_sister_organization_update_super_admin_list']").parent().show();
+    $('#id_sister_organization_update_super_admin_list').show();
+    $("#id_sister_organization_update_super_admin_list, level[for='id_sister_organization_update_super_admin_list']").parent().show();
+    $('#id_sister_organization_update_super_admin_list').show();
+    $("#id_branch_update_super_admin_list, level[for='id_branch_update_super_admin_list']").parent().show();
+    $('#id_branch_update_super_admin_list').show();
+ 
+    }
+  })
+
+
+
+// Mother Organization Admin update Js
+
+
+  $( document ).ready(function() {
+   $('#id_mother_organization_update_mother_organization_admin_list').hide();
+    
+    $("#id_mother_organization_update_mother_organization_admin_list, level[for='id_mother_organization_update_mother_organization_admin_list']").parent().hide();
+    $("#id_branch_update_mother_organization_admin_list, level[for='id_branch_update_super_admin_list']").parent().hide();
+  });
+
+
+$('#id_user_type').click(function(){
+    if($(this).val().trim() == 'Sister_Organization_admin'){
+      console.log('Sister Organization')
+      $('#id_branch_update_mother_organization_admin_list').prop('selectedIndex', '');
+      $("#id_branch_update_mother_organization_admin_list, level[for='id_branch_update_mother_organization_admin_list']").parent().hide();
+
+    }
+  }) 
+
+  $('#id_user_type').click(function(){
+    if($(this).val().trim() == 'Branch'){
+      console.log('Branch')
+    $("#id_sister_organization_update_mother_organization_admin_list, level[for='id_sister_organization_update_mother_organization_admin_list']").parent().show();
+    $("#id_branch_update_mother_organization_admin_list, level[for='id_branch_update_mother_organization_admin_list']").parent().show();
+
+    }
+  })
+
+
+
+
+  // Sister Organization Admin update Js
+
+
+  $( document ).ready(function() {
+    $('#id_mother_organization_update_branch_admin_list').hide();
+     
+     $("#id_sister_organization_update_branch_admin_list, level[for='id_sister_organization_update_branch_admin_list']").parent().hide();
+    // $("#id_branch_update_mother_organization_admin_list, level[for='id_branch_update_super_admin_list']").parent().hide();
+   });
+ 
+ 
+   $('#id_user_type').click(function(){
+     if($(this).val().trim() == 'Branch'){
+       console.log('Branch')
+     $("#id_sister_organization_update_mother_organization_admin_list, level[for='id_sister_organization_update_mother_organization_admin_list']").parent().show();
+     $("#id_branch_update_mother_organization_admin_list, level[for='id_branch_update_mother_organization_admin_list']").parent().show();
+ 
+     }
+   })
+
+   $('#id_user_type').click(function(){
+    if($(this).val().trim() == 'Regular'){
+      console.log('Regular')
+    $("#id_sister_organization_update_mother_organization_admin_list, level[for='id_sister_organization_update_mother_organization_admin_list']").parent().show();
+    $("#id_branch_update_mother_organization_admin_list, level[for='id_branch_update_mother_organization_admin_list']").parent().show();
+
+    }
+  })
+
+
+
+  
+ </script>
+ 
+ 
+ <script src="{% static 'js/registration_app/user/update.js' %} "></script>
+
+
+
+{% endblock JS %}

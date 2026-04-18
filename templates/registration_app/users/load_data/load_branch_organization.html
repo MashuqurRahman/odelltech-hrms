@@ -1,0 +1,4 @@
+<option value="">--SELECT--</option>
+{% for branch_organization in branch_organizations %}
+<option value="{{ branch_organization.pk }}">{{ branch_organization.name_en }}</option>
+{% endfor %}

@@ -1,0 +1,2240 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load custom_filters %}
+{% load custom_tags %}
+{% block title %}
+<title>Sample Order Details</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+    .select2-dropdown {
+    
+        z-index: 99999999;
+    }
+    .cus-btn-submit {
+        background: #FAA300;
+        font-size: 16px;
+        line-height: 1.5;
+        color: #272727;
+        padding: 5px 15px;
+        color: #fff;
+        border-radius: 3px;
+    }
+    .cus-btn-cancel {
+        background:red;
+        font-size: 16px;
+        line-height: 1.5;
+        color: #272727;
+        padding: 5px 15px;
+        color: #fff;
+        border-radius: 3px;
+    }
+  .asterisk {
+        color: red;
+        position: absolute;
+        top: 0;
+        right: -10px;
+        font-size: 1.2em; /* Adjust size as needed */
+    }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    {% if sample.sample_status_merchant_end == 'not_submitted' %}
+    {% if sample_buyer_comment_obj_status_len == 0 %}
+   
+        <div class="row">
+        <div class="col-md-10">
+        {% if sample.sample_status_merchant_end == 'submitted' %}
+
+      
+            {% if request.user.is_superuser == True  or request.user.special_users == True %}
+                <div class="add-btn mb-4">
+                    <a href="{% url 'merchant_app_sample_cancel' sample.id %}">
+                    <button class="cus-btn-cancel">
+                        Sample Cancel
+                    </button>
+                </a>
+                </div>
+            {% endif %}
+            {% endif %}
+        </div>
+        
+        <div class="col-md-2">
+        
+            <div class="add-btn mb-4">
+                <a href="{% url 'merchant_app_sample_submit' sample.id %}">
+                <button class="cus-btn-submit">
+                    Sample Submit
+                </button> 
+            </a>
+            </div>
+    
+        </div>
+    </div>
+        {% endif %}
+    {% else %}
+ 
+    <div class="row">
+        {% if sample.sample_status_merchant_end == 'submitted' %}
+        <div class="col-md-10">
+        {% if request.user.is_superuser == True  or request.user.special_users == True %}
+            <div class="add-btn mb-4">
+                <a href="{% url 'merchant_app_sample_cancel' sample.id %}">
+                <button class="cus-btn-cancel">
+                    Sample Cancel
+                </button>
+            </a>
+            </div>
+        {% endif %}
+        </div>
+        {% endif %}
+        {% if request.user.is_superuser == True  or request.user.special_users == True %}
+        <div class="col-md-2">
+        
+            <div class="add-btn mb-4">
+                <a href="{% url 'merchant_app_sample_back_to_not_submit' sample.id %}">
+                <button class="cus-btn-submit">
+                    Sample Back to Not Submit
+                </button>
+            </a>
+            </div>
+    
+        </div>
+        {% endif %}
+    </div>
+            
+        
+        {% endif %}
+   
+</div>
+
+
+    <div class="contents">
+    
+        <div class="tabs-menus">
+            <ul>
+                <li><a href="#styledetails" class="" onclick="activateSection('styledetails','styledetails')">Style</a></li>
+                <li><a href="#samplesizescale" class="" onclick="activateSection('samplesizescale','samplesizescale')">Sample Size Scale</a></li>
+                <li><a href="#fabricinfo" class="" onclick="activateSection('fabricinfo','fabricinfo')">Fabric Info</a></li>
+                <li><a href="#accessoryinfo" class="" onclick="activateSection('accessoryinfo','accessoryinfo')">Accessory Info</a></li>
+                <li><a href="#washinfo" class="" onclick="activateSection('washinfo','washinfo')"> Wash</a></li>
+                <li><a href="#printinfo" class="" onclick="activateSection('printinfo','printinfo')">Print</a></li>
+                <li><a href="#embroideryinfo" class="" onclick="activateSection('embroideryinfo','embroideryinfo')">Embroidery</a></li>
+                <li><a href="#specialinfo" class="" onclick="activateSection('specialinfo','specialinfo')">Special Comments</a></li>
+                <li><a href="#buyercomment" class="" onclick="activateSection('buyercomment','buyercomment')">Buyer comment</a></li>
+
+            </ul>
+        </div>
+        <!-- tabs-menu -->
+    
+    
+    </div>
+
+
+
+
+<div class="contents">
+
+
+    {% if  sample_buyer_comment_obj_status %}
+    <div class="table-area" id='styledetails'>
+        <form method="POST"  enctype="multipart/form-data">{% csrf_token %}
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="style-name">
+                        <span id="sizeScaleScroll"><h4>Buyer Comment</h4></span>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="add-btn">
+                        <button class="cus-btn"  type="submit">
+                            Submit
+                        </button>
+                    </div>
+                </div>
+        </div>
+            
+        </div>
+        {% if BuyerCommentFormset %}
+        
+        {{ BuyerCommentFormset.management_form }}
+        <div class="table-header">
+            <div class="row">
+                {% for form in BuyerCommentFormset %}
+                {% for hidden in form.hidden_fields %}
+                       {{ hidden }}
+               {% endfor %}
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Style Number</th>
+                                <td>{{ form.instance.style }}</td>
+                            </tr>
+                          
+                            <tr>
+                                <th scope="row" class="fw-bold">Courier Date <span style="color: red; font-size: 1.6em;">*</span></th>
+                                <td>{{ form.courier_date }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Buyer Status <span style="color: red; font-size: 1.6em;">*</span></th>
+                                <td>{{ form.buyer_status }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Total QTY</th>
+                                <td>
+                                    {{ form.instance.total_ordered_qty }}
+                                </td>
+                            </tr>  
+                            <tr>
+                                <th scope="row" class="fw-bold">Approved Quantity <span style="color: red; font-size: 1.6em;">*</span></th>
+                                <td>{{ form.buyer_approved_qty }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Supportive Documents</th>
+                                <td>{{ form.supportive_documents }} {{form.update_techack}} Update Techack </td>
+                            </tr>
+                          
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Extension Date</th>
+                                <td>
+                                    {{ form.extention_date }}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Courier Details</th>
+                                <td>
+                                    {{ form.courier_details }}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Buyer Comment <span style="color: red; font-size: 1.6em;">*</span></th>
+                                <td>
+                                    {{ form.buyer_comment }}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Remarks</th>
+                                <td>
+                                    {{ form.remarks }}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Reprogram Reason <span style="color: red; font-size: 1.6em;">*</span></th>
+                                <td>
+                                    {{ form.reprogram_reason }}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Sample Number</th>
+                                <td>
+                                    {{ form.instance.sample_number }}
+                                </td>
+                            </tr>                            
+                                      
+                          
+                        </tbody>
+                    </table>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</form>
+    {% endif %}
+
+
+
+    <div class="table-area" id='styledetails'>
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="style-name">
+                        <span id="sizeScaleScroll"><h4>Style Details</h4></span>
+                    </div>
+                </div>
+                {% comment %} {% if sample.sample_status_merchant_end == 'not_submitted' %}
+                <div class="col-md-8">
+                    <div class="add-btn">
+                        <a href="{% url 'merchant_app_sample_update' sample.id %}"> 
+                        <button type="button" class="cus-btn"><i class="fa fa-pencil"  aria-hidden="true"></i> Requisition</button>
+                        </a>
+                    </div>
+                </div>
+                {% endif %} {% endcomment %}
+        </div>
+            
+        </div>
+
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Style Number</th>
+                                <td>{{sample.style.style_number}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Style Description</th>
+                                <td>{{sample.style.style_description}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Buyer</th>
+                                <td>{{sample.style.buyer}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Agent</th>
+                                <td>
+                                    {% if sample.style.agent %}
+                                        {{sample.style.agent}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Season</th>
+                                <td>{{sample.style.season}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Team</th>
+                                <td>
+                                    {% if sample.style.team %}
+                                        {{sample.style.team}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Ex Factory</th>
+                                <td>
+                                    {% if sample.style.ex_factory %}
+                                        {{sample.style.ex_factory}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Vendor</th>
+                                <td>
+                                    {% if sample.style.vendor %}
+                                        {{sample.style.vendor}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Coo</th>
+                                <td>
+                                    {% if sample.style.coo %}
+                                        {{sample.style.coo}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Retail</th>
+                                <td>
+                                    {% if sample.style.retail %}
+                                        {{sample.style.retail}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Brand</th>
+                                <td>
+                                    {% if sample.style.brand %}
+                                        {{sample.style.brand}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% comment %} <tr>
+                                <th scope="row" class="fw-bold">Buyer Comment</th>
+                                <td>
+                                    {% if sample.style.buyer_comment %}
+                                    {{sample.style.buyer_comment}}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                                </td>
+                            </tr> {% endcomment %}
+                            <tr>
+                                <th scope="row" class="fw-bold">Consumption</th>
+                                {% if sample.style.consumption %}
+                                <td><a  href="{{sample.style.consumption.url}}" target="_blank"> Download </a></td>
+                                {% else %}
+                                <td>N/A</td>
+                                {% endif %}
+                                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Minimarker</th>
+                                {% if sample.style.minimarker  %}
+                                <td><a  href="{{sample.style.minimarker.url}}" target="_blank"> Download </a></td>
+                                {% else %}
+                                <td>N/A</td>
+                                {% endif %}
+                                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Techpack</th>
+                                {% if sample.style.techpack %}
+                                <td><a  href="{{sample.style.techpack.url}}" target="_blank"> Download </a></td>
+                                {% else %}
+                                <td>N/A</td>
+                                {% endif %}
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Spec Sheet</th>
+                                {% if sample.style.spec_sheet %}
+                                <td><a  href="{{sample.style.spec_sheet.url}}" target="_blank"> Download </a></td>
+                                {% else %}
+                                <td>N/A</td>
+                                {% endif %}
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Folding Method</th>
+                                <td>
+                                    {% if sample.style.folding_method %}
+                                        {{sample.style.folding_method}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold" target="_blank">Production Factory</th>
+                                <td>
+                                    {% if sample.style.production_factory %}
+                                        {{sample.style.production_factory}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold" target="_blank">Approximate Quantity</th>
+                                <td>
+                                    {% if sample.style.approx_quantity %}
+                                        {{sample.style.approx_quantity}} Gmts
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="table-area" id='samplesizescale'>
+       <div class="table-title">
+        <div class="row">
+                <div class="col-md-4">
+                    <div class="style-name">
+                        <span id="sizeScaleScroll"><h4>Sample Size Scale Details</h4></span>
+                    </div>
+                </div>
+          
+                <div class="col-md-8">
+                    <div class="add-btn">
+
+                        <ul><button type="button" class="cus-btn" data-bs-toggle="modal" data-bs-target="#sizscaleCreateModal"><i class="fa fa-plus-circle"  aria-hidden="true"></i> Add</button></ul>
+                    </div>
+                </div>
+   
+        </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>  
+                                <th class="text-center">SL</th>
+                                <th class="text-center">Color</th>
+                                <th class="text-center">Size</th>
+                                <th class="text-center">Quantity</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if size_scales %}
+                                {% for item in size_scales %}
+                                    {% if item.chnage_log %}
+                                    <tr style="background:#F5F730;">
+                                    {% else %}
+                                        <tr>
+                                    {% endif %}
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ item.color }}</td>
+                                        <td>{{ item.size }}</td>
+                                        <td>{{ item.quantity|floatformat:3 }} Gmt(s)</td>
+                                        <td class="text-center">
+                                         
+                                            <ul class="action">
+                                              
+                                                {% comment %} <li>
+                                                    <a href="{% url 'merchant_app_sample_size_scale_delete' item.id  sample.id %}" onclick="SweetDelete(event,this.href)">
+                                                        <i aria-hidden="true" class="fa fa-trash"></i>
+                                                    </a>
+                                                </li> {% endcomment %}
+                                            </ul>
+                                       
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td class="text-center" colspan="5">No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-area" id='fabricinfo'>
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>Fabric Information</h4>
+                    
+                </div>
+                <div class="col-md-6">
+               
+                    <ul class="action text-end">
+                        
+                        {% if fabric_info_list %}
+                        <li>
+                            
+                                <button type="button" class="cus-btn" style="background-color:#00a09c !important;" data-bs-toggle="modal" data-bs-target="#fabricItemCreateModal"><i class="fa fa-plus-circle"  aria-hidden="true"></i> Add</button>
+
+                           
+                        </li>
+                        {% else %}
+                        {% if fabric_package_len == 0 %}
+                        <li>
+                           
+                            <button type="button" class="cus-btn" data-bs-toggle="modal" data-bs-target="#fabricPackageCreateModal"><i class="fa fa-plus-circle"  aria-hidden="true"></i> Add</button>
+                        
+                        </li>
+                        {% endif %}
+                        <li>
+                            
+                            <button type="button" class="cus-btn" style="background-color:#00a09c !important;" data-bs-toggle="modal" data-bs-target="#fabricItemCreateModal"><i class="fa fa-plus-circle"  aria-hidden="true"></i> Add</button>
+
+                       
+                        </li>
+
+                        {% endif %}
+                        
+                    </ul>
+               
+                    
+                </div>
+            </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                     <tbody>
+                    
+                            
+         
+                       
+                     
+                            {% if fabric_info_list %}
+                                    <tr class="fw-bold">
+                                        <th>SL</th>
+                                        <th>Fabric Application</th>
+                                        <th>Fabric</th>
+                                        <th>Consumption</th>
+                                    
+                                        <th>Wastage</th>
+                                        <th>Required</th>
+                                        <th>Deliverable QTY</th>
+                                        <th>EDD</th>
+                                        <th>Material Quality</th>
+                                        <th>Receiving Status</th>
+
+                                        <th>Action</th>
+                                    </tr>
+                                    {% for item in fabric_info_list %}
+                                        {% if item.chnage_log %}
+                                        <tr style="background:#F5F730;">
+                                        {% else %}
+                                            <tr>
+                                        {% endif %}
+                                            <td>{{ forloop.counter }}</td>
+                                            <td>{{ item.fabric_application }}</td>
+                                            <td>{{ item.fabric_composition}}</td>
+                                            <td>{{ item.consumption }} {{ item.unit_merchant }}</td>
+                                            <td>{{ item.wastage }} % </td>
+                                            <td>{{ item.total_uses|floatformat:3 }} {{ item.unit_merchant }}</td>
+                                            <td>{{ item.deliverable_quantity_merchant }} {{ item.unit_merchant }}</td>
+                                            <td>{{ item.edd }}  </td>
+                                            <td>{{ item.quality_used }} </td>
+                                            <td>{{ item.fabric_material_rcv_status }}  </td>
+                                            <td class="text-center">
+                                           
+                                                <ul class="action">
+                                                    
+                                                  
+                                                    <li>
+                                                        <a href="{% url 'merchant_app_sample_fabric_delete' item.id sample.id %}" onclick="SweetDelete(event,this.href)">
+                                                            <i aria-hidden="true" class="fa fa-trash"></i>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                            {% elif fabric_package %}
+                                <tr >
+                                    <td colspan=5 class='fw-bold'>Fabric Package</td>
+                                </tr>
+                                <tr>
+                                    <td>Description :</td>
+                                    <td>{{fabric_package.0.description}}</td>
+                                    <td>EDD :</td>
+                                    <td>{{fabric_package.0.edd}}</td>
+                                    <td class="text-center">
+                                        
+                                        <ul class="action">
+                                            
+                                          
+                                            <li>
+                                                <a href="{% url 'merchant_app_sample_fabric_package_delete' fabric_package.0.id sample.id %}" onclick="SweetDelete(event,this.href)">
+                                                    <i aria-hidden="true" class="fa fa-trash"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                      
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td class='fw-bold'>Fabric Package</td>
+                                </tr>
+                                <tr>
+                                
+                                    <td>No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <div class="table-area" id='accessoryinfo'>
+        <div class="table-title">
+            <div class='row'>
+                <div class="col-md-6">
+                    <h4>Accessory Sample Details</h4>
+                </div>
+                
+
+                <div class="col-md-6">
+               
+                        
+                    <ul class="action text-end">
+                        {% if accessory_info_list %}
+                        <li>
+                            
+                            <button type="button" class="cus-btn" style="background-color:#00a09c !important;" data-bs-toggle="modal" data-bs-target="#accessoryItemCreateModal"><i class="fa fa-plus-circle"  aria-hidden="true"></i> Add</button>
+
+                    
+                        </li>
+                        
+                        {% else %}
+
+                        {% if accessory_package_len == 0 %}
+                        <li>
+                        
+                            <button type="button" class="cus-btn" data-bs-toggle="modal" data-bs-target="#accessoryPackageCreateModal"><i class="fa fa-plus-circle"  aria-hidden="true"></i> Add</button>
+                        
+                        </li>
+                        {% endif %}
+                        <li>
+                            
+                                <button type="button" class="cus-btn" style="background-color:#00a09c !important;" data-bs-toggle="modal" data-bs-target="#accessoryItemCreateModal"><i class="fa fa-plus-circle"  aria-hidden="true"></i> Add</button>
+
+                        
+                        </li>
+                        {% endif %}
+
+                        
+                    </ul>
+              
+                </div>
+            </div>
+        </div>
+        
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                       <tbody>
+                       
+                         {% if accessory_info_list %}
+                            <tr class="fw-bold">
+                                <th>SL</th>
+                                <th>Accessory Item</th>
+                                <th>Description</th>
+                                <th>Consumption</th>
+                                <th>Wastage</th>
+                                <th>Required</th>
+                                <th>Deliverable QTY</th>
+                                <th>EDD</th>
+                                
+                                <th>Material Quality</th>
+                                <th>Receiving Status</th>
+                                <th>Action</th>
+                            </tr>
+                        
+                        
+                          
+                                {% for item in accessory_info_list %}
+                                    {% if item.chnage_log %}
+                                    <tr style="background:#F5F730;">
+                                    {% else %}
+                                        <tr>
+                                    {% endif %}
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ item.accessory  }}</td>
+                                        <td>{{ item.accessory_description  }}</td>
+                                        <td>{{ item.consumption }} {{item.accessory_unit_merchant.name.name}}</td>
+                                        <td>{{ item.wastage }} %</td>
+                                        <td>{{ item.total_uses|floatformat:3 }} {{item.accessory_unit_merchant.name.name}}</td>
+                                        <td>{{ item.accessory_deliverable_quantity_merchant }} {{item.accessory_unit_merchant.name.name}}</td>
+                                        <td>{{ item.edd }} </td>
+                                        <td>{{ item.accessory_quality_used  }} </td>
+                                        <td>{{ item.accessory_material_rcv_status  }} </td>
+                                        <td>
+                                       
+
+                                            <ul class="action">
+                                                {% comment %} <li>
+                                                    <a href="">
+                                                        <i aria-hidden="true" class="fa fa-pencil"></i>
+                                                    </a>
+                                                </li> {% endcomment %}
+                                            
+                                                <li>
+                                                    <a href="{% url 'merchant_app_sample_accessory_delete' item.id sample.id %}" onclick="SweetDelete(event,this.href)">
+                                                        <i aria-hidden="true" class="fa fa-trash"></i>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                              
+
+                                        </td>
+
+
+                                       
+                                                        
+                                    </tr>
+                                {% endfor %}
+                            {% elif accessory_package %}
+                                <tr >
+                                    <td colspan="5" class='fw-bold'>Accessory Package</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Description :</td>
+                                    <td>{{accessory_package.0.description}}</td>
+                                    <td class="fw-bold">EDD :</td>
+                                    <td>{{accessory_package.0.edd}}</td>
+                                    <td>
+                                 
+
+                                        <ul class="action">
+                                                
+                                            
+                                            <li>
+                                                <a href="{% url 'merchant_app_sample_accessory_package_delete' accessory_package.0.id sample.id %}" onclick="SweetDelete(event,this.href)">
+                                                    <i aria-hidden="true" class="fa fa-trash"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                 
+
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td class='fw-bold'>Accessory Package</td>
+                                </tr>
+                                <tr>
+                                
+                                    <td>No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="table-area" id='washinfo'>
+        <div class="table-title">
+            <div class='row'>
+                <div class="col-md-6">
+                    <h4>Wash Details</h4>
+                </div>
+                
+
+                <div class="col-md-6">
+                 
+                        
+                    <ul class="action text-end">
+                        
+                        <li>
+                            
+                                <button type="button" class="cus-btn" style="background-color:#00a09c !important;" data-bs-toggle="modal" data-bs-target="#washCreateModal"><i class="fa fa-plus-circle"  aria-hidden="true"></i> Add</button>
+
+                        
+                        </li>
+                        
+                    </ul>
+              
+                </div>
+            </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Plant Name</th>
+                             
+                                <th>Process Details</th>
+                                <th>Supportive Documents</th>
+                                <th>Action</th>
+                                
+                               
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                           {% if wash_sample%}
+                           {% if wash_sample.chnage_log %}
+                           <tr style="background:#F5F730;">
+                           {% else %}
+                               <tr>
+                           {% endif %}
+                                        <td>1</td>
+                                
+                                <td>{{wash_sample.name}}</td>
+                                <td>{{wash_sample.process_details}}</td>
+                                
+                                {% if wash_sample.supportive_documents %}
+                                     <td><a href={{wash_sample.supportive_documents.url}} target="_blank">{{wash_sample.supportive_documents|filename}}</a> </td>
+
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                                <td>
+                 
+
+                                    <ul class="action">
+                                        {% comment %} <li>
+                                            <a href="">
+                                                <i aria-hidden="true" class="fa fa-pencil"></i>
+                                            </a>
+                                        </li> {% endcomment %}
+                                      
+                                        <li>
+                                            <a href="{% url 'merchant_app_sample_wash_delete' wash_sample.id sample.id %}" onclick="SweetDelete(event,this.href)">
+                                                <i aria-hidden="true" class="fa fa-trash"></i>
+                                            </a>
+                                        </li>
+                                      </ul>
+                               
+
+                                </td>
+                            </tr>
+                           {% else %}
+                           <tr>
+                                <td colspan=5 class="text-center">NO WASH IS NEEEDED</td>
+                           </tr>
+                           {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+    <div class="table-area" id='printinfo'>
+        <div class="table-title">
+            <div class='row'>
+                <div class="col-md-6">
+                    <h4>Print Details</h4>
+                </div>
+                
+
+                <div class="col-md-6">
+                   
+                        
+                    <ul class="action text-end">
+                        
+                        <li>
+                            
+                                <button type="button" class="cus-btn" style="background-color:#00a09c !important;" data-bs-toggle="modal" data-bs-target="#printCreateModal"><i class="fa fa-plus-circle"  aria-hidden="true"></i> Add</button>
+
+                        
+                        </li>
+                        
+                    </ul>
+                   
+                    
+                </div>
+            </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Name</th>                 
+                                <th>Process Details</th>
+                                <th>Supportive Documents</th>
+                                <th>Action</th>
+                                
+                               
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if print_sample %}
+                                
+                            {% if print_sample.chnage_log %}
+                            <tr style="background:#F5F730;">
+                            {% else %}
+                                <tr>
+                            {% endif %}                           
+                                        <td>1</td>
+                                        <td>{{ print_sample.name }}</td>
+                                        <td>{{ print_sample.process_details }}</td>
+                                        {% if print_sample.supportive_documents %}
+                                        <td><a href={{print_sample.supportive_documents.url}} target="_blank">{{print_sample.supportive_documents|filename}}</a> </td>
+                           
+                                        {% else %}
+                                        <td></td>
+                                        {% endif %}
+                                        <td>
+                                    
+
+                                            <ul class="action">
+                                                <li>
+                                                    <a href="{% url 'merchant_app_sample_print_delete' print_sample.id sample.id %}" onclick="SweetDelete(event,this.href)">
+                                                        <i aria-hidden="true" class="fa fa-trash"></i>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                  
+
+                                        </td>
+
+                                        
+                                        
+                                    </tr>
+                            
+                            {% else %}
+                                <tr>
+                                    <td class="text-center" colspan="5">No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="table-area" id='embroideryinfo'>
+        <div class="table-title">
+            <div class='row'>
+                <div class="col-md-6">
+                    <h4>Embroidery Details</h4>
+                </div>
+                
+
+                <div class="col-md-6">
+           
+                        
+                    <ul class="action text-end">
+                        
+                        <li>
+                            
+                                <button type="button" class="cus-btn" style="background-color:#00a09c !important;" data-bs-toggle="modal" data-bs-target="#embroideryCreateModal"><i class="fa fa-plus-circle"  aria-hidden="true"></i> Add</button>
+
+                        
+                        </li>
+                        
+                    </ul>
+               
+                    
+                </div>
+            </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Item</th>
+                                <th>Process Details</th>
+                                <th>Supportive Documents</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if embroidery_sample %}
+                            {% if embroidery_sample.chnage_log %}
+                            <tr style="background:#F5F730;">
+                            {% else %}
+                                <tr>
+                            {% endif %}  
+                                            <td>1</td>
+                                            <td>{{ embroidery_sample.name }}</td>
+                                            <td>{{ embroidery_sample.process_details }}</td>
+                                            {% if embroidery_sample.supportive_documents %}
+                                            <td><a href={{embroidery_sample.supportive_documents.url}} target="_blank">{{embroidery_sample.supportive_documents|filename}}</a> </td>
+                                            {% else %}
+                                           <td></td>
+                                            {% endif %}
+                                            <td>
+                                         
+                                                <ul class="action">
+                                                    {% comment %} <li>
+                                                        <a href="">
+                                                            <i aria-hidden="true" class="fa fa-pencil"></i>
+                                                        </a>
+                                                    </li> {% endcomment %}
+                                                  
+                                                    <li>
+                                                        <a href="{% url 'merchant_app_sample_embroidery_delete' embroidery_sample.id sample.id %}" onclick="SweetDelete(event,this.href)">
+                                                            <i aria-hidden="true" class="fa fa-trash"></i>
+                                                        </a>
+                                                    </li>
+                                                  </ul>
+                                       
+                                            
+                                            </td>
+
+                                            
+                                </tr>
+                                    
+                               
+                            {% else %}
+                                <tr>
+                                    <td class="text-center" colspan="5">No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-area" id='buyercomment'>
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>Buyer Comment Information</h4>
+                    
+                </div>
+                <div class="col-md-6">
+                </div>
+            </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                     <tbody>
+                    
+                            
+         
+                       
+                     
+                            {% if sample_buyer_comment %}
+                                    <tr class="fw-bold">
+                                        <th>SL</th>
+                                        <th>Style</th>
+                                        <th>Sample Numer</th>
+                                        <th>Extension Date</th>
+                                        <th>Courier Date</th>
+                                    
+                                        <th>Courier Details</th>
+                                        <th>Buyer Status</th>
+                                        <th>Buyer Comment</th>
+                                        <th>Approved Quantity</th>
+                                        <th>Rejected Quantity</th>
+                                        <th>Reprogram Reason</th>
+                                       
+                                   
+
+                                        <th>Action</th>
+                                    </tr>
+                                    {% for item in sample_buyer_comment %}
+                                    {% if item.buyer_comment and item.reprogram_reason %}
+                                        <tr>
+                                            <td>{{ forloop.counter }}</td>
+                                            <td>{{ item.style }}</td>
+                                            <td>{{ item.sample_number }}</td>
+                                            <td>{{ item.extention_date }}</td>
+                                            <td>{{ item.courier_date }}</td>
+                                            <td>{{ item.courier_details }} </td>
+                                            <td>{{ item.buyer_status }}</td>
+                                            <td>{{ item.buyer_comment}}</td>
+                                            <td>{{ item.buyer_approved_qty }}  </td>
+                                            <td>{{ item.buyer_rejected_qty }}  </td>
+                                            
+                                            <td>{{ item.get_reprogram_reason_display  }} </td>
+                                         
+                                            <td class="text-center">
+                                              
+                                                <ul class="action">
+                                                    <li >
+                                                        <a href="{% url 'merchant_app_sample_buyer_comment_details' item.id %}" target="_blank" >
+                                                            <i class="fa fa-eye" aria-hidden="true"></i>
+                                                        </a>
+                                                    </li>
+                                                    {% if sample.id == item.id %}
+                                                    <li>
+                                                        <a  href="{% url 'merchant_app_buyer_feedback_sample_update' item.id  sample.id %}">
+                                                            <i class="fa fa-pencil" aria-hidden="true"></i>
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="{% url 'merchant_app_buyer_feedback_sample_delete' item.id sample.id  %}" onclick="SweetDelete(event,this.href)">
+                                                            <i aria-hidden="true" class="fa fa-trash"></i>
+                                                        </a>
+                                                    </li>
+                                                    {% endif %}
+                                                </ul>
+                                               
+                                            </td>
+
+                                            
+                                            
+                                            
+                                        </tr>
+                                        {% endif %}
+                                    {% endfor %}
+                            {% else %}
+                   
+                                <tr>
+                                
+                                    <td colspan=5 >No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+
+    <div class="table-area" id="specialinfo">
+        <div class="table-title">
+            <h4>Special Comments</h4>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th>Smooth Production</th>
+                                <td>
+                                    {% if sample.smooth_production_remarks %}
+                                        {{ sample.smooth_production_remarks }}
+                                    {% else %}
+                                        Not Provided Yet
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Better Workmanship</th>
+                                <td>
+                                    {% if sample.better_workmanship_remarks %}
+                                        {{ sample.better_workmanship_remarks }}
+                                    {% else %}
+                                        Not Provided Yet
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Increasing Output</th>
+                                <td>
+                                    {% if sample.increasing_output_remarks %}
+                                        {{ sample.increasing_output_remarks }}
+                                    {% else %}
+                                        Not Provided Yet
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Iron Section</th>
+                                <td>
+                                    {% if sample.iron_section_remarks %}
+                                        {{ sample.iron_section_remarks }}
+                                    {% else %}
+                                        Not Provided Yet
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Finishing Section</th>
+                                <td>
+                                    {% if sample.finishing_section_remarks %}
+                                        {{ sample.finishing_section_remarks }}
+                                    {% else %}
+                                        Not Provided Yet
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>  
+   
+    
+   
+
+</div>
+
+
+
+
+
+
+
+
+{% comment %} modal section- SIZE SCALE MODAL {% endcomment %}
+
+     <div class="modal fade" id="sizscaleCreateModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="sizscaleCreateModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="sizscaleCreateModalLabel"><i class="fa fa-university" aria-hidden="true"></i> Size Scale</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form">
+
+                        <form method="POST" id="sizeScaleCreateForm">
+                            {% csrf_token %}
+                            <div class="table-area">
+                               
+                                <div class="table-header table-title">
+                                    <div class="row">
+                                        <div>
+                                            {{ size_scale_form.color|as_crispy_field }}
+                                        </div>
+                                    </div>
+                                        
+                                    <div class="row">
+                                        {{ size_scale_form.size|as_crispy_field }}
+                                    </div>
+                                    <div class="row" id="quantity">
+                                        {{ size_scale_form.quantity|as_crispy_field }}
+                                    </div>
+
+                                    <input type="hidden" id="size_scale_create" name="size_scale_create" value="size_scale_create">
+
+                                   
+                                       
+                                         
+                                    </div>
+                            </div>
+                           
+                    
+
+                         </div>
+                </div>
+                <div class="modal-footer">
+                    
+                    
+
+                    <button type="submit" class="cus-btn" name="size-scale-create-submit" value="size-scale-create-submit"><i class="fa fa-floppy-o"
+                                aria-hidden="true" ></i> Save</button>
+
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    {% comment %} modal section {% endcomment %}
+
+
+
+
+
+{% comment %} modal section- Fabric Package SCALE MODAL {% endcomment %}
+
+<div class="modal fade" id="fabricPackageCreateModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="fabricPackageCreateModalLabel" aria-hidden="true">
+    <div class="modal-dialog ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fabricPackageCreateModalLabel"><i class="fa fa-university" aria-hidden="true"></i> Fabric Package</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form">
+
+                    <form method="POST" id="fabricPackageCreateForm">
+                        {% csrf_token %}
+                        <div class="table-area">
+                           
+                            <div class="table-header table-title">
+                                <div class="row">
+                                    <div>
+                                        {{ fabric_package_form.description|as_crispy_field }}
+                                    </div>
+                                </div>
+                                    
+                                <div class="row">
+                                    {{ fabric_package_form.edd|as_crispy_field }}
+                                </div>
+                                <input type="hidden" id="fabric_package" name="fabric_package" value="fabric_package">
+
+                                
+                               
+                                   
+                                     
+                                </div>
+                        </div>
+                       
+                
+
+                     </div>
+            </div>
+            <div class="modal-footer">
+                
+                
+
+                <button type="submit" class="cus-btn" name="size-scale-create-submit" value="size-scale-create-submit"><i class="fa fa-floppy-o"
+                            aria-hidden="true" ></i> Save</button>
+
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% comment %} modal section {% endcomment %}
+
+
+
+
+{% comment %} modal section- Fabric Item  MODAL {% endcomment %}
+
+<div class="modal fade" id="fabricItemCreateModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="fabricItemCreateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="fabricItemCreateModalLabel"><i class="fa fa-university" aria-hidden="true"></i> Sample - Fabric</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form">
+
+
+                    
+
+
+
+
+
+                    <form method="POST" id="fabricItemCreateForm">
+                        {% csrf_token %}
+                        <div class="table-area">
+                           
+                            <div class="table-header table-title">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                  {{ sample_fabric_form.fabric_application|as_crispy_field }} 
+                                    </div>
+                                    <div class="col-md-3">
+                                      {{ sample_fabric_form.fabric_composition|as_crispy_field }} 
+                                    </div>
+                                    <div class="col-md-3">
+                                      {{ sample_fabric_form.fabric_category|as_crispy_field }} 
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        {{ sample_fabric_form.consumption|as_crispy_field }}  
+                                     </div>
+                                </div>
+
+                                <div class="row">
+                               
+                                    <div class="col-md-4">
+                                       {{ sample_fabric_form.unit_merchant|as_crispy_field }} 
+                                    </div>
+                                    <div class="col-md-4">
+                                      {{ sample_fabric_form.wastage|as_crispy_field }}  
+                                    </div>
+
+                                </div>
+
+                             
+
+                                <div class="row">
+                                    
+                                    <div class="col-md-4">
+                                     {{ sample_fabric_form.deliverable_quantity_merchant|as_crispy_field }}  
+                                    </div>
+                                    <div class="col-md-4">
+                                      {{ sample_fabric_form.quality_used|as_crispy_field }} 
+                                    </div>
+                                    <div class="col-md-4">
+                                       {{ sample_fabric_form.edd|as_crispy_field }}  
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    
+                                    
+                                    <div class="col-md-4">
+                                     {{ sample_fabric_form.material_adjustment_fabric_item|as_crispy_field }}  
+                                    </div> 
+                                </div>
+                                <input type="hidden" id="fabric_item" name="fabric_item" value="fabric_item">
+
+
+                                    
+                               
+                                
+                               
+                                   
+                                     
+                                </div>
+                        </div>
+                       
+                
+
+                     </div>
+            </div>
+            <div class="modal-footer">
+                
+                
+
+                <button type="submit" class="cus-btn"  id="submitButton" name="size-scale-create-submit" value="size-scale-create-submit"><i class="fa fa-floppy-o"
+                            aria-hidden="true" ></i> Save</button>
+
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% comment %} modal section {% endcomment %}
+
+{% comment %} modal section- Accessory Package SCALE MODAL {% endcomment %}
+
+<div class="modal fade" id="accessoryPackageCreateModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="accessoryPackageCreateModalLabel" aria-hidden="true">
+    <div class="modal-dialog ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="accessoryPackageCreateModalLabel"><i class="fa fa-university" aria-hidden="true"></i> Accessory Package</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form">
+
+                    <form method="POST" id="accessoryPackageCreateForm">
+                        {% csrf_token %}
+                        <div class="table-area">
+                           
+                            <div class="table-header table-title">
+                                <div class="row">
+                                    <div>
+                                        {{ accessory_package_form.description|as_crispy_field }}
+                                    </div>
+                                </div>
+                                    
+                                <div class="row">
+                                    {{ accessory_package_form.edd|as_crispy_field }}
+                                </div>
+                                <input type="hidden" id="accessory_packagee" name="accessory_package" value="accessory_package">
+
+                                
+                               
+                                   
+                                     
+                                </div>
+                        </div>
+                       
+                
+
+                     </div>
+            </div>
+            <div class="modal-footer">
+                
+                
+
+                <button type="submit" class="cus-btn" name="size-scale-create-submit" value="size-scale-create-submit"><i class="fa fa-floppy-o"
+                            aria-hidden="true" ></i> Save</button>
+
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% comment %} modal section {% endcomment %}
+
+
+{% comment %} modal section- Acceessory Item  MODAL {% endcomment %}
+
+<div class="modal fade" id="accessoryItemCreateModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="accessoryItemCreateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="accessoryItemCreateModalLabel"><i class="fa fa-university" aria-hidden="true"></i> Sample - Accessory</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form">
+
+
+                    
+
+
+
+
+
+                    <form method="POST" id="accessoryItemCreateForm">
+                        {% csrf_token %}
+                        <div class="table-area">
+                           
+                            <div class="table-header table-title">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        {{ accessory_sample_form.accessory|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-8">
+                                        {{ accessory_sample_form.accessory_description|as_crispy_field }}
+                                    </div>
+                                    
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        {{ accessory_sample_form.consumption|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ accessory_sample_form.accessory_unit_merchant|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ accessory_sample_form.wastage|as_crispy_field }}
+                                    </div>
+
+                                </div>
+
+                             
+
+                                <div class="row">
+                                    
+                                    <div class="col-md-4">
+                                        {{ accessory_sample_form.accessory_deliverable_quantity_merchant|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ accessory_sample_form.accessory_quality_used|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ accessory_sample_form.edd|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    
+                                    
+                                    <div class="col-md-4">
+                                        {{ accessory_sample_form.material_adjustment_accessory_item|as_crispy_field }}
+                                    </div> 
+                                </div>
+                                <input type="hidden" id="accessory_item" name="accessory_item" value="accessory_item">
+
+
+                                    
+                               
+                                
+                               
+                                   
+                                     
+                                </div>
+                        </div>
+                       
+                
+
+                     </div>
+            </div>
+            <div class="modal-footer">
+                
+                
+
+                <button type="submit" class="cus-btn" name="size-scale-create-submit" value="size-scale-create-submit"><i class="fa fa-floppy-o"
+                            aria-hidden="true" ></i> Save</button>
+
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% comment %} modal section {% endcomment %}
+
+
+{% comment %} modal section- Wash MODAL {% endcomment %}
+
+<div class="modal fade" id="washCreateModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="accessoryPackageCreateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="washCreateModalLabel"><i class="fa fa-university" aria-hidden="true"></i> Wash Details </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form">
+
+                    <form action=""  method="POST" enctype="multipart/form-data" autocomplete="off" id="washCreateForm">
+                        {% csrf_token %}
+                        <div class="table-area">
+                           
+                            <div class="table-header table-title">
+
+                                <div class="row">
+                                    
+                                    <div class="col-md-4">
+                                        {{ wash_sample_form.name|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ wash_sample_form.plant_type|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ wash_sample_form.plant_origin|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    
+                                    <div class="col-md-4">
+                                        {{ wash_sample_form.process_details|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ wash_sample_form.supportive_documents|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ wash_sample_form.material_adjustment_wash_item|as_crispy_field }}
+                                    </div>
+                                </div>
+                                
+                                <input type="hidden" id="wash_sample_create" name="wash_sample_create" value="wash_sample_create">
+
+                                
+                               
+                                   
+                                     
+                                </div>
+                        </div>
+                       
+                
+
+                     </div>
+            </div>
+            <div class="modal-footer">
+                
+                
+
+                <button type="submit" class="cus-btn" name="size-scale-create-submit" value="size-scale-create-submit"><i class="fa fa-floppy-o"
+                            aria-hidden="true" ></i> Save</button>
+
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% comment %} modal section {% endcomment %}
+
+
+{% comment %} modal section- Print MODAL {% endcomment %}
+
+<div class="modal fade" id="printCreateModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="accessoryPackageCreateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="printCreateModalLabel"><i class="fa fa-university" aria-hidden="true"></i>Print Process </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form">
+
+                    <form action=""  method="POST" enctype="multipart/form-data" autocomplete="off" id="printCreateForm">
+                        {% csrf_token %}
+                        <div class="table-area">
+                           
+                            <div class="table-header table-title">
+
+                            
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        {{ print_sample_form.name|as_crispy_field }}
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        {{ print_sample_form.process_details|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ print_sample_form.supportive_documents|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ print_sample_form.material_adjustment_print_item|as_crispy_field }}
+                                    </div>
+                                  
+                                </div>
+                                
+                                <input type="hidden" id="print_sample_create" name="print_sample_create" value="print_sample_create">
+
+                                
+                               
+                                   
+                                     
+                                </div>
+                        </div>
+                       
+                
+
+                     </div>
+            </div>
+            <div class="modal-footer">
+                
+                
+
+                <button type="submit" class="cus-btn" name="size-scale-create-submit" value="size-scale-create-submit"><i class="fa fa-floppy-o"
+                            aria-hidden="true" ></i> Save</button>
+
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% comment %} modal section {% endcomment %}
+
+
+{% comment %} modal section- Embroidery MODAL {% endcomment %}
+
+<div class="modal fade" id="embroideryCreateModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="embroideryPackageCreateModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="embroideryCreateModalLabel"><i class="fa fa-university" aria-hidden="true"></i>Embroidery </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form">
+
+                    <form action=""  method="POST" enctype="multipart/form-data" autocomplete="off" id="embroideryCreateForm">
+                        {% csrf_token %}
+                        <div class="table-area">
+                           
+                            <div class="table-header table-title">
+
+                            
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        {{ embroidery_sample_form.name|as_crispy_field }}
+                                    </div>
+                                    
+                                    <div class="col-md-4">
+                                        {{ embroidery_sample_form.process_details|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{ embroidery_sample_form.supportive_documents|as_crispy_field }}
+                                    </div>
+                                   
+                                    <div class="col-md-4">
+                                        {{ embroidery_sample_form.material_adjustment|as_crispy_field }}
+                                    </div>
+                                   
+                                </div>
+                                
+                                <input type="hidden" id="embroidery_sample_create" name="embroidery_sample_create" value="embroidery_sample_create">
+
+                                
+                               
+                                   
+                                     
+                                </div>
+                        </div>
+                       
+                
+
+                     </div>
+            </div>
+            <div class="modal-footer">
+                
+                
+
+                <button type="submit" class="cus-btn" name="size-scale-create-submit" value="size-scale-create-submit"><i class="fa fa-floppy-o"
+                            aria-hidden="true" ></i> Save</button>
+
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% comment %} modal section {% endcomment %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+
+{% block JS %}
+
+
+<script>
+
+</script>
+    <script>
+        var unit_conversion_load_url = "{% url 'sample_ajax_accessory_unit_load' %}"
+
+    $(document).ready(function(){
+
+
+    // Function to get the CSRF token from the cookies
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+
+
+
+
+
+
+
+
+    $("#id_accessory").change(function () {
+        var accessoryID = $(this).val();
+        console.log("Data", accessoryID)
+     
+        
+        $.ajax({
+          url: unit_conversion_load_url,
+          data: {
+            accessoryID: accessoryID,
+          },
+          success: function (data) {
+            console.log("Type",data);
+            $("#id_accessory_unit_merchant").html(data);
+          },
+        });
+      });
+
+
+       
+      
+      
+       
+        $('#sizeScaleCreateForm').on('submit', function(event) {
+            event.preventDefault();
+            console.log("form is submittion size")
+            var formData = $(this).serialize();
+            $.ajax({
+                url: '{% url "merchant_app_sample_details" sample.id %}',
+                type: 'POST',
+                data: formData,
+                success: function(response) {
+                    if (response.success) {
+                     
+                       
+                        $('#sizscaleCreateModal').modal('hide');
+                   
+                    
+                    } else {
+                        var errors = JSON.parse(response.errors);
+                       
+                    }
+                    location.href= '{% url "merchant_app_sample_details" sample.id %}'
+                }
+            });
+        });
+
+
+    $('#fabricPackageCreateForm').on('submit', function(event) {
+        event.preventDefault();
+        console.log("form is submittion")
+        var formData = $(this).serialize();
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                 
+                   
+                    $('#fabricPackageCreateModal').modal('hide');
+               
+                
+                } else {
+                    var errors = JSON.parse(response.errors);
+                   
+                }
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+            }
+        });
+    });
+    
+    $('#washCreateForm').on('submit', function(event) {
+        event.preventDefault();
+       
+       var formData = new FormData(this);
+       const csrftoken = getCookie('csrftoken');
+        // Append CSRF token to the formData
+        formData.append('csrfmiddlewaretoken', csrftoken);
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            contentType: false, // Prevent jQuery from setting content type
+            processData: false, // Prevent jQuery from processing the data
+            success: function(response) {
+                if (response.success) {
+                 
+                   
+                    $('#fabricPackageCreateModal').modal('hide');
+               
+                
+                } else {
+                    var errors = JSON.parse(response.errors);
+                   
+                }
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+           
+           
+           
+            }
+        });
+    });
+
+    $('#printCreateForm').on('submit', function(event) {
+        event.preventDefault();
+       
+       var formData = new FormData(this);
+       const csrftoken = getCookie('csrftoken');
+        // Append CSRF token to the formData
+        formData.append('csrfmiddlewaretoken', csrftoken);
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            contentType: false, // Prevent jQuery from setting content type
+            processData: false, // Prevent jQuery from processing the data
+            success: function(response) {
+            
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+           
+           
+           
+            }
+        });
+    });
+
+    $('#embroideryCreateForm').on('submit', function(event) {
+        event.preventDefault();
+       
+       var formData = new FormData(this);
+       const csrftoken = getCookie('csrftoken');
+        // Append CSRF token to the formData
+        formData.append('csrfmiddlewaretoken', csrftoken);
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            contentType: false, // Prevent jQuery from setting content type
+            processData: false, // Prevent jQuery from processing the data
+            success: function(response) {
+            
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+           
+           
+           
+            }
+        });
+    });
+
+
+
+
+    $('#accessoryPackageCreateForm').on('submit', function(event) {
+        event.preventDefault();
+        console.log("form is submittion acc package")
+        var formData = $(this).serialize();
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                 
+                   
+                    $('#accessoryPackageCreateModal').modal('hide');
+               
+                
+                } 
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+            }
+        });
+    });
+
+
+
+    $('#fabricItemCreateForm').on('submit', function(event) {
+        event.preventDefault();
+        console.log("form is submittion")
+        var formData = $(this).serialize();
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                 
+                   
+                    $('#fabricItemCreateModal').modal('hide');
+               
+                
+                } else {
+                    var errors = JSON.parse(response.errors);
+                   
+                }
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+            }
+        });
+    });
+
+    
+
+    $('#accessoryItemCreateForm').on('submit', function(event) {
+        event.preventDefault();
+        console.log("form is submittion")
+        var formData = $(this).serialize();
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                 
+                   
+                    $('#accessoryItemCreateModal').modal('hide');
+               
+                
+                } else {
+                    var errors = JSON.parse(response.errors);
+                   
+                }
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+            }
+        });
+    });
+
+
+
+
+
+
+
+
+   
+
+    
+
+
+
+
+
+
+})
+
+
+
+
+
+
+
+$('#id_accessory_unit_merchant').select2({
+    dropdownParent: $('#accessoryItemCreateForm')
+});
+$('#id_accessory').select2({
+    dropdownParent: $('#accessoryItemCreateForm')
+});
+$('#id_fabric').select2({
+    dropdownParent: $('#fabricItemCreateModal')
+});
+$('#id_fabric_application').select2({
+    dropdownParent: $('#fabricItemCreateModal')
+});
+$('#id_unit_merchant').select2({
+    dropdownParent: $('#fabricItemCreateModal')
+});
+$('#id_name').select2({
+    dropdownParent: $('#washCreateForm')
+});
+$('#id_plant_type').select2({
+    dropdownParent: $('#washCreateForm')
+});
+$('#id_plant_origin').select2({
+    dropdownParent: $('#washCreateForm')
+});
+$('#id_plant_origin').select2({
+    dropdownParent: $('#washCreateForm')
+});
+
+let previousSection = null;
+function activateSection(sectionId, inputId) {
+    if (previousSection) {
+        previousSection.style.backgroundColor = '';
+        const previousTable = previousSection.querySelector('table');
+        if (previousTable) {
+            previousTable.style.border = '0';
+            previousTable.querySelectorAll('th, td').forEach(cell => {
+                cell.style.border = '1px solid #ddd;';
+            });
+        }
+    }
+    const currentSection = document.getElementById(sectionId);
+    currentSection.style.backgroundColor = '#9af4d7';
+    const currentTable = currentSection.querySelector('table');
+    if (currentTable) {
+        currentTable.style.border = '1px solid black';
+        currentTable.querySelectorAll('th, td').forEach(cell => {
+            cell.style.border = '1px solid black';
+        });
+    }
+    const activeInput = document.getElementById(inputId);
+    activeInput.focus();
+    previousSection = currentSection;
+}
+
+document.getElementById("fabricItemCreateForm").addEventListener("submit", function() {
+    var submitButton = document.getElementById("submitButton");
+    submitButton.disabled = true;
+    submitButton.innerText = "Submitting...";
+});
+
+    var scrollID="{{scrollID}}"
+        // console.log(scrollID)
+
+        // if(scrollID)
+        //        { 
+        //         $('html, body').animate({
+        //             scrollTop: $(scrollID).offset().top
+        //         }, 100); // Duration in milliseconds
+        //     }
+
+    </script>
+ 
+    <script src="{% static 'js/merchant_app/sample/script.js' %}"></script>
+{% endblock JS %}

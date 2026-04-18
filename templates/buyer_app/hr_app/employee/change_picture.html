@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="contents">
+  <div class="row">
+        <div class="col-md-6">
+            <div class="row">
+                <div class="col-md-6">
+                    <form action="" enctype="multipart/form-data" method="POST">
+                        {% csrf_token %}
+                        <div>
+                            {{form.image|as_crispy_field}}
+                        </div>
+                        <button type='submit' class='cus-btn'>Upload</button>
+                    </form>
+                </div>
+                <div class="col-md-6">
+                    <div class="show-current-image">
+                        <img id="imagePreview" class="img-fluid img-thumbnail" style="display: none; height:100px; max-width: 50%; float: left;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+      <div class=" offset-md-3 col-md-3 right">
+        {% if user_info.image %}
+            <img src = "{{user_info.image.url}}" class="img-fluid img-thumbnail" style="height:100px; max-width: 50%; float: right;" />
+        {% else %}
+            <img src = "{{user_info.employee.image.url}}" class="img-fluid img-thumbnail" style="height:100px; max-width: 50%; float: right;" />
+        {% endif %}
+      </div>
+  </div>
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      User Information
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">User Name</th>
+                <td>{{user_info.username}}</td>
+              </tr>
+              {% if user_info.email %}
+             <tr>
+                <th scope="row" class="fw-bold">Email address</th>
+                <td class="text-capitalize">{{user_info.email}}</td>
+             </tr>
+             {% endif %}
+             {% if user_info.mother_organization %}
+             <tr>
+              <th scope="row" class="fw-bold">Mother Organization</th>
+              <td>{{user_info.mother_organization}}</td>
+             </tr>
+             {% endif %}
+             {% if user_info.branch %}
+            <tr>
+              <th scope="row" class="fw-bold">Branch</th>
+              <td>{{user_info.branch}}</td>
+            </tr>
+            {% endif %}
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                  <th scope="row" class="fw-bold">First name</th>
+                  <td>{{user_info.first_name}}</td>
+               </tr>
+              {% if user_info.user_type %}
+              <tr>
+                  <th scope="row" class="fw-bold">User type</th>
+                  <td>{{user_info.user_type}}</td>
+              </tr>
+              {% endif %}
+            {% if user_info.sister_organization %}
+            <tr>
+              <th scope="row" class="fw-bold">Sister Organization</th>
+              <td>{{user_info.sister_organization}}</td>
+            </tr>
+            {% endif %}
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock MainContent %}
+
+{% block JS %}
+<script>
+    const imageInput = document.getElementById('id_image')
+    imageInput.addEventListener('change', function(event){
+        const [file] = event.target.files;
+        const preview = document.getElementById('imagePreview');
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = 'block';
+        } else {
+            preview.style.display = 'none';
+        }
+    })
+</script>
+
+{% endblock JS %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}

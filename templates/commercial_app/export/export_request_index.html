@@ -1,0 +1,432 @@
+{% extends "commercial_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+{% load custom_filters %}
+<title>Export Request</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .disabled-link {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+    .search {
+    width: 94%!important;
+  }
+  .cus-btn {
+    background: #FC6736;
+  }
+  a.cus-btn.excel:hover {
+    color: white;
+  }
+  thead tr, th, td {
+    font-size: 13px !important;
+  }
+  tbody tr, th, td {
+    font-size: 13px !important;
+  }
+  div#upcoming-exports-table_length {
+      margin-bottom: 37px;
+  }
+  div#upcoming-exports-table_filter {
+      margin-bottom: 37px;
+  }
+
+  .table-container{
+    position: relative;
+    overflow-x: auto;
+    overflow-y: auto;
+    height: 100vh;
+  }
+  thead tr, td, th {
+    font-size: 13px !important;
+  }
+  table.table.table-hover.fixed tr th {
+    color: black;
+  }
+
+  .table > :not(caption) > * > * {
+    padding: 7px 10px;
+    border: 1px solid dimgray;
+    font-size: 13px;
+    line-height: 1.5;
+}
+div#export_request_table_filter {
+    margin-bottom: 12px;
+}
+
+</style>
+<style>
+.table-container {
+  max-height: 90vh;  /* table scroll height */
+  overflow-y: auto;
+  overflow-x: auto;
+}
+#export_request_table thead th {
+  position: sticky;
+  top: 0;
+  background: #a4c2e9;
+  color: black;
+  z-index: 2;
+}
+#export_request_table {
+  border-collapse: collapse;
+  width: 100%;
+}
+#export_request_table th, #export_request_table td {
+  padding: 7px 10px;
+  border: 1px solid dimgray;
+  font-size: 13px;
+}
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+
+<div class="contents">
+  <div class="table-area">
+    <!-- Table Header -->
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4 class='fw-bold' style='font-size: 17px; color: #1f7622;'>Export Request Index &nbsp;&nbsp; {{ total_number_of_obj}} </h4>
+          </div>
+        </div>
+                <div class="col-md-8">
+          <div style="text-align: right;" class="mb-2">
+            <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px">
+                <i class="fa fa-file-excel-o" aria-hidden="true"></i>
+            </button>
+            <button type="button" onclick="printDiv('printableArea')" class="cus-btn" style="width:70px; height:30px">
+                <i class="fa fa-print" style="font-size: 16px; color:#fff"></i>
+            </button>
+        </div>
+        
+      </div>
+    </div>
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+                {% csrf_token %}
+      
+      <div class="tables table-responsive">
+       <table  class="table table-hover table-responsive"  >
+            <tbody>
+              <tr>
+
+
+                <td width=25%>{{filter_form.file|as_crispy_field}}</td>
+                <td width=25%>{{filter_form.order|as_crispy_field}}</td>
+                 <td width=25%>{{filter_form.request_type|as_crispy_field}}</td> 
+
+                 <td style="text-align:center; vertical-align:middle;">
+                      <button class="bg-primary cus-btn"  type="submit" name="button">
+                          <i class="fa fa-filter" aria-hidden="true"></i>
+                          Filter
+                      </button>
+                
+                
+                </td>
+              </tr>
+      </div>
+      </table>
+     </form>
+    
+    <div class="tables table-responsive">
+      <form method="post" action="{% url 'export_bulk_action' 'mrd_req' %}">
+      {% csrf_token %}
+      <div class="row">
+      <div class="col-md-4">
+        <div class="mb-2">
+          <button type="submit" class="cus-btn">Archive / Running </button>
+        </div>
+      </div>
+
+        </div>
+      </div>
+      <div id="printableArea" class="table-container" >
+      <table id="export_request_table" class="table table-responsive table-hover">
+        <thead>
+          <tr>
+            <th class="text-center">SL No</th>
+            <th>File</th>
+            <th>Budget</th>
+            <th>MDR</th>
+            <th>Export Code</th>
+            <th>Order Qty</th>
+            <th>Ex Factory</th>
+            <th>Value</th>
+            <th>Shipped Qty</th>
+            <th>Value</th>
+            <th>Balance</th>
+            <th>Commercial</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for export in export_request_obj %}
+            <tr>
+              <td class="text-center">
+              {% if is_request_type %} 
+                  {{forloop.counter}}
+              {% else %}
+                  {{ export_request_obj.start_index|add:forloop.counter0 }} 
+                     {% comment %} {{forloop.counter}} {% endcomment %}
+              {% endif %}</td>
+              <td>{{ export.budget.file_name }}({{export.budget.file_budget.order_no}})</td>
+              <td>{{ export.budget }}</td>
+              <td>{{ export.budget.created_by_employee }}</td>
+              <td>{{ export.export_code }}</td>
+              <td>{{ export.budget.total_qty_value.total_gmt_qty }} Pcs</td>
+              <td>{{ export.ex_factory_date }}</td>
+              <td>${{ export.budget.total_qty_value.grand_total_value|floatformat:2 }}</td>
+
+              <td>{{export.shipped_qty}} Pcs</td>
+              <td>${{export.shipped_value|floatformat:2}}</td>
+              <td>{{export.remaining_export_balance|floatformat:2}} Pcs</td>
+              <td>{{export.com_employee|default:"N/A"}}</td>
+            <td>
+              <ul class="action d-flex align-items-center">
+                  <li class="me-2">
+                      <input type="checkbox" name="selected_ids" value="{{ export.id }}">
+                  </li>
+                  <li>
+                      <a href="{% url 'commercial_export_request_details' export.id %}" class="eye-click">
+                          <i class="fa fa-eye" aria-hidden="true"></i>
+                      </a>
+                  </li>
+              </ul>
+            </td>
+            </tr>
+              {% empty %}
+                <tr>
+                <td colspan="10" class="text-center">No data found.</td>
+                </tr>
+            {% endfor %}
+              <tr>
+              <td colspan=5 class="fw-bold"> Grand Total</td>
+              <td class="fw-bold"> {{total_gmt_qty}} Pcs</td>
+              <td class="fw-bold"></td>
+              <td class="fw-bold"> ${{grand_total_value|money}}</td>
+              <td class="fw-bold"> {{shipped_qty}} Pcs</td>
+               <td class="fw-bold"> ${{shipped_value|money}}</td>
+               <td class="fw-bold"> {{balance}}Pcs</td>
+               <td></td>
+               <td></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+      </form>      
+      {% if export_request_obj.has_other_pages %}
+        <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-end">
+            {% if export_request_obj.has_previous %}
+              <li class="page-item" >
+                    <a href="?page={{ export_request_obj.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+                </li>
+              {% if export_request_obj.number > 3 %}
+              <li class="page-item">
+                <a class="page-link" href="?page=1">1</a>
+              </li>
+                {% if export_request_obj.number > 4 %}
+
+                <li class="page-item">
+                <span class="page-link">...</span>
+                </li>
+                {% endif %}
+              {% endif %}
+            {% endif %}
+
+            {% for num in export_request_obj.paginator.page_range %}
+              {% if export_request_obj.number == num %}
+              <li class="page-item active">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+              </li>
+              {% elif num > export_request_obj.number|add:'-3' and num < export_request_obj.number|add:'3' %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+              </li>
+              {% endif %}
+            {% endfor %}
+
+            {% if export_request_obj.has_next %}
+              {% if export_request_obj.number < export_request_obj.paginator.num_pages|add:'-3' %}
+                <li class="page-item">
+                <span class="page-link">...</span>
+                </li>
+                <li class="page-item">
+                <a class="page-link" href="?page={{ export_request_obj.paginator.num_pages }}">{{ export_request_obj.paginator.num_pages }}</a>
+                </li>
+              {% elif export_request_obj.number < export_request_obj.paginator.num_pages|add:'-2' %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ export_request_obj.paginator.num_pages }}">{{ export_request_obj.paginator.num_pages }}</a>
+              </li>
+              {% endif %}
+              <li class="page-item">
+              <a href="?page={{ export_request_obj.next_page_number }}" class="page-link">Next</a>
+              </li>
+            {% endif %}
+            </ul>  
+            
+        </nav>
+    </div>
+    {% endif %} 
+  </div>
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+<script>
+
+  function printDiv(divName) {
+      var originalContents = document.body.innerHTML
+      var printContents = document.getElementById(divName).innerHTML;
+      document.body.innerHTML = printContents;
+      window.print();
+      document.body.innerHTML = originalContents;
+    }
+    function ExportToExcel(type, fn, dl) {
+      var elt = document.getElementById('export_request_table');
+      var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+      return dl ?
+          XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+          XLSX.writeFile(wb, fn || ('Export Request Report.' + (type || 'xlsx')));
+    }
+$(document).ready(function() {
+
+    $('#id_file').select2({
+        width:'100%',
+    });
+    $('#id_order').select2({
+        width:'100%',
+    });
+
+    $('#id_request_type').select2({
+        width:'100%',
+    });
+
+});
+</script>
+<script type=text/javascript>
+  var ajax_search_url = "{% url 'backlog_pi_search' %}"
+  var redirect_url = "{% url 'backlog_pi_index' %}"
+  function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+          
+        )
+        location.href = href
+    
+      }
+    })
+  }
+  
+  $("#searchFileSales").keypress(function (e) { 
+    console.log('worked')
+    if (e.keyCode == 13){
+    $("#search-btn").click();
+    }
+  });
+  $("#search-btn").click(function () { 
+    console.log('worked')
+    console.log($("#searchFileSales").val())
+    if($("#searchFileSales").val())
+      $.ajax({                       
+      url: ajax_search_url,                   
+      data: {
+        'file_name': $("#searchFileSales").val()     
+      },
+      success: function (data) {   
+        $("#piList").html(data);  
+      }
+    });
+    else
+    location.href = redirect_url
+  });
+</script>
+
+<script>
+$(document).ready(function() {
+    $('#export_request_table').DataTable({
+      
+      'scrollX': true,
+      'scrollCollapse': true,
+      'fixedColumns': {
+        'leftColumns': 5
+      },  
+      "paging": false,
+      "searching": true,
+      "ordering": true,
+      "info": false,
+      "lengthMenu": [ [10, 25, 50, -1], [10, 25, 50, "All"] ],
+      "order": []
+      
+    });
+  });
+  $('#id_request_type').select2()
+  
+var file_url = "{% url 'ajax_file_order_load' %}";
+
+$("#id_file").on("change", function(){
+
+    var file_id = $(this).val();   // returns array when multi select
+
+    console.log('file ids:', file_id);
+
+    $.ajax({
+        url: file_url,
+        type: "GET",
+        data: {
+            'file_id': file_id
+        },
+        traditional: true,   // important for sending array
+        success: function(data){
+            $("#id_order").html(data);
+        }
+    });
+
+});
+</script>
+{% endblock JS %}
+

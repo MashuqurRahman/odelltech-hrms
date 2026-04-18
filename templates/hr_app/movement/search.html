@@ -1,0 +1,84 @@
+{% load static %}
+<div class="tables table-responsive" id="MovementList">
+    <table class="table table-hover">
+        <thead>
+            
+            <tr>
+                <th>
+                    SL
+                </th>
+                <th>
+                Employee Name
+                </th>
+                <th>
+                Out Time
+                </th>
+                <th>
+                In time
+                </th>
+                <th>
+                Destination
+                </th>
+                <th>
+                Reason
+                </th>
+                <th>
+                Status
+                </th>
+                <th>
+                Transport
+                </th>
+                <th>
+                Action
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in movement  %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{item.employee.name_en}}</td>
+                <td>{{item.outtime}}</td>
+                <td>{{item.intime}}</td>
+                <td>{{item.destination}}</td>
+                <td>{{item.reason}}</td>
+                {% if item.status == 'Pending'%}
+                <td style="background-color:#FFC20C;color:white" >
+                    {{ item.status }}
+                </td>
+                {% elif item.status == 'Rejected'%}
+                    <td style="background-color:red;color:white" >
+                    {{ item.status }}
+                    </td>
+                {% elif item.status == 'Approved'%}
+                    <td style="background-color:green;color:white">
+                    {{ item.status }}
+                    </td>    
+                {% endif %}
+                <td>{{item.transport}}</td>
+                <td>
+                {% if item.status == 'Pending'%}
+                <ul class="action">
+                    
+                    <li><a type="button" class="update-dept" href="{% url 'movement_update' item.id %}"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+
+                    
+
+                    <li><a  onclick="SweetDelete(event,this.href)" href="{% url 'movement_delete' item.id %}"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+                
+
+                </ul>
+                {% endif %}
+                {% if request.user.is_superuser   %}
+                                <ul class="action">
+                                 
+                                    <li><a type="button" class="update-dept" href="{% url 'movement_update' item.id %}"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+                                    {% comment %} <li><a  onclick="SweetDelete(event,this.href)" href="{% url 'movement_delete' item.id %}"><i class="fa fa-trash" aria-hidden="true"></i></a></li> {% endcomment %}
+                              </ul>
+                 {% endif %}
+            </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

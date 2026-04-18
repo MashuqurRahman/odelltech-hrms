@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+  @import url('https://fonts.maateen.me/bangla/font.css');
+  .right{
+    text-align: right !important;
+  }
+  .personal_info{
+    margin-top:8px;
+  }
+  .contents {
+    font-family: 'Bangla' !important;
+}
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+{% if employee_list%}
+<div class="table-area mt-2">
+    <div class="right">
+      <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+    </div>
+    <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+        <div>
+            <div class=row style="border-bottom:1px solid black">
+                <div class=col-3>
+                    {% if employee_list.branch.branch_logo %}
+                    <img class="img-fluid" src="{{employee_list.branch.branch_logo.url}}" alt="odel-logo" style="    height: 60px; display: block; margin: 5px auto;">
+                    {% else %}
+                    <img class="img-fluid" src="{% static 'img/odel-logo.png' %}" alt="odel-logo" style="    height: 40px; display: block; margin: 5px auto;">
+                    {% endif %}
+                </div>
+                <div class=col-9>
+                    <h3 style = 'text-align: center'>{{ employee_list.branch.name_bn }}</h3>
+                    <h5 style = 'text-align: center'>{{ employee_list.branch.address_details }}</h5>
+                </div>
+            </div>
+            <div class="">
+              <h4 style="text-align:center;">রেজিষ্টার্ড ডাকযোগে প্রেরিত</h4>
+              <p style="text-align:center;">(৩য়) পত্র</p>
+            </div>
+            <div class="list">
+              <p> <span> টিএএল/এডমিন/{{bangla_year}}</span> <span style= "float:right;"> তারিখ:........./......../২০........ ইং </span></p>
+            </div>
+            <div class="personal_info">
+              <tr>
+                <th>নাম:</th>
+                <td>{{employee_list.employee.name_bn}}</td>
+              </tr>
+              <br>
+              <tr>
+                <th>পদবী :</th>
+                <td>{{employee_list.designation.name_bn}}</td>
+              </tr>
+              <br>
+              <tr>
+                <th>সেকশন :</th>
+                <td>{{employee_list.department.name_bn}}</td>
+              </tr>
+              <br>
+              <tr>
+                <th>ডিপার্টমেন্ট  :</th>
+                <td>ঐ</td>
+              </tr>
+              <br>
+              <tr>
+                <th>কার্ড নং :</th>
+                <td>{{employee_list.employee.employee_code}}</td>
+              </tr>
+            </div>
+            <div class="row mt-3">
+              <div class="col-6">
+                <p class="fw-bold">বর্তমান ঠিকানা :</p>
+                <tr>
+                  <th>নাম:</th>
+                  <td>{{employee_list.employee.name_bn}}</td>
+                </tr>
+                <br>
+                <tr>
+                  <th>পিতা / স্বামী:</th>
+                  <td>{{employee_list.employee.father_name_bn}}</td>
+                </tr>
+                <br>
+                <tr>
+                  <th>বাসা # :</th>
+                  <td>{{employee_list.employee.present_house_no}}</td>
+                </tr>
+                <br>
+                <tr>
+                  <th>রোড # :</th>
+                  <td>{{employee_list.employee.present_road_no}}</td>
+                </tr>
+                <br>
+                <tr>
+                  <th>ব্লক # :</th>
+                  <td> </td>
+                </tr>
+                <br>
+                <tr>
+                  <th>সেকশন :</th>
+                  <td>{{employee_list.employee.present_section_no}}</td>
+                </tr>
+                <br>
+                <tr>
+                  <th>জেলা  :</th>
+                  <td>{{employee_list.employee.present_district.bn_name}}</td>
+                </tr>
+              </div>
+              <div class="col-6">
+                <p class="fw-bold">স্থায়ী ঠিকানা :</p>
+                <tr>
+                  <th>নাম:</th>
+                  <td>{{employee_list.employee.name_bn}}</td>
+                </tr>
+                <br>
+                <tr>
+                  <th>পিতা / স্বামী:</th>
+                  <td>{{employee_list.employee.father_name_bn}}</td>
+                </tr>
+                <br>
+                <tr>
+                  <th>গ্রাম:</th>
+                  <td>{{employee_list.employee.permanent_area_name}}</td>
+                </tr>
+                <br>
+                <tr>
+                  <th>ডাকঘর:</th>
+                  <td>{{employee_list.employee.permanent_PostOffice}}</td>
+                </tr>
+                <br>
+                <tr>
+                  <th>থানা:</th>
+                  <td>{{employee_list.employee.permanent_thana.bn_name}}</td>
+                </tr>
+                <br>
+                <tr>
+                  <th>জেলা :</th>
+                  <td>{{employee_list.employee.permanent_district.bn_name}}</td>
+                </tr>
+              </div>
+            </div>
+            <div class="subject mt-4">
+              <p class="fw-bold">বিষয় : <u>বাংলাদেশ শ্রম আইন, ২০০৬ এর ধারা-২৭(৩ক) মোতাবেক স্বেচ্ছায় চাকুরী থেকে অব্যাহতি প্রসঙ্গে।</u></p>
+            </div>
+            <div class="details">
+                <p>জনাব/জনাবা,<br><br> আপনি গত ......./....../২০........ ইং তারিখ থেকে অদ্যাবদি মোট  ............ দিন কারখানা কর্তৃপক্ষের বিনা অনুমতিতে কর্মস্থলে অনুপস্থিত রয়েছেন। আপনার অনুপস্থিতির বিষয়টি আপনাকে গত ......./......./२०.......... ইং তারিখে রেজিষ্টার্ড ডাকযোগে প্রেরিত পত্র (সূত্রঃ টিএএল/এডমিন/২০.../ ) এর মাধ্যমে অবহিত করা হয়েছিল। কিন্তু আপনি অদ্যাবদি কাজে যোগদান করেননি এবং আপনার অনুপস্থিতির কারণ উল্লেখপূর্বক কোন জবাবও দাখিল করেননি। পরবর্তিতে গত......./....../২০.....ইং তারিখে রেজিষ্টার্ড ডাকযোগে প্রেরিত পত্র (সূত্রঃ টিএএল/এডমিন/২০ / ) এর মাধ্যমে আত্মপক্ষ সমর্থনের সুযোগ গ্রহন করার জন্য আপনাকে অনুরোধ জানানো হয়েছিল, কিন্তু আপনি তা গ্রহন পূর্বক নিম্নস্বাক্ষরকারীর দপ্তরে স্বশরীরে হাজির হননি ।<br><br>উপরোল্লেখিত অবস্থার প্রেক্ষিতে বাংলাদেশ শ্রম আইন, ২০০৬ এর ধারা-২৭(৩ক) মোতাবেক আপনি স্বেচ্ছায় চাকুরী থেকে অব্যাহতি গ্রহণ করেছেন বলে গণ্য হবে এবং তা আপনার অনুপস্থিতির প্রথম দিন অর্থাৎ................../...................../২০..................... ইং তারিখ থেকে কার্যকর হবে।<br>আপনার পাওনাদি (যদি কিছু থাকে) অতিসত্ত্বর কারখানার হিসাব বিভাগের সাথে যোগাযোগ করে বুঝে নেওয়ার জন্য অনুরোধ করা হলো।<br><br>আপনার বিশ্বস্ত, <br>{{ employee_list.branch.name_bn }} এর পক্ষে,<br> <br> <br> <br><br>ব্যবস্থাপক <br>মানব সম্পদ ও প্রশাসন<br><br>অনুলিপিঃ</p>
+              <ol>
+                  <li>১। ফ্যাক্টরী ম্যানেজার</li>
+                  <li>২। নিরাপত্তা শাখা</li>
+                  <li>৩। হিসাব বিভাগ</li>
+                  <li>৪। ব্যক্তিগত নথি</li>
+                  <li>৫। নোটিশ বোর্ড </li>
+              </ol>
+          </div>
+        </div>
+    
+    </div>
+  </div>
+{% endif %}
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+<script type=text/javascript>
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+    var load_designation_url = "{% url 'ajax-load-designation' %}"  
+
+</script>
+<!-- <script src="{% static 'js/payroll/intime_outtime_missing/create.js' %} "></script> -->
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+<script>
+    $("#id_date").attr("type", "date");
+
+
+    function printDiv(divName) {
+        var originalContents = document.body.innerHTML
+        var printContents = document.getElementById(divName).innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+      }
+
+      function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('leftee_employee_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('leftee_employee_report.' + (type || 'xlsx')));
+        }
+</script>
+{% endblock JS %}

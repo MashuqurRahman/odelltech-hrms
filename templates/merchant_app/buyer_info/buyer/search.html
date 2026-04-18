@@ -1,0 +1,49 @@
+<table class="table table-hover table-responsive" id="search_object">
+    <thead>
+        <tr style="background-color: #e8e8e8;">
+        <th>SL</th>
+        <th>Name</th>
+        <th>Contact</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Active Status</th>
+        <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if obj_list %}
+        {% for item in obj_list  %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{ item.name}}</td>
+            <td>{{ item.contact|default:"N/A" }}</td>
+            <td>{{ item.email|default:"N/A" }}</td>
+            <td>{{ item.address|default:"N/A" }}</td>
+            <td>{{ item.is_active|default:"N/A" }}</td>
+            <td>
+            <ul class="action">
+                {% comment %} <li >
+                    <a type="button" href="{% url 'development_planning_details' item.id %}">
+                    
+                        <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                </li> {% endcomment %}
+                <li>
+                    <a type="button" href="{% url 'buyer_update' item.id %}">
+                        <i class="fa fa-pencil" aria-hidden="true"></i>
+                    </a>
+                    </li>
+                <li>
+                    <a onclick="SweetDelete(event,this.href)" href="{% url 'buyer_delete' item.id %}">
+                    <i class="fa fa-trash" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </ul> 
+            </td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr class="text-center"><td colspan="10">Data not found</td></tr>
+        {% endif %}
+    </tbody>
+</table>

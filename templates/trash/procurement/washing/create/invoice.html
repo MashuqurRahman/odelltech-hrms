@@ -1,0 +1,205 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <!-- Meta Tag -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="keywords" content="Responsive, Multipurpose, one page, Portfolio, Business">
+    <meta name="description" content="Responsive HTML Business Template">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- CSS style  links-->
+    
+    <link rel="stylesheet" href="{% static 'css/apexcharts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datetimepicker.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
+    
+  </head>
+  <style>
+   <style>
+    @media(min-width:768px){
+        #watermark {
+  /* the image you want to 'watermark' */
+        /*height: 50% !important; /* or whatever, equal to the image you want 'watermarked' */
+        /*width: 100% !important ; /* as above */
+        background-image: url(../img//odell.jpg)!important;
+        background-position: 0 0 !important;
+        background-repeat: no-repeat !important;
+        position: absolute !important;
+        opacity: 0.5 !important;
+        text-align: center !important;
+        margin-top: 10% !important;
+        margin-left: 5% !important;
+        }
+    }
+     @media(max-width:768px){
+        .right{
+            text-align:center
+        }
+    }
+  </style>
+  </style>
+  <body>
+<div class="contents">
+          <div class="tables table-responsive"  id="employee-attendance-general-report-table-pdf">
+              <div id="watermark">
+                </div>
+                <div class="invoice" id="content" >
+                <div class="table-area">
+                <div class="table-title">
+                    <div class="invoice-title">
+                      <h4>O'Dell Group. <small>Date: {{washing_booking.created_date}}</small></h4>
+                    </div>
+                  <div class="row invoice-info">
+                    <div class="col-4 invoice-col">
+                      <p class="fw-bold"> P/I Address</p>
+                      <address>
+                        <strong>{{washing_booking.pi_address.name}}</strong>
+                        <br> {{washing_booking.pi_address.section_address}}, {{washing_booking.pi_address.thana}}, {{booking.pi_address.district}}, {{washing_booking.pi_address.division}}   <br> Email: {{washing_booking.pi_address.email}}
+                      </address>
+                    </div>
+                    <div class="col-4 invoice-col">
+                    <p class="fw-bold">Supplier, </p> 
+                    <address>
+                        <strong>{{supplier}}</strong>
+                        <br> {{washing_booking.supplier_address}}<br> 
+                        {% comment %} San Francisco, CA 94107 <br> Phone: (555) 539-1037 <br> Email: john.doe@example.com {% endcomment %}
+                      </address>
+                    </div>
+                    <div class="col-4 invoice-col">
+                      <b><span class="fw-bold">Invoice</span> #{{washing_booking.booking_number}}</b><br>
+                      <b><span class="fw-bold">Item  :</span> {{washing_booking.item}}</b>
+                      
+                      <br>
+                      <b><span class="fw-bold">Style Number :</span   </b> {{washing_booking.style}} <br>
+                      <b><span class="fw-bold">Buyer  :</span></b> {{washing_booking.style.buyer}}<br>
+                      <b><span class="fw-bold">Factory  :</span></b> {{washing_booking.factory}} <br>
+                      <b><span class="fw-bold">PO :</span></b> {% for po in washing_booking_pos  %}
+                          {{po.po_number}},
+                      {% endfor %} <br>
+                      <b><span class="fw-bold">From   :</span></b> {{washing_booking.team}}
+                    </div>
+                  </div>
+                  <div class="row mt-3">
+                    <div class="col-12 table-responsive">
+                      <table class="table table-hover">
+                        <thead>
+                          <tr>
+                            
+                            <th>Color</th>
+                            <th>Description</th>
+                            <th>Shrinkage</th>
+                            <th>C/W</th>
+                            <th>G. QTY</th>
+                            <th>Consumption</th>
+                            <th>Total QTY</th>
+                            <th>Price in BDT</th>
+                            
+
+                          </tr>
+                        </thead>
+                        <tbody>
+                         {% for item_specification in washing_booking_specifications  %}
+                          <tr>
+                           
+                              <td>{{item_specification.color}}</td>
+                              <td>{{item_specification.description}}</td>
+                              <td>{{booking.item.shrinkage}}</td>
+                              <td>{{booking.item.cuttable_width}}</td>Cuttable width
+                              <td>{{booking.gmts_qty}}</td>
+                              <td>{{booking.item.consumption}}</td>
+                              <td>{{item_specification.quantity}} {{item_specification.unit}}</td>
+                              <td>{{item_specification.amount}} </td>
+                          </tr>
+                          {% endfor %}
+                         
+                     
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm">
+                      <p class="lead">Terms and Conditions</p>
+                      <div class="">
+                        <ul>
+                          <li style="font-size: 12px;">
+                           All test must be passed in the first attempt. Further test cost will be deducted from the PI value.
+                          </li>
+                          <li style="font-size: 12px;">
+                           All test must be passed in the first attempt. Further test cost will be deducted from the PI value.
+                          </li>
+                          <li style="font-size: 12px;">
+                           All test must be passed in the first attempt. Further test cost will be deducted from the PI value.
+                          </li>
+                          <li style="font-size: 12px;">
+                           All test must be passed in the first attempt. Further test cost will be deducted from the PI value.
+                          </li>
+                          <li style="font-size: 12px;">
+                           All test must be passed in the first attempt. Further test cost will be deducted from the PI value.
+                          </li>
+                          
+                         </ul>
+                    </div>
+                      <!-- <img class="img-fluid" src="assets/img/visa.png" alt="Visa">
+                      <img class="img-fluid" src="assets/img/mastercard.png" alt="Mastercard">
+                      <img class="img-fluid" src="assets/img/american-express.png" alt="American Express">
+                      <img class="img-fluid" src="assets/img/paypal2.png" alt="Paypal">
+                      <p class="hins"> Etsy doostang zoodles disqus groupon greplin oooj voxy zoodles, weebly ning heekya handango imeem plugg dopplr jibjab, movity jajah plickers sifteo edmodo ifttt zimbra. </p> -->
+                    </div>
+                    <div class="col-sm">
+                      <p class="lead">Amount Due 2/22/2014</p>
+                      <div class="subtotal table-responsive">
+                        <table class="table">
+                          <tbody>
+                            <tr>
+                              <th style="width:50%">Total QTY:</th>
+                              <td>{{total_qty}}</td>
+                            </tr>
+                            <tr>
+                              <th>Total Price</th>
+                              <td>{{total_price}}</td>
+                            </tr>
+                            {% comment %} <tr>
+                              <th>Shipping:</th>
+                              <td>$5.80</td>
+                            </tr>
+                            <tr>
+                              <th>Total:</th>
+                              <td>$265.24</td>
+                            </tr> {% endcomment %}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          
+            <div class="row no-print text-end" id="btn_hidd">
+              <div class="col-12">
+                <button type="button" onclick="generate_pdf(event)" id="generate-load" class="cus-btn2" target="_blank"<i class="fa fa-download" aria-hidden="true"></i> Generate PDF </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+<script>
+  function generate_pdf(event){
+    btn_hidd.style.visibility = 'hidden'
+    print()
+  }
+    
+</script>
+
+

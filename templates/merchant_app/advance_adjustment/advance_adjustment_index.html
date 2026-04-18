@@ -1,0 +1,148 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Advance Adjustments</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4 class='fw-bold'>Advance Adjustment Requests</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          <div class="add-btn">
+            <a href="{% url 'advance-adjustment' %}"> 
+              <button class="cus-btn" type="button">
+                  <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                  Add New
+              </button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% comment %} <div class="table-header p-0 mt-3">
+      <div class="row">
+        <div class="col-md-3">
+          <div class="data-search">
+            <div class="input-group search">
+              <input type="search" class="form-control" id="searchobject" placeholder="Search...">
+              <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> {% endcomment %}
+
+    <div class="tables table-responsive" id="search_object">
+      <table class="table table-hover table-bordered table-striped table-sm">
+        <thead>
+          <tr style="background-color: #e8e8e8;">
+            <th>SL</th>
+            <th>File</th>
+            <th>Budget</th>
+            <th>Lots (Adjustment)</th>
+            <th>Received Amount</th>
+            <th>Adjustment</th>
+            <th>Receive Date</th>
+            <th>Status</th>
+           
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if adjustment_obj %}
+            {% for adj in adjustment_obj %}
+              <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ adj.budget.file_name }}</td>
+                <td>{{ adj.budget }}</td>
+                <td>
+                  <ul>
+                    {% for lot in adj.lot_advance_request.all %}
+                      <li>{{ lot.lot }}: {{ lot.adjustment_price }}</li>
+                    {% empty %}
+                      <li>No lots</li>
+                    {% endfor %}
+                  </ul>
+                </td>
+                <td>${{ adj.to_be_adjusted }}</td>
+                <td>${{ adj.adjusted_value }}</td>
+                <td>{{ adj.recive_date }}</td>
+                <td>{{ adj.get_fnb_status_display }}</td>
+              
+                <td>
+                  <ul class="action">
+                     <li>
+                      <a href="{% url 'advance-adjustment-detail' adj.id %}">
+                        <i class="fa fa-pencil" aria-hidden="true"></i>
+                      </a>
+                    </li>
+                    <li>
+                      <a onclick="SweetDelete(event,this.href)" href="{% url 'advance-adjustment-delete' adj.id %}">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                      </a>
+                    </li> 
+                  </ul>
+                </td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr class="text-center"><td colspan="9">Data not found</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock MainContent %}
+
+{% block JS %}
+<script type="text/javascript">
+
+
+  function SweetDelete(e, href){
+    e.preventDefault();
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        location.href = href;
+      }
+    });
+  }
+
+</script>
+{% endblock JS %}

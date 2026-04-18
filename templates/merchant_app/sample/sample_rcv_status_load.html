@@ -1,0 +1,246 @@
+
+
+<div class="table-area mt-2">
+    
+    <div class="tables table-responsive" id="sample-pdf">
+               
+
+
+
+      <div class="table-area" id='styledetails'>
+       
+    </div>
+   <div class="table-area" id='fabricinfo'>
+    <div class="table-title">
+        <div class="row">
+            <div class="col-md-6">
+                <h4>Fabric Information</h4>
+                
+            </div>
+            <div class="col-md-6">
+              
+            </div>
+        </div>
+    </div>
+    <div class="table-header">
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table table-bordered  table-responsive">
+                 <tbody>
+                        {% if fabric_info_list %}
+                                <tr class="fw-bold">
+                                    <th>SL</th>
+                                    <th>Fabric Application</th>
+                                    <th>Fabric</th>
+                                    <th>Consumption</th>
+                                
+                                    <th>Wastage</th>
+                                    <th>Required</th>
+                                    <th>Deliverable QTY</th>
+                                    <th>EDD</th>
+                                    <th>Material Quality</th>
+                                    <th>Receiving Status</th>
+                                    <th>Receive Date</th>
+                                    <th>Planned Sewing Date</th>
+                                    <th>Remarks</th>
+
+                      
+                                </tr>
+                                {% for item in fabric_info_list %}
+                                    {% if item.remarks != 'N/A' or item.status == True %}
+                                   
+                                    <tr style="background-color:red !important; color:white !important;">
+                                        <td style="color:white !important;">{{ forloop.counter }}</td>
+                                        <td style="color:white !important;">{{ item.fabric_application }}</td>
+                                        <td style="color:white !important;">{{ item.fabric }}</td>
+                                        <td style="color:white !important;">{{ item.consumption }} {{ item.unit_merchant }}</td>
+                                        <td style="color:white !important;">{{ item.wastage }} % </td>
+                                        <td style="color:white !important;">{{ item.total_uses|floatformat:3 }} {{ item.unit_merchant }}</td>
+                                        <td style="color:white !important;">{{ item.deliverable_quantity_merchant }} {{ item.unit_merchant }}</td>
+                                        <td style="color:white !important;">{{ item.edd }}  </td>
+                                        <td style="color:white !important;">{{ item.quality_used }} </td>
+                                        <td style="color:white !important;">{{ item.fabric_material_rcv_status }}  </td>
+                                        <td style="color:white !important;">{{ item.material_receive_date_sample }}  </td>
+                                        <td style="color:white !important;">{{ sample.planned_sewing_date }}  </td>
+
+                                        <td style="color:white !important;">{{ item.remarks }}  </td>
+                                    </tr>
+                                    {% else %}
+                                    <tr style="background-color:white !important; color:block !important;">
+                                        <td>{{ forloop.counter }}</td>
+                                        <td >{{ item.fabric_application }}</td>
+                                        <td >{{ item.fabric }}</td>
+                                        <td >{{ item.consumption }} {{ item.unit_merchant }}</td>
+                                        <td >{{ item.wastage }} % </td>
+                                        <td >{{ item.total_uses|floatformat:3 }} {{ item.unit_merchant }}</td>
+                                        <td >{{ item.deliverable_quantity_merchant }} {{ item.unit_merchant }}</td>
+                                        <td >{{ item.edd }}  </td>
+                                        <td >{{ item.quality_used }} </td>
+                                        <td >{{ item.fabric_material_rcv_status }}  </td>
+                                        <td >{{ item.material_receive_date_sample }}  </td>
+                                        <td >{{ sample.planned_sewing_date }}  </td>
+                                        <td >{{ item.remarks }}  </td>
+                                    </tr>
+                                    {% endif %}
+                  
+                                    
+                                {% endfor %}
+                        {% elif fabric_package %}
+                            <tr >
+                                <td colspan=10 class='fw-bold'>Fabric Package {{fabric_package.0.status}}</td>
+                            </tr>
+                            {% if fabric_package.0.status == True or fabric_package.0.remarks != 'N/A' %}
+                            <tr style="background-color:red !important; color:white !important;">
+                            {% else %}
+                            <tr style="background-color:white !important; color:block !important;">
+                            {% endif %}
+                                <td style="color:block !important;">Description :</td>
+                                <td style="color:block !important;">{{fabric_package.0.description}}</td>
+                                <td style="color:block !important;">EDD :</td>
+                                <td style="color:white !important;">{{fabric_package.0.edd}}</td>
+                                <td class="fw-bold" style="color:white !important;">Date :</td>
+                                <td style="color:block !important;">{{fabric_package.0.material_receive_date_sample}}</td>
+                                <td class="fw-bold">Remarks :</td>
+                                <td style="color:block !important;">{{fabric_package.0.remarks}}</td>
+                                <td class="fw-bold">Planned Sewing Date :</td>
+                                <td style="color:block !important;">{{sample.planned_sewing_date}}</td>
+                                
+                
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td class='fw-bold' style="color:white !important;">Fabric Package</td>
+                            </tr>
+                            <tr>
+                            
+                                <td style="color:white !important;">No Data Found</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="table-area" id='accessoryinfo'>
+  <div class="table-title">
+      <div class='row'>
+          <div class="col-md-6">
+              <h4>Accessory Information</h4>
+          </div>
+          
+
+          <div class="col-md-6">
+          
+          </div>
+      </div>
+  </div>
+  
+  <div class="table-header">
+      <div class="row">
+          <div class="col-md-12">
+              <table class="table table-bordered">
+                 <tbody>
+                 
+                   {% if accessory_info_list %}
+                      <tr class="fw-bold">
+                          <th>SL</th>
+                          <th>Accessory Item</th>
+                          <th>Description</th>
+                          <th>Consumption</th>
+                          <th>Wastage</th>
+                          <th>Required</th>
+                          <th>Deliverable QTY</th>
+                          <th>EDD</th>
+                          
+                          <th>Quality Used</th>
+                          <th>Receiving Status</th>
+                          <th>Receive Date</th>
+                          <th>Planned Sewing Date</th>
+                          <th>Remarks</th>
+                      </tr>
+                  
+                  
+                    
+                          {% for item in accessory_info_list %}
+                           {% if item.remarks != 'N/A' or item.status == True %}
+                                   
+                           <tr style="background-color:red !important; color:white !important;">
+                            <td style="color:white !important;">{{ forloop.counter }}</td>
+                            <td style="color:white !important;">{{ item.accessory  }}</td>
+                            <td style="color:white !important;">{{ item.accessory_description  }}</td>
+                            <td style="color:white !important;">{{ item.consumption }} {{item.accessory_unit_merchant}}</td>
+                            <td style="color:white !important;">{{ item.wastage }} %</td>
+                            <td style="color:white !important;">{{ item.total_uses|floatformat:3 }} {{item.accessory_unit_merchant}}</td>
+                            <td style="color:white !important;">{{ item.accessory_deliverable_quantity_merchant }} {{item.accessory_unit_merchant}}</td>
+                            <td style="color:white !important;">{{ item.edd }} </td>
+                            <td style="color:white !important;">{{ item.accessory_quality_used  }} </td>
+                            <td style="color:white !important;">{{ item.accessory_material_rcv_status  }} </td>
+                  
+                            <td style="color:white !important;">{{ item.material_receive_date_sample }}  </td>
+                            <td style="color:white !important;">{{ sample.planned_sewing_date }}  </td>
+
+                            <td style="color:white !important;">{{ item.remarks }}  </td>
+                           
+                                            
+                        </tr>
+                            {% else %}
+                            <tr style="background-color:white !important; color:block !important;">
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ item.accessory  }}</td>
+                                <td>{{ item.accessory_description  }}</td>
+                                <td>{{ item.consumption }} {{item.accessory_unit_merchant}}</td>
+                                <td>{{ item.wastage }} %</td>
+                                <td>{{ item.total_uses|floatformat:3 }} {{item.accessory_unit_merchant}}</td>
+                                <td>{{ item.accessory_deliverable_quantity_merchant }} {{item.accessory_unit_merchant}}</td>
+                                <td>{{ item.edd }} </td>
+                                <td>{{ item.accessory_quality_used  }} </td>
+                                <td>{{ item.accessory_material_rcv_status  }} </td>
+                      
+                                <td>{{ item.material_receive_date_sample }}  </td>
+                                <td >{{ sample.planned_sewing_date }}  </td>
+
+                                <td>{{ item.remarks }}  </td>
+                               
+                                                
+                            </tr>
+                            {% endif %}
+              
+                          {% endfor %}
+                      {% elif accessory_package %}
+                          <tr >
+                              <td colspan="10" class='fw-bold'>Accessory Package</td>
+                          </tr>
+                          {% if accessory_package.0.status == True or accessory_package.0.remarks != 'N/A' %}
+                          <tr style="background-color:red !important; color:white !important;">
+                          {% else %}
+                          <tr style="background-color:white !important; color:block !important;">
+                          {% endif %}
+                              <td class="fw-bold" style="color:black !important;" >Description :</td>
+                              <td style="color:block !important;">{{accessory_package.0.description}}</td>
+                              <td style="color:block !important;" class="fw-bold">EDD :</td>
+                              <td style="color:block !important;">{{accessory_package.0.edd}}</td>
+                              <td style="color:block !important;" class="fw-bold">Date :</td>
+                              <td style="color:block !important;">{{accessory_package.0.material_receive_date_sample}}</td>
+                              <td style="color:block !important;" class="fw-bold">Remarks :</td>
+                              <td style="color:block !important;">{{accessory_package.0.remarks}}</td>
+                              <td class="fw-bold">Planned Sewing Date :</td>
+                              <td style="color:block !important;">{{sample.planned_sewing_date}}</td>
+                          </tr>
+                      {% else %}
+                          <tr>
+                              <td style="color:white !important;" class='fw-bold'>Accessory Package</td>
+                          </tr>
+                          <tr>
+                          
+                              <td style="color:white !important;">No Data Found</td>
+                          </tr>
+                      {% endif %}
+                  </tbody>
+              </table>
+          </div>
+      </div>
+  </div>
+
+</div>
+</div>

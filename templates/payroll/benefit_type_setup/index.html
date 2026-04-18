@@ -1,0 +1,463 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+    @media(min-width:768px){
+        .right{
+            text-align:right
+        }
+    }
+     @media(max-width:768px){
+        .right{
+            text-align:center
+        }
+    }
+    .search {
+      width: 94%!important;
+    }
+
+    .upercase{
+      text-transform: capitalize;
+    }
+  </style>
+
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+          <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+  {% endfor %}
+{% endif %}
+  {% if request.user.is_superuser == True %}
+  <div class="contents">
+    <div class="table-area">
+      <div class="table-title">
+        <div class="row">
+          <div class="col-md-4">
+              <div class="benefit-type">
+              <h4>Benefits Type</h4>
+              </div>
+          </div>
+          <div class="col-md-8">
+            <div class="add-btn">
+              <a href="{% url 'benefit-type-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                Benefit Type
+            </button></a>
+          </div>
+          </div>
+        </div>
+      </div>
+  <div class="table-header bg-white">
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+      {% csrf_token %}
+      
+      <div class="row">
+        <div class="col-md-12">
+        <div class="row">
+          <div class="col-md-3 fw-bold">
+            {{form.mother_organization|as_crispy_field }}
+          </div> 
+          <div class="col-md-3 fw-bold">
+            {{form.sister_organization|as_crispy_field }}
+          </div> 
+          <div class="col-md-2 fw-bold">
+            {{form.branch|as_crispy_field }}
+          </div> 
+        <div class="col-md-1" style="margin-top: 31px;">
+          <button type="submit" class="cus-btn">Show</button>
+        </div>
+        <div class="col-md-3">
+          </div>
+        </div>
+      </div>
+  
+      </div>
+    </div>
+    </form>
+  </div>
+  {% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin'%}
+  <div class="contents">
+    <div class="table-area">
+      <div class="table-title">
+        <div class="row">
+          <div class="col-md-4">
+              <div class="benefit-type">
+              <h4>Benefits Type</h4>
+              </div>
+          </div>
+          <div class="col-md-8">
+            <div class="add-btn">
+              <a href="{% url 'benefit-type-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                Benefit Type
+            </button></a>
+          </div>
+          </div>
+        </div>
+      </div>
+  <div class="table-header bg-white">
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+      {% csrf_token %}
+      
+      <div class="row">
+        <div class="col-md-12">
+        <div class="row">
+          <div class="col-md-3 fw-bold">
+            {{form.sister_organization|as_crispy_field }}
+          </div> 
+          <div class="col-md-2 fw-bold">
+            {{form.branch|as_crispy_field }}
+          </div> 
+        <div class="col-md-1" style="margin-top: 31px;">
+          <button type="submit" class="cus-btn">Show</button>
+        </div>
+        <div class="col-md-3">
+          </div>
+        </div>
+      </div>
+  
+      </div>
+    </div>
+    </form>
+  </div>
+    {% elif request.user.user_type == 'Sister_Organization_admin'%}
+      <div class="contents">
+          <div class="table-area">
+            <div class="table-title">
+              <div class="row">
+                <div class="col-md-4">
+                    <div class="benefit-type">
+                    <h4>Benefits Type</h4>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                  <div class="add-btn">
+                    <a href="{% url 'benefit-type-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                      <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                      Benefit Type
+                  </button></a>
+                </div>
+                </div>
+              </div>
+            </div>
+        <div class="table-header bg-white">
+          <form method="post" id="personForm" data-cities-url="" novalidate>
+            {% csrf_token %}
+            
+            <div class="row">
+              <div class="col-md-12">
+              <div class="row">
+                <div class="col-md-2 fw-bold">
+                  {{form.branch|as_crispy_field }}
+                </div> 
+              <div class="col-md-1" style="margin-top: 31px;">
+                <button type="submit" class="cus-btn">Show</button>
+              </div>
+              <div class="col-md-3">
+                </div>
+              </div>
+            </div>
+        
+            </div>
+          </div>
+          </form>
+        </div>
+        {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+        <div class="contents">
+        {% endif %} 
+        
+{% if benefit_type %}
+    
+    <div class="table-area">
+
+    <!-- table-title -->
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="benefit-type">
+            <h4>Benefits Type</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+        {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+        {% if 'benefit_type_add' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+        <div class="add-btn">
+        <a href="{% url 'benefit-type-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+          <i class="fa fa-plus-circle" aria-hidden="true"></i>
+          Benefit Type
+          </button></a>
+          </div>
+          {% endif %}
+        {% endif %}
+        </div>
+      </div>
+    </div>
+    <!-- table-title -->
+    
+      <div class="table-header">
+        <div class="row">
+          {% if benefit_type %}
+          <div class="col-md-3">
+            <div class="data-search">
+                <div class="input-group search">
+                    <input type="search" class="form-control" id="searchBenefitType" placeholder="Search...">
+                    <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
+                </div>
+            </div>
+            {% endif%}  
+        </div>
+      </div>
+      <div class="tables table-responsive" id="Benefit-type">
+      <table class="table table-striped table-hover">
+          <thead>
+              <tr>
+                <th>
+                    SL
+                </th>
+                <th>
+                    Benefit Name
+                </th>
+                <th>
+                    Type
+                </th>
+                <th>
+                  Which Percent
+                </th>
+                <th>
+                  Is percent
+                </th>
+                <th>
+                  How Much
+                </th>
+                <th>    
+                  Amount
+                </th>
+                <th>    
+                    Eligible Days
+                </th>
+                <th>
+                    Action
+                </th>
+              </tr>
+          </thead>
+          <tbody>
+            {% for item in benefit_type  %}
+              <tr>
+                <td>
+                    {{ forloop.counter }}
+                </td>
+                <td class="upercase">
+                    {{ item.name}}   
+                </td>
+                  <td class="upercase">
+                    {{ item.benefit_types}}
+                </td>
+                {% if item.which_percent == 'gorss_without_benefit' %}
+                <td class="upercase">
+                    Gorss without benefit
+                </td>
+                {% else %}
+                <td class="upercase">
+                  {{item.which_percent}}
+                </td>
+                {% endif %}
+                {% if item.is_percent == True %}
+                <td>
+                  Yes
+               </td>
+               {% else %}
+               <td>
+                 No
+               </td>
+                {% endif %}
+                
+                {% if item.how_much == None %}
+                  <td> </td>
+                  {% else %}
+                  <td>
+                    {{ item.how_much}}
+                </td>
+                {% endif %}
+                {% if item.amount == None %}
+                  <td> </td>
+                  {% else %}
+                  <td>
+                    {{ item.amount}}
+                </td>
+                {% endif %}
+                {% if item.eligible_days == None %}
+                <td> </td>
+                {% else %}
+                <td>
+                  {{ item.eligible_days}}
+              </td>
+              {% endif %}
+                <td>
+                      <ul class="action">
+                      {% if 'benefit_type_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                        <li><a type="button" class="update-dept" href="{% url 'benefit-type-update' item.id %}"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+                      {% endif %}
+                      {% if 'benefit_type_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                      <li><a  onclick="SweetDelete(event,this.href)" href="{% url 'benefit-type-delete' item.id %}"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+                      {% endif %}
+                    
+                  </ul> 
+                </td>
+                {% endfor %}
+          </tbody>
+      </table>
+      </div>
+
+      <div class="table-footer">
+        {% if benefit_type.has_other_pages %}
+            <nav aria-label="Page navigation example">
+                <ul class="pagination justify-content-end">
+                    {% if benefit_type.has_previous %}
+                      <li class="page-item" >
+                            <a href="?page={{ benefit_type.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+                        </li>
+                      {% if benefit_type.number > 3 %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page=1">1</a>
+                      </li>
+                        {% if benefit_type.number > 4 %}
+
+                        <li class="page-item">
+                        <span class="page-link">...</span>
+                        </li>
+                        {% endif %}
+                      {% endif %}
+                    {% endif %}
+
+                    {% for num in benefit_type.paginator.page_range %}
+                      {% if benefit_type.number == num %}
+                      <li class="page-item active">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                      </li>
+                      {% elif num > benefit_type.number|add:'-3' and num < benefit_type.number|add:'3' %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                      </li>
+                      {% endif %}
+                    {% endfor %}
+
+                    {% if benefit_type.has_next %}
+                      {% if benefit_type.number < benefit_type.paginator.num_pages|add:'-3' %}
+                        <li class="page-item">
+                        <span class="page-link">...</span>
+                        </li>
+                        <li class="page-item">
+                        <a class="page-link" href="?page={{ benefit_type.paginator.num_pages }}">{{ benefit_type.paginator.num_pages }}</a>
+                        </li>
+                      {% elif benefit_type.number < benefit_type.paginator.num_pages|add:'-2' %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page={{ benefit_type.paginator.num_pages }}">{{ benefit_type.paginator.num_pages }}</a>
+                      </li>
+                      {% endif %}
+                      <li class="page-item">
+                      <a href="?page={{ benefit_type.next_page_number }}" class="page-link">Next</a>
+                      </li>
+                    {% endif %}
+                </ul>  
+              </nav> 
+        {% endif %}
+      </div>
+    
+  </div>
+  {% else %}
+<!-- table-area  -->
+<div class="table-area">
+
+    <!-- table-title -->
+    <!-- table-title -->
+    <div class="row">
+        <div class="col-md-4">
+          <div class="benefit-type">
+        
+          </div>
+        </div>
+        <div class="col-md-8">
+        {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+        {% if 'benefit_type_add' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+        <div class="add-btn">
+        <a href="{% url 'benefit-type-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+          <i class="fa fa-plus-circle" aria-hidden="true"></i>
+          Benefit Type
+          </button></a>
+          </div>
+          {% endif %}
+        {% endif %}
+        </div>
+      </div>
+    <div class="tables">
+        <table class="table table-striped table-hover">
+            <thead>
+              <tr>
+                <th>
+                    SL
+                </th>
+                <th>
+                    Benefit Name
+                </th>
+                <th>
+                    Type
+                </th>
+                <th>
+                 Which Percent
+                </th>
+                <th>
+                 Is percent
+                </th>
+                <th>
+                 How Much
+                </th>
+                <th>    
+                  Amount
+                </th>
+                <th>    
+                   Eligible Days
+                </th>
+                <th>
+                    Action
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center;" colspan="10">No Data Found</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    </div>
+                <!-- table-area  -->
+    <!-- table-area  -->
+    <!-- table-area  -->
+    {% endif %}
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}              
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    var redirect_url = "{% url 'benefit-type-index' %}"
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var ajax_search_url = "{% url 'benefit-type-search' %}"
+  </script>
+<script src="{% static 'js/payroll/benefites_type/index.js' %} "></script>
+
+
+{% endblock JS %}

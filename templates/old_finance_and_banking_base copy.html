@@ -1,0 +1,370 @@
+
+
+{% load static %}
+{% comment %} {% load compress %} {% endcomment %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {% block title %}
+    <title>Account </title>
+    {% endblock title %}
+
+    <!-- Meta Tag -->
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+    <meta content="Responsive, Multipurpose, one page, Portfolio, Business" name="keywords">
+    <meta content="Responsive HTML Business Template" name="description">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <link rel="icon" type="image/png" href="{% static 'img/logo-s.png' %}">
+
+    <!-- Google Fonts -->
+    <!-- CSS style  links-->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    
+    <link rel="stylesheet" href="{% static 'css/apexcharts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datetimepicker.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"> 
+    <link href="{% static 'css/finance_and_banking/style.css' %}" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+
+    <style>
+
+        .hamburger-btn {
+            font-size: 26px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .mobile-menu {
+            display: none;
+            background-color: #fff;
+            padding: 10px;
+            border-top: 1px solid #ccc;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        .mobile-menu ul li {
+            margin: 10px 0;
+        }
+
+        .mobile-menu ul li a {
+            display: block;
+            padding: 8px 10px;
+            color: #333;
+            text-decoration: none;
+        }
+
+        .mobile-menu ul li a.active,
+        .mobile-menu ul li a:hover {
+            background-color: #f4f4f4;
+        }
+
+        @media (min-width: 768px) {
+            .mobile-nav-toggle,
+            .mobile-menu {
+                display: none !important;
+            }
+        }
+
+
+
+        .tabs-menus{
+            margin: 0px 10px 0px 10px;
+        }
+        .alert-success {
+            color: #0f5132;
+            background-color: #d1e7dd;
+            border-color: #badbcc;
+            margin: 0px 10px 0 10px;
+        }
+        .f_nd_b_dashboard_card{
+            transition: .3s;
+        }
+        .f_nd_b_dashboard_card:hover{
+            transform: scale(1.1)
+        }
+    </style>
+    {% block Style %}
+    
+    {% endblock Style %}
+</head>
+<body>
+<!-- loader -->
+<div class="loaders">
+    <div class="loader"></div>
+</div>
+<!-- loader -->
+
+
+<!-- main-area -->
+<section class="main-area">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 p-0">
+                <div class="">
+                    <!-- header-area -->
+                    <div class="header-area" style="width:100% !important">
+                      <div class="row">
+                        <div class="col-4">
+                        </div>
+                        <div class="col-4 mt-2">
+                          <div class="log desktop-view">
+                              <a href="https://odelltech.com/">
+                                <img class="big-logo" src="/static/img/logo.png" alt="logo">
+                              </a>
+                            </div>
+                        </div>
+                      <div class="col-4">
+                          <div class="notification">
+                              <ul>
+                                  <li class="dropdown">
+                                      <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown1" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                              <i class="fa fa-cog" aria-hidden="true"></i> </a>
+      
+                                          <ul class="dropdown-menu" aria-labelledby="navbarDropdown1">
+                                              <li><a class="dropdown-item" href="/factory/factory-employee/employee-user-profile"><i class="fa fa-user" aria-hidden="true"></i> profile</a></li>
+                                              
+                                              <li><a class="dropdown-item" href="/registration/user/change-password/"><i class="fa fa-cog" aria-hidden="true"></i> Change Password</a></li>
+                                              <li><a class="dropdown-item" href="/registration/logout/"><i class="fa fa-sign-out" aria-hidden="true"></i> logout</a></li>
+                                          </ul>
+                                      </li>
+                              </ul>
+                          </div>
+                      </div>
+                    </div>
+                </div>
+                <div class="tabs-menus">
+                    <ul>
+                        <li><a href="{% url 'home_index' %}" class="">Home</a>
+                            <!-- sub -->
+                            
+                            <!-- sub -->
+                            
+                        </li>
+                        
+                        <li>
+                            <a href="{% url 'finance_and_banking-dashboard' %}"
+                            class="{% if request.resolver_match.url_name == 'finance_and_banking-dashboard' %}active{% endif %}">
+                            Dashboard
+                            </a>
+                        </li>
+                       
+                            
+                        {% with current=request.resolver_match.url_name %}
+                        <li>
+                            <a href="#"
+                            class="{% if current in 'file-backlog-index backlog_budget_costing_index' %}active{% endif %}">
+                            Backlog
+                            </a>
+                            <ul class="dropd-menu">
+                                <li>
+                                    <a href="{% url 'file-backlog-index' %}"
+                                    class="{% if current == 'file-backlog-index' %}active{% endif %}">
+                                    Backlog File Budget
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'backlog_budget_costing_index' %}"
+                                    class="{% if current == 'backlog_budget_costing_index' %}active{% endif %}">
+                                    Backlog Budget Costing
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                        {% endwith %}
+                        
+                        {% if request.user.is_superuser == True %}
+                            
+                            {% with current=request.resolver_match.url_name %}
+                            <li>
+                                <a href="#" class="{% if current in 'bank-index team-index team-user-index beneficiary-companies-index branch-bank-index roman_numbers_index' %}active{% endif %}">
+                                    Settings
+                                </a>
+                                <!-- sub -->
+                                <ul class="dropd-menu">
+                                    <li>
+                                        <a href="{% url 'bank-index' %}" class="{% if current == 'bank-index' %}active{% endif %}">Bank</a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'team-index' %}" class="{% if current == 'team-index' %}active{% endif %}">Team</a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'team-user-index' %}" class="{% if current == 'team-user-index' %}active{% endif %}">Team User</a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'beneficiary-companies-index' %}" class="{% if current == 'beneficiary-companies-index' %}active{% endif %}">Beneficiary Company</a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'branch-bank-index' %}" class="{% if current == 'branch-bank-index' %}active{% endif %}">Bank Branch</a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'roman_numbers_index' %}" class="{% if current == 'roman_numbers_index' %}active{% endif %}">Roman Numbers</a>
+                                    </li>
+                                </ul>
+                                <!-- sub -->
+                            </li>
+                            {% endwith %}
+                        {% endif %}
+  
+                        {% with current=request.resolver_match.url_name %}
+                        <li>
+                            <a href="#" class="{% if current in 'file-index file_sales_contract_index file-budget-revision backlog_budget_costing_replace' %}active{% endif %}">
+                                Filing
+                            </a>
+                            <ul class="dropd-menu">
+                                <li>
+                                    <a href="{% url 'file-index' %}" class="{% if current == 'file-index' %}active{% endif %}">File</a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'file_sales_contract_index' %}" class="{% if current == 'file_sales_contract_index' %}active{% endif %}">File Sales Contract</a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'file-budget-revision' %}" class="{% if current == 'file-budget-revision' %}active{% endif %}">Budget Revision</a>
+                                </li>
+                                <li>
+                                    <a href="{% url 'backlog_budget_costing_replace' %}" class="{% if current == 'backlog_budget_costing_replace' %}active{% endif %}">Budget item Merge</a>
+                                </li>
+                            </ul>
+                        </li>
+                        {% endwith %}
+
+                        {% with current=request.resolver_match.url_name %}
+                        <li>
+                            <a href="{% url 'budgets_views' %}" class="{% if current == 'budgets_views' %}active{% endif %}">
+                                Orders
+                            </a>
+                        </li>
+                        {% endwith %}
+                        {% with current=request.resolver_match.url_name %}
+                        <li>
+                            <a href="#" class="{% if current in 'backlog_pi_index btb_lc_index dummy_btb_lc_index agent_commission_btb_lc_index payment-index old-btb-payment-Upload old-btb-payment-create cash_payment_index' %}active{% endif %}">
+                                BTB(75%)
+                            </a>
+                            <ul class="dropd-menu">
+                                <li><a href="{% url 'backlog_pi_index' %}" class="{% if current == 'backlog_pi_index' %}active{% endif %}">Proforma Invoice</a></li>
+                                <li><a href="{% url 'btb_lc_index' %}" class="{% if current == 'btb_lc_index' %}active{% endif %}">BTB LC</a></li>
+                                <li><a href="{% url 'dummy_btb_lc_index' %}" class="{% if current == 'dummy_btb_lc_index' %}active{% endif %}">Office Head</a></li>
+                                <li><a href="{% url 'agent_commission_btb_lc_index' %}" class="{% if current == 'agent_commission_btb_lc_index' %}active{% endif %}">Buying Commission</a></li>
+                                <li><a href="{% url 'payment-index' %}" class="{% if current == 'payment-index' %}active{% endif %}">BTB Payments</a></li>
+                                <li><a href="{% url 'old-btb-payment-Upload' %}" class="{% if current == 'old-btb-payment-Upload' %}active{% endif %}">Upload BTB Payments (OLD)</a></li>
+                                <li><a href="{% url 'old-btb-payment-create' %}" class="{% if current == 'old-btb-payment-create' %}active{% endif %}">BTB Payments(OLD)</a></li>
+                                <li><a href="{% url 'cash_payment_index' %}" class="{% if current == 'cash_payment_index' %}active{% endif %}">Cash Payments</a></li>
+                            </ul>
+                        </li>
+                        {% endwith %}
+                        {% with current=request.resolver_match.url_name %}
+                        <li>
+                            <a href="#" class="{% if current == 'financial-caclulation-index' %}active{% endif %}">
+                                Financial Insights(25%)
+                            </a>
+                            <ul class="dropd-menu">
+                                <li><a href="{% url 'financial-caclulation-index' %}" class="{% if current == 'financial-caclulation-index' %}active{% endif %}">ECC/PCC/Negotiation</a></li>
+                            </ul>
+                        </li>
+                        {% endwith %}
+                            
+                        {% with current=request.resolver_match.url_name %}
+                            <li>
+                                <a href="#" class="{% if current in 'consignment_report btblc_budget_report calculation_report old-budget-report old-budget-order-wise-financed-report old-budget-order-wise-lend-report' %}active{% endif %}">
+                                    Reports
+                                </a>
+                                <ul class="dropd-menu">
+                                    <li>
+                                        <a href="{% url 'consignment_report' %}" 
+                                        class="{% if current == 'consignment_report' %}active{% endif %}">
+                                        Consignment Report
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'btblc_budget_report' %}" 
+                                        class="{% if current == 'btblc_budget_report' %}active{% endif %}">
+                                        BTB LC Budget Report
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'calculation_report' %}" 
+                                        class="{% if current == 'calculation_report' %}active{% endif %}">
+                                        Calculation Report
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'old-budget-report' %}" 
+                                        class="{% if current == 'old-budget-report' %}active{% endif %}">
+                                        Old Costing Report
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'old-budget-order-wise-financed-report' %}" 
+                                        class="{% if current == 'old-budget-order-wise-financed-report' %}active{% endif %}">
+                                        Old Order Wise Financed Report
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'old-budget-order-wise-lend-report' %}" 
+                                        class="{% if current == 'old-budget-order-wise-lend-report' %}active{% endif %}">
+                                        Old Order Wise Lending Report
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        {% endwith %}
+                    </ul>
+
+                </div>
+                {% block MainContent %}
+                
+                {% endblock MainContent %}
+                
+                <div class="main-contents">
+
+
+                </div>
+                <!-- main-contents -->
+
+            </div>
+        </div>
+    </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.all.min.js"></script>
+<!-- Js script links-->
+
+<!-- Js script links-->
+<script src="{% static 'js/jquery-3.6.0.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/apexcharts.min.js' %}"></script>
+<script src="{% static 'js/bootstrap-datetimepicker.min.js' %}"></script>
+<script src="{% static 'js/select2.min.js' %}"></script>
+<script src="{% static 'js/jquery.bootstrap.modal.forms.min.js' %}"></script>
+<script src="{% static 'js/script.js' %}"></script>
+<script src="{% static 'js/jQuery.print.min.js' %}"></script>
+<script src="{% static 'js/jQuery.print.min.js' %}"></script>
+<script src="{% static 'js/merchant_app/base/script.js' %}"></script>
+
+{% block JS %}
+<script>
+  $(document).ready(function () {
+    $('#menu-toggle').on('click', function () {
+      $('#mobile-menu').slideToggle();
+    });
+  });
+</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+{% endblock JS %}
+</body>
+</html>

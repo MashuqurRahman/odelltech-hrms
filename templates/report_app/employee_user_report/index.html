@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+{% endblock title %}
+{% block Style %}
+<style>
+    .right{
+       text-align: right !important;
+     }
+     .rowhight{
+       height:5px !important;
+     }
+   </style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+{% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Employee User Name
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              {{form.mother_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+              {{form.sister_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+              {{form.branch|as_crispy_field}}
+
+            </div>
+          </div>
+          
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if user_list %}
+<div class="table-area mt-2">
+    <div class="right">
+     <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+    </div>
+    <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+        <table class="table" id="tbl_absent_export">
+            <thead>
+              <tr>
+                <th class="text-center">SL No</th>
+                <th>Employee</th>
+                <th>Employee Code</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>User Name</th>
+                <th>Biometric ID</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for report in user_list  %}
+                <tr>
+                  <td class="text-center">{{forloop.counter}}</td>
+                  <td>{{ report.0 }}</td>
+                  <td>{{ report.1 }}</td>
+                  <td>{{ report.2 }}</td>
+                  <td>{{ report.3}}</td>
+                  <td>{{ report.4}}</td>
+                  <td>{{ report.5 }}</td>
+                </tr>
+                {% endfor %}
+                <tr>
+            </tbody>
+        </table>
+    </div>
+  </div>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+</script>
+
+<script src="{% static 'js/hr_app/department/create.js' %} "></script>
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<!-- <script src="{% static 'js/payroll/intime_outtime_missing/create.js' %} "></script> -->
+<script>
+    $("#id_date").attr("type", "date");
+
+
+    function printDiv(divName) {
+        var originalContents = document.body.innerHTML
+        var printContents = document.getElementById(divName).innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+      }
+
+
+      
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('tbl_absent_export');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('Absent_report.' + (type || 'xlsx')));
+        }
+</script>
+
+{% endblock JS %}

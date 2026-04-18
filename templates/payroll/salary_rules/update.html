@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Update Salary Rules</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Update Salary Rules
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    {{form.mother_organization|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                    {{form.sister_organization|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                    {{form.branch|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{form.on_which_penalty_permanent|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    {{form.on_which_penalty_provision|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                    {{form.grace_period_time|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                    {{form.grace_period_day|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{form.stamp|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    {{form.deduction_process|as_crispy_field}}
+                </div> 
+                <div class="col-md-3" style="margin-top: 40px;">
+                    {{form.time_based_remuneration|as_crispy_field}}
+                </div> 
+            </div>
+        </div>
+   
+
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 12px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Update</button>
+        </div>
+    </div>
+    </div>
+</div>
+</form>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+    $(document).ready(function(){
+        $("#id_mother_organization").select2();
+        $("#id_sister_organization").select2();
+        $("#id_branch").select2();
+        $("#id_on_which_penalty_permanent").select2();
+        $("#id_on_which_penalty_provision").select2();
+        $("#id_deduction_process").select2();
+    })
+</script>
+
+{% endblock JS %}

@@ -1,0 +1,176 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% load custom_filters %}
+{% load widget_tweaks %}
+
+<div class="form">
+   
+    <div class="table-header">
+                    
+        <div class="row">
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Accessory</span></th>
+                    <td>{% render_field form.accesory class="form-control" %}  </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Description</span></th>
+                    <td> {% render_field form.material_description class="form-control" %}</td>
+    
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Supplier</span></th>
+                    <td>
+                        {% render_field form.supplier class="form-control" %}
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Supplier Type</span></th>
+                    <td>
+                        {% render_field form.supplier_type class="form-control" %}
+                    </td>
+                </tr>
+                
+                
+               
+            </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Supplier Origin</span></th>
+                    <td>{% render_field form.supplier_origin class="form-control" %}  </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Consumption</span></th>
+                    <td> {% render_field form.consumption class="form-control" %}</td>
+    
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50 required"><span class="m-2">Wastage(%)</span></th>
+                    <td>
+                        {% render_field form.wastage class="form-control" %}
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row" class="fw-bold td50 required"><span class="m-2">Unit</span></th>
+                    <td>
+                        {% render_field form.unit class="form-control" %}
+                    </td>
+                </tr>
+                
+                
+               
+            </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Cost Per Unit</span></th>
+                    <td>{% render_field form.cost_per_unit class="form-control" %}  </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Total Usages</span></th>
+                    <td> {% render_field form.total_usages class="form-control" %}</td>
+    
+                </tr>
+               
+
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Total Cost</span></th>
+                    <td>
+                        {% render_field form.total_cost class="form-control" %}
+                    </td>
+                </tr>
+                
+                
+               
+            </tbody>
+            </table>
+        </div>
+
+
+
+
+
+
+
+    </div>
+
+
+</div>
+
+    
+        
+        
+
+
+                <input type="hidden" name="accID" value={{form.instance.id}}>
+
+                
+               
+                   
+                     
+                </div>
+
+                <div class="modal-footer">
+                
+                
+
+                    <button type="submit" class="cus-btn" name="" value=""><i class="fa fa-floppy-o" aria-hidden="true" ></i> Save</button>
+        
+                    </div>
+          
+
+    <script>
+
+        $("#id_accesory").change(function () {
+            var accessoryId = $(this).val();  
+            $.ajax({                       
+              url: unitURL,      
+              data: {
+                'accessoryId': accessoryId   
+              },
+              success: function (data) {
+                $("#id_unit").html(data);  
+                }
+            }); 
+          });
+
+          $("#id_accesory").select2({dropdownParent: $('#accessoryUpdateForm')})
+
+
+          $(document).ready(function () {
+            function calculateTotals() {
+                var consumption = parseFloat($('#id_consumption').val()) || 0;
+                var wastage = parseFloat($('#id_wastage').val()) || 0;
+                var costPerUnit = parseFloat($('#id_cost_per_unit').val()) || 0;
+        
+                var totalUsage = consumption + (consumption * (wastage/100));
+                var totalCost = totalUsage * costPerUnit;
+        
+                $('#id_total_usages').val(totalUsage.toFixed(8));
+                $('#id_total_cost').val(totalCost.toFixed(8));
+            }
+        
+            // Trigger calculation on input change
+            $('#id_consumption, #id_wastage, #id_cost_per_unit').on('input', calculateTotals);
+        
+            // Initial calculation on page load
+            calculateTotals();
+        });
+
+
+
+
+    </script>

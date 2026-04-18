@@ -1,0 +1,6 @@
+<option value="">--SELECT--</option>
+{% for employee in employees %}
+{% if employee.user %}
+<option value="{{ employee.user_id }}">{{ employee.user}}</option>
+{% endif %}
+{% endfor %}

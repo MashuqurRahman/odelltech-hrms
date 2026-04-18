@@ -1,0 +1,218 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Export Request Details</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+  .bg-light.card-header.fw-bold.row.px-1 {
+    background: rgb(115 83 184 / 35%) !important;
+  }
+  .right {
+    text-align: right !important;
+  }
+  .cus-btn:hover {
+    color: white;
+  }
+  .rowhight {
+    height: 5px !important;
+  }
+  .highlighted-row {
+    background-color: yellow !important;
+  }
+  .cus-btn {
+    background: #283593;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 7px;
+    font-weight: 400 !important;
+  }
+  .row-right-padding-zero {
+    --bs-gutter-x: 0rem !important;
+    flex-wrap: wrap;
+  }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+      <div class="card mt-2">
+        <div class="bg-light card-header fw-bold row px-1 row-right-padding-zero" style="margin-left: 0px; margin-right: 0px;">
+          <div class="col-md-10 px-1">Export Request Upcoming Details</div>
+        </div>
+        <div class="table-header">
+
+
+          <div class="row">
+            <div class="col-md-6">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr><th class="fw-bold">Budget</th><td>{{ export_obj.budget }}</td></tr>
+                  <tr><th class="fw-bold">Sales Contract No</th><td>{{ export_obj.sc_lc_number }}</td></tr>
+                  <tr><th class="fw-bold">Booking Date From MDR</th><td>{{ export_obj.booking_date_from_mdr|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Mode OF Shipment</th><td>{{ export_obj.get_mode_of_shipment_display|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Destination Country</th><td>{{ export_obj.destination_country|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Destination Port</th><td>{{ export_obj.destination_port|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Shipment Date</th><td>{{ export_obj.shipment_date|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Cut of Date</th><td>{{ export_obj.cut_of_date|default:"N/A" }}</td></tr>
+                  <tr>
+                    <th class="fw-bold">Documents</th>
+                    <td>
+                      {% if export_packing_list_obj %}
+                        {% for doc in export_packing_list_obj %}
+                          <a href="{{ doc.packing_list.url }}" target="_blank">Documents {{ forloop.counter }}</a><br>
+                        {% endfor %}
+                      {% else %}
+                        N/A
+                      {% endif %}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="col-md-6">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr><th class="fw-bold">Ex Factory</th><td>{{ export_obj.ex_factory|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Inspection Date</th><td>{{ export_obj.inspection_date|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Ex Factory Date</th><td>{{ export_obj.ex_factory_date|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Carton QTY</th><td>{% if export_obj.carton_qty %}{{ export_obj.carton_qty }} Pcs {% else %}N/A {% endif %}</td></tr>
+                  <tr><th class="fw-bold">Team</th><td>{{ export_obj.budget.team|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Weight</th><td>{% if export_obj.weight %}{{ export_obj.weight }} Kg{% else %}N/A{% endif %}</td></tr>
+                  <tr><th class="fw-bold">CBM</th><td>{{ export_obj.cbm|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Submit To Commercial</th><td>{{ export_obj.get_com_submission_display|default:"N/A" }}</td></tr>
+                  <tr><th class="fw-bold">Remarks</th><td>{{ export_obj.remarks|default:"N/A" }}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+            {% if queryset %}
+              <div class="table-responsive">
+                <table class="table table-bordered table-sm">
+                  <thead>
+                    <tr style="background-color: #e8e8e8">
+                      <th>Style</th>
+                      <th>Lot Number</th>
+                      <th>Color</th>
+                      <th>Size</th>
+                      <th>Unit Price</th>
+                      <th>CTN</th>
+                      <th>SKU</th>
+                      <th>HS Code</th>
+                      <th>Export Qty</th>
+                      <th>Export Value</th>
+     
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% regroup queryset by size_scales.style_number as grouped_forms %}
+                    {% for group in grouped_forms %}
+                      {% for form in group.list %}
+                        <tr>
+                          {% for hidden in form.hidden_fields %}
+                            {{ hidden }}
+                          {% endfor %}
+                          {% if forloop.first %}
+                          <td rowspan="{{ group.list|length }}">{{ group.grouper }}</td>
+                          {% endif %}
+                          <td>{{ form.size_scales.lot_number }}</td>
+                          <td>{{ form.size_scales.color }}</td>
+                          <td>{{ form.size_scales.size }}</td>
+                          <td>${{ form.size_scales.unit_price }}</td>
+                          <td>{{form.export_ctn|default:"N/A"}}</td>
+                          <td>{{form.export_sku|default:"N/A"}}</td>
+                          <td>{{form.export_hs_code|default:"N/A"}}</td>
+                          <td>{{ form.export_qty }}</td>
+                          <td>${{ form.export_value }}</td>
+         
+                        </tr>
+                      {% endfor %}
+                    {% endfor %}
+                  </tbody>
+                    <tfoot>
+                      <tr>
+                        <td colspan="8" class="text-end fw-bold"><strong>Total:</strong></td>
+                        <td id="total_qty_id" class="fw-bold">{{export_obj.shipped_qty}} Pcs</td>
+                        <td id="total_value_id" class="fw-bold">${{export_obj.shipped_value}}</td>
+                      </tr>
+                    </tfoot>
+                </table>
+              </div>
+            {% else %}
+              <div class="alert alert-info text-center">No data found.</div>
+            {% endif %}
+
+
+        </div> <!-- .table-header -->
+      </div> <!-- .card -->
+    </div> <!-- .table-title -->
+  </div> <!-- .table-area -->
+</div> <!-- .contents -->
+{% endblock MainContent %}
+
+{% block meassage %}
+{% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+  $(document).ready(function(){
+    $("#id_destination_country").select2();
+    $("#id_destination_port").select2();
+    $("#id_mode_of_shipment").select2();
+    $("#id_ex_factory").select2();
+    $("#id_com_submission").select2();
+  })
+</script>
+<script>
+function initializeExportQtyCalculation() {
+  const totalFormsInput = document.getElementById('id_form-TOTAL_FORMS');
+  if (!totalFormsInput) return;
+
+  const totalForms = parseInt(totalFormsInput.value);
+
+  function updateTotals() {
+    let totalQty = 0;
+    let totalValue = 0;
+
+    for (let i = 0; i < totalForms; i++) {
+      const qtyField = document.getElementById(`id_form-${i}-export_qty`);
+      const priceField = document.getElementById(`id_form-${i}-unit_price`);
+      const valueField = document.getElementById(`id_form-${i}-export_value`);
+
+      if (!qtyField || !priceField || !valueField) continue;
+
+      const qty = parseFloat(qtyField.value) || 0;
+      const price = parseFloat(priceField.value) || 0;
+      const exportValue = qty * price;
+
+      valueField.value = exportValue.toFixed(2);
+      totalQty += qty;
+      totalValue += exportValue;
+    }
+
+    document.getElementById("total_qty_id").textContent = totalQty.toFixed(2);
+    document.getElementById("total_value_id").textContent = totalValue.toFixed(2);
+  }
+
+  for (let i = 0; i < totalForms; i++) {
+    const qtyField = document.getElementById(`id_form-${i}-export_qty`);
+    if (qtyField) {
+      qtyField.addEventListener("input", updateTotals);
+    }
+  }
+
+  updateTotals(); // initial call
+}
+
+document.addEventListener("DOMContentLoaded", initializeExportQtyCalculation);
+</script>
+
+{% endblock JS %}

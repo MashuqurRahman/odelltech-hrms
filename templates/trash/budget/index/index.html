@@ -1,0 +1,246 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Budget Index</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 100%!important;
+  }
+
+  .fa-plus {
+    background: #0077b7!important;
+    color: #fff;
+  
+  }
+  .fa {
+    display: inline-block;
+    font: normal normal normal 14px/1 FontAwesome;
+    font-size: inherit;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% comment %} {% if request.user.is_superuser == True %}
+      {% include 'marchant_app/budget/index/super_admin_index.html' %}
+  {% endif %} {% endcomment %}
+
+  {% comment %} {% if request.user.user_type == 'Mother_Organization_admin' %}
+      {% include 'marchant_app/sample_section/index/mother_admin_index.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Sister_Organization_admin' %}
+      {% include 'marchant_app/sample_section/index/sister_admin_index.html' %}
+  {% endif %}
+
+  {% if request.user and  request.user.user_type != 'Sister_Organization_admin'  and request.user.user_type != 'Mother_Organization_admin' and request.user.is_superuser != True %}
+      {% include 'marchant_app/sample_section/index/merchant_admin.html' %}
+  {% endif %} {% endcomment %}
+
+  {% comment %} {% if lot_number_list %} {% endcomment %}
+
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="sample-name">
+          <h4>Budgets Index</h4>
+        </div>
+      </div>
+      <div class="col-md-8">
+          <div class="add-btn">
+              <a href="{% url 'merchant-budget-create' %}"> 
+                <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                  <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                  Budget Create
+                </button>
+              </a>
+          </div>
+        </div>
+    </div>
+  </div>
+  <!-- table-title -->
+  <div class="table-header">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="data-search">
+          <div class="input-group search">
+            <input type="search" class="form-control" id="search_budgets" placeholder="Search...">
+            <span class="input-group-text" id="search-budget-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tables table-responsive" id="budget">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th>Budget Name</th>
+          <th>PO</th>
+          <th>Style Number</th>
+          <th>Finance Company</th>
+          <th>File Name</th>
+          <th>Status</th>
+          <th>Preview</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for budget in budgets_list  %}
+        
+        <tr>
+          <td class="text-center">{{forloop.counter}}</td>
+          <td>{{ budget.0 }}</td>          
+          <td>{{ budget.1 }}</td>
+          <td>{{ budget.2 }}</td>
+          <td>{{ budget.3.name }}</td> 
+          <td>
+          {% if budget.5 %}
+            {{ budget.5.file.name }}
+          {% else %}
+            Not Assigned
+          {% endif %}
+          </td>         
+          <td>{{ budget.4.is_cost_submit_status }}</td>
+          <td>
+              <ul class="action">
+              <li>
+                <a href="{% url 'budget-privew-create' budget.4.id %}">
+                  <button type="button" class="cus-btn">Preview</button>
+                </a>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if lot_number_list.has_other_pages %}
+    <nav aria-label="Page navigation example">
+      <ul class="pagination justify-content-end">
+        {% if lot_number_list.has_previous %}
+        <li class="page-item" >
+          <a href="?page={{ lot_number_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled">
+          <a class="page-link" href="#" tabindex="-1">Previous</a>
+        </li>
+        {% endif %}
+        {% for i in lot_number_list.paginator.page_range %}
+          {% if lot_number_list.number == i %}
+            <li class="page-item active">             
+              <a class="page-link" href="#">{{i}}</a>
+            </li>
+          {% else %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+        {% if lot_number_list.has_next %}
+        <li class="page-item">
+          <a href="?page={{ lot_number_list.next_page_number }}" class="page-link">Next</a>
+        </li>
+        {% else %}
+        <li class="disabled page-item">
+          <a href="#" class="page-link">Next</a>
+        </li>
+        {% endif %}
+      </ul>    
+    </nav>
+    {% endif %}
+  
+</div>
+
+{% comment %} {% else %}
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="">
+        <div class="team-name">
+          <h4 class="text-center">No Data Found</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %} {% endcomment %}
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  {% comment %} var redirect_url = "{% url 'sample-index' %}" {% endcomment %}
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var ajax_search_url = "{% url 'search-ajax' %}" 
+  
+</script>
+<script src="{% static 'js/marchant_app/budget/index.js' %} "></script>
+<script>
+    // Get all info messages
+    var info_messages = document.getElementsByClassName('alert');
+
+    setTimeout(function(){
+        for (var i = 0; i < info_messages.length; i ++) {
+            // Set display attribute as !important, neccessary when using bootstrap
+            info_messages[i].setAttribute('style', 'display:none !important');
+        }
+    }, 5000);
+
+    $("#search_budgets").keypress(function (e) { 
+    if (e.keyCode == 13){
+    $("#search-budget-btn").click();
+    }
+  });
+  
+  $("#search-budget-btn").click(function () { 
+    console.log('worked')
+    console.log($("#search_budgets").val())
+    if($("#search_budgets").val())
+      $.ajax({                       
+      url: ajax_search_url,                   
+      data: {
+        'search_input': $("#search_budgets").val()     
+      },
+      success: function (data) {   
+        $("#budget").html(data); 
+        console.log(data) 
+      }
+    });
+    else
+    location.href = ajax_search_url
+  });
+
+    
+</script>
+{% endblock JS %}

@@ -1,0 +1,2 @@
+Requirement already satisfied: openpyxl in d:\f_nd_b_02_05_2025\env\lib\site-packages (3.0.9)
+Requirement already satisfied: et-xmlfile in d:\f_nd_b_02_05_2025\env\lib\site-packages (from openpyxl) (1.1.0)

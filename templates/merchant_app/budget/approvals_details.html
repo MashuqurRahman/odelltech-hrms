@@ -1,0 +1,834 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Budget Approvals  Details</title>
+{% endblock title %}
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+    @media(min-width:768px){
+        .right{
+            text-align:right
+        }
+    }
+     @media(max-width:768px){
+        .right{
+            text-align:center
+        }
+    }
+    table, td, th {
+      border: 1px solid black;
+    }
+    .table-responsive table, td, th {
+      border: 1px solid black!important;
+    }
+    .table-responsive table, td{
+      font-size:10px!important;
+      text-align:right!important;
+    }
+    .table-responsive table, tr th{
+      font-size:12px!important;
+      text-align:center!important;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    @page { size: landscape; }
+  .select2-selection__rendered{
+      line-height: 39px !important;
+      margin-top: -4px !important;
+      width:100% !important;
+    }
+    .select2-container {
+      width:100% !important;
+  }
+    .select2-container .select2-selection--single {
+      height: 35px !important;
+    }
+    .select2-selection__arrow {
+      height: 34px !important;
+      
+    }
+    .select2-selection__arrow b{
+      border-color:#FFF transparent transparent transparent !important;
+    }
+    .select2-container .select2-selection--single {
+      height: 35px !important;
+      text-align: center;
+  }
+  </style>
+{% endblock Style %}
+
+{% block MainContent %}
+{% if messages %}
+{% for message in messages %}
+  <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+{% endfor %}
+{% endif %}
+<div class="contents">
+<div class="table-area">
+  <div class="tables" id="employee-attendance-general-report-table-pdf">
+    <div>
+      <h3 style = 'text-align: center'>{{budget_info.finance_company.name}}</h3>
+      <h6 style = 'text-align: center'> {{budget_info.finance_company.section_address}}{{budget_info.finance_company.thana}},{{budget_info.finance_company.district}},{{budget_info.finance_company.division}}</h6>
+      {% comment %} <p style = 'font-size: 10px' class="fw-bold py-3 my-3">Budget : <span style="font-size: 10px">{{budget_info}}</span></span></p>
+      <p style = 'font-size: 10px' class="fw-bold py-3 my-3">FILE # <span style="font-size: 10px"></span></span></p>
+      <p style = 'font-size: 10px' class="fw-bold py-3 my-3"> <span style="font-size: 10px"></span></span></p> {% endcomment %}
+    </div>
+    <h3 style = 'text-align: left'>Budget Approvals  Details</h3>
+    <table class="table  table-hover" id="budget_report" style="color:black">
+ 
+          <tbody>
+            <tr class="fw-bold">
+              {% if request.user.is_superuser == True %}
+              <th  rowspan="3" class="fw-bold bgc-dark-green">Approvals</th>
+              {% elif management_user == None %}
+              <th  rowspan="2" class="fw-bold">Approvals</th>
+              {% else %}
+              <th  rowspan="3" class="fw-bold">Approvals</th>
+              {% endif %}
+              <th   class="fw-bold">Approver</th>
+              <th   class="fw-bold">Status</th>
+              <th   class="fw-bold" colspan=2>Remarks</th>
+              <th   class="fw-bold" colspan=3>Change Type</th>
+              
+
+            </tr>
+            <tr class="fw-bold">
+              <td   class="fw-bold">{% if budget_info.approved_by_user %} {{budget_info.approved_by_user}} {% else %}N/A{% endif %}</td>
+              <td   class="fw-bold"> {% if budget_info.budget_submit_status == 'not_submit' %} Submit Again {% else %}{{budget_info.get_budget_submit_status_display}}{% endif %}</td>
+              <td   class="fw-bold" colspan=2> {% if budget_info.comment %}{{budget_info.comment}}{% else %} N/A{% endif %}</td>
+              <td   class="fw-bold" colspan=3>   <div class="mt-2">
+                {% if budget.management_budget_submit_status != 'Approved' %}
+                {% if budget.budget_submit_status == 'Pending' or budget.budget_submit_status == 'Approved' %}
+                <form method="post" id="personForm" data-cities-url="" novalidate>
+                  {% csrf_token %}
+                <div class="row">
+           
+                  <div class="col-md-3" style="margin-top:-27px;">
+                    {{budget_remark.costing_rejection_comment|as_crispy_field}}
+                  </div>
+                  <div class="col-md-6 fw-bold center">
+                    {{budget_status_form.approval_is_budget_submit_status|as_crispy_field}}
+                    
+                  </div> 
+                  <div class=" col-md-1 fw-bold">
+                    <button type="submit" class="cus-btn">Submit</button>
+                  </div> 
+            
+                
+                       
+            
+                    
+                </div>
+              </form>
+              {% endif %}
+                {% endif %}
+                </td>
+              
+
+            </tr>
+            <tr class="fw-bold">
+
+              {% if management_user != None  or request.user.is_superuser == True %}
+              <td   class="fw-bold">{% if budget_info.management_user %} {{budget_info.management_user}} {% else %}N/A{% endif %}</td>
+              <td   class="fw-bold"> {% if budget_info.management_budget_submit_status == 'not_submit' %} Submit Again {% else %} {{budget_info.get_management_budget_submit_status_display}} {% endif %}</td>
+              <td   class="fw-bold" colspan=2> {% if budget_info.management_comment %}{{budget_info.management_comment}} {% else %} N/A {% endif %}</td>
+              <td   class="fw-bold" colspan=3>   
+              
+                <div class="mt-2">
+                  {% if budget.management_budget_submit_status == 'Pending' or budget.management_budget_submit_status == 'Approved' %}    
+                <form method="post" id="personForm" data-cities-url="" novalidate>
+                  {% csrf_token %}
+                <div class="row">
+             
+                  <div class="col-md-3" style="margin-top:-27px;">
+                    {{mangement_budget_remark.management_comment|as_crispy_field}}
+                  </div>
+                  <div class=" col-md-6 fw-bold">
+                    {{mangement_budget_status_form.management_submit_status|as_crispy_field}}
+                    
+                  </div> 
+                  <div class=" col-md-1 fw-bold">
+                    <button type="submit" class="cus-btn">Submit</button>
+                  </div> 
+            
+                
+                       
+            
+                    
+                </div>
+              </form>
+              {% endif %}
+              </div>
+              {% endif %}
+            </td>
+              
+
+            </tr>
+            <tr class="fw-bold">
+              <th class="fw-bold">Budget :</th>
+              <th colspan=7 class="fw-bold">{{budget_info}}</th>
+
+            </tr>
+            <tr class="fw-bold">
+              <th class="fw-bold">FILE #</th>
+              <th colspan=7 class="fw-bold"></th>
+
+            </tr>
+            <tr class="fw-bold">
+              <th class="fw-bold">SC No : :</th>
+              <th colspan=7 class="fw-bold"></th>
+
+            </tr>
+          <tr class="fw-bold">
+              <th class="fw-bold">Style</th>
+              <th class="fw-bold">Quantity</th>
+              <th class="fw-bold">CM/Pc (incl com)</th>
+              <th class="fw-bold">TTL CM Value</th>
+             
+              <th class="fw-bold">CM(Excl. Commercial)</th>
+              <th class="fw-bold">TTL CM Value(Excl. Commercial)</th>
+              <th class="fw-bold" >Unit Price</th>
+             
+              <th class="fw-bold">TTL  Value </th>
+        
+            </tr>
+
+          {% for item in style_wise_commercial_budget_cost_list %}
+          <tr>
+
+              <td style="text-align:center!important;">{{item.0}}</td>
+              <td >$ {{item.1|floatformat:2}} Pcs</td>
+              <td >$ {{item.4|floatformat:2}}</td>
+              <td>$ {{item.5|floatformat:2}}</td>
+              <td>$ {{item.6|floatformat:2}}</td>
+              <td>$ {{item.7|floatformat:2}}</td>
+              <td>$ {{item.21|floatformat:2}}</td>
+              <td>$ {{item.22|floatformat:2}}</td>
+          
+
+            {% comment %} <th scope="row">{{forloop.counter}}</th>
+            <td> <p style="width: 300px;text-align:left!important;">{{accessory.0.base_accessory.base_accessory.accessory}} </p></td>
+            <td>{{accessory.1.info.garment_qty}} ggggg</td>
+            <td id="">{{accessory.1.info.consumption | floatformat:3}}</td>
+            <td id="">{{accessory.1.info.wastage | floatformat:3}}</td>
+            <td id ="">{{accessory.1.info.required | floatformat:3}}</td>
+            <td class="unit">{{accessory.1.info.unit}}</td>
+            <td>{{accessory.0.booking_quantity}}</td>
+            <td class="unit_price">{{accessory.1.info.cost_per_unit}}</td>
+            <td >{{accessory.0.total_cost}}</td>
+            <td class="supplier">
+              {{accessory.0.supplier}}
+            </td> {% endcomment %}
+
+          </tr>
+          {% endfor %}
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;">GRAND TOTAL</td>
+            <td style="font-weight:bold!important;">${{fabric_description.total_gmt_qty| floatformat:1}} Pcs</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;">${{fabric_description.total_com_cm| floatformat:3}}</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important; background-color:#d5f77e;">${{fabric_description.total_value| floatformat:3}}</td>
+
+          </tr>
+          <tr>
+            <td colspan=3  style="text-align:center!important; font-weight:bold!important;">Average CM(incl. commercial)</td>
+            <td style="font-weight:bold!important; background-color:#d5f77e!important;">${{fabric_description.com_cm_avg| floatformat:3}} Pcs</td>
+            <td colspan=3 style="text-align:center!important; font-weight:bold!important;">Average CM</td>
+            <td style="font-weight:bold!important; background-color:#d5f77e!important;">${{fabric_description.cm_avg| floatformat:3}}</td>
+            
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;">TOTAL ORD QTY:</td>
+            <td style="font-weight:bold!important;">${{fabric_description.total_gmt_qty| floatformat:1}} Pcs</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important; text-align:center!important;"> Budget Price</td>
+           
+            <td style="font-weight:bold!important;background-color:#9B86BD!important;">${{fabric_description.total_value| floatformat:2}}</td>
+            <td style="font-weight:bold!important;"></td>
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;">AVG UNIT PRICE:</td>
+            <td style="font-weight:bold!important;">${{fabric_description.avg_unit_price| floatformat:2}} Pcs</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important; text-align:center!important;">Quotations Price</td>
+            <td style="font-weight:bold!important;background-color:#9B86BD!important;">${{fabric_description.total_costing_value| floatformat:2}}</td>
+            
+    
+            <td style="font-weight:bold!important;"></td>
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;">SHIP DATE START:</td>
+            <td style="font-weight:bold!important;">{{fabric_description.SHIP_DATE_START}}</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important; text-align:center!important;">Savings</td>
+            <td style="font-weight:bold!important;background-color:#9B86BD!important;">${{fabric_description.difference| floatformat:2}}</td>
+            <td style="font-weight:bold!important;"></td>
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;">SHIP DATE LAST:</td>
+            <td style="font-weight:bold!important;">{{fabric_description.SHIP_DATE_LAST}}</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;"> TOTAL LC VALUE:</td>
+            <td style="font-weight:bold!important;background-color:#DA7297!important;">${{fabric_description.total_value| floatformat:3}}</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;"> Buying Commission:</td>
+            <td style="font-weight:bold!important;">${{fabric_description.total_buying_commission| floatformat:3}}</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;"> ACTUAL LC VALUE:</td>
+            <td style="font-weight:bold!important;background-color:#DA7297!important;">${{fabric_description.ACTUAL_LC_VALUE| floatformat:3}}</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;"> FAB & Material Cost:</td>
+            <td colspan=7 style="font-weight:bold!important;">
+
+                <table class="table table-striped table-hover" id="budget_report" style="color:black">
+ 
+                    <tbody>
+                        <tr>
+                            <th>Item</th>
+                            <th>Total Cost</th>
+                            <th>Cumulative</th>
+                        </tr>
+                        <tr>
+                            <td  style="text-align:center!important; font-weight:bold!important;"> Fabric</td>
+                            <td style="font-weight:bold!important;text-align:center!important;">${{fabric_description.total_fabric_budget_cost| floatformat:3}}</td>
+                            <td style="font-weight:bold!important;text-align:center!important;background-color:#d5f77e!important;">${{fabric_description.total_fabric_budget_cost| floatformat:3}}</td>
+                          
+                        </tr>
+                        <tr>
+                            <td  style="text-align:center!important; font-weight:bold!important;"> Accessories</td>
+                            <td style="font-weight:bold!important;text-align:center!important;">${{fabric_description.total_accessory_budget_cost| floatformat:3}}</td>
+                            <td style="font-weight:bold!important;text-align:center!important;background-color:#d5f77e!important;">${{fabric_description.total_fab_accessory| floatformat:3}}</td>
+                          
+                        </tr>
+                        <tr>
+                            <td  style="text-align:center!important; font-weight:bold!important;"> Wash</td>
+                            <td style="font-weight:bold!important;text-align:center!important;">${{fabric_description.total_wash_budget_cost| floatformat:3}}</td>
+                            <td style="font-weight:bold!important;text-align:center!important;background-color:#d5f77e!important;">${{fabric_description.total_fab_accessory_wash| floatformat:3}}</td>
+                          
+                        </tr>
+                        <tr>
+                            <td  style="text-align:center!important; font-weight:bold!important;"> Print</td>
+                            <td style="font-weight:bold!important;text-align:center!important;">${{fabric_description.total_print_budget_cost| floatformat:3}}</td>
+                            <td style="font-weight:bold!important;text-align:center!important;">${{fabric_description.total_fab_accessory_wash_print| floatformat:3}}</td>
+                          
+                        </tr>
+                        <tr>
+                            <td  style="text-align:center!important; font-weight:bold!important;"> Embroidery</td>
+                            <td style="font-weight:bold!important;text-align:center!important;">${{fabric_description.total_embroidery_budget_cost| floatformat:3}}</td>
+                            <td style="font-weight:bold!important;text-align:center!important;">${{fabric_description.total_fab_accessory_wash_print_embroidery| floatformat:3}}</td>
+                          
+                        </tr>
+                        <tr>
+                            <td  style="text-align:center!important; font-weight:bold!important;"> Total</td>
+                            <td colspan=2 style="font-weight:bold!important;text-align:center!important;">${{fabric_description.total_fab_accessory_wash_print_embroidery| floatformat:3}}</td>
+                          
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;"> Ccommercial cost 4% on TTL FOB:</td>
+            <td style="font-weight:bold!important;">${{fabric_description.grand_total_commercial_budget_cost}}</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;"> CM Without Commercial Cost:</td>
+            <td style="font-weight:bold!important;">${{fabric_description.cm_without_commercial_cost| floatformat:1}}</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;"> Total Cost::</td>
+            <td style="font-weight:bold!important;">${{fabric_description.total_value| floatformat:1}}</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;"> Total Cost:</td>
+            <td style="font-weight:bold!important;">${{fabric_description.total_value| floatformat:1}}</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+
+          </tr>
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;">  75% of Net LC amnt:</td>
+            <td style="font-weight:bold!important;">${{fabric_description.value_75| floatformat:1}}</td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;"></td>
+
+          </tr>
+          </tbody>
+      </table>
+
+      <table class="table table-hover" id="budget_report" style="color:black">
+        {% if consolidated_budgeted_fabrics_final %}
+        
+
+          <tr class="fw-bold">
+                <th class="text-center">SL No</th>
+                <th class="text-center" >Fabric Description</th>
+                <th>GMTs</th>
+                <th>Consump.</th>
+                <th>Wastage</th>
+                <th>Required</th>
+                <th>Unit</th>
+                <th>Boo. Qty</th>
+                <th>Price/unit</th>
+                <th>Total Px- Cost</th>
+                <th>Supplier</th>
+          </tr>
+        {% endif %}
+          <tbody>
+            
+      {% for fabric in consolidated_budgeted_fabrics %}
+
+      <tr  style="background-color:{{fabric.0.base_fabric.base_fabric.fabric.fabric.fabric_application.background_color}}!important;;">
+        <th scope="row">{{forloop.counter}}</th>
+        <td><p style="width: 300px;text-align:left!important;">{{fabric.0.base_fabric.base_fabric.fabric.fabric.fabric_application}} : {{fabric.0.base_fabric.base_fabric.fabric}} </p></td>
+        <td>{{fabric.1.info.fabric_base_info.gmt_qty}}</td>
+        <td id="">{{fabric.1.info.consumption | floatformat:3}}</td>
+        <td id="">{{fabric.1.info.wastage | floatformat:3}}</td>
+        <td id ="">{{fabric.1.info.required | floatformat:3}}</td>
+        <td >{{fabric.0.converted_unit}}</td>
+        <td >{{fabric.0.booking_quantity | floatformat:3}}</td>
+        <td class="right">{{fabric.0.cost_per_unit | floatformat:3}}</td>
+        <td class="right">$ {{fabric.1.info.total_price | floatformat:3}}</td>
+        <td class="supplier">
+          {{fabric.0.supplier}}       
+        </td>
+        
+      </tr>
+      
+      
+      {% endfor %}
+      {% if consolidated_budgeted_fabrics %}
+      <tr>
+        <td colspan="9" style="text-align:center!important; font-weight:bold!important;">Total</td>
+        <td style="font-weight:bold!important;background-color:#d5f77e!important;">$ {{fabric_description_final.total_fabric_budget_cost| floatformat:3}}</td>
+        <td></td>
+      </tr>
+      {% endif %}
+      {% if consolidated_budgeted_accessories %}
+      
+
+        <tr class="fw-bold">
+            <th class="text-center">SL No</th>
+            <th class="text-center">Accessories Description</th>
+          
+            <th>GMTs</th>
+            <th>Consump.</th>
+            <th>Wastage</th>
+            <th>Required</th>
+            <th>Unit</th>
+            <th>Boo. Qty</th>
+            <th>Price/unit</th>
+            <th>Total Px- Cost</th>
+            <th>Supplier</th>
+        </tr>
+
+    {% endif %}
+      {% for accessory in consolidated_budgeted_accessories %}
+      
+      <tr>
+        <th scope="row">{{forloop.counter}}</th>
+        <td> <p style="width: 300px;text-align:left!important;">{{accessory.0.base_accessory.base_accessory.accessory}} : {{accessory.0.base_accessory.base_accessory.accessory.accessory.material_description}}</p></td>
+        <td>{{accessory.1.info.garment_qty}}</td>
+        <td id="">{{accessory.1.info.consumption | floatformat:3}}</td>
+        <td id="">{{accessory.1.info.wastage | floatformat:3}}</td>
+        <td id ="">{{accessory.1.info.required | floatformat:3}}</td>
+        <td class="unit">{{accessory.1.info.unit}}</td>
+        <td>{{accessory.0.booking_quantity}}</td>
+        <td class="unit_price">{{accessory.1.info.cost_per_unit}}</td>
+        <td >$ {{accessory.0.total_cost| floatformat:3}}</td>
+        <td class="supplier">
+          {{accessory.0.supplier}}
+        </td>
+      </tr>
+      
+      {% endfor %}
+      {% if consolidated_budgeted_accessories %}
+      <tr>
+        <td colspan="9" style="text-align:center!important; font-weight:bold!important;">Total Accessories</td>
+        <td style="font-weight:bold!important;background-color:#d5f77e!important;">$ {{fabric_description_final.total_general_accessory_budget_cost| floatformat:3}}</td>
+        <td></td>
+      </tr>
+      {% endif %}
+      {% for accessory in consolidated_budgeted_accessories_thread %}
+      <tr>
+        <td colspan=10 class="fw-bold" style="text-align:left!important;">Threads <td>
+      </tr>
+      <tr>
+        <th scope="row">{{forloop.counter}}</th>
+        <td> <p style="width: 300px;text-align:left!important;">{{accessory.0.base_accessory.base_accessory.accessory}} : {{accessory.0.base_accessory.base_accessory.accessory.accessory.material_description}}</p></td>
+        <td>{{accessory.1.info.garment_qty}}</td>
+        <td id="">{{accessory.1.info.consumption | floatformat:3}}</td>
+        <td id="">{{accessory.1.info.wastage | floatformat:3}}</td>
+        <td id ="">{{accessory.1.info.required | floatformat:3}}</td>
+        <td class="unit">{{accessory.1.info.unit}}</td>
+        <td>{{accessory.0.booking_quantity}}</td>
+        <td class="unit_price">{{accessory.1.info.cost_per_unit}}</td>
+        <td >$ {{accessory.0.total_cost| floatformat:3}}</td>
+        <td class="supplier">
+          {{accessory.0.supplier}}
+        </td>
+      </tr>
+      
+      {% endfor %}
+   
+      {% if consolidated_budgeted_accessories_thread  %}
+      <tr>
+        <td colspan="9" style="text-align:center!important; font-weight:bold!important;">Total Threads</td>
+        <td style="font-weight:bold!important;background-color:#d5f77e!important;">$ {{fabric_description_final.total_theard_accessory_budget_cost| floatformat:3}}</td>
+        <td></td>
+      </tr>
+      {% endif %}
+      {% if consolidated_budgeted_accessories %}
+      <tr>
+        <td colspan="9" style="text-align:center!important; font-weight:bold!important;"> Grand Total</td>
+        <td style="font-weight:bold!important;">$ {{fabric_description_final.total_accessory_budget_cost| floatformat:3}}</td>
+        <td></td>
+      </tr>
+      {% endif %}
+      {% if consolidated_budgeted_wash  %}
+
+      <tr class="fw-bold">
+        <th class="text-center">Style</th>
+        <th style="width: 30%">Wash - Process Details</th>
+        <th>GMTs</th>               
+        <th>Unit</th>
+        <th>Cost/Unit</th>
+        <th>Total Cost</th>
+        <th>Plant Name</th>
+      </tr> 
+
+    {% endif %}       
+    {% for wash in consolidated_budgeted_wash  %}
+    <tr>
+      <td >{% for item_style in wash.consolidated_base_wash.budgeted_styles.styles %}
+        {{item_style}},
+        {% endfor %}</td>
+      <td style="text-align:left!important;  font-size: 13px !important;">{{wash.process_details}}</td>
+      <td>{{wash.consolidated_base_wash.wash_qty_dzn|floatformat:3}}</td>
+      <td id="">DZN</td>
+      <td id="">{{wash.dzn_price}}</td>
+      <td id ="">$ {{wash.total_price}}</td>
+      <td >{{wash.plant}}</td>
+    </tr>
+    
+    {% endfor %}
+    {% if consolidated_budgeted_wash %}
+    <tr>
+      <td colspan="5" style="text-align:center!important; font-weight:bold!important;">Total</td>
+      <td style="font-weight:bold!important;">$ {{fabric_description.total_wash_budget_cost| floatformat:3}}</td>
+      <td></td>
+    </tr>
+    {% endif %}
+    {% if consolidated_budgeted_embroidery %}
+
+    <tr class="fw-bold">
+      {% comment %} <th>SL No</th> {% endcomment %}
+      <th>Styles</th>
+      <th>Embroidery Details</th>
+      <th>Process</th>
+                   
+      <th>GMTs</th>
+      <th>Cost/Unit</th>
+      <th>Total Cost </th>
+    </tr>
+    {% endif %}
+    
+    {% for embroidery in  consolidated_budgeted_embroidery %}
+    <tr>
+      {% comment %} <th scope="row">{{forloop.counter}}</th> {% endcomment %}
+      {% comment %} <td>{{embroidery}}</td> {% endcomment %}
+      <td >{% for item_style in embroidery.consolidated_base_embroidery.budgeted_styles.styles %}
+        {{item_style}},
+        {% endfor %}</td>
+      <td style="text-align:left!important;  font-size: 13px !important;">{{embroidery.consolidated_base_embroidery.base_embroidery.embroidery.name}}</td>
+      <td >{{embroidery.consolidated_base_embroidery.base_embroidery.embroidery.process_details}}</td>
+      <td >{{embroidery.consolidated_base_embroidery.gmt_qty}} pcs</td>
+      <td id="">$ {{embroidery.embroidery_cost}}/pc</td>
+      
+      <td >$ {{embroidery.total_price}}</td>
+    </tr>
+    {% endfor %}
+    {% if consolidated_budgeted_embroidery %}
+    <tr>
+      <td colspan="5" style="text-align:center!important; font-weight:bold!important;">Total</td>
+      <td style="font-weight:bold!important;">$ {{fabric_description.total_embroidery_budget_cost| floatformat:3}}</td>
+    </tr>
+    {% endif %}
+    {% if consolidated_budgeted_print %}
+
+    <tr class="fw-bold">
+      <th>Styles</th>  
+      <th>Print Details</th>  
+      <th>Process</th>  
+      <th>GMTs</th>
+      <th>Cost/Unit</th>
+      <th>Total Cost </th>
+    </tr>
+
+    {% endif %}
+
+    {% for print in consolidated_budgeted_print  %}
+          
+          
+          
+    <tr>
+      {% comment %} <td>{{embroidery}}</td> {% endcomment %}
+      <td >{% for item_style in print.consolidated_base_print.budgeted_styles.styles %}
+        {{item_style}},
+        {% endfor %} </td>
+      <td style="text-align:left!important;  font-size: 13px !important;">{{print.consolidated_base_print.base_print.print_object.name}}</td>
+      <td >{{print.consolidated_base_print.base_print.print_object.process_details}}</td>
+      <td >{{print.consolidated_base_print.gmt_qty|floatformat:3}} pcs</td>
+      <td id="">$ {{print.print_cost}} /pc</td>
+      
+      <td >$ {{print.total_price}}</td>
+    </tr>
+    
+    {% endfor %}
+    {% if consolidated_budgeted_print %}
+    <tr>
+      <td colspan="5" style="text-align:center!important; font-weight:bold!important;">Total</td>
+      <td style="font-weight:bold!important;">$ {{fabric_description.total_print_budget_cost| floatformat:3}}</td>
+    </tr>
+    {% endif %}
+          <tr class="fw-bold">
+              <th class="fw-bold">Style</th>
+              <th class="fw-bold">Total Cost</th>
+              <th class="fw-bold">CM</th>
+              <th class="fw-bold">Commercial</th>
+             
+              <th class="fw-bold">Courier</th>
+              <th class="fw-bold">Profit Margin</th>
+              <th class="fw-bold" >A C 1</th>
+             
+              <th class="fw-bold">A C 2</th>
+              <th class="fw-bold">FOB</th>
+              <th class="fw-bold">Freight</th>
+              <th class="fw-bold">CNF</th>
+              <th class="fw-bold">Insurance</th>
+              <th class="fw-bold">CIF</th>
+              <th class="fw-bold">Duty</th>
+              <th class="fw-bold">L Cost</th>
+            </tr>
+
+          {% for item in style_wise_commercial_budget_cost_list_final %}
+          <tr>
+
+              <td style="text-align:left!important;">{{item.0}}</td>
+              <td >$ {{item.2|floatformat:2}}</td>
+              <td >$ {{item.1|floatformat:2}}</td>
+              <td>$ {{item.3|floatformat:2}}</td>
+              <td>$ {{item.4|floatformat:2}}</td>
+              <td>$ {{item.5|floatformat:2}}</td>
+              <td>$ {{item.6|floatformat:2}}</td>
+              <td>$ {{item.7|floatformat:2}}</td>
+              <td> $ {{item.8|floatformat:2}}</td>
+              <td>$ {{item.9|floatformat:2}}</td>
+              <td>$ {{item.10|floatformat:2}}</td>
+              <td>$ {{item.11|floatformat:2}}</td>
+              <td>$ {{item.12|floatformat:2}}</td>
+              <td>$ {{item.13|floatformat:2}}</td>
+              <td>$ {{item.14|floatformat:2}}</td>
+
+            {% comment %} <th scope="row">{{forloop.counter}}</th>
+            <td> <p style="width: 300px;text-align:left!important;">{{accessory.0.base_accessory.base_accessory.accessory}} </p></td>
+            <td>{{accessory.1.info.garment_qty}} ggggg</td>
+            <td id="">{{accessory.1.info.consumption | floatformat:3}}</td>
+            <td id="">{{accessory.1.info.wastage | floatformat:3}}</td>
+            <td id ="">{{accessory.1.info.required | floatformat:3}}</td>
+            <td class="unit">{{accessory.1.info.unit}}</td>
+            <td>{{accessory.0.booking_quantity}}</td>
+            <td class="unit_price">{{accessory.1.info.cost_per_unit}}</td>
+            <td >{{accessory.0.total_cost}}</td>
+            <td class="supplier">
+              {{accessory.0.supplier}}
+            </td> {% endcomment %}
+
+          </tr>
+          {% endfor %}
+          <tr>
+            <td  style="text-align:center!important; font-weight:bold!important;"></td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.all_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.toatl_cm_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.grand_total_commercial_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.total_courier_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.total_profit_margin_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.total_agent_commision1_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.total_agent_commision2_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;background-color:#d5f77e!important;">${{fabric_description_final.total_fob_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.total_freight_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.total_cnf_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.total_insurance_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.total_cif_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.total_duty_budget_cost| floatformat:3}}</td>
+            <td style="font-weight:bold!important;">${{fabric_description_final.total_landed_cost_budget_cost| floatformat:3}}</td>
+          </tr>
+
+          </tbody>
+      </table>
+      <div class="row mt-5">
+        <div class="col-md-2">
+         
+          <p class="fw-bold text-center" style="border-top:1px solid black;width:70%;"> Team Leader</p>
+      </div> 
+        <div class="col-md-8">
+         
+        
+      </div> 
+        <div class="col-md-2">
+         
+          <p class="fw-bold text-center" style="border-top:1px solid black;width:70%;"> Managing Director</p>
+      </div> 
+      </div> 
+  </div>
+</div>
+</div>
+            
+  
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}              
+{% endblock meassage %}
+{% block JS %}
+
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<script type=text/javascript>
+  $( document ).ready(function() {    
+    $('select').select2();
+});
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+  var load_work_place_url = "{% url 'work-place-load' %}"
+  
+  $(document).ready(function() {
+    $("#id_work_place").select2({
+     
+    });
+  });
+
+  $("#id_branch").change(function () {
+    var branchId = $(this).val();  
+    $.ajax({                       
+      url: load_work_place_url,
+      
+      data: {
+        'branch': branchId   
+      },
+      success: function (data) { 
+        $("#id_work_place").html(data);  
+        }
+    }); 
+  });
+
+       jQuery(document).ready(function(){
+    $('#employee-attendance-general-report-pdf-button').click(function() {
+        console.log('Clicked pdf');
+        $('#employee-attendance-general-report-table-pdf').print();
+        
+        return false;
+    });
+});
+
+
+
+
+function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('budget_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('' + (type || 'xlsx')));
+        }
+
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+
+{% endblock JS%}
+

@@ -1,0 +1,332 @@
+from django.shortcuts import render,redirect, get_object_or_404
+from mother_organization_app.models import branch_models, sister_organization_models, mother_organization_models
+from ..models import lunch_bill_models,advance_salary_models
+from ..forms import advance_salary_forms,advance_salary_forms
+from hr_app.forms import global_forms
+from hr_app.models import employee_models
+from django.contrib.auth.decorators import login_required
+from django.urls import reverse_lazy
+from django.db.models import Count
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.urls import reverse
+from django.contrib import messages
+from django.http import HttpResponseRedirect
+from ..views import global_function
+from permission_app.views.permission_function import has_permissions
+
+
+@login_required
+def advance_salary_view(request):
+    user_permission_list = has_permissions(request)
+    if 'department_add' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True:
+        if request.user.user_type == 'Branch' or request.user.user_type == 'Regular':
+            form = advance_salary_forms.BranchAdminCreaetAdvanceSalaryForms()
+            form.fields['employee'].queryset =employee_models.Employees.objects.filter(branch__id=request.user.branch_id)
+            notification=global_function.notifications(request)
+            if request.method == 'POST':
+                form = advance_salary_forms.BranchAdminCreaetAdvanceSalaryForms(request.POST)
+                if form.is_valid():
+                    form = form.save(commit=False)
+                    form.mother_organization = mother_organization_models.MotherOrganizations.objects.get(id = request.user.mother_organization_id)
+                    form.sister_organization = sister_organization_models.SisterOrganizations.objects.get(id = request.user.sister_organization_id)
+                    form.branch = branch_models.Branches.objects.get(id = request.user.branch_id)
+                    form.save()
+                    messages.success(request, 'Success: Advance Salary Create!!')
+                    return redirect('advance-salary-index')
+            context = {
+                'form': form,
+                'notification':notification,
+                'user_permission_list': user_permission_list
+            }
+            return render(request, 'payroll/advance_salary/create.html', context)
+
+        if request.user.user_type == 'Sister_Organization_admin':
+            form = advance_salary_forms.SisterAdminCreaetAdvanceSalaryForms()
+            notification=global_function.notifications(request)
+            form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization_id__id =request.user.sister_organization_id)
+            if request.method == 'POST':
+                form = advance_salary_forms.SisterAdminCreaetAdvanceSalaryForms(request.POST)
+                if form.is_valid():
+                    form = form.save(commit=False)
+                    form.mother_organization = mother_organization_models.MotherOrganizations.objects.get(id = request.user.mother_organization_id)
+                    form.sister_organization = sister_organization_models.SisterOrganizations.objects.get(id = request.user.sister_organization_id)
+                    form.save()
+                    messages.success(request, 'Success: Advance Salary Create!!')
+                    return redirect('advance-salary-index')
+            context = {
+                'form': form,
+                'notification':notification,
+                'user_permission_list': user_permission_list
+            }
+            return render(request, 'payroll/advance_salary/create.html', context)
+
+        if request.user.user_type == 'Mother_Organization_admin':
+            form = advance_salary_forms.MotherAdminCreateAdvanceSalaryForms()
+            notification=global_function.notifications(request)
+            form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization_id__id =request.user.mother_organization_id)
+            if request.method == 'POST':
+                form = advance_salary_forms.MotherAdminCreateAdvanceSalaryForms(request.POST)
+                if form.is_valid():
+                    form = form.save(commit=False)
+                    form.mother_organization = mother_organization_models.MotherOrganizations.objects.get(id = request.user.mother_organization_id)
+                    form.save()
+                    messages.success(request, 'Success: Advance Salary Create!!')
+                    return redirect('advance-salary-index')
+            context = {
+                'form': form,
+                'notification':notification,
+                'user_permission_list': user_permission_list
+            }
+            return render(request, 'payroll/advance_salary/create.html', context)
+
+        if request.user.is_superuser == True:
+            form = advance_salary_forms.SuperUserCreateAdvanceSalaryForm()
+            if request.method == 'POST':
+                form = advance_salary_forms.SuperUserCreateAdvanceSalaryForm(request.POST)
+                if form.is_valid():
+                    form.save()
+                    messages.success(request, 'Success: Advance Salary Create!!')
+                    return redirect('advance-salary-index')
+            context = {
+                'form': form,
+                'user_permission_list': user_permission_list
+            }
+            return render(request, 'payroll/advance_salary/create.html', context)
+    else:
+        return render(request, 'permission_app/permission_denied/index.html', {'user_permission_list': user_permission_list})
+
+@login_required
+def advance_salary_index_view(request):
+
+    user_permission_list = has_permissions(request)
+    if 'department_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True:
+
+        if request.user.user_type == 'Branch' or request.user.user_type == 'Regular':
+            notification=global_function.notifications(request)
+            advance_salary_list = advance_salary_models.AdvanceSalary.objects.filter(branch__id = request.user.branch.id)
+            page = request.GET.get('page', 1)
+            paginator = Paginator(advance_salary_list, 100)
+            try:
+                advance_salary_list = paginator.page(page)
+            except PageNotAnInteger:
+                advance_salary_list = paginator.page(1)
+            except EmptyPage:
+                advance_salary_list = paginator.page(paginator.num_pages)
+            context = {
+                'advance_salary_list':advance_salary_list,
+                'notification':notification,
+                'user_permission_list':user_permission_list,
+            }
+            return render(request,'payroll/advance_salary/index.html',context)
+
+        
+        if request.user.user_type == 'Sister_Organization_admin':
+            if request.method == 'POST':
+                form = global_forms.SisterAdminSearchForms(request.POST)
+                notification=global_function.notifications(request)
+                if form.is_valid():
+                    branch_id = form.cleaned_data['branch']
+                    advance_salary_list = advance_salary_models.AdvanceSalary.objects.filter(branch__id = branch_id.id)
+                    form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id = request.user.sister_organization_id).order_by('name_en')
+                    context = {
+                        'advance_salary_list':advance_salary_list,
+                        'form': form,
+                        'notification':notification,
+                    }
+                    return render(request,'payroll/advance_salary/index.html',context)
+            else:
+                form = global_forms.SisterAdminSearchForms()
+                notification=global_function.notifications(request)
+                form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id = request.user.sister_organization_id).order_by('name_en')
+                advance_salary_list = advance_salary_models.AdvanceSalary.objects.filter(sister_organization=request.user.sister_organization)
+                page = request.GET.get('page', 1)
+                paginator = Paginator(advance_salary_list, 100)
+                try:
+                    advance_salary_list = paginator.page(page)
+                except PageNotAnInteger:
+                    advance_salary_list = paginator.page(1)
+                except EmptyPage:
+                    advance_salary_list = paginator.page(paginator.num_pages)
+            context = {
+                'form': form,
+                'advance_salary_list':advance_salary_list,
+                'notification':notification,
+            }
+            return render(request,'payroll/advance_salary/index.html',context)
+
+        
+        if request.user.user_type == 'Mother_Organization_admin':
+            if request.method == 'POST':
+                form = global_forms.MotherAdminSearchForms(request.POST)
+                notification=global_function.notifications(request)
+                if form.is_valid():
+                    sister_organization_id = form.cleaned_data['sister_organization']
+                    branch_id = form.cleaned_data['branch']
+                    advance_salary_list = advance_salary_models.AdvanceSalary.objects.filter(sister_organization__id = sister_organization_id.id, branch__id = branch_id.id)
+                    form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id).order_by('name_en')
+                    context = {
+                        'advance_salary_list':advance_salary_list,
+                        'form': form,
+                        'notification':notification,
+                    }
+                    return render(request,'payroll/advance_salary/index.html',context)
+            else:
+                form = global_forms.MotherAdminSearchForms()
+                notification=global_function.notifications(request)
+                form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id).order_by('name_en')
+                advance_salary_list = advance_salary_models.AdvanceSalary.objects.filter(mother_organization__id = request.user.mother_organization_id)
+                page = request.GET.get('page', 1)
+                paginator = Paginator(advance_salary_list, 100)
+                try:
+                    advance_salary_list = paginator.page(page)
+                except PageNotAnInteger:
+                    advance_salary_list = paginator.page(1)
+                except EmptyPage:
+                    advance_salary_list = paginator.page(paginator.num_pages)
+            context = {
+                'form': form,
+                'advance_salary_list':advance_salary_list,
+                'notification':notification,
+            }
+            return render(request,'payroll/advance_salary/index.html',context)
+
+
+
+        if request.user.is_superuser == True:
+            if request.method == 'POST':
+                form = global_forms.SuperUserSearchForms(request.POST)
+                if form.is_valid():
+                    mother_organization_id = form.cleaned_data['mother_organization']
+                    sister_organization_id = form.cleaned_data['sister_organization']
+                    branch_id = form.cleaned_data['branch']
+
+                    advance_salary_list= advance_salary_models.AdvanceSalary.objects.filter(mother_organization__id = mother_organization_id.id,sister_organization__id = sister_organization_id.id, branch__id = branch_id.id)
+                    
+                    context = {
+                        'advance_salary_list':advance_salary_list,
+                        'form': form
+                    }
+                    return render(request,'payroll/advance_salary/index.html',context)
+            else:
+                form = global_forms.SuperUserSearchForms()
+                advance_salary_list = advance_salary_models.AdvanceSalary.objects.all()
+                page = request.GET.get('page', 1)
+                paginator = Paginator(advance_salary_list, 100)
+                try:
+                    advance_salary_list = paginator.page(page)
+                except PageNotAnInteger:
+                    advance_salary_list = paginator.page(1)
+                except EmptyPage:
+                    advance_salary_list = paginator.page(paginator.num_pages)
+                
+            context = {
+                'form': form,
+                'advance_salary_list':advance_salary_list,
+                
+            }
+            return render(request,'payroll/advance_salary/index.html',context)
+        
+    else:
+        return render(request, 'permission_app/permission_denied/index.html', {'user_permission_list': user_permission_list})
+
+@login_required
+def advance_salary_update_view(request, id):
+    user_permission_list = has_permissions(request)
+    if 'department_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True:
+        if request.user.is_superuser == True:
+            get_advance_salary = advance_salary_models.AdvanceSalary.objects.get(id=id)
+            form = advance_salary_forms.SuperUserUpdateAdvanceSalaryForm(instance=get_advance_salary)
+            form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id=get_advance_salary.mother_organization.id)
+            form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id=get_advance_salary.sister_organization.id)
+            if request.method == 'POST':
+                print('error',form.errors)
+                form = advance_salary_forms.SuperUserUpdateAdvanceSalaryForm(request.POST, instance=get_advance_salary)
+                if form.is_valid():
+                    form.save()
+                    messages.success(request, 'Success: Advance Salary Update !!')
+                    return redirect('advance-salary-index')
+            context = {
+                'form': form
+            }
+            return render(request, 'payroll/advance_salary/update.html', context)
+        if request.user.user_type == 'Branch' or request.user.user_type == 'Regular':
+            get_advance_salary = advance_salary_models.AdvanceSalary.objects.get(id=id)
+            notification=global_function.notifications(request)
+            form = advance_salary_forms.BranchAdminCreaetAdvanceSalaryForms(instance=get_advance_salary)
+            form.fields['employee'].queryset =employee_models.Employees.objects.filter(branch__id=get_advance_salary.branch_id)
+            if request.method == 'POST':
+                form = advance_salary_forms.BranchAdminCreaetAdvanceSalaryForms(request.POST, instance=get_advance_salary)
+                if form.is_valid():
+                    form = form.save(commit=False)
+                    form.mother_organization = mother_organization_models.MotherOrganizations.objects.get(id = request.user.mother_organization_id)
+                    form.sister_organization = sister_organization_models.SisterOrganizations.objects.get(id = request.user.sister_organization_id)
+                    form.branch = branch_models.Branches.objects.get(id = request.user.branch_id)
+                    form.save()
+                    messages.success(request, 'Success: Advance Salary Update !!')
+                    return redirect('advance-salary-index')
+            context = {
+                'form': form,
+                'notification':notification,
+                'user_permission_list':user_permission_list,
+            }
+            return render(request, 'payroll/advance_salary/update.html', context)
+        if request.user.user_type == 'Sister_Organization_admin':
+            get_advance_salary = advance_salary_models.AdvanceSalary.objects.get(id=id)
+            notification=global_function.notifications(request)
+            form = advance_salary_forms.SisterAdminupdateAdvanceSalaryForms(instance=get_advance_salary)
+            form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization_id__id =request.user.sister_organization_id)
+            if request.method == 'POST':
+                form = advance_salary_forms.SisterAdminupdateAdvanceSalaryForms(request.POST, instance=get_advance_salary)
+                if form.is_valid():
+                    form = form.save(commit=False)
+                    form.mother_organization = mother_organization_models.MotherOrganizations.objects.get(id = request.user.mother_organization_id)
+                    form.sister_organization = sister_organization_models.SisterOrganizations.objects.get(id = request.user.sister_organization_id)
+                    form.save()
+                    messages.success(request, 'Success: Advance Salary Update !!')
+                    return redirect('advance-salary-index')
+            context = {
+                'form': form,
+                'notification':notification,
+            }
+            return render(request, 'payroll/advance_salary/update.html', context)
+        if request.user.user_type == 'Mother_Organization_admin':
+            get_advance_salary = advance_salary_models.AdvanceSalary.objects.get(id=id)
+            notification=global_function.notifications(request)
+            form = advance_salary_forms.MotherAdminUpdateAdvanceSalaryForms(instance=get_advance_salary)
+            form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization_id__id =request.user.mother_organization_id)
+            form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id = get_advance_salary.sister_organization.id).order_by('name_en')
+            if request.method == 'POST':
+                form = advance_salary_forms.MotherAdminUpdateAdvanceSalaryForms(request.POST, instance=get_advance_salary)
+                if form.is_valid():
+                    form = form.save(commit=False)
+                    form.mother_organization = mother_organization_models.MotherOrganizations.objects.get(id = request.user.mother_organization_id)
+                    form.save()
+                    messages.success(request, 'Success: Advance Salary Update !!')
+                    return redirect('advance-salary-index')
+            context = {
+                'form': form,
+                'notification':notification,
+            }
+            return render(request, 'payroll/advance_salary/update.html', context)
+    else:
+        return render(request, 'permission_app/permission_denied/index.html', {'user_permission_list': user_permission_list})
+
+
+
+
+@login_required
+def advance_salary_delete_view(request,pk):
+    user_permission_list = has_permissions(request)
+    if 'department_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True:
+        
+        try:
+            selected_advance_salary = get_object_or_404(advance_salary_models.AdvanceSalary, id = pk)   
+            selected_advance_salary.delete()
+            messages.success(request, 'Advance Salary Deleted is')
+            return redirect('advance-salary-index')
+        except:
+            messages.error(request, 'Delete is not possible')
+            return HttpResponseRedirect(reverse('advance-salary-index'))
+    else:
+        return render(request, 'permission_app/permission_denied/index.html', {'user_permission_list': user_permission_list})
+

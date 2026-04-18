@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+        .right{
+            text-align:right
+        }
+
+    table, td, th {
+      border: 1px solid black;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    @page { size: landscape; }
+  .select2-selection__rendered{
+      line-height: 39px !important;
+      margin-top: -4px !important;
+      width:100% !important;
+    }
+    .select2-container {
+      width:100% !important;
+  }
+    .select2-container .select2-selection--single {
+      height: 35px !important;
+    }
+    .select2-selection__arrow {
+      height: 34px !important;
+      
+    }
+    .select2-selection__arrow b{
+      border-color:#FFF transparent transparent transparent !important;
+    }
+  
+  </style>
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  {% if request.user.is_superuser == True %}
+  <div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4>Night Bonus Report</h4>
+        </div>
+      </div>
+      <div class="col-md-8">
+        
+      </div>
+    </div>
+  </div>
+  <!-- table-title -->
+    <div class="table-header">
+      <form method="post" id="personForm" data-cities-url="" novalidate>
+        {% csrf_token %}
+          <div class="row">
+            <div class="col-md-4">
+              {{search_form.mother_organization|as_crispy_field }}
+            </div> 
+            <div class="col-md-4">
+              {{search_form.sister_organization|as_crispy_field }}
+            </div> 
+            <div class="col-md-4">
+              {{search_form.branch|as_crispy_field }}
+            </div> 
+          </div>
+            <div class="row">
+            <div class="col-md-3">
+                {{form.month|as_crispy_field }}
+            </div> 
+            <div class="col-md-3">
+                {{form.year|as_crispy_field }}
+            </div> 
+            <div class="col-md-1" style="margin-top: 32px;">
+              <button type="submit" class="cus-btn">Show</button>
+            </div>
+            </div>
+     
+        </div>
+      </form>
+  </div>
+  {% endif %}
+  {% if request.user.user_type == 'Mother_Organization_admin'%}
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Night Bonus Report</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          
+        </div>
+      </div>
+    </div>
+    <!-- table-title -->
+      <div class="table-header">
+        <form method="post" id="personForm" data-cities-url="" novalidate>
+          {% csrf_token %}
+            <div class="row">
+              <div class="col-md-4">
+                {{search_form.sister_organization|as_crispy_field }}
+              </div> 
+              <div class="col-md-4">
+                {{search_form.branch|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{form.month|as_crispy_field }}
+            </div> 
+            </div>
+              <div class="row">
+  
+              <div class="col-md-3">
+                  {{form.year|as_crispy_field }}
+              </div> 
+              <div class="col-md-1" style="margin-top: 32px;">
+                <button type="submit" class="cus-btn">Show</button>
+              </div>
+              </div>
+       
+          </div>
+        </form>
+    </div>
+  {% endif %}
+  {% if request.user.user_type == 'Sister_Organization_admin'%}
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Night Bonus Report</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          
+        </div>
+      </div>
+    </div>
+    <!-- table-title -->
+      <div class="table-header">
+        <form method="post" id="personForm" data-cities-url="" novalidate>
+          {% csrf_token %}
+            <div class="row">
+              <div class="col-md-4">
+                {{search_form.branch|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{form.month|as_crispy_field }}
+            </div> 
+              <div class="col-md-3">
+                  {{form.year|as_crispy_field }}
+              </div> 
+              <div class="col-md-1" style="margin-top: 32px;">
+                <button type="submit" class="cus-btn">Show</button>
+              </div>
+              </div>
+       
+          </div>
+        </form>
+    </div>
+  {% endif %}
+  {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular'%}
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Night Bonus Report</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          
+        </div>
+      </div>
+    </div>
+    <!-- table-title -->
+      <div class="table-header">
+        <form method="post" id="personForm" data-cities-url="" novalidate>
+          {% csrf_token %}
+            <div class="row">
+              <div class="col-md-3">
+                {{form.month|as_crispy_field }}
+            </div> 
+              <div class="col-md-3">
+                  {{form.year|as_crispy_field }}
+              </div> 
+              <div class="col-md-1" style="margin-top: 32px;">
+                <button type="submit" class="cus-btn">Show</button>
+              </div>
+              </div>
+       
+          </div>
+        </form>
+    </div>
+  {% endif %}
+  <!-- table-area  -->
+  {% if bonus_list %}
+  <div class="contents">
+    <div class="right">
+      <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button></div>
+    </div>
+        <!-- table-area  -->
+        <div class="table-area">
+          <div class="tables" id="appointment-letter">
+            {% if bonus_list %}
+            
+            <div>
+              <h3 style = 'text-align: center'>{{company_info.name_en}}</h3>
+              <h6 style = 'text-align: center'> {{ company_info.address_details }}</h6>
+              <p style = 'text-align: right'><span>{{report_month}}</span> <span>{{report_year}}{{bonus_list.created_date}}</span></p>
+            </div>
+            <div>
+              <h3>Night Bonus {%if department %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Department 
+              </b> : {{department}})</small> {% endif %} {% if designation %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Designation</b> : {{designation}})</small> {% endif %} <small style = 'font-size: 15px;float:right;'>{{month_name}} {{year_name}}</small></h3>
+            </div>
+          
+          <table class="" id="night_bonus_report">
+
+              <thead>
+                <th style = 'text-align: center'>SL</th>
+                <th style = 'text-align: center'>Employee Name</th>
+                <th style = 'text-align: center'>Department</th>
+                <th style = 'text-align: center'>Designation</th>
+                <th style = 'text-align: center'>Days</th>
+                <th style = 'text-align: center'>Amount</th>
+                <th style = 'text-align: center'>Time</th>
+              </thead>
+
+              <tbody>    
+                {% for report in bonus_list %}
+                <tr>
+                <td style = 'text-align: center'>{{forloop.counter}}</td>
+                <td style="text-align: center;">{{report.employee_name}}</td>
+                <td style="text-align: center;">{{report.employee.department}}</td>
+                <td style="text-align: center;">{{report.employee.designation}}</td>
+                <td style="text-align: center;">{{report.day}}</td>
+                <td style="text-align: center;">{{report.amount}}</td>
+                <td style="text-align: center;">{{report.night_time}}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+
+            </table>
+          {% endif %}
+          </div>
+          </div>
+      </div>
+      <!-- table-area  -->
+      {% else %}
+
+    </div>
+  </div>
+</div>
+{% endif %}
+        
+  
+{% endblock MainContent %}
+{% block meassage %}
+  {% include 'notifications/notifications.html' %}               
+{% endblock meassage %}
+{% block JS %}
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+  jQuery(document).ready(function(){
+    $('#employee-attendance-general-report-pdf-button').click(function() {
+        console.log('Clicked pdf');
+        $('#appointment-letter').print();
+        
+        return false;
+    });
+});
+  function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('night_bonus_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('night_bonus_report.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+
+
+{% endblock JS%}
+

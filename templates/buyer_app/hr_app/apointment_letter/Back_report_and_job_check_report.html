@@ -1,0 +1,133 @@
+{% extends "factory_base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Appoinment Employee</title>
+  
+{% endblock title %}
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<style>
+    .b{
+        font-weight: bold
+    }
+    .input_style{
+    background-color:transparent;
+    border: 0px solid;
+    border-bottom: 1px dotted black;
+    height:30px;
+              
+    }
+    input:focus {
+    outline:none;
+    }
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+<!-- appointment-letter -->
+{% if employee_list %}
+<div class="right">
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+  </div>
+<div id="appointment-letter">
+    <div class="appointment-letter">
+        <div class="letter-header border-bottom">
+            <h2>{{employee_list.branch.name_bn}}</h2>
+            <p>{{employee_list.branch.address_details}}</p>
+        </div>
+        <div class="text-center">
+            <div class="report">
+                <h4>কর্মচারীর পশ্চাৎ প্রতিবেদন ও চাকুরি যাচাই রিপোর্ট</h4>
+                <h4>Employee Background Verification Report and Job Verification Report</h4>
+            </div>
+        </div>
+
+        <div class="aggment">
+            <div class="row">
+                <div class="col-md-12">
+                    <p>যাচাইকৃত ব্যক্তিরনাম:  <input style="width:150px" class="input_style" type="text" id="lname" name="lname">পদবী : <input style="width:120px" class="input_style" type="text" id="lname" name="lname"> সেকশন : <input style="width:80px" class="input_style" type="text" id="lname" name="lname"> </p>
+                    <p>কার্ড নং : <input style="width:150px" class="input_style" type="text" id="lname" name="lname">যোগদান তারিখ : <input style="width:100px" class="input_style" type="text" id="lname" name="lname"></p>
+                </div>
+                <div class="col-6">
+                    <p>স্থায়ী ঠিকানা: গ্রাম: <input style="width:150px" class="input_style" type="text" id="lname" name="lname"> </p>
+                    <p>ডাকঘর :<input style="width:150px" class="input_style" type="text" id="lname" name="lname"></p>
+                    <p>থানা :<input style="width:150px" class="input_style" type="text" id="lname" name="lname"></p>
+                    <p>জেলা : <input style="width:150px" class="input_style" type="text" id="lname" name="lname"> </p>
+                    <p>মোবাইল নং : <input style="width:150px" class="input_style" type="text" id="lname" name="lname"> </p>
+                </div>
+
+                <div class="col-6">
+                    <p>বর্তমান ঠিকানা: বাড়ী নং: <input style="width:150px" class="input_style" type="text" id="lname" name="lname"></p>
+                    <p>রোড নং :<input style="width:150px" class="input_style" type="text" id="lname" name="lname"></p>
+                    <p>ব্লক নং :<input style="width:150px" class="input_style" type="text" id="lname" name="lname"></p>
+                    <p>সেকশন : <input style="width:150px" class="input_style" type="text" id="lname" name="lname"> জেলা: <input style="width:100px" class="input_style" type="text" id="lname" name="lname"></p>
+                    <p></p>
+                </div>
+                <div class="col-md-9">
+                    <p>পূর্বের প্রতিষ্ঠানের নাম: <input style="width:250px" class="input_style" type="text" id="lname" name="lname"> </p>
+                    <p>যাচাইকৃত ব্যক্তির নাম:<input style="width:150px" class="input_style" type="text" id="lname" name="lname"></p>
+                    <p>পদবী :<input style="width:150px" class="input_style" type="text" id="lname" name="lname"></p>
+                    <p>সেকশন : <input style="width:150px" class="input_style" type="text" id="lname" name="lname"> </p>
+                    <p>কার্ড নং : <input style="width:150px" class="input_style" type="text" id="lname" name="lname"></p>
+                    <p>চাকুরী কাল : <input style="width:150px" class="input_style" type="text" id="lname" name="lname"> </p>
+                </div>
+                <div class="col-md-12">
+                    <p>সুপারিশকারী (যদি থাকে) </p>
+                    <p>নাম :<input style="width:150px" class="input_style" type="text" id="lname" name="lname"> পদবী :<input style="width:150px" class="input_style" type="text" id="lname" name="lname"></p>
+                </div>
+            </div>
+            
+            <p>জনাব/জনাবা <b class="b">{{employee_list.name_bn}}</b> পদবী <b class="b">{{employee_list.designation.name_bn}}</b> সেকশন <b class="b">{{employee_list.depertment.name_bn}}</b>কার্ড নং  {% if employee_list.employee_code %}<b class="b">{{employee_list.employee_code}}</b> {%else%}<b class="b">{{employee_list.auto_employee_code }}</b>
+                {% endif %}  গত <b class="b">{{employee_list.joining_date}}</b> তারিখে অত্র প্রতিষ্ঠানে যোগদান করে। উক্ত ব্যক্তির
+                পশ্চাৎ প্রতিবেদন ও চাকুরীর সত্যতা যাচাইয়ের লক্ষ্যে গত <input style="width:100px" class="input_style" type="text" id="lname" name="lname">ইং তারিখে আমি / আমরা নিম্নে স্বাক্ষরিত ব্যক্তিগণ তার প্রদত্ত ঠিকানায় এবং পূর্বের প্রতিষ্ঠানে সশরীরে উপস্থিত / ফোনের মাধ্যমে যথাযথ
+                কর্তৃপক্ষের / সুপারিশকারীর নিকট থেকে প্রয়োজনীয় তথ্য সংগ্রহ করি। প্রাপ্ত তথ্য বিবেচনায় / যাচাইকৃত ব্যক্তির প্রদানকৃত তথ্যাবলী সঠিক বলে প্রতীয়মান / প্রমাণিত হয়েছে।</p>
+                <div style="margin-bottom:50px">
+
+
+                </div>
+            <p>যাচাইকারী ব্যক্তিবর্গের বিবরণ :</p>
+            <p>নাম <input style="width:150px" class="input_style" type="text" id="lname" name="lname"></p>
+            <p>পদবী <input style="width:150px" class="input_style" type="text" id="lname" name="lname"> স্বাক্ষর ........................</p>
+
+
+            <div class="foroffice">
+                <div class="row">
+                    <div class="col-6">
+                        <h4>বিভাগীয় প্রধান</h4>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-center">অনুমোদনকারী</h4>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    jQuery(document).ready(function(){
+        $('#employee-attendance-general-report-pdf-button').click(function() {
+            console.log('Clicked pdf');
+            $('#appointment-letter').print();
+            
+            return false;
+        });
+    });
+</script>
+<script src="{% static 'js/hr_app/appointment_letter/create.js' %} "></script>
+{% endblock JS %}

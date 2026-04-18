@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Data Pruing </title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+        {% csrf_token %}
+        <div class="accordion-item">
+            <div class="card">
+              <div class="card-header">
+                <h5 class="mb-0 fw-bold"> 
+                  Data pruning
+                </h5>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-4">
+                    {{form.Work_place|as_crispy_field}}
+                  </div> 
+                  <div class="col-md-4">
+                    {{form.month|as_crispy_field}}
+                  </div> 
+                  <div class="col-md-4">
+                    {{form.year|as_crispy_field}}
+                  </div>
+                </div> 
+                <div class="row">
+                  <div class="col-md-4">
+                    <label for="id_weekly_maximum_hour">Weekly Maximum Hour</label>
+                    <input type="text" class="form-control" id="id_weekly_maximum_hour" value="{{ form.instance.weekly_maximum_hour }}" readonly>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="id_per_day_maximum_ot_hour">Per Day Maximum OT Hour</label>
+                    <input type="text" class="form-control" id="id_per_day_maximum_ot_hour" value="{{ form.instance.per_day_maximum_ot_hour }}" readonly>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="id_per_day_minimum_ot_hour">Per Day Minimum OT Hour</label>
+                    <input type="text" class="form-control" id="id_per_day_minimum_ot_hour" value="{{ form.instance.per_day_minimum_ot_hour }}" readonly>
+                  </div>
+                </div>
+              
+                <div class="row">
+                  <div class="col-md-4">
+                    <label for="id_alert_hour">Alert Hour</label>
+                    <input type="text" class="form-control" id="id_alert_hour" value="{{ form.instance.alert_hour }}" readonly>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="id_week_start_day">Week Start Day</label>
+                    <input type="text" class="form-control" id="id_week_start_day" value="{{ form.instance.week_start_day }}" readonly>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="id_week_end_day">Week End Day</label>
+                    <input type="text" class="form-control" id="id_week_end_day" value="{{ form.instance.week_end_day }}" readonly>
+                  </div>
+                </div>
+                
+      
+                
+              </div>
+             
+            </div>
+        
+            <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+              <div class="col-md-12 text-center">
+                  <button type="submit" class="cus-btn" >Submit</button>
+              </div>
+          </div>
+      </div>
+      </form>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  $('#id_single_punch_time').attr("type","time");
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  $(document).ready(function() {
+    $("#id_Work_place").select2({
+    });
+  });
+  $(document).ready(function() {
+    $("#id_month").select2({
+    });
+  });
+  $(document).ready(function() {
+    $("#id_year").select2({
+    });
+  });
+</script>
+
+<script src="{% static 'js/attendance_app/working_shift_setup/create.js' %} "></script>
+
+{% endblock JS %}

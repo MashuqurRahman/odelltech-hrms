@@ -1,0 +1,52 @@
+{% load crispy_forms_tags %}
+
+<form method="post" id="personForm" data-cities-url="" novalidate>
+  {% csrf_token %}
+  <div class="table-header">
+    <div class="col-md-6" style="float: left;">
+      <div class="row">
+        <div class="col-md-11 fw-bold">
+          {{form.branch|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.department|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.month|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.year|as_crispy_field }}
+        </div> 
+      </div>
+    </div>
+    <div class="col-md-6" style="float: right;">
+      <div class="row">
+        <div class="col-md-11 fw-bold">
+          {{form.mercy_time|as_crispy_field}}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.on_which_penalty_permanent|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.on_which_penalty_provision|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.mercy_days|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+            {{form.stamp|as_crispy_field }}
+          </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.deduction_process|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.late_count|as_crispy_field }}
+        </div> 
+      </div>
+    </div>
+    <div class="col-md-1 m-auto" style="margin-top: 31px;">
+      <button type="submit" class="cus-btn">Submit</button>
+    </div>
+    </div>
+  </div>
+</form>

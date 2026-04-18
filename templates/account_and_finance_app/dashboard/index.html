@@ -1,0 +1,102 @@
+{% extends 'account_base.html' %} 
+{% load static %}
+{% block title %}
+<title>Account Dashboard</title>
+{% endblock title %}
+
+{% block Style %}
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="row m-2">
+{% for mother in mother_info %}
+
+  
+  <div class="card col-md-4">
+  {% if mother.0.branch_logo  %}
+  <img class="card-img-top mt-1" style = "width:200px; margin:auto;"  src="{{mother.0.branch_logo.url}}" alt="Card image cap">
+  {%else%}
+    <img class="card-img-top center"  style = "width:200px; margin:auto;" src="" alt="company logo">
+    {% endif %}
+    <div class="card-body">
+      <h5 class="card-title" style = "margin-left: 35px;">{{mother.0}}</h5>
+      <div class="row">
+        <div class="col-md-6">
+        <p class="card-text"><span class="fw-bold">Manpower:</span> &nbsp &nbsp{{mother.1}}</p>
+        <p class="card-text"> <span class="fw-bold">T Gross:</span> &nbsp{{mother.2}}</p>
+        <p class="card-text"><span class="fw-bold">OT Hour:</span> &nbsp &nbsp{{mother.5}}</p>
+        <p class="card-text"><span class="fw-bold">OT Amount:</span> &nbsp &nbsp{{mother.3}}</p>
+        </div>
+        <div class="col-md-6">
+        <p class="card-text"><span class="fw-bold">Att Bonus:</span> &nbsp &nbsp{{mother.4}}</p>
+        <p class="card-text"> <span class="fw-bold">Payable:</span> &nbsp {{mother.7}}</p>
+        <p class="card-text"> <span class="fw-bold">Total Payable:</span> &nbsp{{mother.6}}</p>
+
+        </div>
+      </div>
+    
+    </div>
+  </div>
+
+{% endfor %}
+</div>       
+{% comment %} 
+<div class="table-area" style = "margin:10px;">
+
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4> Account Dashboard </h4>
+        </div>
+      </div>
+       <div class="col-md-8">
+      </div>  
+    </div>
+  </div>
+
+    <div class="table-header">
+    </div>
+    <div class="tables table-responsive" id="dept_reg_List">
+        <table class="table  table-striped table-hover">
+            <thead>
+              <tr>
+                <th class="text-center">SL No</th>
+                <th>Branch</th>
+                <th>Manpower</th>
+                <th>Total Gross</th>
+                <th>OT Hour </th>
+                <th>OT Amount</th>
+                <th>Attendance Bonus</th>
+                <th>Payable taka</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% if mother_info %}
+            {% for mother in mother_info %}
+                <tr>
+                  <td class="text-center">{{forloop.counter}}</td>
+                  <td>{{ mother.0 }}</td>
+                  <td>{{ mother.1 }}</td>
+                  <td>{{ mother.2 }}</td>
+                  <td>{{ mother.5 }}</td>
+                  <td>{{ mother.3 }}</td>
+                  <td>{{ mother.4 }}</td>
+                  <td>{{ mother.6 }}</td>
+                  
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                  <td style="text-align: center;" colspan="10">No Data Found</td>
+              </tr>
+              {% endif %}
+            </tbody>
+        </table>
+    </div>  
+</div> {% endcomment %}
+{% endblock MainContent %}
+
+{% block JS %}
+{% endblock JS %}

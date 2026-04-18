@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Add Benefit Type</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+  {% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Benefits Type
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    {{form.mother_organization|as_crispy_field}}
+                </div>
+                 <div class="col-md-3">
+                    {{form.sister_organization|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                    {{form.branch|as_crispy_field}}
+                </div>
+                
+               <div class="col-md-3">
+                    {{form.name|as_crispy_field}}
+                </div>
+            </div>
+          <div class="row">
+            <div class="col-md-3">
+              {{form.benefit_types|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{form.eligible_days|as_crispy_field}}
+            </div>
+            <div class="col-md-3 mt-4" id="click">
+                {{form.is_percent|as_crispy_field}}
+            </div>
+
+            <div class="col-md-3" id="amount">
+              {{form.amount|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-3" id="which_persent">
+              {{form.which_percent|as_crispy_field}}
+            </div>
+            <div class="col-md-3" id="how_much">
+              {{form.how_much|as_crispy_field}}
+           </div>
+           <div class="col-md-3" id="mode">
+            {{form.mode|as_crispy_field}}
+          </div>
+          </div>
+
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% elif request.user.user_type == 'Mother_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Benefits Type
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                 <div class="col-md-3">
+                    {{form.sister_organization|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                    {{form.branch|as_crispy_field}}
+                </div>
+                
+               <div class="col-md-3">
+                    {{form.name|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                {{form.benefit_types|as_crispy_field}}
+                </div> 
+            </div>
+            
+          <div class="row">
+
+            <div class="col-md-3 mt-4" id="click">
+                {{form.is_percent|as_crispy_field}}
+            </div>
+            <div class="col-md-3" id="which_persent">
+                {{form.which_percent|as_crispy_field}}
+            </div>
+            <div class="col-md-3" id="amount">
+              {{form.amount|as_crispy_field}}
+            </div>
+            <div class="col-md-3" id="how_much">
+              {{form.how_much|as_crispy_field}}
+            </div>
+            <div class="col-md-3" id="mode">
+              {{form.mode|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+              <div class="col-md-3">
+                {{form.eligible_days|as_crispy_field}}
+              </div>
+
+          </div>
+
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% elif request.user.user_type == 'Sister_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Benefits Type
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+  
+                <div class="col-md-3">
+                    {{form.branch|as_crispy_field}}
+                </div>
+                
+               <div class="col-md-3">
+                    {{form.name|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+               {{form.benefit_types|as_crispy_field}}
+              </div> 
+              <div class="col-md-3">
+                {{form.eligible_days|as_crispy_field}}
+              </div>
+            </div>
+          <div class="row">
+            <div class="col-md-3 mt-4" id="click">
+              {{form.is_percent|as_crispy_field}}
+            </div>
+            <div class="col-md-3" id="amount">
+              {{form.amount|as_crispy_field}}
+            </div>
+            <div class="col-md-3" id="which_persent">
+                {{form.which_percent|as_crispy_field}}
+            </div>
+
+            <div class="col-md-3" id="how_much">
+              {{form.how_much|as_crispy_field}}
+            </div>
+            <div class="col-md-3" id="mode">
+              {{form.mode|as_crispy_field}}
+            </div>
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular'%}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Benefits Type
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+               <div class="col-md-3" id="item_name">
+                    {{form.name|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+               {{form.benefit_types|as_crispy_field}}
+              </div> 
+              <div class="col-md-3 mt-4" id="click">
+                {{form.is_percent|as_crispy_field}}
+            </div>
+            <div class="col-md-3" id="which_persent">
+              {{form.which_percent|as_crispy_field}}
+            </div>
+            </div>
+          <div class="row">
+            <div class="col-md-3" id="amount">
+              {{form.amount|as_crispy_field}}
+            </div>
+            <div class="col-md-3" id="how_much">
+              {{form.how_much|as_crispy_field}}
+            </div>
+            <div class="col-md-3" id="mode">
+              {{form.mode|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.eligible_days|as_crispy_field}}
+            </div>
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+</script>
+<script src="{% static 'js/payroll/benefites_type/create.js' %} "></script>
+<script>
+  $(document).ready(function() {
+    $("#id_mode").select2({
+        
+    });
+  });
+  
+
+  $(document).ready(function(){
+    var which_persent = document.getElementById('which_persent');
+    var how_much = document.getElementById('how_much');
+    var amount = document.getElementById('amount');
+    which_persent.style.visibility = 'hidden';
+    how_much.style.visibility = 'hidden';
+    amount.style.visibility = 'visible';
+    $('#click').change((e)=>{ 
+        if(e.target.checked){
+          $('#id_how_much').attr("required","required")
+          $('#id_which_percent').attr("required","required")
+          which_persent.style.visibility = 'visible'; 
+          how_much.style.visibility = 'visible'; 
+          amount.style.visibility = 'hidden';
+          }
+          else{
+            which_persent.style.visibility = 'hidden'; 
+            how_much.style.visibility = 'hidden';
+            amount.style.visibility = 'visible'; 
+            $('#id_amount').attr("required","required") 
+            $('#id_how_much').attr("required","")
+            $('#id_which_percent').attr("required","")
+          }
+      }); 
+   
+        
+      });
+</script>
+<script>
+
+  $(document).ready(function(){    
+    var mode = document.getElementById('mode');
+    mode.style.visibility = 'hidden';
+    $('#id_name').on('select2:select', function (e) {
+      var selectedData = e.params.data;
+      var selectedValue = selectedData.id;
+      if(selectedValue == 'attendence_bouns'){
+        mode.style.visibility = 'visible'; 
+      }
+
+  });
+    });
+</script>
+{% endblock JS %}

@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+  <title>Leave Balance Report</title>
+{% endblock title %}
+{% load widget_tweaks %}
+{% block Style %}
+<style>
+  .right{
+    text-align: right !important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h3>Leave Balance Report</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% if request.user.is_superuser == True %}
+    {% include 'report_app/leave_balance_report/super_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    {% include 'report_app/leave_balance_report/mother_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% include 'report_app/leave_balance_report/sister_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    {% include 'report_app/leave_balance_report/branch_admin_forms.html' %}
+    {% endif %}
+</div>
+
+{% if report_list %}
+
+<div class="table-area">
+  <div class="right">
+   <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+  </div>
+  
+  <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+    <div>
+
+      <div>
+        <h3 style = 'text-align: center'>{{ sister_organization }}</h3>
+        <h5 style = 'text-align: center'>{{ branch }}</h5>
+        <h6 style = 'text-align: center'>{{ branch.address_details }}</h6>
+      </div>
+
+      <h3>Leave Balance Report {%if department %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Department 
+      </b> : {{department}})</small> {% endif %} {% if designation %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Designation</b> : {{designation}})</small> {% endif %}
+      {% if month %} <small style = 'font-size: 15px; float: right'>{{month}} &nbsp-&nbsp {{year}}</small> {% endif %}</h3>
+    </div>
+    <table class="table table-striped table-hover" id="leave_balance_report">
+        <thead>
+          <tr>
+            <th>SL</th>
+            <th><b>Department</b></th>
+            <th>Designation</th>
+            <th>Employee Name </th>
+            <th>Leave Type</th>
+            <th style="text-align: center">Leave Allocation </th>
+            <th style="text-align: center">Leave Spend</th>
+            <th style="text-align: center">Leave Balance</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for report in report_list %}
+          <tr>
+            <td class="text-center">{{forloop.counter}}</td>
+            <td>{{report.department}}</td>
+            <td>{{report.designation}}</td>
+            <td>{{report.name}}</td>
+            <td>{{report.leave_type}}</td>
+            <td class="text-center">{{report.allocated}}</td>
+            <td class="text-center">{{report.leave_spend}}</td>
+            <td class="text-center">{{report.leave_balance}}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}      
+{% endblock meassage %}
+{% block JS %}
+
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('leave_balance_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('leave_balance_report.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+
+{% endblock JS%}
+

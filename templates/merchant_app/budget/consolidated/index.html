@@ -1,0 +1,283 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Consolidated Budget</title>
+{% endblock title %}
+{% block Style %}
+<style>
+
+a {
+  text-decoration: none !important;
+
+}
+
+.fabric_unit .form-control {
+  width: 111px;
+  
+}
+.fabric_booking_quantity .form-control {
+  width: 111px;
+  
+}
+.unit .form-control {
+  width: 111px;
+  
+}
+.booking_quantity .form-control {
+  width: 111px;
+  
+}
+.fabric_unit_price .input-group{
+  width: 171px; 
+}
+.unit_price .input-group{
+  width: 171px; 
+}
+.select2-selection__rendered {
+  width: 224px !important;
+}
+</style>
+
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+<div class="contents">
+
+{% comment %} {% if budget_object.mode_of_price == 'cm' or budget_object.mode_of_price == 'cmptw' %}
+  {% include 'merchant_app/budget/cmptw/menubar.html' %}
+
+{% else %}
+  {% include 'merchant_app/budget/consolidated/navbar.html' %}
+
+{% endif %} {% endcomment %}
+
+{% include 'merchant_app/budget/consolidated/navbar.html' %}
+ 
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+{% comment %} <div class="table-area">
+  <div class="table-title">
+      <div class="row">
+          <div class="col-md-4">
+              <div class="fabric-name">
+                  <h4> <p class="">Consolidated Budget </p> </h4>
+              </div>
+          </div>
+      </div>
+  </div>
+</div> {% endcomment %}
+  {% include 'merchant_app/budget/consolidated/fabric.html' %}
+  {% include 'merchant_app/budget/consolidated/accessory.html' %}
+
+  {% include 'merchant_app/budget/consolidated/wash.html' %}
+  {% include 'merchant_app/budget/consolidated/embroidary.html' %}
+  {% include 'merchant_app/budget/consolidated/print.html' %}
+  {% include 'merchant_app/budget/consolidated/cm.html' %}
+  {% include 'merchant_app/budget/consolidated/commercial.html' %}
+  {% include 'merchant_app/budget/consolidated/test.html' %}
+
+
+
+
+
+
+
+
+
+</div>
+</div>
+
+        
+    
+
+
+
+
+{% endblock MainContent %}
+
+{% block JS %}
+
+<!-- Fabric JS -->
+
+
+<script>
+var ajax_fabric_unit_conversion_url = "{% url 'ajax-fabric-unit-conversion' %}";
+var ajax_fabric_modal_load_url = "{% url 'ajax-fabric-modal-load' %}";
+
+// id_list = ['accessory_id','unit_id','consumption','consumption_id', 'wastage', 'wastage_id','required qty', 'required qty id', 'booking qty id']
+
+$(document).ready(function () {
+  //Modal load
+
+  //end modal load
+
+  $(".fabric_unit_price").change(function () {
+    if ($(this).val()) {
+      px_id = "#fabric_total_px_".concat(this.id);
+      console.log(`SHAKIL: ${px_id}`);
+      unit_price = $(this).val();
+      // required_id = "#fabric_required_".concat(this.id);fabric_booking_quantity_1
+      required_id = "#fabric_booking_quantity_".concat(this.id);
+      
+      required_qty = Number($(required_id).val());
+
+      $(px_id).html(unit_price * required_qty);
+    }
+  });
+
+  $(".fabricUnitSelectClass").change(function () {
+    console.log("Select ID test", this.id);
+    id_list = $(this).val().split("-");
+
+    fabric_id = id_list[0];
+    unit_id = id_list[1];
+    consumption = id_list[2];
+    consumption_id = id_list[3];
+    wastage = id_list[4];
+    wastage_id = id_list[5];
+    required = id_list[6];
+    required_id = id_list[7];
+    booking_qty_id = id_list[8];
+
+    $.ajax({
+      url: ajax_fabric_unit_conversion_url,
+
+      data: {
+        fabric_id: fabric_id,
+        unit_id: unit_id,
+        consumption: consumption,
+        wastage: wastage,
+        required: required,
+      },
+      success: function (data) {
+        $(consumption_id).html(data["converted_consumption"], data["to_unit"]);
+        $(wastage_id).html(data["converted_wastage"], data["to_unit"]);
+        $(required_id).html(data["converted_required"], data["to_unit"]);
+        $(booking_qty_id).val(data["converted_required"]);
+        // $("#id_sister_organization").html(data);
+      },
+    });
+  });
+});
+
+function Sweet(e, href) {
+  e.preventDefault();
+  var self = $(this);
+  Swal.fire({
+    title: "<strong>HTML <u>example</u></strong>",
+    icon: "info",
+    html:
+      "You can use <b>bold text</b>, " +
+      '<a href="//sweetalert2.github.io">links</a> ' +
+      "and other HTML tags",
+    showCloseButton: true,
+    showCancelButton: true,
+    focusConfirm: false,
+    confirmButtonText: '<i class="fa fa-thumbs-up"></i> Great!',
+    confirmButtonAriaLabel: "Thumbs up, great!",
+    cancelButtonText: '<i class="fa fa-thumbs-down"></i>',
+    cancelButtonAriaLabel: "Thumbs down",
+  });
+}     
+
+</script>
+
+<!-- Fabric jS -->
+
+<!-- Accessory JS -->
+<script>
+  var ajax_accessory_unit_conversion_url = "{% url 'ajax-accessory-unit-conversion' %}";
+  var scrollID="{{scrollID}}"
+// id_list = ['accessory_id','unit_id','consumption','consumption_id', 'wastage', 'wastage_id','required qty', 'required qty id', 'booking qty id']
+
+$(document).ready(function () {
+  $(".unit_price").change(function () {
+    if ($(this).val()) {
+      px_id = "#total_px_".concat(this.id);
+      unit_price = $(this).val();
+      // required_id = "#required_".concat(this.id);
+      required_id = "#booking_quantity_".concat(this.id);
+      required_qty = Number($(required_id).val());
+
+      $(px_id).html((unit_price * required_qty).toFixed(3));
+    }
+  });
+
+  $(".accessoryUnitSelectClass").change(function () {
+    id_list = $(this).val().split("-");
+    console.log(`Shakil: ${id_list}`);
+
+    accessory_id = id_list[0];
+    unit_id = id_list[1];
+    consumption = id_list[2];
+    consumption_id = id_list[3];
+    wastage = id_list[4];
+    wastage_id = id_list[5];
+    required = id_list[6];
+    required_id = id_list[7];
+    booking_qty_id = id_list[8];
+
+    $.ajax({
+      url: ajax_accessory_unit_conversion_url,
+
+      data: {
+        accessory_id: accessory_id,
+        unit_id: unit_id,
+        consumption: consumption,
+        wastage: wastage,
+        required: required,
+      },
+      success: function (data) {
+        rounded_data = parseFloat(data["converted_consumption"].toFixed(2));
+        console.log("Rounded Format", rounded_data);
+
+        $(consumption_id).html(rounded_data);
+        $(wastage_id).html(parseFloat(data["converted_wastage"]).toFixed(2));
+        $(required_id).html(parseFloat(data["converted_required"]).toFixed(2));
+        $(booking_qty_id).val(
+          parseFloat(data["converted_required"]).toFixed(2)
+        );
+        // $("#id_sister_organization").html(data);
+      },
+    });
+  });
+  
+ $('.fab_supplier').select2() 
+ $('.acc_supplier').select2() 
+});
+
+
+       
+        $(document).ready(function(){
+            if(scrollID)
+               { 
+                $('html, body').animate({
+                    scrollTop: $(scrollID).offset().top
+                }, 100); // Duration in milliseconds
+            }});
+      
+    
+
+
+  </script>
+
+
+
+
+{% endblock JS %}

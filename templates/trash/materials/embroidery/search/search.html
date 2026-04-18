@@ -1,0 +1,62 @@
+<div class="tables table-responsive" id="thread_list">
+            <table class="table  table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th class="text-center">SL No</th>
+                        <th>Count</th>
+                        <th>Description</th>
+                        <th>Supplier</th>
+                        <th>Consumption</th>
+                        <th>Unit</th>
+                        <th>Wastage</th>
+                        <th>Total Uses</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for thread in thread_list  %}
+                    <tr>
+                        <td class="text-center">{{forloop.counter}}</td>
+                        <td>{{ thread.count }}</td>
+                        <td>{{ thread.description }}</td>
+                        <td>{{ thread.supplier }}</td>
+                        <td>{{ thread.consumption }}</td>
+                        <td>{{ thread.unit }}</td>
+                        <td>{{ thread.wastage }}</td>
+                        <td>{{ thread.total_uses }}</td>
+                        {% if thread.style.is_material_submit == False %}
+                        <td>
+                            <ul class="action">
+                                <li >
+                                    <a href="{% url 'thread-details' thread.id %}">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a type="button" href="{% url 'thread-update' thread.id %}">
+                                        <i class="fa fa-pencil" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a onclick="SweetDelete(event,this.href)" href="{% url 'thread-delete' thread.id %}">
+                                        <i class="fa fa-trash" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                        {% else %}
+                        <td>
+                            <ul class="action">
+                                <li >
+                                    <a href="{% url 'thread-details' thread.id %}">
+                                        <i class="fa fa-eye" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                        {% endif %} 
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        <div>

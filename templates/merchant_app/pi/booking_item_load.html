@@ -1,0 +1,231 @@
+<div class="tables table-responsive" id="fabric_list">
+    {% if  FabricFormset %}
+    <table  class="table table-hover">
+
+        <thead>
+            <tr>
+                <th colspan=7>Fabric</th>
+            </tr>
+          <tr>
+            <th class="text-center">Item</th>
+            <th class="text-center">Color</th>
+            <th class="text-center">Description</th>
+            <th class="text-center">Booking Quantity</th>
+            <th class="text-center">Delivery Date</th>
+            <th class="text-center">Actual Quantity</th>
+            <th class="text-center">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+            
+            {{ FabricFormset.management_form }}
+            {% for form in FabricFormset %}
+            {% for hidden in form.hidden_fields %}
+                   {{ hidden }}
+            {% endfor %}
+                <tr>
+                    <td class="">{{form.instance.fabric_booking.fabric_item}}</td>
+                    <td class="text-center">{{form.instance.color}}</td>
+                    <td class="text-center">{{form.instance.description}}</td>
+                    <td class="text-center">{{form.instance.quantity|default:"0"}}{{form.instance.fabric_booking.fabric_item.converted_unit}}</td>
+                    <td class="text-center">{{form.instance.delivery_date}}</td>
+                    <td class="text-center">
+                        <div class="input-group">
+                   
+                            {{form.quantity}}
+                            <div class="input-group-prepend">
+                              <span class="input-group-text" id="validationTooltipUsernamePrepend">{{form.instance.fabric_booking.fabric_item.converted_unit}}</span>
+                            </div>
+                          </div>
+                    </td>
+                    <td class="text-center">${{form.instance.total_cost|floatformat:4}}</td>
+       
+                </tr>
+            {% endfor %}
+           
+
+         
+        </tbody>
+    </table>
+    {% endif %}
+    {% if  AccessoryFormset %}
+    <table  class="table table-hover">
+
+        <thead>
+            <tr>
+                <th colspan=7 >Accessory</th>
+            </tr>
+          <tr>
+            <th class="text-center">Item</th>
+            <th class="text-center">Color</th>
+            <th class="text-center">Description</th>
+            <th class="text-center">Booking Quantity</th>
+            <th class="text-center">Delivery Date</th>
+            <th class="text-center">Actual Quantity</th>
+            <th class="text-center">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+
+       
+            {{ AccessoryFormset.management_form }}
+            {% for form in AccessoryFormset %}
+            {% for hidden in form.hidden_fields %}
+                   {{ hidden }}
+            {% endfor %}
+                <tr>
+                    <td class="">{{form.instance.accessory_booking.accessory_item}}</td>
+                    <td class="text-center">{{form.instance.color}}</td>
+                    <td class="text-center">{{form.instance.description}}</td>
+                    <td class="text-center">{{form.instance.quantity|default:"0"}}{{form.instance.accessory_booking.accessory_item.converted_unit}}</td>
+                    <td class="text-center">{{form.instance.delivery_date}}</td>
+                    <td class="text-center">
+                        <div class="input-group">
+                   
+                            {{form.quantity}}
+                            <div class="input-group-prepend">
+                              <span class="input-group-text" id="validationTooltipUsernamePrepend">{{form.instance.accessory_booking.accessory_item.converted_unit}}</span>
+                            </div>
+                          </div>
+                    </td>
+                    <td class="text-center">${{form.instance.total_cost|floatformat:4}}</td>
+       
+                </tr>
+            {% endfor %}
+           
+        </tbody>
+    </table>
+    {% endif %}
+    {% if wash_obj %}
+    <table  class="table table-hover">
+
+        <thead>
+            <tr>
+                <th colspan=6 >Wash</th>
+            </tr>
+          <tr>
+            <th class="text-center">Process Details </th>
+            <th class="text-center">Plant Type</th>
+            <th class="text-center">Cost/Unit</th>
+            {% comment %} <th class="text-center">Description</th> {% endcomment %}
+            <th class="text-center">Booking Quantity</th>
+            <th class="text-center">Actual Quantity</th>
+            <th class="text-center">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+            {% if  WashFormset %}
+            {{ WashFormset.management_form }}
+            {% for form in WashFormset %}
+            {% for hidden in form.hidden_fields %}
+                   {{ hidden }}
+            {% endfor %}
+                <tr>
+                    <td class="">{{form.instance.process }}</td>
+                    <td class="text-center">{{form.instance.wash_item.plant_type}}</td>
+                    <td class="text-center">{{form.instance.cost_per_unit|floatformat:3}}</td>
+                    <td class="text-center">{{form.instance.quantity|default:"0"}}Pcs</td>
+                    <td class="text-center">  <div class="input-group">
+                   
+                        {{form.quantity}}
+                        <div class="input-group-prepend">
+                          <span class="input-group-text" id="validationTooltipUsernamePrepend">Pcs</span>
+                        </div>
+                      </div></td>
+                    <td class="text-center">${{form.instance.booking_qty.total_cost|floatformat:4}}</td>
+       
+                </tr>
+            {% endfor %}
+            {% endif %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    {% if print_obj %}
+    <table  class="table table-hover">
+
+        <thead>
+            <tr> Print</tr>
+          <tr>
+            <th class="text-center">Name </th>
+            <th class="text-center">Process</th>
+            <th class="text-center">Cost/Unit</th>
+            {% comment %} <th class="text-center">Description</th> {% endcomment %}
+            <th class="text-center">Booking QTY</th>
+            <th class="text-center">Actual Quantity</th>
+            <th class="text-center">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+            {% if PrintFormset %}
+            {{PrintFormset.management_form }}
+            {% for form in PrintFormset %}
+            {% for hidden in form.hidden_fields %}
+                   {{ hidden }}
+            {% endfor %}
+                <tr>
+                    <td class="">{{form.instance.print_item }}</td>
+                    <td class="text-center">{{form.instance.process}}</td>
+                    <td class="text-center">{{form.instance.cost_per_unit|floatformat:3}}</td>
+                    <td class="text-center">{{form.instance.quantity|default:"0"}}Pcs</td>
+                    <td class="text-center"> <div class="input-group">
+                   
+                        {{form.quantity}}
+                        <div class="input-group-prepend">
+                          <span class="input-group-text" id="validationTooltipUsernamePrepend">Pcs</span>
+                        </div>
+                      </div></td></td>
+                    <td class="text-center">${{form.instance.booking_qty.total_cost|floatformat:4}}</td>
+       
+                </tr>
+            {% endfor %}
+            {% endif %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    {% if Embroidery_obj %}
+    <table  class="table table-hover">
+
+        <thead>
+            <tr> Embroidery</tr>
+          <tr>
+            <th class="text-center">Name </th>
+            <th class="text-center">Process</th>
+            <th class="text-center">Cost/Unit</th>
+            {% comment %} <th class="text-center">Description</th> {% endcomment %}
+            <th class="text-center">Booking QTY</th>
+            <th class="text-center">Actual Quantity</th>
+            <th class="text-center">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+            {% if EmbroideryFormset %}
+            {{EmbroideryFormset.management_form }}
+            {% for form in EmbroideryFormset %}
+            {% for hidden in form.hidden_fields %}
+                   {{ hidden }}
+            {% endfor %}
+                <tr>
+                    <td class="">{{form.instance.embroidery_item }}</td>
+                    <td class="text-center">{{form.instance.process}}</td>
+                    <td class="text-center">{{form.instance.cost_per_unit|floatformat:3}}</td>
+                    <td class="text-center">{{form.instance.quantity|default:"0"}}Pcs</td>
+                    <td class="text-center"> <div class="input-group">
+                   
+                        {{form.quantity}}
+                        <div class="input-group-prepend">
+                          <span class="input-group-text" id="validationTooltipUsernamePrepend">Pcs</span>
+                        </div>
+                      </div></td></td>
+                    <td class="text-center">${{form.instance.booking_qty.total_cost|floatformat:4}}</td>
+       
+                </tr>
+            {% endfor %}
+            {% endif %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+
+

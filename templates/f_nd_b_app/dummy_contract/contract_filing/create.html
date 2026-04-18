@@ -1,0 +1,225 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Fabricated Contract Create</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+  .cus-btn {
+    background: #FC6736;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="contents">
+
+    <form action="" method="POST" enctype="multipart/form-data" data-cities-url="{% url 'hr-app-load-designation' %}"id="personForm" autocomplete="off">
+
+    {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold">
+            
+              Contract Information
+            
+          </h5>
+        </div>
+    
+        <div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-4">
+                  {{contract_form.file|as_crispy_field}}
+              </div>
+              <div class="col-md-4">
+                  {{contract_form.contract_no|as_crispy_field}}
+                 
+              </div>
+              <div class="col-md-4">
+                  {{contract_form.remarks|as_crispy_field}}
+                 
+              </div>
+             
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+
+      <div class="accordion-item mt-2" >
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold">
+            
+              Garment Details
+            
+          </h5>
+        </div>
+
+
+        <div class="tables table-responsive" id="">
+            <table class="table  table-striped table-hover">
+              <thead>
+                <tr>
+                  <th> Style<span class="req"> *</span></th>
+                  <th> Buyer<span class="req"> *</span></th>
+                  <th> Style Details<span class="req"> *</span></th>
+                  <th> Qty<span class="req"> *</span></th>
+                  <th> Unit<span class="req"> *</span></th>
+                  <th> Material Type<span class="req"> *</span></th>
+                  <th> Material Descrption<span class="req"> *</span></th>
+                  <th> Price/pc<span class="req"> *</span></th>
+                  <th> Price Mode<span class="req"> *</span></th>
+                  <th> Total Price<span class="req"> *</span></th>
+                  <th> DEL. Date<span class="req"> *</span></th>
+                  {% comment %} <th>Action</th> {% endcomment %}
+                </tr>
+              </thead>
+                <tbody id="garment_details_table">
+                  {{garment_formset.management_form}}
+                  
+                  {% for gmt_form in garment_formset %}
+
+                    {% for hidden in gmt_form.hidden_fields %}
+                      {{ hidden }}
+                    {% endfor %}
+
+                    {% if gmt_form.errors %}
+                        <td>{{ gmt_form.non_field_errors }}</td>
+                    {% endif %}
+                  <tr id="garment_details_form">
+                    <td> {{gmt_form.style_no|add_class:"form-control"}} </td>
+                    <td> {{gmt_form.buyer|add_class:"form-control"}}</td>
+                    <td> {{gmt_form.stylle_details|add_class:"form-control"}}</td>
+                    <td>{{gmt_form.gmt_qty|add_class:"form-control"}}</td>
+                    <td>{{gmt_form.unit|add_class:"form-control"}}</td>
+                    <td>{{gmt_form.material_type|add_class:"form-control"}}</td>
+                    <td>{{gmt_form.material_description|add_class:"form-control"}}</td>
+                    <td>{{gmt_form.price_pc|add_class:"form-control"}}</td>
+                    <td>{{gmt_form.price_mode|add_class:"form-control"}}</td>
+                    <td>{{gmt_form.total_price|add_class:"form-control"}}</td>
+                    <td>{{gmt_form.delivery_date|add_class:"form-control date"}}</td>
+                  </tr>
+                  {% endfor %}
+              </tbody>
+            </table>
+            <div class="col-md-12">
+              <div class="row">
+                <ul class="action col-md-4">
+                  <li >
+                    <button type="button" id ="add_garment_details_form"  style="background-color: green; color: white" class="btn">ADD</button>
+                  </li>
+                  <li>
+                    <button type="button" id ="remove_garment_details_form" style="background-color: red; color: white" class="btn">Remove</button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        
+    
+        
+    </div>
+    </div>
+
+    <div class="accordion-item mt-2" >
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold">
+              
+                Contract Details
+              
+            </h5>
+          </div>
+  
+  
+          <div class="tables table-responsive" id="">
+              <table class="table  table-striped table-hover">
+              
+                <thead>
+                  <tr>
+                    <th> Information Head<span class="req"> *</span></th>
+                    <th> Details<span class="req"> *</span></th>
+                   
+                  </tr>
+                </thead>
+                  <tbody id="contract_details_table">
+                    {{contract_details_formset.management_form}}
+                    
+                    {% for details_form in contract_details_formset %}
+
+                    {% for hidden in details_form.hidden_fields %}
+                      {{ hidden }}
+                    {% endfor %}
+
+                    <tr id="contract_details_form">
+                      <td> {{details_form.info_head|add_class:"form-control"}} </td>
+                      <td> {{details_form.info_details|add_class:"form-control"}}</td>
+                      
+                    </tr>
+                    {% endfor %}
+                </tbody>
+              </table>
+              <div class="col-md-12">
+                <div class="row">
+                  <ul class="action col-md-4">
+                    <li >
+                      <button type="button" id ="add_contract_details_form"  style="background-color: green; color: white" class="btn">ADD</button>
+                    </li>
+                    <li>
+                      <button type="button" id ="remove_contract_details_form" style="background-color: red; color: white" class="btn">Remove</button>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          
+      
+          
+      </div>
+      </div>
+
+    
+      <button style="float: right;" type="submit" class="cus-btn mt-3">Submit</button>
+
+
+
+      </form>
+
+</div>
+
+{% endblock MainContent %}
+{% block JS %}
+    <script>
+      $(document).ready(function(){
+        $('#id_file').select2()
+      })
+
+
+      $(".date").attr("type", "date");
+
+    </script>
+    <script src="{% static 'js/f_nd_b_app/dummy_contract/create.js' %}"></script>
+
+{% endblock JS %}

@@ -1,0 +1,55 @@
+
+
+  <div class="tables table-responsive" id="sample_order_list">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th>Style Number</th>
+          <th>Sample Category</th>
+          <th>Terget Data</th>
+          <th>Factory Status</th>
+          <th>Buyer Status</th>
+          <th>Buyer Feedback</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for sample_order in sample_order_list  %}
+        <tr>
+          <td class="text-center">{{forloop.counter}}</td>
+          <td>{{ sample_order.style.style_number }}</td>
+          <td>{{ sample_order.category }}</td>
+          <td>{{ sample_order.target_submission_date }}</td>
+          <td>{{ sample_order.factory_status }}</td>
+          <td>{{ sample_order.buyer_status }}</td>
+          <td class="text-center">
+            <a type="button" href="{% url 'merchant-sample-order-feedback' sample_order.id %}" class="">
+              <i id="submit-cost-fabric" style="padding: 5px 6px!important;border-radius: 3px!important;" class="fa fa-plus align-center" aria-hidden="true"></i>
+            </a>
+          </td>
+          
+          <td>
+            <ul class="action">
+                <li >
+                    <a href="{% url 'merchandising-sample-order-details' sample_order.id %}">
+                        <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                </li>
+                <li>
+                    <a type="button" href="{% url 'merchandising-sample-order-update-update' sample_order.id %}">
+                        <i class="fa fa-pencil" aria-hidden="true"></i>
+                    </a>
+                </li>
+                <li>
+                    <a onclick="SweetDelete(event,this.href)" href="{% url 'merchandising-sample-order-delete' sample_order.id %}">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </ul>
+        </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+</div>

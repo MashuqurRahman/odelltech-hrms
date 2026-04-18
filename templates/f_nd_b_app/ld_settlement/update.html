@@ -1,0 +1,206 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Update LD Settlement</title>
+{% endblock title %}
+
+{% block Style %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<style>
+/* Table layout fixes */
+.table th, .table td {
+    vertical-align: middle;
+}
+.sales-contract-form .select2-container {
+    width: 100% !important;
+}
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="container-fluid mt-3">
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="row">
+
+<div class="col-md-12 mb-3">
+
+<div class="card shadow-sm">
+
+<div class="card-header">
+<strong>LD: {{ form.instance.ld_no.ld_no }}</strong>
+</div>
+
+<div class="card-body">
+
+<table class="table table-sm table-bordered mb-0">
+
+<tr>
+<th style="width:150px;">LD</th>
+<td>{{ form.ld_no }}{{ form.instance.ld_no.ld_no }}
+
+</td>
+</tr>
+
+<tr>
+<th>Principle</th>
+<td>{{ form.principle }}</td>
+</tr>
+
+<tr>
+<th>Interest</th>
+<td>{{ form.interset }}</td>
+</tr>
+
+<tr>
+<th>Date</th>
+<td>{{ form.deposit_date }}</td>
+</tr>
+
+<tr>
+<th>Settlement Account</th>
+<td>{{ form.settlement_account|add_class:"select2" }}</td>
+</tr>
+
+<tr>
+<th>Info</th>
+<td>
+    <ul class="action"> 
+        <li>
+<a href="javascript:void(0)"
+onclick="openFinancialCalculationModal('{% url 'financial-calculation-modal' form.instance.ld_no.id %}')">
+<i class="fa fa-eye"></i> View
+</a>
+</li>
+</ul>
+</td>
+</tr>
+
+</table>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="row mt-3">
+<div class="col-md-12 text-center">
+<button type="submit" class="cus-btn" id="saveButton">Update</button>
+</div>
+</div>
+
+</form>
+
+<div id="dynamicModalContainer"></div>
+
+</div>
+</div>
+{% endblock MainContent %}
+
+{% block meassage %}
+{% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+
+{% block JS %}
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+$(document).ready(function() {
+    // Initialize Select2 for all dropdowns in formset
+    $('.select2').each(function(){
+        $(this).select2({
+            width: '100%',  // ensures fixed width
+            placeholder: "Select Account",
+
+        });
+    });
+});
+
+function openFinancialCalculationModal(url) {
+    fetch(url)
+    .then(response => response.text())
+    .then(html => {
+        const modalContainer = document.getElementById('dynamicModalContainer');
+        modalContainer.innerHTML = html;
+        const modalEl = modalContainer.querySelector('.modal');
+        const bsModal = new bootstrap.Modal(modalEl);
+        bsModal.show();
+    })
+    .catch(error => console.error('Error loading modal:', error));
+}
+
+$(document).ready(function(){
+
+    // Select2 init
+    $('.select2').select2({
+        width: '100%',
+        placeholder: "Select Account"
+    });
+
+    // make inputs required
+    $('table tbody tr').each(function(){
+        $(this).find('input, textarea').not('[name$="remarks"]').prop('required', true);
+    });
+
+
+    // form submit validation
+    $('form').on('submit', function(e){
+
+        let valid = true;
+
+        $('select.select2').each(function(){
+            if($(this).val() === "" || $(this).val() === null){
+                valid = false;
+
+                // highlight select2 box
+                $(this).next('.select2-container').find('.select2-selection')
+                       .css('border','2px solid red');
+            }
+            else{
+                $(this).next('.select2-container').find('.select2-selection')
+                       .css('border','');
+            }
+        });
+
+    if(!valid){
+        e.preventDefault();
+
+        Swal.fire({
+            icon: 'warning',
+            title: 'Missing Information',
+            text: 'Please select Settlement Account',
+            confirmButtonText: 'OK'
+        });
+    }
+
+    });
+
+});
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+      let clickCount = 0;
+      const saveButton = document.getElementById("saveButton");
+      saveButton.addEventListener("click", function () {
+          clickCount++;
+          if (clickCount == 2) {
+              saveButton.disabled = true;
+              saveButton.innerText = "Saving..."; // Optionally change button text
+              // Re-enable the button after 5 seconds
+              setTimeout(function () {
+                  saveButton.disabled = false;
+                  saveButton.innerText = "Save"; // Reset button text
+                  clickCount = 0; // Reset click count
+              }, 5000);
+          }
+      });
+  });
+</script>
+{% endblock JS %}

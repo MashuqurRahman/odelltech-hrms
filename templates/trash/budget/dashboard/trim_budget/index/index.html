@@ -1,0 +1,34 @@
+{% if trim_budget_list %}
+  {% for trim_budget in trim_budget_list %}
+  <tr>
+    <td class="text-center">{{forloop.counter}}</td>
+    <td>{{ trim_budget.trim.trim.trim.name }}</td>
+    <td>{{ trim_budget.trim.trim.trim.description }}</td>
+    <td>{{ trim_budget.supplier }}</td>
+    <td>{{ trim_budget.trim.trim.total_uses	 }}</td>
+    <td>{{ trim_budget.trim.trim.unit}}</td> 
+    <td>{{ trim_budget.negotiated_price}}</td> 
+    <td>{{ lot_number_quantity }}</td>
+    <td>{% widthratio trim_budget.total_cost 1 lot_number_quantity %}</td> 
+    <td>
+      <ul class="action">
+        <li >
+          <a href="#">
+            <i class="fa fa-eye" aria-hidden="true"></i>
+          </a>
+        </li>
+        {% comment %} <li>
+          <a type="button" href="#">
+            <i class="fa fa-pencil" aria-hidden="true"></i>
+          </a>
+        </li> {% endcomment %}
+        <li>
+          <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant-trim-budget-delete' trim_budget.id %}">
+            <i class="fa fa-trash" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+    </td>
+  </tr>
+  {% endfor %}
+{% endif %}

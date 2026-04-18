@@ -1,0 +1,79 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Global Fabric Update</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+{% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+            <div class="card-body" id="after-add-more">
+                                <div class="row">
+                    <div class="col-md-3">
+                        {{form.fabric_category|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.reference|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.composition|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.construction|as_crispy_field}}
+                    </div> 
+                </div>
+                <div class="row">
+     
+                    <div class="col-md-3">
+                        {{form.before_wash_weight|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.after_wash_weight|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.shrinkage_length|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.shrinkage_width|as_crispy_field}}
+                    </div>
+                </div>
+                <div class="row">
+     
+                    <div class="col-md-3">
+                        {{form.dye_process|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.finishing|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.origin|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.width|as_crispy_field}}
+                    </div>
+                </div>
+            </div>
+        </div>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12 text-center">
+                <button type="submit" class="cus-btn" >Update</button>
+            </div>
+        </div>
+    </div>
+</form>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+
+{% endblock JS %}

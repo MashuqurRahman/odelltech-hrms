@@ -1,0 +1,93 @@
+ {% load static %}
+<table class="table table-striped table-hover" id="Benefit-type">
+    <thead>
+        <tr>
+        <th>
+            SL
+        </th>
+        <th>
+            Benefit Name
+        </th>
+        <th>
+            Type
+        </th>
+        <th>
+            Which Percent
+        </th>
+        <th>
+            Is percent
+        </th>
+        <th>
+            How Much
+        </th>
+        <th>    
+            Amount
+        </th>
+        <th>    
+            Eligible Days
+        </th>
+        <th>
+            Action
+        </th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for item in benefit_type_list  %}
+        <tr>
+        <td>
+            {{ forloop.counter }}
+        </td>
+        <td class="upercase">
+            {{ item.name}}   
+        </td>
+            <td class="upercase">
+            {{ item.benefit_types}}
+        </td>
+        <td class="upercase">
+            {{ item.which_percent}}
+        </td>
+        
+        {% if item.is_percent == True %}
+        <td>
+            Yes
+        </td>
+        {% else %}
+        <td>
+            No
+        </td>
+        {% endif %}
+        
+        {% if item.how_much == None %}
+            <td> </td>
+            {% else %}
+            <td>
+            {{ item.how_much}}
+        </td>
+        {% endif %}
+        {% if item.amount == None %}
+            <td> </td>
+            {% else %}
+            <td>
+            {{ item.amount}}
+        </td>
+        {% endif %}
+        {% if item.eligible_days == None %}
+        <td> </td>
+        {% else %}
+        <td>
+            {{ item.eligible_days}}
+        </td>
+        {% endif %}
+        <td>
+                <ul class="action">
+                
+                <li><a type="button" class="update-dept" href="{% url 'benefit-type-update' item.id %}"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+            
+                
+                <li><a  onclick="SweetDelete(event,this.href)" href="{% url 'benefit-type-delete' item.id %}"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+            
+            </ul> 
+        </td>
+        {% endfor %}
+    </tbody>
+</table>

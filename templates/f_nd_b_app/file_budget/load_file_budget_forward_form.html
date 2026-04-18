@@ -1,0 +1,76 @@
+{{ formset.management_form }}
+
+<table class="table table-hover table-bordered" id="formset_table">
+  <thead class="table-light">
+    <tr>
+      <th class="text-center">SL</th>
+      <th class="text-center">Replaced Sales Contract</th>
+      <th class="text-center">MDR Sales Contract</th>
+      <th class="text-center">Replaced Value</th>
+      <th class="text-center">Document</th>
+      <th class="text-center">Actions</th>
+    </tr>
+  </thead>
+<tbody>
+  {% for form in formset %}
+    {% for hidden in form.hidden_fields %}
+          {{ hidden }}
+    {% endfor %}  
+  <tr class="form-row">
+    <td class="text-center">{{ forloop.counter }}</td>
+
+    <td class="text-center">
+      {{ form.sales_contract }}
+      {% if form.sales_contract.errors %}
+        <div class="text-danger small">
+          {{ form.sales_contract.errors.0 }}
+        </div>
+      {% endif %}
+    </td>
+
+    <td class="text-center">
+      {{ form.mdr_sales_contract }}
+      {% if form.mdr_sales_contract.errors %}
+        <div class="text-danger small">
+          {{ form.mdr_sales_contract.errors.0 }}
+        </div>
+      {% endif %}
+    </td>
+
+    <td>
+      {{ form.replaced_value }}
+      {% if form.replaced_value.errors %}
+        <div class="text-danger small">
+          {{ form.replaced_value.errors.0 }}
+        </div>
+      {% endif %}
+    </td>
+
+    <td>
+      {{ form.document }}
+      {% if form.document.errors %}
+        <div class="text-danger small">
+          {{ form.document.errors.0 }}
+        </div>
+      {% endif %}
+    </td>
+
+    <td class="text-center">
+      <button type="button" class="remove-row btn btn-sm fixed-red">
+        <i class="fa fa-minus-circle"></i>
+      </button>
+      <button type="button" class="btn btn-sm fixed-blue add-row" id="add-row">
+        <i class="fa fa-plus-circle"></i>
+      </button>
+      <button type="button" class="btn btn-sm fixed-blue add-details">
+        <i class="fa fa-eye"></i>
+      </button>
+    </td>
+  </tr>
+  {% endfor %}
+</tbody>
+</table>
+
+
+
+

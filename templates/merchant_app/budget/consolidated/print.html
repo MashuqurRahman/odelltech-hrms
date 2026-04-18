@@ -1,0 +1,115 @@
+<div class="contents">
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      <div class="row">
+        <div class="col-md-12">
+          <span id='printScroll' >Print</span>
+          <form action='' method="POST">
+            {%csrf_token%}
+        {% if consolidated_print %}
+          <button type="submit" name="print_submit" value="print_submit"  style="border-:none !important; float: right; margin-top:-5px" class="cus-btn" >Submit</button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="tables table-responsive table-container" id="">
+        <table class="table">
+
+          <tbody> 
+            {% for item in consolidated_print  %}
+            <input type="hidden"  name="print[{{forloop.counter}}][]" value="{{item.id}}">
+      
+            <tr>
+              <th rowspan="1">
+               
+                GMTs: {{item.gmt_qty }}<br>
+                Style:
+                {% for item_style in item.budgeted_styles.styles %}
+                {{item_style}}
+                {% endfor %}
+              </th>
+      
+              
+             
+   
+              
+              <td>
+      
+              <div class="input-group mb-3" >
+                
+                <input type="text" class="form-control" name="print[{{forloop.counter}}][]" placeholder="Print Cost">
+              </div>
+      
+                
+              </td>
+           
+            </tr>
+            
+            
+            
+            {% endfor %}
+            
+           
+          </tbody>
+        </table>
+    </div>
+
+    {% if consolidated_budgeted_print %}
+    
+        <table class="table  table-hover">
+          <thead>
+            <tr>
+                <th class="text-center">SL No</th>
+                <th>Styles</th>  
+                <th>GMTs</th>
+                <th>Unit Price</th>
+                <th>Total </th>
+                <th>Action</th>
+            </tr>
+        </thead>
+            <tbody>
+              {% for print in consolidated_budgeted_print  %}
+              
+              
+              
+              <tr style="background-color:#F5FCEB !important; --bs-table-bg:none!important">
+                <th scope="row">{{forloop.counter}}</th>
+                {% comment %} <td>{{embroidery}}</td> {% endcomment %}
+                <td >{% for item_style in print.consolidated_base_print.budgeted_styles.styles %}
+                  {{item_style}}
+                  {% endfor %} </td>
+                <td >{{print.consolidated_base_print.gmt_qty}} pcs</td>
+                <td id="">$ {{print.print_cost}}</td>
+                
+                <td >$ {{print.total_price}}</td>
+                <td>
+                   <ul class="action">
+                    <li>
+                    {% if budget_object.budget_submit_status == 'not_submit' %}
+                        <a href="{% url 'consolidated_print_budget_delete_individual' print_id=print.id budget_id=budget.id %}" onclick="SweetDelete(event,this.href)">
+                            <i aria-hidden="true" class="fa fa-trash"></i>
+                        </a>
+                      {% endif %}
+                    </li>
+                  </ul> 
+                </td>
+                
+               
+                
+              </tr>
+              
+              {% endfor %}
+              
+                
+            </tbody>
+            {% endif %}
+        </table>
+    
+      </div>
+    
+    </div>
+  </div>
+  
+
+

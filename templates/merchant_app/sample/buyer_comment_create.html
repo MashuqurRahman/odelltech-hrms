@@ -1,0 +1,146 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load custom_filters %}
+{% block title %}
+<title>Sample Order Details</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+    .select2-dropdown {
+    
+        z-index: 99999999;
+    }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+ 
+    <div class="table-area" id='styledetails'>
+        <form method="POST"  enctype="multipart/form-data" >{% csrf_token %}
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="style-name">
+                        <span id="sizeScaleScroll"><h4>Buyer Comment</h4></span>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="add-btn">
+                        <button class="cus-btn"  type="submit">
+                            Submit
+                        </button>
+                    </div>
+                </div>
+        </div>
+            
+        </div>
+   
+   
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Style Number</th>
+                                <td>{{ form.instance.style }}</td>
+                            </tr>
+                          
+                            <tr>
+                                <th scope="row" class="fw-bold">Courier Date <span style="color: red; font-size: 1.6em;">*</span></th>
+                                <td>{{ form.courier_date }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Buyer Status <span style="color: red; font-size: 1.6em;">*</span></th>
+                                <td>{{ form.buyer_status }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Approved Quantity <span style="color: red; font-size: 1.6em;">*</span></th>
+                                <td>{{ form.buyer_approved_qty }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Supportive Documents</th>
+                                <td>{{ form.supportive_documents }} {{form.update_techack}} Update Techack </td>
+                            </tr>
+                          
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Reprogram Reason <span style="color: red; font-size: 1.6em;">*</span></th>
+                                <td>
+                                    {{ form.reprogram_reason }}
+                                </td>
+                            </tr>  
+                            <tr>
+                                <th scope="row" class="fw-bold">Extension Date</th>
+                                <td>
+                                    {{ form.extention_date }}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Courier Details</th>
+                                <td>
+                                    {{ form.courier_details }}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Buyer Comment <span style="color: red; font-size: 1.6em;">*</span></th>
+                                <td>
+                                    {{ form.buyer_comment }}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Remarks</th>
+                                <td>
+                                    {{ form.remarks }}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold"> Total Quantity </th>
+                                <td>
+                                    {{ sample.total_ordered_qty }}
+                                </td>
+                            </tr>                            
+                                            
+                          
+                        </tbody>
+                    </table>
+                </div>
+        
+            </div>
+        </div>
+   
+    </div>
+</form>
+    
+
+ 
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+
+{% block JS %}
+  <script src="{% static 'js/merchant_app/sample/script.js' %}"></script>
+
+  <script>
+  $('select').select2()
+  </script>
+{% endblock JS %}

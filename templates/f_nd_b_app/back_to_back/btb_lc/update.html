@@ -1,0 +1,524 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>BTB LC Update</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .select2-selection__rendered {
+    width: 400px !important;
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+  }
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+{% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Update BTB LC
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                  {{form.supplier|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                  {{form.parent_file|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                  {{form.finance_file|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                  {{form.file_sales_contract|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                  {{form.lc_no|as_crispy_field}}
+                </div> 
+                <div class="col-md-4">
+                  {{form.lc_type|as_crispy_field}}
+                </div> 
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                  {{form.tenor|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                {{form.opening_date|as_crispy_field}}
+              </div> 
+              <div class="col-md-4">
+                {{form.product_delivery_date|as_crispy_field}}
+              </div> 
+ 
+            </div>
+            <div class='row'>
+              <div class="col-md-4">
+                {{form.goods_type|as_crispy_field}}
+              </div>
+              <div class="col-md-4">
+                {{form.original_supplier|as_crispy_field}}
+              </div>
+              <div class="col-md-4">
+                <div style="margin-top: 8px;">
+                  <label><strong style='font-size: 16px;'>Total Value:</strong></label>
+                  <input type="text" id="id_total_value" class="form-control" readonly>
+                </div>
+              </div>  
+            </div>
+            <div class='row'>
+              <div class="col-md-4">
+                {{form.remarks|as_crispy_field}}
+              </div> 
+              <div class="col-md-4">
+                {{form.btb_document|as_crispy_field}}
+              </div>
+            </div>
+
+
+
+
+
+            <div class="tables table-responsive" id="deptList">
+              <table class="table table-hover" style="width: 100% !important;">
+                  <thead>
+                    <tr>
+                      <th colspan='4' class='text-center' style="background: #82e0aa">Add New PI's</th>
+                    </tr>
+                    <tr>
+                      <th style="width: 2.5% !important;" class="text-center">SL No</th>
+                      {% comment %} <th style="width: 20% !important;">New PI</th> {% endcomment %}
+                      <th style="width: 20% !important;">PI</th>
+                      <th style="width: 9.5% !important;">Value</th>
+                      {% comment %} <th style="width: 12% !important;">New Parent Order</th> {% endcomment %}
+                      {% comment %} <th style="width: 12% !important;">Old Parent Order</th> {% endcomment %}
+                      {% comment %} <th style="width: 12% !important;">New Finance Order</th> {% endcomment %}
+                      <th style="width: 12% !important;">Finance Order</th>
+                      
+                    </tr>
+                  </thead>
+                  <tbody id="pi_formset_rows">
+            
+                    {{ LC_OpenedRequestFormset.management_form }}
+                    {% for form in LC_OpenedRequestFormset %}
+                            {% for hidden in form.hidden_fields %}
+                                    {{ hidden }}
+                            {% endfor %}           
+                    <tr style="width: 150% !important;">
+                        <td style="width: 2.5% !important;">{{forloop.counter}}</td>
+                        {% comment %} <td style="width: 20% !important;">{% render_field  form.request class="form-control" %}</td> {% endcomment %}
+                        <td style="width: 20% !important;">{% render_field  form.old_request class="form-control" %}</td>
+                         <td style="width: 9.5% !important;">{% render_field form.value class="form-control value_field" %}</td>
+                        {% comment %}<td style="width: 12% !important;">{% render_field form.new_parent_budget class="form-control" %}</td>
+                        <td style="width: 12% !important;">{% render_field form.old_parent_budget class="form-control" %}</td>
+                        <td style="width: 12% !important;">{% render_field form.new_finance_budget class="form-control" %}</td> {% endcomment %}
+                        <td style="width: 12% !important;">{% render_field form.old_finance_budget class="form-control" %}</td>
+                     
+                
+                
+                        
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                    </table>
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" id="saveButton" >Update</button>
+        </div>
+    </div>
+  </div>
+</form>
+</div>
+{% elif user_obj.user_type == 'dept_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Update BTB LC
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                  {{form.supplier|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                  {{form.parent_file|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                  {{form.finance_file|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                  {{form.file_sales_contract|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                  {{form.lc_no|as_crispy_field}}
+                </div> 
+                <div class="col-md-4">
+                  {{form.lc_type|as_crispy_field}}
+                </div> 
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                  {{form.tenor|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                {{form.opening_date|as_crispy_field}}
+              </div> 
+              <div class="col-md-4">
+                {{form.product_delivery_date|as_crispy_field}}
+              </div> 
+ 
+            </div>
+            <div class='row'>
+              <div class="col-md-4">
+                {{form.goods_type|as_crispy_field}}
+              </div>
+              <div class="col-md-4">
+                {{form.original_supplier|as_crispy_field}}
+              </div>
+              <div class="col-md-4">
+                <div style="margin-top: 8px;">
+                  <label><strong style='font-size: 16px;'>Total Value:</strong></label>
+                  <input type="text" id="id_total_value" class="form-control" readonly>
+                </div>
+              </div>  
+            </div>
+            <div class='row'>
+              <div class="col-md-4">
+                {{form.remarks|as_crispy_field}}
+              </div> 
+              <div class="col-md-4">
+                {{form.btb_document|as_crispy_field}}
+              </div>
+            </div>
+
+
+
+
+            <div class="tables table-responsive" id="deptList">
+              <table class="table table-hover" style="width: 100% !important;">
+                  <thead>
+                    <tr>
+                      <th colspan='4' class='text-center' style="background: #82e0aa">Add New PI's</th>
+                    </tr>
+                    <tr>
+                      <th style="width: 2.5% !important;" class="text-center">SL No</th>
+                      {% comment %} <th style="width: 20% !important;">New PI</th> {% endcomment %}
+                      <th style="width: 20% !important;">PI</th>
+                      <th style="width: 9.5% !important;">Value</th>
+                      {% comment %} <th style="width: 12% !important;">New Parent Order</th>
+                      <th style="width: 12% !important;">Old Parent Order</th>
+                      <th style="width: 12% !important;">New Finance Order</th> {% endcomment %}
+                      <th style="width: 12% !important;">Finance Order</th>
+                      
+                    </tr>
+                  </thead>
+                  <tbody id="pi_formset_rows">
+            
+                    {{ LC_OpenedRequestFormset.management_form }}
+                    {% for form in LC_OpenedRequestFormset %}
+                            {% for hidden in form.hidden_fields %}
+                                    {{ hidden }}
+                            {% endfor %}           
+                    <tr style="width: 150% !important;">
+                        <td style="width: 2.5% !important;">{{forloop.counter}}</td>
+                        {% comment %} <td style="width: 20% !important;">{% render_field  form.request class="form-control" %}</td> {% endcomment %}
+                        <td style="width: 20% !important;">{% render_field  form.old_request class="form-control" %}</td>
+                        <td style="width: 9.5% !important;">{% render_field form.value class="form-control value_field" %}</td>
+                        {% comment %} <td style="width: 12% !important;">{% render_field form.new_parent_budget class="form-control" %}</td> {% endcomment %}
+                        {% comment %} <td style="width: 12% !important;">{% render_field form.old_parent_budget class="form-control" %}</td> {% endcomment %}
+                        {% comment %} <td style="width: 12% !important;">{% render_field form.new_finance_budget class="form-control" %}</td> {% endcomment %}
+                        <td style="width: 12% !important;">{% render_field form.old_finance_budget class="form-control" %}</td>
+                     
+                
+                
+                        
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                    </table>
+
+
+
+
+
+
+
+
+
+
+
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" id="saveButton" >Update</button>
+        </div>
+    </div>
+  </div>
+</form>
+{% endif %} 
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+
+
+<script>
+  var load_pi_url = "{% url 'ajax_btb_pi_load' %}"
+  var ajax_lc_opened_request_update_form_load_url = "{% url 'ajax_lc_opened_request_update_form_load'  %}"
+
+ 
+  $(document).ready(function () {
+    $("#pi_formset_rows select").select2();
+});
+$(document).on('keydown', '.select2-selection', function (e) {
+  if (e.key === "Tab") {
+      $(this).closest('.select2-container').next('select').focus();
+  }
+});
+
+  $("#id_parent_file, #id_finance_file,#id_supplier").change(function () {
+    var parentFileID = $("#id_parent_file").val()
+    var financeFileID = $("#id_finance_file").val()
+    var supplierID = $("#id_supplier").val()
+    console.log("parentFileID",parentFileID)
+    console.log("financeFileID",financeFileID)
+    if (parentFileID && financeFileID && supplierID ){
+      console.log("Event Called")
+      $.ajax({                       
+        url: ajax_lc_opened_request_update_form_load_url,
+        
+        data: {
+          'parentFileID': parentFileID,
+          'financeFileID': financeFileID,
+          'supplierID':supplierID
+        },
+        success: function (data) { 
+          console.log(data);
+          $("#pi_formset_rows").html(data);  
+          $("#pi_formset_rows select").select2({ width: 'resolve', });
+          }
+      }); 
+    }
+   
+    
+  });
+
+    $("#id_file").change(function () {
+      var fileId = $(this).val();  
+      console.log('fileId ',fileId )
+      $.ajax({                       
+        url: ajax_budget_load_url,
+        
+        data: {
+          'file': fileId   
+        },
+        success: function (data) { 
+          console.log(data);
+          $("#id_budget").html(data);  
+          }
+      }); 
+    });
+
+    $("#id_budget").change(function () {
+      var budgetId = $(this).val();  
+      console.log('budgetId ',budgetId )
+      $.ajax({                       
+        url: ajax_supplier_load_url,
+        
+        data: {
+          'budget': budgetId   
+        },
+        success: function (data) { 
+          console.log(data);
+          $("#id_supplier").html(data);  
+          }
+      }); 
+    });
+
+
+  
+
+    $("#id_file").change(function () {
+      var fileId = $(this).val();  
+      console.log('fileId ',fileId )
+      $.ajax({                       
+        url: ajax_file_pi_load_url,
+        
+        data: {
+          'file': fileId   
+        },
+        success: function (data) { 
+          console.log(data);
+          $("#id_pi").html(data);  
+          }
+      }); 
+    });
+
+
+    $("#id_budget").change(function () {
+      var budgetId = $(this).val();  
+      console.log('budgetId ',budgetId )
+      $.ajax({                       
+        url: ajax_budget_pi_load_url,
+        
+        data: {
+          'budget': budgetId   
+        },
+        success: function (data) { 
+          console.log(data);
+          $("#id_pi").html(data);  
+          }
+      }); 
+    });
+
+
+    $("#id_file").change(function () {
+      var fileId = $(this).val();  
+      console.log('fileId ',fileId )
+      $.ajax({                       
+        url: ajax_file_supplier_pi_load,
+        
+        data: {
+          'file': fileId   
+        },
+        success: function (data) { 
+          console.log(data);
+          $("#id_supplier").html(data);  
+          }
+      }); 
+    });
+
+    $("#id_parent_file").change(function () {
+      var parentFileId = $(this).val();  
+      $.ajax({                       
+        url: load_ajax_load_sales_contract_from_btb_file_url,
+        
+        data: {
+          'parentFileId': parentFileId   
+        },
+        success: function (data) { 
+          $("#id_file_sales_contract").html(data);  
+          }
+      }); 
+    });
+
+    
+
+
+
+    $(document).ready(function() {
+      $('#id_pi').change(function() {
+          const selectedPIs = $(this).val();
+          if (selectedPIs.length > 0) {
+              $.ajax({
+                  url: "{% url 'calculate_pi_value' %}",
+                  data: {
+                      'pi_ids': selectedPIs
+                  },
+                  success: function(data) {
+                      $('#id_pi_value').val(data.pi_value_sum); 
+                  }
+              });
+          } else {
+              $('#id_pi_value').val('');
+          }
+      });
+    });
+
+      $(document).ready(function() {
+        $("#id_supplier").select2();
+      });
+      $(document).ready(function() {
+        $("#id_file").select2();
+      });
+      $(document).ready(function() {
+        $("#id_budget").select2();
+      });
+      $(document).ready(function() {
+        $("#id_tenor").select2();
+      });
+      $(document).ready(function() {
+        $("#id_parent_file").select2();
+      });
+      $(document).ready(function() {
+        $("#id_finance_file").select2();
+      });
+      $(document).ready(function() {
+        $("#id_pi").select2();
+        $("#id_lc_type").select2();
+        $("#id_file_sales_contract").select2();
+        $("#id_original_supplier").select2();
+      });
+      $(document).ready(function() {
+        $("#id_goods_type").select2();
+      });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    function calculateTotal(){
+      let total = 0;
+      let get_value = document.querySelectorAll('.value_field');
+      get_value.forEach(input =>{
+        const val = parseFloat(input.value)
+        if(!isNaN(val)){
+          total += val;
+        }
+      })
+      document.getElementById('id_total_value').value = total.toFixed(2)
+    };
+    calculateTotal();
+    document.querySelectorAll('.value_field').forEach(input =>{
+      input.addEventListener('input', calculateTotal);
+    })
+  })
+</script>
+<script src="{% static 'js/f_nd_b_app/file/create.js' %} "></script>
+
+{% endblock JS %}

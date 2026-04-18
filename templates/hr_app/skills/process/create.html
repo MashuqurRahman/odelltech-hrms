@@ -1,0 +1,402 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Add Benefit Type</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+{% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold"> 
+          Skill Process
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row justify-content-center">
+          <div class="col-md-3 mb-3">
+          {{form.mother_organization.label}}
+          <sup style="color: red;" >*</sup>
+          </div>
+          <div class="col-md-5">
+           {{form.mother_organization}}
+          </div>
+         </div>
+        <div class="row justify-content-center">
+          <div class="col-md-3 mb-3">
+          Sister Organization
+          <sup style="color: red;" >*</sup>
+          </div>
+          <div class="col-md-5">
+           {{form.sister_organization}}
+          </div>
+        </div>
+          <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Branch
+            <sup style="color: red;" >*</sup>
+            </div>
+            <div class="col-md-5">
+             {{form.branch}}
+            </div>
+           </div>
+           {% comment %} <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+           Skills
+            <sup style="color: red;" >*</sup>
+            </div>
+            <div class="col-md-5">
+             {{form.Skills}}
+            </div>
+           </div> {% endcomment %}
+           <div class="row justify-content-center">
+            <div id="name">
+            {{SkillsProcessFormsets.management_form}}
+           
+            {% for create in SkillsProcessFormsets  %}
+            <div id="benefit_form">
+            <div class="row justify-content-center ">
+            <div class="col-md-3 mb-3">
+            Process
+            </div>
+            <div class="col-md-5">
+             {{create.name|add_class:'form-control' }}
+            </div> 
+             </div>
+            </div>
+            {% endfor %}
+           </div>
+          </div>
+           <div class="row">
+            <div class="col-md-10">
+              <button class="cus-btn fw-bold" style="float: right !important;" id="add_benefit" >Add More</button>
+            </div>
+           </div>
+      </div> 
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+      <div class="col-md-12 text-center">
+          <button type="submit" class="cus-btn" >Submit</button>
+      </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin'%}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold"> 
+          Skill Process
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row justify-content-center">
+          <div class="col-md-3 mb-3">
+          Sister Organization
+          <sup style="color: red;" >*</sup>
+          </div>
+          <div class="col-md-5">
+           {{form.sister_organization}}
+          </div>
+        </div>
+          <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Branch
+            <sup style="color: red;" >*</sup>
+            </div>
+            <div class="col-md-5">
+             {{form.branch}}
+            </div>
+           </div>
+           {% comment %} <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+           Skills
+            <sup style="color: red;" >*</sup>
+            </div>
+            <div class="col-md-5">
+             {{form.Skills}}
+            </div>
+           </div> {% endcomment %}
+           <div class="row justify-content-center">
+            <div id="name">
+            {{SkillsProcessFormsets.management_form}}
+           
+            {% for create in SkillsProcessFormsets  %}
+            <div id="benefit_form">
+            <div class="row justify-content-center ">
+            <div class="col-md-3 mb-3">
+            Process
+            </div>
+            <div class="col-md-5">
+             {{create.name|add_class:'form-control' }}
+            </div> 
+             </div>
+            </div>
+            {% endfor %}
+           </div>
+          </div>
+           <div class="row">
+            <div class="col-md-10">
+              <button class="cus-btn fw-bold" style="float: right !important;" id="add_benefit" >Add More</button>
+            </div>
+           </div>
+      </div> 
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+      <div class="col-md-12 text-center">
+          <button type="submit" class="cus-btn" >Submit</button>
+      </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Sister_Organization_admin'%}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold"> 
+          Skill Process
+        </h5>
+      </div>
+      <div class="card-body">
+          <div class="row justify-content-center">
+          </div>
+          <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Branch
+            <sup style="color: red;" >*</sup>
+            </div>
+            <div class="col-md-5">
+             {{form.branch}}
+            </div>
+           </div>
+           {% comment %} <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+           Skills
+            <sup style="color: red;" >*</sup>
+            </div>
+            <div class="col-md-5">
+             {{form.Skills}}
+            </div>
+           </div> {% endcomment %}
+           <div class="row justify-content-center">
+            <div id="name">
+            {{SkillsProcessFormsets.management_form}}
+           
+            {% for create in SkillsProcessFormsets  %}
+            <div id="benefit_form">
+            <div class="row justify-content-center ">
+            <div class="col-md-3 mb-3">
+            Process
+            </div>
+            <div class="col-md-5">
+             {{create.name|add_class:'form-control' }}
+            </div> 
+             </div>
+            </div>
+            {% endfor %}
+           </div>
+          </div>
+           <div class="row">
+            <div class="col-md-10">
+              <button class="cus-btn fw-bold" style="float: right !important;" id="add_benefit" >Add More</button>
+            </div>
+           </div>
+      </div> 
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+      <div class="col-md-12 text-center">
+          <button type="submit" class="cus-btn" >Submit</button>
+      </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold"> 
+          Skill Process
+        </h5>
+      </div>
+      <div class="card-body">
+           {% comment %} <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Skill
+            </div>
+            <div class="col-md-5">
+             {{form.Skills}}
+            </div>
+           </div> {% endcomment %}
+           <div class="row justify-content-center">
+            <div id="name">
+            {{SkillsProcessFormsets.management_form}}
+           
+            {% for create in SkillsProcessFormsets %}
+            <div id="benefit_form">
+            <div class="row justify-content-center ">
+            <div class="col-md-3 mb-3">
+                Process
+            </div>
+            <div class="col-md-5">
+             {{create.name|add_class:'form-control' }}
+            </div> 
+             </div>
+            </div>
+            {% endfor %}
+           </div>
+          </div>
+           <div class="row">
+            <div class="col-md-10">
+              <button class="cus-btn fw-bold" style="float: right !important;" id="add_benefit" >Add More</button>
+            </div>
+           </div>
+      </div> 
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+      <div class="col-md-12 text-center">
+          <button type="submit" class="cus-btn" >Submit</button>
+      </div>
+    </div>
+</div>
+</form>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_benefit_url = "{% url 'benefit-type-load' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation="{% url 'hr-app-load-designation' %}"
+  var load_skills="{% url 'ajax-skills-load' %}"
+  
+  let benefites_form_num = 0
+$('#add_benefit').click(
+    function(event){
+        event.preventDefault()
+        benefites_form_num += 1  
+        // $(`#id_benefit_create-${benefites_form_num}-benefit_type`).select2({});    
+        let cloned_node=$("#benefit_form").clone()   
+        let formRegex = RegExp(`name-(\\d){1}-`,'g')
+        console.log(formRegex)
+        cloned_node.html(cloned_node.html().replace(formRegex, `name-${benefites_form_num}-`))
+        cloned_node.appendTo("#name")        
+        $('#name #id_name-TOTAL_FORMS').attr('value', `${benefites_form_num+1}`)
+        // console.log($('#biometric_table #id_form-TOTAL_FORMS').attr('value'))
+    
+          
+        
+    }
+
+  )
+  $("#id_branch").change(function () {
+    var branchId = $(this).val();  
+    $.ajax({                       
+      url: load_skills,
+      
+      data: {
+        'branch': branchId   
+      },
+      success: function (data) { 
+        console.log(data);
+        $("#id_Skills").html(data);  
+        }
+    }); 
+  });
+
+  
+  $(document).ready(function() {
+    $("#id_Skills").select2({
+        
+    });
+  });
+
+
+  $("#id_mother_organization").change(function () { 
+    var mother_organizationId = $(this).val();  
+    $.ajax({                       
+    url: load_sister_organization_url,
+    
+    data: {
+        'mother_organization': mother_organizationId   
+    },
+    success: function (data) { 
+        console.log(data);
+        $("#id_sister_organization").html(data);  
+        }
+    });
+});
+
+
+
+$("#id_sister_organization").change(function () {
+    var sister_organizationId = $(this).val();  
+    $.ajax({                       
+      url: load_branch_organization_url,
+      
+      data: {
+        'sister_organization': sister_organizationId   
+      },
+      success: function (data) { 
+        console.log(data);
+        $("#id_branch").html(data);  
+        }
+    }); 
+});
+
+$(document).ready(function() {
+  $("#id_sister_organization").select2({ 
+  });
+});
+
+
+$(document).ready(function() {
+  $("#id_branch").select2({
+      
+  });
+});
+
+
+
+$(document).ready(function() {
+  $("#id_mother_organization").select2({
+      
+  });
+});
+</script>
+{% comment %} <script src="{% static 'js/payroll/benefites/create.js' %} "></script> {% endcomment %}
+
+{% endblock JS %}
+
+
+

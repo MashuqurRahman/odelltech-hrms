@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load custom_tags %}
+{% block title %}
+<title>Increment Approval Level</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+  .right{
+    text-align:right;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+
+<div class="contents">
+<div class="table-area">
+
+  <!-- table-title -->
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4>Increment Approval</h4>
+        </div>
+      </div>
+      {% comment %} <div class="col-md-8">
+        <div class="add-btn">
+          <a href="{% url 'increment_approval_user_create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+              <i class="fa fa-plus-circle" aria-hidden="true"></i>
+             Approval User
+          </button></a>
+        </div>
+      </div>  {% endcomment %}
+    </div>
+
+        <div class="row">
+      
+          <!-- table-title -->
+            <div class="table-header">
+              <form method="POST" id="personForm" novalidate>
+                {% csrf_token %}
+                  <div class="row">
+                   <div class="col-md-3">
+                        {{month_form.month|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{month_form.year|as_crispy_field }}
+                    </div>  
+
+                    <div class="col-md-1" style="margin-top: 32px;">
+                      <button type="submit" class="cus-btn">Show</button>
+                    </div>
+                    </div>
+                </div>
+              </form>
+  
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  var redirect_url = "{% url 'department-index' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var ajax_search_url = "{% url 'dept_search' %}"
+
+  $(document).ready(function() {
+    $("#id_month").select2();
+    $("#id_year").select2();
+  });
+  document.querySelectorAll('.dgm-input').forEach(input => {
+    function updatePercentage() {
+        let row = input.closest('tr');
+        let grossSalary = parseFloat(row.querySelector('.gross-salary').textContent);
+        let dgmValue = parseFloat(input.value) || 0;
+        let percentage = ((dgmValue / grossSalary) * 100).toFixed(2); // Calculate %
+        row.querySelector('.percentage-span').textContent = percentage + '%'; // Update span
+    }
+
+    // Run initially to set percentage values
+    updatePercentage();
+
+    // Update on input event
+    input.addEventListener('input', updatePercentage);
+});
+</script>
+<script src="{% static 'js/hr_app/department/index.js' %} "></script>
+
+{% endblock JS %}
+

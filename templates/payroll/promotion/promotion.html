@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+
+    .right{
+        text-align:right
+    }
+    table, td, th {
+      border: 1px solid black;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    @page { size: landscape; }
+  .select2-selection__rendered{
+      line-height: 39px !important;
+      margin-top: -4px !important;
+      width:100% !important;
+    }
+    .select2-container {
+      width:100% !important;
+  }
+    .select2-container .select2-selection--single {
+      height: 35px !important;
+    }
+    .select2-selection__arrow {
+      height: 34px !important;
+      
+    }
+    .select2-selection__arrow b{
+      border-color:#FFF transparent transparent transparent !important;
+    }
+  
+  </style>
+{% endblock Style %}
+
+{% block MainContent %}
+ <div class="contents">
+  {% if request.user.is_superuser == True %}
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Promotion Entry</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          
+        </div>
+      </div>
+    </div>
+    <!-- table-title -->
+      <div class="table-header">
+        <form method="post" id="personForm" novalidate>
+          {% csrf_token %}
+              <div class="row">
+              <div class="col-md-4">
+                {{form.mother_organization|as_crispy_field }}
+              </div> 
+              <div class="col-md-4">
+                {{form.sister_organization|as_crispy_field }}
+              </div> 
+              <div class="col-md-4">
+                {{form.branch|as_crispy_field }}
+              </div> 
+            </div>
+            <div class="row">
+              <div class="col-md-3">
+                {{form.shift_name|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{form.leave_approver|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{form.working_place|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                  {{form.gross_salary|as_crispy_field}}
+              </div> 
+            </div>
+            <div class="row">
+              <div class="col-md-3">
+                  {{form.over_time|as_crispy_field }}
+              </div> 
+                <div class="col-md-3">
+                  {{form.department|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                  {{form.designation|as_crispy_field }}
+              </div>     
+              <div class="col-md-3">
+                  {{form.applicable_date |as_crispy_field }}
+              </div>   
+            </div>
+            <div class="row">
+                <div class="col-md-1" style="margin-top: 32px;">
+                <button type="submit" class="cus-btn">Submit</button>
+              </div>
+            </div>
+          </div>
+        </form>
+    </div>
+  {% endif %}
+  {% if request.user.user_type == 'Sister_Organization_admin' %}
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Promotion Entry 34</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          
+        </div>
+      </div>
+    </div>
+    <!-- table-title -->
+      <div class="table-header">
+        <form method="post" id="personForm" novalidate>
+          {% csrf_token %}
+              <div class="row">
+              <div class="col-md-4">
+                {{form.branch|as_crispy_field }}
+              </div> 
+            </div>
+            <div class="row">
+              <div class="col-md-3">
+                {{form.shift_name|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{form.leave_approver|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{form.working_place|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                  {{form.gross_salary|as_crispy_field}}
+              </div> 
+            </div>
+            <div class="row">
+              <div class="col-md-3">
+                  {{form.over_time|as_crispy_field }}
+              </div> 
+                <div class="col-md-3">
+                  {{form.department|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                  {{form.designation|as_crispy_field }}
+              </div>     
+              <div class="col-md-3">
+                  {{form.applicable_date |as_crispy_field }}
+              </div>   
+              <div class="col-md-3">
+                {{form.grade |as_crispy_field }}
+            </div>  
+            </div>
+            <div class="row">
+                <div class="col-md-1" style="margin-top: 32px;">
+                <button type="submit" class="cus-btn">Submit</button>
+              </div>
+            </div>
+          </div>
+        </form>
+    </div>
+  {% endif %}
+   {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular'%}
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Promotion Entry</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          
+        </div>
+      </div>
+    </div>
+    <!-- table-title -->
+      <div class="table-header">
+        <form method="post" id="personForm" novalidate>
+          {% csrf_token %}
+            <div class="row">
+              <div class="col-md-3">
+                {{form.shift_name|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{form.leave_approver|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{form.working_place|as_crispy_field }}
+              </div> 
+            <div class="col-md-3">
+                  {{form.gross_salary|as_crispy_field}}
+              </div> 
+            </div>
+            <div class="row">
+              <div class="col-md-3">
+                  {{form.over_time|as_crispy_field }}
+              </div> 
+                <div class="col-md-3">
+                  {{form.department|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                  {{form.designation|as_crispy_field }}
+              </div>     
+              <div class="col-md-3">
+                  {{form.applicable_date |as_crispy_field }}
+              </div>   
+              <div class="col-md-3">
+                {{form.grade |as_crispy_field }}
+            </div>  
+            </div>
+            <div class="row">
+                <div class="col-md-1" style="margin-top: 32px;">
+                <button type="submit" class="cus-btn">Submit</button>
+              </div>
+            </div>
+          </div>
+        </form>
+    </div>
+  {% endif %}
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}               
+{% endblock meassage %}
+{% block JS %}
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+<script type=text/javascript>
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_shift_name_url = "{% url 'shift-name-load' %}"
+  var load_emp = "{% url 'employee-load' %}"
+  var dept_url="{% url 'hr-app-load-designation' %}"
+
+  $(document).ready(function() {
+    $("#id_grade").select2({
+    });
+  });
+      
+  $(document).ready(function() {
+    $("#id_department").select2({
+    });
+  });
+</script>
+
+{% comment %} <script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>   {% endcomment %}
+<script src="{% static 'js/payroll/promotion/create.js' %} "></script>
+<script>
+
+</script>
+{% endblock JS%}
+

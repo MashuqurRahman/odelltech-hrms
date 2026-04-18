@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Add Benefit Type</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+  {% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold"> 
+          Benefits
+        </h5>
+      </div>
+      <div class="card-body">
+          <div class="row justify-content-center">
+           <div class="col-md-3 mb-3">
+           {{user_form.mother_organization.label}}
+           </div>
+           <div class="col-md-5">
+            {{user_form.mother_organization}}
+           </div>
+          </div>
+          <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Sister Organization
+            </div>
+            <div class="col-md-5">
+             {{user_form.sister_organization}}
+            </div>
+          </div>
+          <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Branch
+            </div>
+            <div class="col-md-5">
+             {{user_form.branch}}
+            </div>
+           </div>
+           <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Department
+            </div>
+            <div class="col-md-5">
+             {{user_form.department}}
+            </div>
+           </div>
+           <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Designation
+            </div>
+            <div class="col-md-5">
+             {{user_form.designation}}
+            </div>
+           </div>
+           <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+              Benefit Type
+            </div>
+            <div class="col-md-5">
+             {{user_form.benefit_type|add_class:'form-control'}}
+            </div>
+           </div>
+      </div> 
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+      <div class="col-md-12 text-center">
+          <button type="submit" class="cus-btn" >Submit</button>
+      </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold"> 
+          Benefits
+        </h5>
+      </div>
+      <div class="card-body">
+          <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Sister Organization
+            </div>
+            <div class="col-md-5">
+             {{user_form.sister_organization}}
+            </div>
+          </div>
+          <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Branch
+            </div>
+            <div class="col-md-5">
+             {{user_form.branch}}
+            </div>
+           </div>
+           <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Department
+            </div>
+            <div class="col-md-5">
+             {{user_form.department}}
+            </div>
+           </div>
+           <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Designation
+            </div>
+            <div class="col-md-5">
+             {{user_form.designation}}
+            </div>
+           </div>
+           <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+              Benefit Type
+            </div>
+            <div class="col-md-5">
+             {{user_form.benefit_type|add_class:'form-control'}}
+            </div>
+           </div>
+      </div> 
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+      <div class="col-md-12 text-center">
+          <button type="submit" class="cus-btn" >Submit</button>
+      </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Sister_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold"> 
+          Benefits
+        </h5>
+      </div>
+      <div class="card-body">
+          <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Branch
+            </div>
+            <div class="col-md-5">
+             {{user_form.branch}}
+            </div>
+           </div>
+           <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Department
+            </div>
+            <div class="col-md-5">
+             {{user_form.department}}
+            </div>
+           </div>
+           <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Designation
+            </div>
+            <div class="col-md-5">
+             {{user_form.designation}}
+            </div>
+           </div>
+           <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+              Benefit Type
+            </div>
+            <div class="col-md-5">
+             {{user_form.benefit_type|add_class:'form-control'}}
+            </div>
+           </div>
+      </div> 
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+      <div class="col-md-12 text-center">
+          <button type="submit" class="cus-btn" >Submit</button>
+      </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold"> 
+          Benefits
+        </h5>
+      </div>
+      <div class="card-body">
+           <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Department
+            </div>
+            <div class="col-md-5">
+             {{user_form.department}}
+            </div>
+           </div>
+           <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+            Designation
+            </div>
+            <div class="col-md-5">
+             {{user_form.designation}}
+            </div>
+           </div>
+           <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+              Benefit Type
+            </div>
+            <div class="col-md-5">
+             {{user_form.benefit_type|add_class:'form-control'}}
+            </div>
+           </div>
+      </div> 
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+      <div class="col-md-12 text-center">
+          <button type="submit" class="cus-btn" >Submit</button>
+      </div>
+    </div>
+</div>
+</form>
+</form>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_benefit_url = "{% url 'benefit-type-load' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var dept_url="{% url 'hr-app-load-designation' %}"
+</script>
+<script src="{% static 'js/payroll/benefites/create.js' %} "></script>
+{% endblock JS %}
+
+
+

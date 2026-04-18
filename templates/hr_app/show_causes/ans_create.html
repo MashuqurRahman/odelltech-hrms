@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Show Causes Ans</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+{% if show_cause.status == 'answered' %}
+<div class="table-area m-auto" style="width: 95%;">
+    <div class="table-title">
+     <div class="row mt-2">
+         <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Employee Name:  </span>{{show_cause.employee.name_en}}</h5>
+            <h5 class="card-title"><span class="fw-bold me-2">Subject:  </span>{{show_cause.subject}}</h5>
+            <span class="fw-bold me-2">Cause Date: </span>{{show_cause.date_time}}<br>
+             {% if show_cause.status != 'NULL' %}
+            <span class="fw-bold me-2">Ans Date: </span>{{show_cause.ans_date}}
+            {% endif %} 
+         </div>
+         <div class="col-md-5">
+            <h5 class="card-title"><span class="fw-bold me-2">Discirption:  </span> <div>{{ show_cause.discirption|safe }}</div></h5>
+            <h5 class="card-title"><span class="fw-bold me-2">File:  </span><a href="{{show_cause.upload_file.url}}" download><button href="{{show_cause.upload_file.url}}"  class="cus-btn" style="background-color:blue">Download</button>
+
+            </a></h5>
+            {% if show_cause.status != 'Not Ans' %}
+            <h5 class="card-title"><span class="fw-bold me-2">Ans:  </span>{{show_cause.answer}}</h5>
+            {% endif %}
+        </div>  
+     </div>
+    </div>
+</div>
+{% endif %}
+{% if show_cause.status == 'Not Ans' %}
+<div class="table-area">
+    <div class="table-title">
+    <div class="row">
+        <div class="col-md-6">
+                <h5 class="card-title"><span class="fw-bold me-2">Employee Name:  </span>{{show_cause.employee.name_en}}</h5>
+                <span class="fw-bold me-2">Cause Date: </span>{{show_cause.date_time}}<br>
+        </div>
+        
+        <div class="col-md-6">
+                <h5 class="card-title"><span class="fw-bold me-2">Subject:  </span>{{show_cause.subject}}</h5>
+               
+        </div>
+    </div>
+    <form action="" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+         <h5 class="card-title"><span class="fw-bold me-2">Discirption:  </span> </h5> 
+        <div>{{ form.discirption|safe }}</div>
+        {{form.answer|as_crispy_field}}
+        <div>
+            <div>
+                {{form.upload_file|as_crispy_field}}
+            </div>
+        </div>
+        <div class="row">
+        <div class="col-md-1" style="margin-top: 10px; padding-bottom: 10px;margin: auto;">
+        <button type="submit" class="cus-btn">Submit</button>
+        </div>
+        </div>
+    </form>
+</div>
+</div>
+</div>
+{% endif %}
+
+{% endblock MainContent%}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+{% block JS %}
+
+{% endblock JS %} 

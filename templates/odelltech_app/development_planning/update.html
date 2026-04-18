@@ -1,0 +1,199 @@
+{% extends "odelltech_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Update Development Plan</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+        {% csrf_token %}
+        <div class="accordion-item">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0 fw-bold"> 
+                        Update 
+                    </h5>
+                </div>
+                <div class="card-body">
+                    
+
+                    <div class="row mt-3">
+                     
+                        <div class="col-md-4">
+                            {{form.dev_start_date|as_crispy_field}}
+                        </div>
+                        <div class="col-md-4">
+                            {{form.dev_end_date|as_crispy_field}}
+                        </div>
+                        <div class="col-md-4">
+                            {{form.tentitive_release_date|as_crispy_field}}
+                        </div>
+                    </div>
+                    
+                   
+
+                    <div class="row mt-3">
+                        <h6 class="fw-bold card bg-light p-2 mb-3">Release</h6>
+                        
+                        <div class="col-md-4">
+                            {{form.delivery_message|as_crispy_field}}
+                        </div>
+                        <div class="col-md-4">
+                            {{form.git_branch|as_crispy_field}}
+                        </div>
+                        <div class="col-md-4">
+                            {{form.task_status|as_crispy_field}}
+                        </div>
+                        <div class="col-md-4">
+                            {{form.actual_release_date|as_crispy_field}}
+                        </div>
+                    </div>
+
+
+                </div>
+        
+            </div>
+
+
+
+            <div class="card-body">
+            {{initial_requirements_formset_release.management_form}} 
+            <table class="table table-hover table-responsive">
+            <thead>
+             <tr>
+                    <th colspan=6 class="text-center bg-primary text-white">Release Notes(Must be filled up by developer)</th>
+                </tr>
+              <tr style="background-color: #e8e8e8;">
+                <th>SL</th>
+                <th>Module</th>
+                <th>Task</th>
+                <th>Client User</th>
+                <th>Database Change</th>
+                <th>Data Flow Change</th>
+              </tr>
+            </thead>
+                <tbody>
+                    {% for form in initial_requirements_formset_release %}
+                    {% for hidden in form.hidden_fields %}
+                        {{ hidden }}
+                     {% endfor %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{form.instance.module}}</td>
+                        <td>{{form.instance.task}}</td>
+                        <td>{{form.instance.client_user}}</td>
+                        <td>
+                           {{form.change_in_db}}
+                        </td>
+                        <td>
+                           {{form.change_in_data_flow}}
+                        </td>
+                    <tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <div class="card-body">
+            {{init_req_formset.management_form}} 
+            <table class="table table-hover table-responsive">
+            <thead>
+                <tr>
+                    <th colspan=5 class="text-center bg-info">Add/Remove Requirements</th>
+                </tr>
+              <tr style="background-color: #e8e8e8;">
+                <th>SL</th>
+                <th>Module</th>
+                <th>Task</th>
+                <th>Client User</th>
+            
+                <th>Action</th>
+              </tr>
+            </thead>
+                <tbody>
+                    {% for form in init_req_formset %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{form.instance.module}}</td>
+                        <td>{{form.instance.task}}</td>
+                        <td>{{form.instance.client_user}}</td>
+                        <td>
+                            <div class="form-check form-switch">
+                            {% if form.instance.id in this_dev_req_list %}
+                                <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" value= {{form.instance.id}} name='init_req_ids' checked>
+                            {% else %}
+                                <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" value= {{form.instance.id}} name='init_req_ids'>
+                            {% endif %}
+                            
+                            <label class="form-check-label" for="flexSwitchCheckChecked">Dev plan</label>
+                            </div>
+                        </td>
+                    <tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+
+
+
+
+
+
+        
+            <div class="row" style="margin-top: 10px; margin-bottom: 8px;">
+                <div class="col-md-12 text-center">
+                    <button type="submit" class="cus-btn" >Update</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+$(document).ready(function() {
+    $("#id_client_user").select2();
+    $("#id_module").select2();
+    $("#id_sub_module").select2();
+    $("#id_task_type").select2();
+    $("#id_priority").select2();
+    $("#id_task_status").select2();
+});
+  
+</script>
+<script src="{% static 'js/f_nd_b_app/file/create.js' %} "></script>
+
+{% endblock JS %}

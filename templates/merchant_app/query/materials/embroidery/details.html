@@ -1,0 +1,44 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% block title %}
+<title>Embroidery Details</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Embroidery Details
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Item</th>
+                <td>{{embroidery.name}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Process Details</th>
+                <td>{{embroidery.process_details}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}

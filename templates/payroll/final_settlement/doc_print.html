@@ -1,0 +1,429 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+    @import url('https://fonts.maateen.me/bangla/font.css');
+ .right{
+    text-align: right !important;
+  }
+  .rowhight{
+    height:5px !important;
+  }
+  body {
+   
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+}
+
+.invoice-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+.company-info h2 {
+    margin: 5px 0;
+}
+
+.company-info p {
+    margin: 0;
+}
+
+.invoice-details {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.worker-details, .salary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.worker-details td, .salary-table td, .salary-table th {
+    border: 1px solid #fff;
+    padding: 8px;
+}
+
+.salary-table th {
+    text-align: left;
+}
+.salary-table{
+    border-top: 1px solid black !important;
+}
+
+.signatures {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 40px;
+}
+
+.signature-box {
+    text-align: center;
+    padding: 10px;
+    border-top: 1px solid black;
+    width: 150px;
+}
+table tr{
+    margin:0px!important;
+    padding:0px!important;
+    
+}
+table tr td{
+    margin:0px!important;
+    padding:0px!important;
+    
+}
+.info tr {
+    margin:3px!important;
+    padding:5px!important;
+}
+.bangla-temp{
+    font-family: 'Bangla' !important;
+}
+
+@media print {
+    body {
+        font-family: 'Bangla' !important; /* Make sure the font is loaded */
+    }
+}
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+
+{% if final_settlemant_obj %}
+
+<div class="table-area mt-2">
+    <div class="right">
+     {% comment %} <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button> {% endcomment %}
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+    </div>
+    <div class="bangla-temp">
+    <div class="tables table-responsive " id="employee-attendance-general-report-table-pdf">
+        <div>
+            <h3 style = 'text-align: center'>{{ company_info.name_en }}</h3>
+            <h5 style = 'text-align: center'>{{ company_info.address_details }}</h5>
+            <p style = 'text-align: right'><span>{{report_month}}</span> <span>{{report_year}}{{eid_bonus_list.created_date}}</span></p>
+        </div>
+
+     
+        <div>
+            <h4 style="text-align: center">চূড়ান্ত নিষ্পত্তি বিল</h4>
+        </div>
+ 
+    <div class="invoice-details mt-2">
+        <div class="left">
+            <p>বিল নং: <input type="text" id="lname" name="lname" style="border:none;"></p>
+           
+        </div>
+     
+        <div class="right">
+            <p>তারিখ: <input type="text" id="lname" name="lname" style="border:none;"></p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-6">
+            <h6  class="fw-bold" style="text-align: center;border-bottom:solid 1px black;">শ্রমিক / কর্মচারী তথ্য:</h6>
+            <table class="worker-details">
+                <tr>
+                    <td class="fw-bold">নাম   :</td>
+                    <td class="fw-bold">{{final_settlemant_obj.employee.name_bn}}</td>
+                </tr>
+                <tr>
+                    <td>সেকশন : </td>
+                    <td>{{final_settlemant_obj.employee.department.name_bn}}</td>
+                </tr>
+                <tr>
+                    <td>পদবি: </td>
+                    <td>{{final_settlemant_obj.employee.designation.name_bn}}</td>
+                </tr>
+                <tr>
+                    <td>আইডি নং: </td>
+                    <td>{{bangla_employee_code}}</td>
+                </tr>
+                <tr>
+                    <td>যোগদানের তারিখ:  </td>
+                    <td>{{bangla_joining_date}}</td>
+                </tr>
+                <tr>
+                    <td>শেষ কর্মদিবস:  </td>
+                    <td><input type="text" id="lname" name="lname" style="border:none;"></td>
+                </tr>
+                <tr>
+                    <td>পদত্যাগ পত্র প্রদানের তারিখ:  </td>
+                    <td>{{bangla_application_date}}</td>
+                </tr>
+                <tr>
+                    <td>পদত্যাগ পত্র কার্যকর তারিখ:   </td>
+                    <td><input type="text" id="lname" name="lname" style="border:none;"></td>
+                </tr>
+                <tr>
+                    <td>চাকুরীর স্থায়ীত্বকাল:    </td>
+                    <td>{{final_settlemant_obj.service_length}}</td>
+                </tr>
+                
+            </table>
+        </div>
+        <div class="col-md-6 col-sm-6">
+            <h6 class="fw-bold">বর্তমান মজুরী কাঠামো (টাকা):</h6>
+            <div style="border: 1px solid black !important;">
+                <table class="salary-table">
+                  
+                    <tr>
+                        <td>গ্রেড :</td>
+                        <td>{{bangla_grade}}</td>
+                    </tr>
+                    <tr>
+                        <td>মূল বেতন:</td>
+                        <td>{{bangla_basic}}</td>
+                    </tr>
+                    <tr>
+                        <td>বাড়ী ভাড়া:</td>
+                        <td>{{bangla_house_rent}}</td>
+                    </tr>
+                    <tr>
+                        <td>চিকিৎসা ভাতা: </td>
+                        <td>{{bangla_medical}}</td>
+                    </tr>
+                    <tr>
+                        <td>যাতায়াত ভাতা:  </td>
+                        <td>{{bangla_convance}}</td>
+                    </tr>
+                    <tr>
+                        <td>খাদ্য ভাতা:   </td>
+                        <td>{{bangla_food}}</td>
+                    </tr>
+                    <tr>
+                        <td>মোট মজুরী:    </td>
+                        <td>{{bangla_gross}}</td>
+                    </tr>
+                
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div>
+                <table class="salary-table">
+                  
+                    <tr>
+                       <th class="fw-bold">শ্রমিকের মজুরি ও অন্যান্য সুবিধা:</th>
+                       <th class="fw-bold">বিবরণ</th>
+                       <th class="fw-bold">পরিমান (টাকা)</th>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">ক. প্রাপ্য:- </td>
+                        <td>- </td>
+                        <td>- </td>
+                    </tr>
+                    <tr>
+                        <td>১. বেতন/মজুরী:</td>
+                        <td>- </td>
+                        <td>- </td>
+                    </tr>
+                    <tr>
+                        <td>২. অতিরিক্ত ভাতা:</td>
+                        <td>- </td>
+                        <td>- </td>
+                    </tr>
+                    <tr>
+                        <td>৩. অন্যান্য ভাতা:</td>
+                        <td>- </td>
+                        <td>- </td>
+                    </tr>
+                    <tr>
+                        <td>৪. অর্জিত ছুটির টাকা  (অর্জিত ছুটি {{bangla_total_el}} দিন, ভোগকৃত ছুটি ০ দিন, অবশিষ্ট {{bangla_total_el}} দিন )    </td>
+                        <td>- </td>
+                        <td>{{el_amount}} </td>
+                    </tr>
+                   
+                    <tr>
+                        <td>৫. চাকুরীর অবসায়ন সুবিধা ( বা: শ্র:আ:২০০৬, ধারা: ২৭/৪/ক):  </td>
+                        <td>- </td>
+                        <td>{{Termination_benefits}}</td>
+                    </tr>
+                   
+                   
+                    <tr>
+                        <td>৬. চাকুরীর অবসান সুবিধা () ০ দিন     </td>
+                        <td>- </td>
+                        <td>- </td>
+                    </tr>
+                    <tr>
+                        <td>৭. বকেয়া পাওনা		     </td>
+                        <td>- </td>
+                        <td>- </td>
+                    </tr>
+                    <tr>
+                        <td class="fw-bold">খ. মোট প্রাপ্য:-             </td>
+                        <td>টাকার পরিমান: </td>
+                        <td>{{bangla_with_late_Termination_planty }}</td>
+                    </tr>
+                   
+                    <tr>
+                        <td class="fw-bold">গ. বিয়োজন:-</td>
+                        <td></td>
+                        <td>- </td>
+                    </tr>
+                    <tr>
+                        <td>১. রেভিনিউ স্ট্যাম্প এর কর্তন</td>
+                        <td>- </td>
+                        <td>- </td>
+                    </tr>
+                    <tr>
+                        <td>২. চাকুরীর অবসায়ন নোটিশ পে কর্তন ( বা: শ্র:আ:২০০৬, ধারা: ২৭/৩)      </td>
+                        <td>- </td>
+                        <td>{{bangla_late_Termination_planty}} </td>
+                    </tr>
+                    <tr>
+                        <td>৩. কর্তন ( অর্জিত ছুটির টাকা অগ্রিম বাবদ)                                </td>
+                        <td>- </td>
+                        <td>- </td>
+                    </tr>
+                    <tr>
+                        <td> </td>
+                        <td>মোট প্রদেয় টাকার পরিমান:  </td>
+                        <td>{{total_amount }}</td>
+                    </tr>
+                   
+            
+                    <tr>
+                        <td> </td>
+                        <td> </td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td> কথায়: {{bangla_total_amount}} টাকা মাত্র </td>
+                        <td> </td>
+                        <td></td>
+                    </tr>
+                   
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="signatures mt-3">
+        <div class="signature-box">পরিচালক</div>
+        <div class="signature-box">হিসাব রক্ষক</div>
+        <div class="signature-box">ম্যানেজার</div>
+        <div class="signature-box">এডমিন</div>
+    </div>
+
+
+         <p style="margin-top:5px!important;">
+            আমি উপরে বর্ণিত পাওনাদি নগদে বুঝিয়া পাইয়া সজ্ঞানে ও সুস্থ মস্তিষ্কে  নিম্নে  সাক্ষর করিলাম, আমি আরও প্রত্যয়ন করিতেছি যে, {{company_info.name_bn}} এর নিকট আমার কোনো পাওনা বা বকেয়া নাই, 
+আমি আমার কোনো প্রকার পাওনাদির জন্য ভবিষ্যতে কোনো দাবি-দাওয়া করিব না, আমি এই মর্মে আরো প্রত্যয়ন করিতেছি যে, 
+আমি বা আমার পক্ষ হইতে অন্য কোন ব্যক্তি বা নমিনি বা অন্য কোন সংগঠনের কোন সদস্য আমার পাওনাদির বিষয়ে কোন প্রকার দাবি করিতে পারিবে না।
+
+         </P>
+         <div class="row">
+            <div class="col-md-6 col-sm-6">
+                <table>
+                    <tr>
+                        <td style="padding:10px!important;">অব্যাহতিপ্রাপ্ত ব্যাক্তির পূর্ণ নাম: </td>
+                        <td style="padding:10px!important;">........................................</td>
+                    </tr>
+                    <tr >
+                        <td style="padding:10px!important;">সাক্ষর ও তারিখ : </td>
+                        <td style="padding:10px!important;">........................................</td>
+                    </tr>
+                    <tr >
+                        <td style="padding:10px!important;">টিপসহি:   </td>
+                        <td style="padding:10px!important;"></td>
+                    </tr>
+                  
+                    
+                </table>
+            </div>
+            <div class="col-md-6 col-sm-6">
+                
+                <div >
+                    <table class="info">
+                      
+                        <tr>
+                            <td style="padding:10px!important;">সাক্ষী:</td>
+                            <td style="padding:10px!important;"></td>
+                        </tr>
+                    
+                        <tr>
+                            <td style="padding:10px!important;">১:</td>
+                            <td style="padding:10px!important;"></td>
+                        </tr>
+                    
+                        <tr>
+                            <td style="padding:10px!important;">২:</td>
+                            <td style="padding:10px!important;"></td>
+                        </tr>
+                    
+                    
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+  
+{% endif %}
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+    var load_designation_url = "{% url 'ajax-load-designation' %}"  
+
+
+    $(document).ready(function() {
+      $("#id_Work_place").select2({
+       
+      });
+    });
+</script>
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<!-- <script src="{% static 'js/payroll/intime_outtime_missing/create.js' %} "></script> -->
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+<script>
+    $("#id_date").attr("type", "date");
+
+
+    function printDiv(divName) {
+        var originalContents = document.body.innerHTML
+        var printContents = document.getElementById(divName).innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+      }
+
+
+      
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('tbl_absent_export');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('Absent_report.' + (type || 'xlsx')));
+        }
+</script>
+{% endblock JS %}

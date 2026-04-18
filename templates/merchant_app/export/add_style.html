@@ -1,0 +1,217 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Add Size Scale Quantity</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4 class="fw-bold">Add Size Scale Quantity</h4>
+          </div>
+        </div>
+       
+      </div>
+    </div>
+  <div class="table-header bg-white">
+    <form id="submit_form" method="post" id="personForm" data-cities-url="" novalidate>
+      {% csrf_token %}
+      
+      <div class="row">
+        <div class="col-md-12">
+          <div class="row"> 
+            <div class="col-md-3 fw-bold">
+              {{form.style|as_crispy_field }}
+            </div>  
+            <div class="col-md-3 fw-bold">
+              {{form.lot_number|as_crispy_field }}
+            </div>  
+    
+            <div class="col-md-3">
+            <div class="form-group">
+                <label for="total_value_id" class="form-label">Total Export Value</label>
+                <input type="text" id="total_value_id" name="total_value" readonly class="form-control" />
+            </div>
+            </div>
+            <div class="col-md-3">
+            <div class="form-group">
+                <label for="total_qty_id" class="form-label">Total Export QTY</label>
+                <input type="text" id="total_qty_id" name="total_qty" readonly class="form-control" value="$" />
+            </div>
+            </div>
+
+          </div>
+            <div id="size-scale-formset-container" class="pt-4">
+                <!-- Loaded formset will appear here -->
+            </div>
+            <div class="text-center" style="margin-top: 31px;">
+              <button type="submit" class="cus-btn" id="saveBtn">Submit</button>
+            </div>
+        </div>
+      </div>
+    </form>
+    </div>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  var ajax_style_url = "{% url 'ajax_style_export_budget' %}"
+  var ajax_lot_number_url = "{% url 'ajax_style_export_lot_number' %}"
+  var ajax_size_scale_form_url = "{% url 'ajax_form_size_scale_view_add_style' %}"
+  var ajax_load_sales_contract_info_url = "{% url 'ajax_load_sales_contract_info' %}"
+
+
+
+  $("#id_style").change(function(){
+    var style_id = $(this).val()
+    $.ajax({
+      url: ajax_lot_number_url,
+      data: {
+        'style[]': style_id
+      },
+      success: function(data){
+        $("#id_lot_number").html(data)
+      },
+    });
+  });
+    $("#id_lot_number").change(function(){
+    var lot_number_id = $(this).val()
+    $.ajax({
+      url: ajax_size_scale_form_url,
+      data: {
+        'lot_number[]': lot_number_id,
+        'request_id': "{{get_obj.id}}"
+      },
+      success: function(data){
+        $('#size-scale-formset-container').html(data); 
+        initializeExportQtyCalculation();
+      },
+    });
+  });
+</script>
+
+<script>
+function initializeExportQtyCalculation() {
+    console.log('ashraful')
+    const totalFormsInput = document.getElementById('id_form-TOTAL_FORMS');
+    if (!totalFormsInput) return;
+
+    const totalForms = parseInt(totalFormsInput.value);
+
+    for (let i = 0; i < totalForms; i++) {
+        const qtyField = document.getElementById(`id_form-${i}-export_qty`);
+        const priceField = document.getElementById(`id_form-${i}-unit_price`);
+        const valueField = document.getElementById(`id_form-${i}-export_value`);
+        if (valueField) {
+            valueField.readOnly = true;  // Make export_value readonly here
+            valueField.classList.add('form-control');
+        }
+        if (qtyField) {
+            qtyField.classList.add('form-control');
+        }
+        if (qtyField && priceField && valueField) {
+            // Initial calculation if values exist
+            calculateExportValue(qtyField, priceField, valueField);
+
+            // Listen for changes on export_qty
+            qtyField.addEventListener('input', function () {
+                calculateExportValue(qtyField, priceField, valueField);
+                updateTotalExportValue();  // Update total after every input
+                updateTotalExportQty();  
+            });
+        }
+    }
+
+    // Calculate export_value for each row
+    function calculateExportValue(qtyField, priceField, valueField) {
+        const qty = parseFloat(qtyField.value) || 0;
+        const price = parseFloat(priceField.value) || 0;
+        const exportValue = qty * price;
+        valueField.value = exportValue.toFixed(2);
+    }
+
+    // Sum all export_value fields and update total display
+    function updateTotalExportValue() {
+        let total = 0;
+        for (let i = 0; i < totalForms; i++) {
+            const valueField = document.getElementById(`id_form-${i}-export_value`);
+            if (valueField) {
+                const val = parseFloat(valueField.value) || 0;
+                total += val;
+            }
+        }
+        const totalDisplay = document.getElementById('total_value_id');
+        if (totalDisplay) {
+            totalDisplay.value = `$${total.toFixed(2)}`;  // <-- updated here
+        }
+    }
+    function updateTotalExportQty() {
+            let qtyTotal = 0;
+            for (let i = 0; i < totalForms; i++) {
+                const qtyField = document.getElementById(`id_form-${i}-export_qty`);
+                if (qtyField) {
+                    const qty = parseFloat(qtyField.value) || 0;
+                    qtyTotal += qty;
+                }
+            }
+            const totalQtyDisplay = document.getElementById('total_qty_id');
+            if (totalQtyDisplay) {
+                totalQtyDisplay.value = qtyTotal.toFixed(2);
+            }
+        }
+    // Run once on init to set total based on initial values
+    updateTotalExportValue();
+    updateTotalExportQty();
+}
+</script>
+<script type=text/javascript>
+    $(document).ready(function() {
+        $("#id_style").select2();
+        $("#id_lot_number").select2();
+
+
+        $("#id_lot_number").trigger('change', true);
+
+        $("#saveBtn").click(function(){
+          $(this).prop('disabled', true);
+          $("#submit_form").submit();
+        });
+      });
+</script>
+
+{% endblock JS %}
+

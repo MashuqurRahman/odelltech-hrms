@@ -1,0 +1,29 @@
+{% load crispy_forms_tags %}
+
+<div class="table-header bg-white">
+  <form method="post" id="personForm" data-cities-url="" novalidate>
+    {% csrf_token %}
+    <div class="row">
+      <div class="col-md-12">
+        <div class="row">
+          <div class="col-md-3 fw-bold">
+            {{search_form.department|as_crispy_field }}
+          </div> 
+          <div class="col-md-3 fw-bold">
+            {{search_form.designation|as_crispy_field }}
+          </div> 
+          <div class="col-md-3">
+            {{date_filter_form.from_date|as_crispy_field }}
+          </div>
+          <div class="col-md-3">
+            {{date_filter_form.to_date|as_crispy_field }}
+          </div>
+          <div class="col-md-1" style="margin-top: 31px;">
+            <button type="submit" class="cus-btn">Show</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </form>
+</div>

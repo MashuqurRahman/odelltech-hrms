@@ -1,0 +1,92 @@
+  <div class="tables table-responsive" id="budget">
+    <table class="table table-hover">
+      <thead>
+        <tr style="background-color: #c7c7c7;">
+          <th class="text-center">SL No</th>
+          <th style="width: 10% !important;">Budget Name</th>
+          <th >Buyer</th>
+          <th>Revision</th>
+          <th>File Name</th>
+          <th>Team</th>
+          <th>Finance Company</th>
+          <th>Mode Of Price</th>
+          <th>Status <br> Comment</th>
+          <th>Management Approvals</th>
+          {% if request.user.is_superuser == True %}
+          <th>FnB Status</th>
+          {% endif %}
+          <th>Preview</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% if budgets %}
+        {% for budget in budgets  %}
+        <tr>
+          <td class="text-center">{{forloop.counter}}</td>
+          <td>{{ budget.name }}</td>
+          <td>{{ budget.buyer_display.buyer }} {% if budget.buyer_display.agent  %}/ {{budget.buyer_display.agent}} {% endif %}</td>
+          <td {% if budget.revision_number != 0 %}
+                style="background-color:#FFFF00 !important;"
+              {% endif %}>
+              {% if budget.revision_number == 0 %}
+                  1st Submission
+              {% else %}
+                  {{ budget.revision_number }}
+              {% endif %}
+          </td>          
+          {% if budget.file_name != 'Not Assigned' %}
+          <td>{{budget.file_name}}({{budget.file_budget.order_no}})</td>
+          {% elif budget.management_budget_submit_status == 'Approved' %}
+          <td style="background-color: #48c9b0; color: white;">Not Assigned</td>
+          {% else %}
+          <td>Not Assigned</td>
+          {% endif %} 
+
+          <td>{{ budget.team }} ({{budget.created_by_employee}})</td>
+          <td>{{ budget.finance_company }}</td> 
+          <td>{{ budget.get_mode_of_price_display}}</td>
+
+          <td>{{ budget.get_budget_submit_status_display }} <br>{% if budget.comment %}
+          <span class="fw-bold">Comment:</span> {{budget.comment}}
+          {% else %}
+          {% endif %} </td>
+
+          <td>{{ budget.get_management_budget_submit_status_display }} </td>
+          {% if request.user.is_superuser == True %}
+          <td>{{ budget.fnb_active }} </td>
+          {% endif %}
+          <td>
+              <ul class="action">
+              <li>
+                <a href="{% url 'merchant_budget_preview' budget.id %}">
+                      <i aria-hidden="true" class="fa fa-eye"></i>
+                      
+                </a>
+              
+              </li>
+              <li>
+                <a href="{% url 'merchant_budget_update' budget.id %}" type="button">
+                  <i aria-hidden="true" class="fa fa-pencil" ></i>
+              </a>
+              </li>
+            {% if budget.budget_submit_status == 'not_submit' %}
+              <li>
+                <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant_budget_delete' budget.id %}">
+                    <i class="fa fa-trash" aria-hidden="true"></i>
+                </a>
+            </li>
+            
+            
+            {% endif %}
+            
+              
+            </ul>
+          </td>
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr><td colspan="9" class="text-center">No Data Found</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>

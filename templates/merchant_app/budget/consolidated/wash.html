@@ -1,0 +1,220 @@
+
+<div class="card mt-2">
+  <div class="card-header bg-light fw-bold">
+    <div class="row">
+      <div class="col-md-12">
+        <span id="washScroll">Wash</span>
+        <form action='' method="POST">
+          {%csrf_token%}
+        {% if consolidated_wash %}
+          <button type="submit" name="was_submit" value="was_submit"  style="border-:none !important; float: right; margin-top:-27px" class="cus-btn" >Submit</button>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="tables table-responsive table-container" id="">
+      <table class="table">
+          <tbody>
+            {% for item in consolidated_wash  %}
+      
+            <tr>
+              <th rowspan="4">
+             
+                GMT QTY : {{item.wash_qty_pc}}<br>
+      
+                Styles: {% for style in item.budgeted_styles.styles %}{{style}}, {% endfor %}
+      
+              </th>
+      
+              <td>
+                
+                  <div class="form-group">
+                    <input type="hidden" name="wash[{{forloop.counter}}][]"  value="{{item.id}}">
+                    
+                    <textarea class="form-control" name='wash[{{forloop.counter}}][]' rows="1" placeholder="Process Details" required></textarea>
+                    
+                  </div>
+                
+              </td>
+              <td>
+                <select class="form-select" name='wash[{{forloop.counter}}][]' required>
+                  <option value="" selected>--SELECT PLANT--</option>
+                  {% for plant in item.wash_plant %}
+                  {% if plant.supplier_type == 'wash' or plant.supplier_type == 'all' %}
+                  <option value="{{plant.id}}">{{plant}}</option>
+                  {% endif %}
+                  {% endfor %}
+                  
+                  
+                </select>
+              </td>
+              <td>
+                <select name='wash[{{forloop.counter}}][]'  class="form-select">
+                 
+                  <option value="own_source(LC)">Own Source(LC)</option>
+                  <option value="nominated">Nominated</option>
+                  <option value="foc">FOC</option>
+                  <option value="by_cash">*By Cash</option>
+                </select>
+              </td>
+             
+            </tr>
+      
+            <tr>
+              
+              <td>
+              
+                  <div class="form-group">
+                    
+                    <input type="text" class="form-control" name="wash[{{forloop.counter}}][]"  placeholder="Process Cost">
+                    
+                  </div>
+                
+              </td>
+              <td>
+                <input type="text" class="form-control"   placeholder="D Crinkle" name="wash[{{forloop.counter}}][]">
+              </td>
+              <td>
+                
+                  <div class="form-group">
+                    
+                    <input type="text" class="form-control"   placeholder="whisker" name="wash[{{forloop.counter}}][]">
+                    
+                  </div>
+                
+              </td>
+             
+            </tr>
+            
+      
+            <tr>
+            
+              <td>
+                
+                  <div class="form-group">
+                    
+                    <input type="text" class="form-control"   placeholder="Tagging" name="wash[{{forloop.counter}}][]">
+                    
+                  </div>
+                
+              </td>
+              <td>
+                <input type="text" class="form-control"   placeholder="Destroy" name="wash[{{forloop.counter}}][]">
+              </td>
+              <td>
+                
+                  <div class="form-group">
+                    
+                    <input type="text" class="form-control"   placeholder="Over Dye" name="wash[{{forloop.counter}}][]">
+                    
+                  </div>
+                
+              </td>
+             
+            </tr>
+            <tr>
+             
+              <td>
+                
+                  <div class="form-group">
+                    
+                    <input type="text" class="form-control"   placeholder="Sand Blasting" name="wash[{{forloop.counter}}][]">
+                    
+                  </div>
+                
+              </td>
+              <td>
+                <input type="text" class="form-control"   placeholder="PP spray" name="wash[{{forloop.counter}}][]">
+              </td>
+              <td>
+                
+                  <div class="form-group">
+                    
+                    <input type="text" class="form-control"   placeholder="Other" name="wash[{{forloop.counter}}][]">
+                    
+                  </div>
+                
+              </td>
+             
+            </tr>
+            
+            
+            
+            {% endfor %}
+            
+           
+          </tbody>
+        </table>
+      
+      </div>
+
+       <div class="tables table-responsive table-container" id="">
+      
+          <table class="table table-hover">
+            {% if consolidated_budgeted_wash  %}
+              <thead>
+                  <tr>
+                      <th class="text-center">SL No</th>
+                      <th>Style</th>
+                      <th style="width: 30%">Process Details</th>
+                      <th>GMTs</th>               
+                      <th>Unit</th>
+                      <th>Unit Price</th>
+                      <th>Total</th>
+                      <th>Supplier</th>
+                      <th>Supplier Type</th>
+                      <th>Action</th>
+                  </tr>
+              </thead>
+              <tbody>
+                {% for wash in consolidated_budgeted_wash  %}
+                
+                
+                
+                <tr style="background-color:#F5FCEB !important; --bs-table-bg:none!important">
+                  <th scope="row">{{forloop.counter}}</th>
+      
+                  <td>
+                    {% for item_style in wash.consolidated_base_wash.budgeted_styles.styles %}
+                    {{item_style}}
+                    {% endfor %}
+                  </td>
+                  <td>{{wash.process_details}} 
+                  
+                  </td>
+                  <td>{{wash.consolidated_base_wash.wash_qty_dzn|floatformat:3}}</td>
+      
+                  <td id="">DZN</td>
+                  <td id="">$ {{wash.dzn_price|floatformat:3}}</td>
+                  <td id ="">$ {{wash.total_price|floatformat:3}}</td>
+                  <td >{{wash.plant}}</td>
+                  <td >{{wash.get_plant_type_display}}</td>
+                  <td>
+                    <ul class="action">
+                      {% if budget_object.budget_submit_status == 'not_submit' %}
+                      <li>
+                          <a href="{% url 'consolidated_wash_budget_delete' wash_id=wash.id budget_id=budget.id %}" onclick="SweetDelete(event,this.href)">
+                              <i aria-hidden="true" class="fa fa-trash"></i>
+                          </a>
+                      </li>
+                       {% endif %}
+                    </ul>
+                  </td>
+                  
+                 
+                  
+                </tr>
+                
+                {% endfor %}
+                
+                  
+              </tbody>
+              {% endif %}
+          </table>
+        </div>
+      </div>
+      
+      
+  </div>
+</div>

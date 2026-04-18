@@ -1,0 +1,63 @@
+<div class="tables table-responsive" id="trim_list">
+    <table class="table  table-striped table-hover">
+        <thead>
+            <tr>
+                <th class="text-center">SL No</th>
+                <th>Item</th>
+                <th>Description</th>
+                <th>Supplier</th>
+                <th>Unit</th>
+                <th>Consumption</th>
+                {% comment %} <th>Unit</th> {% endcomment %}
+                <th>Wastage</th>
+                <th>Total Uses</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for trim in trim_list  %}
+            <tr>
+                <td class="text-center">{{forloop.counter}}</td>
+                <td>{{ trim.trim.name }}</td>
+                <td>{{ trim.description }}</td>
+                <td>{{ trim.supplier }}</td>
+                <td>{{ trim.unit }}</td>
+                <td>{{ trim.consumption }}</td>
+                <td>{{ trim.wastage }}</td>
+                <td>{{ trim.total_uses }}</td>
+                {% if trim.style.is_material_submit == False %}
+                <td>
+                    <ul class="action">
+                        <li >
+                            <a href="{% url 'trim-details' trim.id %}">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a type="button" href="{% url 'trim-update' trim.id %}">
+                                <i class="fa fa-pencil" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a onclick="SweetDelete(event,this.href)" href="{% url 'trim-delete' trim.id %}">
+                                <i class="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+                {% else %}
+                <td>
+                    <ul class="action">
+                        <li >
+                            <a href="{% url 'trim-details' trim.id %}">
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </td>
+                {% endif %} 
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+<div>

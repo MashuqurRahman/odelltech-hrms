@@ -1,0 +1,42 @@
+<table class="table table-responsive table-hover" id="searchObject">
+    <thead>
+        <tr style="background-color: #906df261;">
+        <th class="text-center">SL</th>
+        <th>Style</th>
+        <th>Name</th>
+        <th class="text-center">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% regroup obj_list by style as style_groups %}
+        {% for group in style_groups %}
+        {% for obj in group.list  %}
+            <tr>
+                {% if forloop.first %}
+                <td class="text-center" rowspan="{{ group.list|length }}">{{ forloop.parentloop.counter }}</td>
+                <td rowspan="{{ group.list|length }}">{{ obj.style.style_number }}</td>
+                {% endif %}
+                <td>{{ obj.name }}</td>
+                <td class="text-center">
+                <ul class="action">
+                    <li>
+                        <a href="{% url 'budget_style_alias_update' obj.id budget.id %}"> 
+                            <i aria-hidden="true" class="fa fa-pencil"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a onclick="SweetDelete(event, this.href)" href="{% url 'budget_style_alias_delete' obj.id budget.id %}">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                </ul>
+                </td>
+            </tr>
+                {% empty %}
+                <tr>
+                <td colspan="4" class="text-center">No data found.</td>
+                </tr>
+            {% endfor %}
+            {% endfor %}
+        </tbody>
+</table>

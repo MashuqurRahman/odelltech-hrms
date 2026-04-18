@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Advance Salary</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+  {% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Advance Salary
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+              {{form.mother_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{form.sister_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{form.branch|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.employee|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+             <div class="col-md-3">
+              {{form.amount|as_crispy_field}}
+            </div>
+             <div class="col-md-3">
+              {{form.month|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.year|as_crispy_field}}
+            </div>
+          </div>
+          
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+
+
+{% elif request.user.user_type == 'Mother_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Advance Salary
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+              {{form.sister_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{form.branch|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.employee|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.amount|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+
+             <div class="col-md-3">
+              {{form.month|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.year|as_crispy_field}}
+            </div>
+          </div>
+          
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+
+{% elif request.user.user_type == 'Sister_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Advance Salary
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row"> 
+            <div class="col-md-3">
+              {{form.branch|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.employee|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.amount|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.month|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+              {{form.year|as_crispy_field}}
+            </div>
+          </div>
+          
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+
+{% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Advance Salary
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row"> 
+            <div class="col-md-4">
+              {{form.employee|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.amount|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.month|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.year|as_crispy_field}}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+
+
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_emp = "{% url 'employee-load' %}"
+    $(document).ready(function() {
+    $("#id_employee").select2({
+     
+    });
+  });
+    $(document).ready(function() {
+    $("#id_month").select2({
+     
+    });
+  });
+      $(document).ready(function() {
+    $("#id_year").select2({
+     
+    });
+  });
+</script>
+
+<script src="{% static 'js/hr_app/leave_application/create.js' %} "></script>
+
+{% endblock JS %}

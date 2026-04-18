@@ -1,0 +1,31 @@
+{% if thread_cost_list %}
+  {% for thread_cost in thread_cost_list %}
+    <tr>
+      <td class="text-center">{{forloop.counter}}</td>
+      <td>{{ thread_cost.thread.name }}</td>
+      <td>{{ thread_cost.thread.total_uses}}</td>
+      <td>{{ thread_cost.thread.unit}}</td> 
+      <td>{{ thread_cost.cost_per_unit}}</td> 
+      <td>{{ thread_cost.total_cost}}</td> 
+      <td>
+        <ul class="action">
+          <li >
+            <a href="#">
+              <i class="fa fa-eye" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a type="button" href="#">
+              <i class="fa fa-pencil" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant-thread-cost-delete' thread_cost.id %}">
+              <i class="fa fa-trash" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </td>
+    </tr>
+  {% endfor %}
+{% endif %}

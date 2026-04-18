@@ -1,0 +1,108 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% block title %}
+<title>thread Details</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+<div class="table-area">
+    <div class="table-title">
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Thread Details
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Count</th>
+                <td>{{thread.thread.count}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Description</th>
+                <td>{{thread.thread.description}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Supplier Name</th>
+                <td>
+                  {% if thread.supplier %}
+                    {{thread.supplier}}
+                  {% else %}
+                    N/A
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Supplier Type</th>
+                <td>
+                  {% if thread.supplier_type %}
+                    {{thread.supplier_type}}
+                  {% else %}
+                    N/A
+                  {% endif %}
+                </td>
+              </tr>
+                <tr>
+                  <th scope="row" class="fw-bold">Wastage(%)</th>
+                  <td>{{thread.wastage|floatformat:3}}</td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+
+              <tr>
+                <th scope="row" class="fw-bold">Supplier Origin</th>
+                <td>
+                  {% if thread.supplier_origin %}
+                    {{thread.supplier_origin}}
+                  {% else %}
+                    N/A
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Reference</th>
+                <td>
+                  {% if thread.thread.reference %}
+                    {{thread.thread.reference}}
+                  {% else %}
+                    N/A
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Unit</th>
+                <td>{{thread.unit}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Consumption</th>
+                <td>{{thread.consumption|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Usage</th>
+                <td>{{thread.total_uses|floatformat:3}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+

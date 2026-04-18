@@ -1,0 +1,147 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% block title %}
+<title>Fabric  Details</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+<div class="table-area">
+ <div class="table-title">
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Fabric Details
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Fabric Application</th>
+                <td>{{fabric.fabric_application}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Fabric Name</th>
+                <td>{{fabric.fabric.fabric_name}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Mill Name</th>
+                {% if fabric.mill_name %}
+                  <td>{{fabric.mill_name}}</td>
+                {% else %}
+                  <td>N/A</td>
+                {% endif %}
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Mill Type</th>
+                {% if fabric.mill_type %}
+                  <td>{{fabric.mill_type}}</td>
+                {% else %}
+                  <td>N/A</td>
+                {% endif %}
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Mill Origin</th>
+                {% if fabric.mill_origin %}
+                  <td>{{fabric.mill_origin}}</td>
+                {% else %}
+                  <td>N/A</td>
+                {% endif %}
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Reference</th>
+                {% if fabric.fabric.reference %}
+                  <td>{{fabric.fabric.reference}}</td>
+                {% else %}
+                  <td>N/A</td>
+                {% endif %}
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Composition</th>
+                <td>{{fabric.fabric.composition}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Construction</th>
+                <td>{{fabric.fabric.construction}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Weight-BW</th>
+                {% if fabric.fabric.before_wash_weight %}
+                  <td>{{fabric.fabric.before_wash_weight}}</td>
+                {% else %}
+                  <td>N/A</td>
+                {% endif %}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Fabric Type</th>
+                <td>{{fabric.fabric_type}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Weight-AW</th>
+                {% if fabric.fabric.after_wash_weight %}
+                  <td>{{fabric.fabric.after_wash_weight}}</td>
+                {% else %}
+                  <td>N/A</td>
+                {% endif %}
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Shrinkage-length %</th>
+                {% if fabric.fabric.shrinkage_length %}
+                  <td>{{fabric.fabric.shrinkage_length}}</td>
+                {% else %}
+                  <td>N/A</td>
+                {% endif %}
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Shrinkage-width %</th>
+                {% if fabric.fabric.shrinkage_width %}
+                  <td>{{fabric.fabric.shrinkage_width}}</td>
+                {% else %}
+                  <td>N/A</td>
+                {% endif %}
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Cuttable Width</th>
+                <td>{{fabric.cuttable_width}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Unit</th>
+                <td>{{fabric.unit}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Consumption</th>
+                <td>{{fabric.consumption|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Wastage(%)</th>
+                <td>{{fabric.wastage|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Usage</th>
+                <td>{{fabric.total_uses|floatformat:3}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+

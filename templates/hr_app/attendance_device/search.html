@@ -1,0 +1,44 @@
+{% load static %}
+<table class="table  table-striped table-hover" id="attendance_device">
+        <thead>
+            <tr>
+            <th class="text-center">SL No</th>
+            <th>Mother Organization</th>
+            <th>Sister Organization</th>
+            <th>Branch</th>
+            <th>Attendance Device</th>
+            <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for attendance_device in attendance_device_list  %}
+            <tr>
+                <td class="text-center">{{forloop.counter}}</td>
+                <td>{{ attendance_device.mother_organization }}</td>
+                <td>{{ attendance_device.sister_organization }}</td>
+                <td>{{ attendance_device.branch.name_en }}</td>
+                <td>{{ attendance_device.name_en }}</td>
+            
+                <td>
+                <ul class="action">
+                    
+                        <li>
+                        <a type="button" href="{% url 'attendance-device-update' attendance_device.id %}">
+                            <i class="fa fa-pencil" aria-hidden="true"></i>
+                            
+                        </a>
+                        </li>
+                    
+                    {% comment %} <li>
+                        <a  onclick="SweetDelete(event,this.href)" href="{% url 'attendance-device-delete' attendance_device.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                            
+                        </a>
+                    </li> {% endcomment %}
+            
+                </ul>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>

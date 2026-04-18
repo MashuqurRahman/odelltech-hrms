@@ -1,0 +1,62 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}<title>Add New PO</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+        <div class="accordion-item">
+            <div class="card">
+                
+                <div class="card-header">
+                    <h5 class="mb-0 fw-bold">Add New PO</h5>
+                </div>
+
+                <div class="card-body">
+                    
+                    <div class="row">
+                     
+                        <div class="col-md-3">
+                            {{form.po|as_crispy_field}}
+                        </div> 
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+                <div class="col-md-12 text-center">
+                    <button type="submit" class="cus-btn" >Submit</button>
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+</script>
+    {% comment %} <script src="{% static 'js/merchant_app/query/style/script.js' %} "></script> {% endcomment %}
+    <script>
+      
+          
+   
+          $(document).ready(function() {
+            $("#id_po").select2({
+                
+            });
+          });
+    </script>
+{% endblock JS %}

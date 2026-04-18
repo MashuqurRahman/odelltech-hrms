@@ -1,0 +1,57 @@
+
+<table class="table table-responsive table-hover" id="archivedList">
+  <thead>
+    <tr style="background-color: #e8e8e8;">
+      <th class="text-center">SL No</th>
+      <th>PI Number</th>
+      <th>Supplier</th>
+      <th>File Number</th>
+      <th>PI Value</th>
+      <th>Consignment Value</th>
+      <th>BTB LC</th>
+      <th>Tentative Doc. Release Date</th>
+      <th>Approvals</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for doc in payments %}
+      <tr>
+        <td class="text-center">{{ forloop.counter }}</td>
+        <td>{{ doc.payment_request.pi }}</td>
+        <td>{{ doc.payment_request.supplier }}</td>
+        <td>{{ doc.payment_request.pi_list_file_order }}</td>
+        <td>{{ doc.payment_request.pi_value }}</td>
+        {% if doc.payment_request.is_consignment_overruled %}
+          <td class="text-light" style="background-color: #DC3545!important;">${{ doc.payment_request.payment_consignment_value }}</td>
+        {% else %}
+          <td>${{ doc.payment_request.payment_consignment_value }}</td>
+        {% endif %}
+        <td>{{ doc.btb_lc|default:"0" }}</td>
+        <td>{{ doc.expected_doc_release_date }}</td>
+        <td>
+          {% if doc.payment_request.f_nd_b_submission == 'submitted_from_merchant' %}
+            Pending For Doc Receiving
+          {% elif doc.payment_request.f_nd_b_submission == 'submitted_for_doc_approvals' %}
+            Waiting For Doc Approval
+          {% else %}
+            {{ doc.payment_request.get_f_nd_b_submission_display|default:"Not Submitted" }}
+          {% endif %}
+        </td>
+        <td>
+          <ul class="action">
+          {% if doc.payment_request %}
+            <li>
+              <a href="{% url 'payment_doc_archived' doc.payment_request.id %}">
+                <i class="fa fa-eye" aria-hidden="true"></i>
+              </a>
+            </li>
+          {% endif %}
+          </ul>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="10" class="text-center">Data not found</td></tr>
+    {% endfor %}
+  </tbody>
+</table>

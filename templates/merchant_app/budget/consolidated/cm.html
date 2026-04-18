@@ -1,0 +1,177 @@
+
+<div class="contents">
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      <div class="row">
+        <div class="col-md-12">
+          <span id="cmScroll">CM</span>
+          <form action='' method="POST">
+            {%csrf_token%}
+          {% if consolidated_cm  %}
+          <button type="submit" name="cm_submit" value="cm_submit" style="border-:none !important; float: right; margin-top:-5px" class="cus-btn" >Submit</button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="tables table-responsive table-container" id="">
+        <table class="table">
+          <tbody>
+            {% for item in consolidated_cm  %}
+      
+            <tr>
+              <th rowspan="3">
+               
+                GMTs : {{item.gmt_qty}} pcs
+      
+             <br>
+                Style:
+                {% for item_style in item.budgeted_styles.styles %}
+                {{item_style}},
+                {% endfor %}
+                
+              </th>
+              
+            
+              
+              <td>
+              
+                  <div class="form-group">
+                    <input type="hidden" class="form-control" name="cm[{{forloop.counter}}][]"  value="{{item.id}}">
+                    
+                    <input type="text" class="form-control" name="cm[{{forloop.counter}}][]"  placeholder="SMV">
+                    
+      
+                    
+                  </div>
+                
+              </td>
+      
+              <td>
+                <input type="text" class="form-control"   placeholder="Efficiency" name="cm[{{forloop.counter}}][]">
+              </td>
+              <td>
+                
+                  <div class="form-group">
+                    
+                    <input type="text" class="form-control"   placeholder="Number of Machine" name="cm[{{forloop.counter}}][]">
+                    
+                  </div>
+                
+              </td>
+            
+            </tr>
+            <tr>
+            
+              <td>
+                  <div class="form-group">
+                    
+                    <input type="text" class="form-control"   placeholder="Man Power" name="cm[{{forloop.counter}}][]">
+                    
+                  </div>
+                
+              </td>
+              <td>
+                <input type="text" class="form-control"   placeholder="Target Production Per Minute" name="cm[{{forloop.counter}}][]">
+              </td>
+              <td>
+                
+                  <div class="form-group">
+                    
+                    <input type="text" class="form-control"   placeholder="machine_cost_per_minute" name="cm[{{forloop.counter}}][]">
+                    
+                  </div>
+                
+              </td>
+            
+            </tr>
+            <tr>
+            
+              <td>
+                
+                  <div class="form-group">
+                    
+                    <input type="text" class="form-control"   placeholder="Others (mandatory)" name="cm[{{forloop.counter}}][]">
+                    
+                  </div>
+                
+              </td>
+              
+              
+            
+            </tr>
+            
+            
+            
+            {% endfor %}
+          </tbody>
+        </table>
+    </div>
+
+    {% if consolidated_budgeted_cm %}
+    
+        <table class="table  table-hover">
+          <thead>
+            <tr>
+              <th class="text-center">SL No</th>
+              <th >Styles</th>
+              <th>GMTs</th>               
+              <th>Unit Price</th>
+              <th>Total PX</th>
+              <th>Action</th>
+              
+          </tr>
+        </thead>
+        <tbody>
+          {% for cm in consolidated_budgeted_cm %}
+          
+          
+          <tr style="background-color:#F5FCEB !important; --bs-table-bg:none!important">
+            <th scope="row">{{forloop.counter}}</th>
+          
+              <td>
+                {% for item_style in cm.consolidated_base_cm.budgeted_styles.styles %}
+                {{item_style}}
+                {% endfor %}
+              </td>
+            
+            
+           
+            <td id="">{{cm.consolidated_base_cm.gmt_qty}} pcs</td>
+            <td id="">$ {{cm.cost_per_unit}}</td>
+            <td id ="">$ {{cm.unit_cost}}</td>
+          
+            <td>
+              <ul class="action" style="padding-left: 0rem !important">
+           
+                <li>
+                {% if budget_object.budget_submit_status == 'not_submit' %}
+                
+                   
+                
+                    <a onclick="SweetDelete(event,this.href)" href="{% url 'consolidated_cm_budget_delete' cm_id=cm.id budget_id=budget.id %}">
+                    <i class="fa fa-trash" aria-hidden="true"></i>
+                    </a>
+                
+                  {% endif %}
+                </li>
+              </ul>
+            </td>
+           
+            
+          </tr>
+          
+          {% endfor %}
+          
+            
+        </tbody>
+            {% endif %}
+        </table>
+    
+      </div>
+    
+    </div>
+  </div>
+  
+
+

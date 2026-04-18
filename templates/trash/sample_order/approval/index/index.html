@@ -1,0 +1,218 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Samples Orders</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 100%!important;
+  }
+
+  .fa-plus {
+    background: #0077b7!important;
+    color: #fff;
+  
+  }
+  .fa {
+    display: inline-block;
+    font: normal normal normal 14px/1 FontAwesome;
+    font-size: inherit;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if request.user.is_superuser == True %}
+      {% include 'marchant_app/sample_order/approval/index/super_admin_index.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Mother_Organization_admin' %}
+      {% include 'merchandising/sample_section/index/mother_admin_index.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Sister_Organization_admin' %}
+      {% include 'merchandising/sample_section/index/sister_admin_index.html' %}
+  {% endif %}
+
+  {% if request.user and  request.user.user_type != 'Sister_Organization_admin'  and request.user.user_type != 'Mother_Organization_admin' and request.user.is_superuser != True %}
+      {% include 'merchandising/sample_section/index/merchant_admin.html' %}
+  {% endif %}
+
+  {% if sample_order_list %}
+
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="sample-name">
+          <h4>Samples Order Approval</h4>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+  <!-- table-title -->
+  <div class="table-header">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="data-search">
+          <div class="input-group search">
+            <input type="search" class="form-control" id="search_sample" placeholder="Search...">
+            <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tables table-responsive" id="sample_order_list">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th>Style Number</th>
+          <th>Color</th>
+          <th>Quantity</th>
+          <th>Target Submission Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for sample_order in sample_order_list  %}
+        <tr>
+          <td class="text-center">{{forloop.counter}}</td>
+          <td>{{sample_order.style.style_number}}</td>
+          <td>{{sample_order.color}}</td>
+          <td>{{sample_order.quantity}}</td>
+          <td>{{sample_order.target_submission_date}}</td>
+          <td>{{sample_order.merchant_sample_approvals_status}}</td>
+          <td>
+            <ul class="action">
+                <li >
+                    <a href="{% url 'merchandising-sample-order-approval-details' sample_order.id %}">
+                        <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                </li>
+            </ul>
+        </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if sample_order_list.has_other_pages %}
+    <nav aria-label="Page navigation example">
+      <ul class="pagination justify-content-end">
+        {% if sample_order_list.has_previous %}
+        <li class="page-item" >
+          <a href="?page={{ sample_order_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled">
+          <a class="page-link" href="#" tabindex="-1">Previous</a>
+        </li>
+        {% endif %}
+        {% for i in sample_order_list.paginator.page_range %}
+          {% if sample_order_list.number == i %}
+            <li class="page-item active">             
+              <a class="page-link" href="#">{{i}}</a>
+            </li>
+          {% else %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+        {% if sample_order_list.has_next %}
+        <li class="page-item">
+          <a href="?page={{ sample_order_list.next_page_number }}" class="page-link">Next</a>
+        </li>
+        {% else %}
+        <li class="disabled page-item">
+          <a href="#" class="page-link">Next</a>
+        </li>
+        {% endif %}
+      </ul>    
+    </nav>
+    {% endif %}
+  
+</div>
+
+{% else %}
+<div class="table-area">
+  <div class="table-title">
+  <div class="tables table-responsive">
+      <table class="table  table-striped table-hover">
+          <thead>
+          <tr>
+            <th class="text-center">SL No</th>
+            <th>Style Number</th>
+            <th>Color</th>
+            <th>Quantity</th>
+            <th>Target Submission Date</th>
+            <th>Status</th>
+            <th>Action</th>
+            
+          </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td style="text-align: center;" colspan="10">No Data Found</td>
+              </tr>
+          </tbody>
+      </table>
+  </div>
+</div>
+</div>
+</div>
+{% endif %}
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  {% comment %} var redirect_url = "{% url 'sample-index' %}" {% endcomment %}
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  {% comment %} var ajax_search_url = "{% url 'sample-search' %}" {% endcomment %}
+</script>
+<script src="{% static 'js/merchandising/sample_section/index.js' %} "></script>
+
+<script>
+  $(document).ready(function() {
+    $("#id_merchant_sample_approvals_status").select2({
+        
+    });
+  });  
+
+</script>
+
+
+{% endblock JS %}
+

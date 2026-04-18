@@ -1,0 +1,106 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Update PI Details</title>
+{% endblock title %}
+
+{% block MainContent %}
+<div class="contents">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <form id="piForm" action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="table-area">
+      <div class="table-title">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="depertment-name">
+              <h4 class="fw-bold">Update PI Details</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+        <div class="table-header bg-white">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-3">{{ form.budget|as_crispy_field }}</div>
+                        <div class="col-md-3">{{ form.supplier|as_crispy_field }}</div>
+                        <div class="col-md-3">{{ form.pi_no|as_crispy_field }}</div>
+                        <div class="col-md-3">{{ form.tenor|as_crispy_field }}</div>
+                        <div class="col-md-3">{{ form.payment_type|as_crispy_field }}</div>
+                        <div class="col-md-3">{{ form.material_type|as_crispy_field }}</div>
+                        <div class="col-md-3">{{ form.pi_rcv_date|as_crispy_field }}</div>
+                        <div class="col-md-3">{{ form.pcd_date|as_crispy_field }}</div>
+                        
+                        <div class="col-md-3">{{ form.manager_approval_status|as_crispy_field }}</div>
+                        <div class="col-md-3">{{ form.remarks|as_crispy_field }}</div>
+                        <div class="col-md-3">{{ form.document|as_crispy_field }}</div>
+                        <div class="col-md-12 mt-3">
+                          <label style="font-size: 16px;">Existing Documents</label>
+                          <ul>
+                            {% if documents %}
+                              {% for doc in documents %}
+                                <li>
+                                  <a href="{{ doc.document.url }}" target="_blank">{{ doc.document.name|slice:"-30:" }}</a>
+                                  <small class="text-muted">(Uploaded on {{ doc.uploaded_at|date:"Y-m-d H:i" }})</small>
+                                  <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="delete_doc_ids" value="{{ doc.id }}" id="delete_doc_{{ doc.id }}">
+                                    <label class="form-check-label text-danger" for="delete_doc_{{ doc.id }}">
+                                      Delete this document
+                                    </label>
+                                  </div>
+                                </li>
+                              {% endfor %}
+                            {% else %}
+                              <li>No documents uploaded.</li>
+                            {% endif %}
+                          </ul>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" style="margin-top: 10px; margin-bottom: 8px;">
+          <div class="col-md-12" style="text-align: center;">
+            <button id="update_button" type="submit" class="cus-btn">Update</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </form>
+</div>
+{% endblock MainContent %}
+
+{% block JS %}
+
+<script type="text/javascript">
+    $(document).ready(function() {
+      $("#id_budget").select2();
+      $("#id_supplier").select2();
+      $("#id_tenor").select2();
+      $("#id_material_type").select2();
+      $("#id_payment_type").select2();
+      $("#id_f_nd_b_submission").select2();
+      $("#id_manager_approval_status").select2();
+      $("#update_button").click(function(){
+        $(this).prop('disabled', true);
+        $("#piForm").submit();
+      })
+    });
+</script>
+{% endblock JS %}
+

@@ -1,0 +1,97 @@
+{% load crispy_forms_tags %}
+
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold"> 
+        Night OT Deducations
+        </h5>
+      </div>
+      <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{night_ot_form.sister_organization.label}}
+                </div>
+                <div class="col-md-6">
+                    {{night_ot_form.sister_organization}}
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{night_ot_form.branch.label}}
+                </div>
+                <div class="col-md-6">
+                    {{night_ot_form.branch}}
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{night_ot_form.department.label}}
+                </div>
+                <div class="col-md-6">
+                    {{night_ot_form.department}}
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{night_ot_form.designation.label}}
+                </div>
+                <div class="col-md-6">
+                    {{night_ot_form.designation}}
+                </div>
+              </div>
+              
+              
+            </div>
+
+          
+            <div class="col-md-6">
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{night_ot_form.employee.label}}
+                </div>
+                <div class="col-md-6">
+                    {{night_ot_form.employee}}
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{night_ot_form.date.label}}
+                </div>
+                <div class="col-md-6">
+                    {{night_ot_form.date}}
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{night_ot_form.out_time.label}}
+                </div>
+                <div class="col-md-6">
+                    {{night_ot_form.out_time}}
+                </div>
+                
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{night_ot_form.deduct_ot_hour.label}}
+                </div>
+                <div class="col-md-6">
+                    {{night_ot_form.deduct_ot_hour}}
+                </div>
+                
+              </div>
+              
+            </div>
+          </div>
+      </div> 
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px; ">
+      <div class="col-md-12" style="text-align: right;">
+          <button type="submit" class="cus-btn" >Submit</button>
+      </div>
+  </div>
+</form>

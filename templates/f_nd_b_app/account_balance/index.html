@@ -1,0 +1,116 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Account Balance</title>
+{% endblock %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+      {{ message }}
+      <button class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+<div class="table-area">
+
+<div class="table-title">
+  <div class="row">
+    <div class="col-md-4">
+      <h4>Account Balance Index</h4>
+    </div>
+    <div class="col-md-8 text-end">
+      <a href="{% url 'account-balance-create' %}">
+        <button class="cus-btn">
+          <i class="fa fa-plus-circle"></i> Add New
+        </button>
+      </a>
+    </div>
+  </div>
+</div>
+
+{% if balances %}
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+  <thead>
+    <tr>
+      <th class="text-center">SL</th>
+      <th class="text-center">Company</th>
+      <th class="text-center">Bank A/C</th>
+      <th class="text-center">Initial Amount ($)</th>
+      <th class="text-center">Initial Amount (৳)</th>
+      <th class="text-center">Updated At</th>
+      <th class="text-center">Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+  {% for obj in balances %}
+    <tr>
+      <td class="text-center">{{ forloop.counter }}</td>
+      <td class="text-center">{{ obj.bank_account.finance_company }}</td>
+      <td class="text-center">{{ obj.bank_account }}</td>
+      <td class="text-center">{{ obj.initial_amount }}</td>
+      <td class="text-center">{{ obj.initial_amount_with_taka }}</td>
+      <td class="text-center">{{ obj.updated_at|date:"d-m-Y" }}</td>
+      <td class="text-center">
+        <ul class="action">
+          <li>
+            <a href="{% url 'account-balance-update' obj.id %}">
+              <i class="fa fa-pencil"></i>
+            </a>
+          </li>
+          <li>
+            <a onclick="SweetDelete(event,this.href)"
+               href="{% url 'account-balance-delete' obj.id %}">
+              <i class="fa fa-trash"></i>
+            </a>
+          </li>
+        </ul>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-center mt-3">No data found</p>
+{% endif %}
+
+</div>
+</div>
+{% endblock %}
+
+{% block JS %}
+<script>
+  function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+          
+        )
+        location.href = href
+    
+      }
+    })
+  }
+</script>
+{% endblock %}

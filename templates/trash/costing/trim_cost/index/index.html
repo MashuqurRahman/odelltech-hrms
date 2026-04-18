@@ -1,0 +1,35 @@
+{% if trim_cost_list %}
+  {% for trim_cost in trim_cost_list %}
+    <tr>
+      <td class="text-center">{{forloop.counter}}</td>
+      <td>{{ trim_cost.trim.trim.name }}</td>
+      <td>{{ trim_cost.trim.trim.description }}</td>
+      <td>{{ trim_cost.trim.total_uses|floatformat:4}}</td>
+      <td>{{ trim_cost.trim.unit}}</td> 
+      <td>{{ trim_cost.cost_per_unit|floatformat:4}}</td> 
+      <td>{{ trim_cost.total_cost|floatformat:4}}</td> 
+      <td>
+                <ul class="action">
+                {% if trim_cost.style.is_cost_submit_status == "Not Submit"  %}
+                  <li >
+                    <a href="{% url 'trim-cost-details' trim_cost.id %}">
+                      <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                  <li>
+                    <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant-trim-cost-delete' trim_cost.id %}">
+                      <i class="fa fa-trash" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                {% else %}
+                  <li >
+                    <a href="{% url 'trim-cost-details' trim_cost.id %}">
+                      <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                {% endif %}
+                </ul>
+      </td>
+    </tr>
+  {% endfor %}
+{% endif %}

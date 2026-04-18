@@ -1,0 +1,78 @@
+{% extends "factory_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Resing Create</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+  {% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Resing Create
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              {{form.employment_type|as_crispy_field}}
+            </div>
+            <div class="col-md-6">
+              {{form.date|as_crispy_field}}
+            </div>
+          </div>
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var district_url = "{% url 'ajax_load_districts' %}"
+  var thana_url = "{% url 'ajax_load_thanas' %}"
+  var dept_url="{% url 'hr-app-load-designation' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_attendance_device_url = "{% url 'branch-attendance-device-load' %}"
+  var load_shift_name_url = "{% url 'shift-name-load' %}"
+  var load_emp = "{% url 'employee-load' %}"
+  var branchId="{{request.user.branch.id}}"
+    $('#id_birth_date').attr("value",'{{form.birth_date.value|date:'c'}}');
+    $('#id_joining_date').attr("value",'{{form.joining_date.value|date:'c'}}');
+    $("#id_birth_date").attr("type", "date");
+    $("#id_joining_date").attr("type", "date");
+
+    $(document).ready(function() {
+    $("#id_employment_type").select2({
+     
+    });
+  });
+</script>
+<script src="{% static 'js/hr_app/employee/create.js' %} "></script>
+ 
+{% endblock JS %}

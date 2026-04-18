@@ -1,0 +1,291 @@
+{% extends "factory_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Add Designation</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+
+<form action="" method="POST" enctype="multipart/form-data"  data-cities-url="{% url 'hr-app-load-designation' %}"id="personForm" autocomplete="off">
+
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Add Leave Allocation
+          </h5>
+        </div>
+        <div class="card-body">
+          
+          <div class="row">
+            <div class="col-md-4">
+              {{form.sister_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+              {{form.branch|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+              {{form.department|as_crispy_field}}
+            </div>
+          </div>
+          
+          <div class="row">
+
+            <div class="col-md-4">
+              {{form.designation|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+                {{form.leave_type|as_crispy_field}}
+              </div>
+              <div class="col-md-4">
+                {{form.allocated|as_crispy_field}}
+              </div> 
+          </div>
+
+          <div class="row">
+
+            <div class="col-md-4">
+              {{form.year|as_crispy_field}}
+            </div>
+          
+          </div>
+       
+  
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% elif request.user.user_type == 'Sister_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data"  data-cities-url="{% url 'hr-app-load-designation' %}"id="personForm" autocomplete="off">
+
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Add Leave Allocation
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              {{form.branch|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+              {{form.department|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.designation|as_crispy_field}}
+            </div> 
+          </div>
+          <div class="row">
+         
+       
+            <div class="col-md-4">
+                {{form.leave_type|as_crispy_field}}
+              </div>
+            <div class="col-md-4">
+              {{form.year|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+                {{form.allocated|as_crispy_field}}
+            </div> 
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% elif request.user.user_type == 'Branch' %}
+<form action="" method="POST" enctype="multipart/form-data"  data-cities-url="{% url 'hr-app-load-designation' %}"id="personForm" autocomplete="off">
+
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Add Leave Allocation
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+        
+            <div class="col-md-4">
+              {{form.department|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.designation|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+              {{form.leave_type|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+
+            
+              <div class="col-md-4">
+                {{form.allocated|as_crispy_field}}
+              </div> 
+            <div class="col-md-4">
+              {{form.year|as_crispy_field}}
+            </div>
+          </div>
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% elif request.user.user_type == 'Regular' %}
+<form action="" method="POST" enctype="multipart/form-data"  data-cities-url="{% url 'hr-app-load-designation' %}"id="personForm" autocomplete="off">
+
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Add Leave Allocation
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              {{form.department|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.designation|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+                {{form.leave_type|as_crispy_field}}
+              </div>
+       
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+                {{form.allocated|as_crispy_field}}
+              </div> 
+            <div class="col-md-4">
+              {{form.year|as_crispy_field}}
+            </div>
+          
+          </div>
+       
+  
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% else %}
+<form action="" method="POST" enctype="multipart/form-data"  data-cities-url="{% url 'hr-app-load-designation' %}"id="personForm" autocomplete="off">
+
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Add Leave Allocation
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              {{form.mother_organization|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.sister_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+              {{form.branch|as_crispy_field}}
+            </div> 
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              {{form.department|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.designation|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+                {{form.leave_type|as_crispy_field}}
+              </div>
+       
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+                {{form.allocated|as_crispy_field}}
+              </div> 
+            <div class="col-md-4">
+              {{form.year|as_crispy_field}}
+            </div>
+          
+          </div>
+       
+  
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+</div>
+{% endif %}
+  
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+
+
+{% block JS %}
+<script type=text/javascript>
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var dept_url="{% url 'hr-app-load-designation' %}"
+  
+</script>
+
+<script src="{% static 'js/hr_app/leave_allocation/create.js' %} "></script>
+
+{% endblock JS %}

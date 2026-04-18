@@ -1,0 +1,32 @@
+{% if lot_number_list %}
+  {% for lot_number in lot_number_list %}
+    <tr>
+      <td class="text-center">{{forloop.counter}}</td>
+      <td>{{ lot_number.lot_number }}</td>
+      <td>{{ lot_number.shipment_date }}</td>
+      <td>{{ lot_number.quantity}}</td>
+      <td>{{ lot_number.value}}</td> 
+      <td><a href="{{ lot_number.purchase_number.purchase_order_file.url }}"  download  class="float-right">Download</a></td> 
+      {{ object.file_field.url }}"
+      <td>
+        <ul class="action">
+          <li >
+            <a href="#">
+              <i class="fa fa-eye" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a type="button" href="#">
+              <i class="fa fa-pencil" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <a onclick="SweetDelete(event,this.href)" href="#">
+              <i class="fa fa-trash" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </td>
+    </tr>
+  {% endfor %}
+{% endif %}

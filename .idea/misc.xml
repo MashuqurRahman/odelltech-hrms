@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+<<<<<<< HEAD
+  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.10 (Merchant Development)" project-jdk-type="Python SDK" />
+  <component name="PyCharmProfessionalAdvertiser">
+    <option name="shown" value="true" />
+  </component>
+=======
+  <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.10 (hrm_development)" project-jdk-type="Python SDK" />
+>>>>>>> e240d034ca97b0d2ad666d6b205650de2ea130ab
+</project>

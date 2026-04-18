@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+        {% if messages %}
+        {% for message in messages %}
+                <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+        {% endfor %}
+        {% endif %}
+        {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular'%}
+                <div class="contents">
+            <div class="table-area">
+                <div class="table-title">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="benefit-type">
+                            <h4>EL Manual Entry</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-header bg-white">
+                    <form method="post" id="personForm" data-cities-url="" novalidate enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        {{el_form.employee|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-3">
+                                        {{el_form.designation|as_crispy_field }}
+                                    </div>
+                
+                                    <div class="col-md-3">
+                                        {{el_form.gross_salary|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-3">
+                                        {{el_form.attendance_day|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        {{el_form.total_el|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-3">
+                                        {{el_form.use_of_el|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-3">
+                                        {{el_form.month|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-3">
+                                        {{el_form.year|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="col-md-1" style="margin-top: 31px;">
+                                    <button type="submit" class="cus-btn">Create</button>
+                                    </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+        {% endif %} 
+      
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+  {% include 'notifications/notifications.html' %}               
+{% endblock meassage %}
+{% block JS %}
+
+
+<script>
+    
+$(document).ready(function() {
+    $("#id_employee").select2({
+        
+    });
+  });
+  $(document).ready(function() {
+    $("#id_month").select2({
+        
+    });
+  });
+  $(document).ready(function() {
+    $("#id_year").select2({
+        
+    });
+  });
+  
+</script>
+
+
+{% endblock JS %}

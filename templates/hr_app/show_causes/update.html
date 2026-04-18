@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Show Causes Update</title>
+{% endblock title %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+
+{% block Style %}
+<style>
+  /* Editor outer container */
+  .note-editor.note-frame {
+    width: 100% !important;
+    border: 2px solid #198754; /* green border */
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  }
+
+  /* Editor text area */
+  .note-editable {
+    min-height: 300px !important;
+    font-size: 16px;
+    background-color: #fff;
+  }
+
+  /* Remove extra bottom margin */
+  .note-editor {
+    margin-bottom: 0 !important;
+  }
+</style>
+
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+{% if request.user.is_superuser == True %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold">
+                Show Causes Update
+            </h5>
+          </div>
+      
+          <div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-3">
+                    {{form.mother_organization|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{form.sister_organization|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{form.branch|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{form.employee|as_crispy_field}}
+                </div>
+              </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                {{form.subject|as_crispy_field}}
+                </div>
+              <div class="col-md-6 m-auto">
+                  {{form.discirption|as_crispy_field}}
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold">
+                Show Causes Update
+            </h5>
+          </div>
+      
+          <div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-4">
+                    {{form.sister_organization|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                    {{form.branch|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                    {{form.employee|as_crispy_field}}
+                </div>
+              </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                {{form.subject|as_crispy_field}}
+                </div>
+              <div class="col-md-6 m-auto">
+                  {{form.discirption|as_crispy_field}}
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Sister_Organization_admin' %}
+<form method="POST" enctype="multipart/form-data">
+   {{ form.media }}
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold">
+                Show Causes Update
+            </h5>
+          </div>
+      
+          <div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-4">
+                    {{form.branch|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                    {{form.employee|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                        {{form.subject|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                        {{form.type|as_crispy_field}}
+                </div>
+              </div>
+            
+            <div class="row">
+              <div class="col-md-12">
+                  {{form.discirption|as_crispy_field}}
+              </div>
+            </div>
+               <div class="row">
+              <div class="col-md-12">
+                  {{form.document|as_crispy_field}}
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.media }}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold">
+                Show Causes Entry
+            </h5>
+          </div>
+      
+          <div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-4">
+                    {{form.employee|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                        {{form.subject|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                        {{form.type|as_crispy_field}}
+                </div>
+              </div>
+            
+            <div class="row">
+              <div class="col-md-12">
+                  {{form.discirption|as_crispy_field}}
+              </div>
+            </div>
+               <div class="row">
+              <div class="col-md-12">
+                  {{form.document|as_crispy_field}}
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</form>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    var load_branch_url = "{% url 'ajax_load_branchs' %}"
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_emp = "{% url 'employee-load' %}"
+</script>
+<script src="{% static 'js/hr_app/show_causes/create.js' %} "></script>
+
+{% endblock JS %}

@@ -1,0 +1,336 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}<title>proforma invoice Add</title>{% endblock title %}
+{% block Style %}
+<style>
+    fieldset {
+        background-color: #eeeeee;
+      }
+      
+      legend {
+        background-color: gray;
+        color: white;
+        padding: 5px 10px;
+      }
+      
+      input {
+        margin: 5px;
+      }
+      #unit_color{
+        background-color: gray;
+        background-color: #eeee;
+      }
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+{% csrf_token %}
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="style-name">
+          {% comment %} <h4>Style {{style.style_number}}</h4> {% endcomment %}
+          <h5>Proforma Invoice</h5>
+        </div>
+      </div>
+    </div>
+<div class="accordion-item">
+    <div class="card">
+        <div class="card-body" id="after-add-more">
+                <fieldset>
+                    <legend>Basic Information</legend>
+                        <div class="row m-3">
+                            <div class="col-md-3">
+                                {{invoice_form.issue_date|as_crispy_field}}
+                            </div>
+                            <div class="col-md-3">
+                                {{invoice_form.buyer_name|as_crispy_field}}
+                            </div>
+                            <div class="col-md-3" style="margin-top: 4px;">
+                                {{invoice_form.beneficiary|as_crispy_field}}
+                            </div>
+                            <div class="col-md-3" style="margin-top: 4px;">
+                              {{invoice_form.buyer_address|as_crispy_field}}
+                          </div>
+                        </div>
+                </fieldset>
+                <fieldset>
+                    <legend>PO Related Information</legend>
+                        <div class="row m-3">
+                            <div class="col-md-8">
+                                {{lot_form.lot_number|as_crispy_field}}
+                            </div>
+                        </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Terms and Conditon</legend>
+                    <div class="tables table-responsive" id="">
+                        <table class="table  table-striped table-hover">
+                          <thead>
+                            <tr>
+                              <th>Terms</th>
+                              <th>Conditons</th>
+                              
+                            </tr>
+                          </thead>
+                            <tbody id="lot_number_table">  
+                              {{TramsConditions_formset.management_form}}        
+                              {% for form in TramsConditions_formset %}
+                              <tr id="lot_number_form">
+                                <td>{{form.terms|add_class:"form-control"}}</td>
+                                <td>{{form.conditions|add_class:"form-control"}}</td>
+                                
+                              </tr>
+                              {% endfor %}
+                          </tbody>
+                        </table>
+                        <div class="col-md-12">
+                          <div class="row">
+                            <ul class="action col-md-4">
+                              <li >
+                                <button type="button" id ="add_lot_number_form"  style="background-color: green; color: white" class="btn">ADD</button>
+                              </li>
+                              <li>
+                                <button type="button" id ="remove_lot_number_form" style="background-color: red; color: white" class="btn">Remove</button>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                </fieldset>
+        </div>
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</fieldset>
+</div>
+
+</form>
+{% if proforma %}
+<div class="table-area">
+  <div class="right">
+   <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+  </div>
+<div>
+<div class="table-area">
+
+  <div class="tables table-responsive m-0 p-0" id="employee-attendance-general-report-table-pdf">
+  
+
+    <div class="m-auto" style="width: 95%; !important;">
+        <div>
+            <h4 class="m-0 p-0" style = 'text-align: center'>{{beneficiary_company.name}}</h4>
+            <h6 class="m-0 p-0"  style = 'text-align: center;font-size:12px !important;'>{{beneficiary_company.section_address}},{{beneficiary_company.thana}},{{beneficiary_company.district}},{{beneficiary_company.division}}</h6>
+          </div>
+    <table class="table table1 mt-2" id="single_employee_attendance_report">
+        <h4 class="mt-5 p-0" style = 'text-align: center;'>PROFORMA INVOICE</h4>
+        <div class="row">
+            <div class="col-md-4">
+                <p style="border: 1px solid black;"><span class="fw-bold">PI Issue Date:</span>&nbsp;&nbsp;{{proforma.issue_date}}</p>
+            </div>
+            <div class="col-md-4">
+            </div>
+            <div class="col-md-4">
+                <p style="border: 1px solid black;"><span class="fw-bold">PI Ref No:</span>&nbsp;&nbsp;</p>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-4">
+                <p style="border: 1px solid black;"><span class="fw-bold">Buyer:</span>&nbsp;&nbsp;<br>{{proforma.buyer_name}}<br> {{proforma.buyer_address}}</p>
+            </div>
+            <div class="col-md-4">
+
+            </div>
+            <div class="col-md-4">
+                <p style="border: 1px solid black;"><span class="fw-bold">First party/Beneficiary:</span>&nbsp;&nbsp;<br>{{beneficiary_company.name}}<br> {{beneficiary_company.section_address}},{{beneficiary_company.thana}},{{beneficiary_company.district}},{{beneficiary_company.division}}
+                <br>ERC NO:{{beneficiary_company.erc_no}} <br>IRC NO:{{beneficiary_company.irc_no}}</p>
+            </div>
+        </div>
+        <p>We are pleased to place this proforma invoice (PI) based on the following Quantity, Rate and Specifications:</p>
+
+        <tr>
+            <th>Style No</th>
+            <th>Po No</th>
+            <th>Item Description</th>
+            <th>Color</th>
+            <th>Size</th>
+            <th>Total Quantity</th>
+            <th>Unit Price in USD </th>
+            <th>Total FOB in USD </th>
+        </tr>
+        {% for lot_obj in lot_list %}
+        {% if lot_obj %}
+        {% regroup lot_obj by lot_number as grouped %}
+        {% for group in grouped %}
+        {% for obj in group.list %}
+        <tr>
+        {% ifchanged %}
+        <td rowspan="{{ group.list|length }}" class="text-center align-middle">{{ obj.style_number }}</td>
+        <td rowspan="{{ group.list|length }}" class="text-center align-middle">{{ obj.purchase_order_number }}</td>
+        <td style="word-wrap: break-word;" rowspan="{{ group.list|length }}" class="text-center align-middle">{{ obj.style_number.style_description }}</td>
+        {% endifchanged %}
+        <td>{{ obj.color }}</td>
+        <td>{{ obj.size }}</td>
+        <td>{{ obj.quantity }}</td>
+        <td>
+           13
+        </td>
+        <td>
+            {% widthratio obj.quantity 1 13 %}
+         </td>
+        </tr>
+    {% endfor %}
+    {% endfor %}
+    {% endif %}
+    {% endfor %}
+    </table>
+    <div>
+        <p>The respective POs of above styles issued by the by the Applicatan/Buyer are integral part of this proforma invoice. Quantity, Price and delivery date may be changed at both Buyer & Seller's concurrence.  <br><br>Other Information, Terms & Conditons of this proforma invoice are specified hereunder </p>
+        </div>
+
+<div class="row mt-4">
+  <div class="col-md-4 fw-bold">
+      <p style="font-size:14px;"> Terms<p>
+  </div>
+  <div class="col-md-8 fw-bold" style="word-wrap: break-word; width:400px;">
+      <p style="font-size:14px;">Conditons</p>
+  </div>
+  </div>
+  {% for trams in trams_obj %}
+  <div class="row mt-4">
+  <div class="col-md-4 fw-bold">
+      {% if trams.get_terms_display == '--SELECT--' %}
+      {% else %}
+      <p style="font-size:10px;">{{trams.get_terms_display}}</P>
+      {% endif %}
+     
+  </div>
+  <div class="col-md-8" style="word-wrap: break-word; width:400px;">
+      <p style="font-size:10px;">{{trams.conditions}}</p>
+  </div>
+  </div>
+
+{% endfor %}
+<p style="border-top:1px solid black; width:20%;margin-top:50Px;">For and on Behalf of <br> {{beneficiary_company.name}}</p>
+
+  </div>
+
+</div>
+</div>
+</div>
+{% endif %}
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+<script>
+let unit_form_num=0
+$('#add_units').click(
+  function(event){
+     
+      event.preventDefault()
+      unit_form_num += 1      
+      let cloned_node=$("#units_form").clone()   
+      let formRegex = RegExp(`units-(\\d){1}-`,'g')
+      cloned_node.html(cloned_node.html().replace(formRegex, `units-${unit_form_num}-`))
+      cloned_node.appendTo("#units_table")        
+      $('#units_table #id_units-TOTAL_FORMS').attr('value', `${unit_form_num+1}`)
+      //console.log($('#skills_table #id_form-TOTAL_FORMS').attr('value'))
+
+    //   console.log($('#education_table').html())
+       console.log(unit_form_num)
+
+  }
+)
+$(document).ready(function() {
+    $("#id_unit_category").select2({
+     
+    });
+     $("#id_lot_number").select2({
+     
+    });
+    $("#id_issue_date").attr("type", "date");
+
+
+  });
+
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('single_employee_attendance_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('pi_report.' + (type || 'xlsx')));
+        }
+
+
+let lot_number_form_num = 0
+
+$('#add_lot_number_form').click(
+    function(event){
+    event.preventDefault()
+    lot_number_form_num += 1  
+    console.log(lot_number_form_num)         
+    let cloned_node=$("#lot_number_form").clone() 
+        
+    let formRegex = RegExp(`form-(\\d){1}-`,'g')
+    cloned_node.html(cloned_node.html().replace(formRegex, `form-${lot_number_form_num}-`))
+    cloned_node.appendTo("#lot_number_table")     
+    
+    $('#lot_number_table #id_form-TOTAL_FORMS').attr('value', `${lot_number_form_num+1}`)
+    }
+)
+    
+$('#remove_lot_number_form').click(
+  function(event){
+    event.preventDefault()
+    const list = document.getElementById("lot_number_table");
+    if (list.firstElementChild < list.lastElementChild){
+      list.removeChild(list.lastElementChild);
+    }
+    
+  }
+)
+
+</script>
+
+
+
+{% endblock JS %}
+
+{% comment %} <!-- {% block JS %}
+<script>
+
+$("#id_fri_date").attr("type", "date");
+</script>
+    <script src="{% static 'js/merchant_app/purchase_order/script.js' %}"></script>
+{% endblock JS %} --> {% endcomment %}

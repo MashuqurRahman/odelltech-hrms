@@ -1,0 +1,56 @@
+{% load static %}
+<table class="table  table-striped table-hover" id="designationList">
+           <thead>
+              <tr>
+                  <th class="text-center">SL No</th>
+                  <th>Branch</th>
+                  <th>Department Name</th>
+                  <th>Designation Name</th>
+                  <th>Designation BN</th>
+                  <th>Designation Code</th>
+                  <th>Priority</th>
+                  <th>Working Type</th>
+                  <th>Productivity</th>
+                  <th>OT Type</th>
+                  <th>Employee Type</th>
+                  <th>Action</th>
+              </tr>
+          </thead>
+          <tbody>
+          {% for designation in designation_list  %}
+              <tr>
+                  <td class="text-center">{{forloop.counter}}</td>
+                  <td>{{ designation.branch }}</td>
+                  <td>{{ designation.department }}</td>
+                  <td>{{ designation.name_en }}</td>
+                  <td>{{ designation.name_bn }}</td>
+                  <td>{{ designation.code }}</td>
+                  <td>{{ designation.priority }}</td>
+                  <td>{{ designation.get_working_type_display }}</td>
+                  <td>{{ designation.get_productivity_display }}</td>
+                  <td>{{ designation.get_ot_type_display }}</td>
+                  <td>{{ designation.get_employee_type_display }}</td>
+
+                  <td>
+            <ul class="action">
+                
+                <li>
+                    <a type="button" href="{% url 'designation-update' designation.id %}">
+                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                    
+                    </a>
+                </li>
+                
+                <li>
+                    <a  onclick="SweetDelete(event,this.href)" href="{% url 'designation-delete' designation.id %}">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                        
+                    </a>
+                </li>
+        
+            </ul>
+        </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

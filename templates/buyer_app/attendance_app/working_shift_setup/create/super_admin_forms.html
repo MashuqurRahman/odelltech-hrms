@@ -1,0 +1,103 @@
+{% load crispy_forms_tags %}
+
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Add Working Shift
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-4">
+              {{form.shift_name|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.start_time|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+              {{form.end_time|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              {{form.over_time_boundary|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.full_day|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+                {{form.half_day|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              {{form.mother_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+              {{form.sister_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-4">
+              {{form.branch|as_crispy_field}}
+            </div>
+          </div> 
+          <div class="row">
+            <div class="col-md-4">
+              {{form.lunch_time_minute|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.overtime_counting_process|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.overtime_counting_mintue|as_crispy_field}}
+            </div>
+          </div>
+        
+          <div class="row">
+            <div class="col-md-4">
+              {{form.lunch_start|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.lunch_end|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.evening_break_start|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              {{form.evening_break_end|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.evening_break_time_minute|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.shift_start_day|as_crispy_field}}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4">
+              {{form.shift_end_day|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.evening_break_day|as_crispy_field}}
+            </div>
+            <div class="col-md-4">
+              {{form.lunch_break_day|as_crispy_field}}
+            </div>
+            
+          </div>
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>

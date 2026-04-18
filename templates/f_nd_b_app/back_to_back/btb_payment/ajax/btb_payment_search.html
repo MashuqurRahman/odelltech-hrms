@@ -1,0 +1,88 @@
+<div class="tables table-responsive table-container" id="btbLcPaymentList">
+ <table class="table table-striped table-hover fixed">
+            <thead>
+              <tr>
+                <th class="text-center">SL</th>
+                <th class="text-center">Action</th>
+                <th class="text-center">File</th>
+                <th class="text-center">Fin. File</th>
+                <th class="text-center">LC No</th>
+                <th class="text-center">Tenor</th>
+                <th class="text-center">Supplier</th>
+                <th class="text-center">Supplier Type</th>
+                <th class="text-center">Opening Date</th>
+                <th class="text-center">Total Value</th>
+                <th class="text-center">BL Date</th>
+                <th class="text-center">Goods</th>
+                <th class="text-center">Goods Rcvd Date</th>
+                <th class="text-center">Rcvd Cons. Qty</th>
+                <th class="text-center">Rcvd Cons. Value</th>
+                <th class="text-center">Doc Rcvd Date</th>
+                <th class="text-center">Requested Value</th>
+                <th class="text-center">Acceptance Date</th>
+                <th class="text-center">Party Acceptance Value</th>
+                <th class="text-center">Maturity Date</th>
+                <th class="text-center">Maturity Value</th>
+                <th class="text-center">Due Date</th>
+                <th class="text-center">Payment Date</th>
+                <th class="text-center">Payment Value</th>
+                <th class="text-center">Total Paid</th>
+                <th class="text-center">Balance</th>
+                <th class="text-center">Remarks</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if payments %}
+                {% for payment in payments %}
+                <tr>
+                  <td class="text-center">{{ forloop.counter }}</td>
+                  <td class="text-center align-middle">
+                    <ul class="action">
+                      <li>
+                        <a href="{% url 'payment_doc_acceptance' payment.payment_request.id %}">
+                          <i class="fa fa-eye" aria-hidden="true"></i>
+                        </a>
+                      </li>
+                    </ul>
+                  </td>
+                  <td class="text-center">{{ payment.file_name|default:"N/A" }}</td>
+                  <td class="text-center">{{ payment.btb_lc.finance_file|default:"N/A" }}</td>
+                  <td class="text-center">{{ payment.btb_lc|default:"N/A" }}</td>
+                  <td class="text-center">{{ payment.btb_lc.tenor|default:"N/A" }}</td>
+                  <td class="text-center">{{ payment.btb_lc.supplier|default:"N/A" }}</td>
+                  <td class="text-center">{{ payment.btb_lc.supplier.supplier_type|default:"N/A" }}</td>
+                  <td class="text-center">{{ payment.btb_lc.opening_date|default:"N/A" }}</td>
+                  <td class="text-center">${{ payment.btb_lc.lc_value.total_lc_value|default:"0" }}</td>
+                  <td class="text-center">{{ payment.bl_date|default:"N/A" }}</td>
+                  <td class="text-center">{{ payment.old_payment_pi.backlog_budget_costing.good_description|default:"N/A" }}</td>
+                  <td class="text-center">{{ payment.good_rcv_date|default:"N/A" }}</td>
+                  <td class="text-center">
+                    {% if payment.payment_request %}
+                      {{ payment.payment_request.receive_qty|default:"0" }}
+                    {% else %}
+                      {{ payment.rcv_con_qty|default:"0" }}
+                    {% endif %}
+                  </td>
+                  <td class="text-center">{{ payment.rcv_con_value|default:"0" }}</td>
+                  <td class="text-center">{{ payment.doc_rcv_date|default:"N/A" }}</td>
+                  <td class="text-center">${{ payment.payment_request.payment_consignment_value|default:"0" }}</td>
+                  <td class="text-center">{{ payment.acceptance_date|default:"N/A" }}</td>
+                  <td class="text-center">${{ payment.acceptance_value|default:"0" }}</td>
+                  <td class="text-center">{{ payment.maturity_date|default:"N/A" }}</td>
+                  <td class="text-center">${{ payment.maturity_value|default:"0" }}</td>
+                  <td class="text-center">{{ payment.due_date|default:"N/A" }}</td>
+                  <td class="text-center">{{ payment.payment_date|default:"N/A" }}</td>
+                  <td class="text-center">${{ payment.payment_value|default:"0" }}</td>
+                  <td class="text-center">${{ payment.btb_lc.lc_value.paid_amount|default:"0" }}</td>
+                  <td class="text-center">${{ payment.btb_lc.lc_value.balance|default:"0" }}</td>
+                  <td class="text-center">{{ payment.remarks|default:"N/A" }}</td>
+                </tr>
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="27" class="text-center">Data is not found</td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+</div>

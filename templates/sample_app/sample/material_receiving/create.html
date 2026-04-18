@@ -1,0 +1,499 @@
+{% extends "sample_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load custom_filters %}
+{% block title %}
+<title>Material Receiving</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+    .select2-dropdown {
+        z-index: 99999999;
+    }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    
+    <div class="tabs-menus">
+        <ul>
+            <li><a href="{% url 'sample_app_sample_index' %}" class="">Home</a>
+            </li>
+            <li><a href="{% url 'sample_app_sample_details' sample.id  %}" class="{% if active_tab == 'budget_cmptw_consolidated' %}active{% endif %}">Sample Info</a>
+            </li>
+            
+            <li><a href="{% url 'sample_app_sample_planning' sample.id  %}"  class="{% if active_tab == 'cmptw-detail-budget-preview' %}active{% endif %}">Planning</a>
+                
+            </li>
+           
+                
+            </li>
+            <li><a href="{% url 'sample_app_material_receiving_create' sample.id  %}" class="{% if active_tab == 'consolidated_budget' or active_tab == 'commercial_budget'  or  active_tab == 'budget_dependancy_check' %}active{% endif %}">Material Receiving</a>
+            </li>
+
+            <li><a href="{% url 'sample_app_production_create' sample.id  %}" class="{% if active_tab == 'merchant_budget_details' %}active{% endif %}">Production </a>
+                <!-- sub -->
+   
+                <!-- sub -->
+            </li>
+
+
+             
+             
+            <li><a href="{% url 'sample_app_sample_submission' sample.id  %}">Submission</a>
+            </li>
+        </ul>
+    </div>
+    <!-- tabs-menu -->
+
+
+</div>
+<div class="contents">
+<form id="piForm" action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+            <div class="card-header">
+            <h5 class="mb-0 fw-bold"> 
+                Material Receiving
+            </h5>
+            </div>
+            <div class="card-body">
+                {% if sample.trim_card_rcv == None %}
+            <div class="row">
+                <div class="col-md-2">
+                    {{trim_form.trim_card_receiving|as_crispy_field}}
+                </div>
+            </div>
+            {% else %}
+            <table class="table table-bordered">
+                <tbody>
+                    <tr>
+                        <th scope="row" class="fw-bold">Trim Card Received</th>
+                        <td>{{sample.get_trim_card_rcv_display}}</td>
+                        <td>
+                            <ul class="action">
+                                <li>
+                                    <a onclick="SweetDelete(event,this.href)" href="{% url 'trim_card_delete' sample.id %}">
+                                    <i class="fa fa-trash" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+           
+                </tbody>
+            </table>
+            {% endif %}
+            <div class="accordion-item">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0 fw-bold"> 
+                            Fabrics
+                        </h5>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="table-header">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    {% if FabricFormsetlen != 0 %}
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>SL</th>
+                                                <th>Application</th>
+                                                <th class="text-center" >Description</th>
+                                                <th>ERD</th>
+                                                <th>Consumption/Pc</th>
+                                                <th>Deliverable Qty</th>
+                                                <th>Received Qty <span style="color: red;">*</span></th>
+                                                <th>Date<span style="color: red;">*</span></th>
+                                                <th>Remarks</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% if  FabricFormset %}
+                                            {{ FabricFormset.management_form }}
+                                            {% for form in FabricFormset %}
+                                            {% for hidden in form.hidden_fields %}
+                                                   {{ hidden }}
+                                            {% endfor %}
+                                                {% if form.instance.material_receive_date_sample == None %}
+                                                <tr>
+                                                    <td class="text-center">{{forloop.counter}}</td>
+                                                    <td class="">{{form.instance.fabric_application}}</td>
+                                                    <td >{{form.instance.fabric}}</td>
+                                                    <td class="text-center">{{form.instance.edd}}</td>
+                                                    <td class="text-center">{{form.instance.consumption}}</td>
+                                                    <td class="text-center">{{form.instance.deliverable_quantity_merchant}}<span style="color: red">{% if form.deliverable_quantity_merchant.errors %} {{ form.deliverable_quantity_merchant.errors }}{% endif %}</span></td>
+                                                    <td class="text-center">{{form.deliverable_quantity_merchant}}{% if form.deliverable_quantity_merchant.errors %}
+                                                        <div class="error">{{ form.deliverable_quantity_merchant.errors }}</div>
+                                                    {% endif %}</td>
+                                                    <td class="text-center">{{form.material_receive_date_sample}}  </td>
+                                                    <td class="text-center">{{form.remarks}}</td>
+                                                    <td class="text-center"></td>
+                                       
+                                                </tr>
+                                                {% endif %}
+                                                
+      
+                                            {% endfor %}
+                                            {% endif %}
+                                            {% for fabric in item_fabric_obj %}
+                                                    
+                                            {% if fabric.material_receive_date_sample != None %}
+                                                <tr>
+                                                    <td class="text-center">{{forloop.counter}}</td>
+                                                    <td class="">{{fabric.fabric_application}}</td>
+                                                    <td >{{fabric.fabric}}</td>
+                                                    <td class="text-center">{{fabric.edd}}</td>
+                                                    <td class="text-center">{{fabric.consumption}}</td>
+                                                    <td class="text-center">{{fabric.deliverable_quantity_merchant}}</td>
+                                                    <td class="text-center">{{fabric.received_quantity_sample}}</td>
+                                                    <td class="text-center">{{fabric.material_receive_date_sample}}</td>
+                                                    <td class="text-center">{{fabric.remarks}}</td>
+                                                    <td class="text-center">
+                                                        <ul class="action">
+                                                            <li>
+                                                                <a onclick="SweetDelete(event,this.href)" href="{% url 'sample_app_material_receiving_delete' sample.id fabric.id %}">
+                                                                <i class="fa fa-trash" aria-hidden="true"></i>
+                                                                </a>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            {% endif %}
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                    {% elif fabric_item_package_obj == 1 %}
+                                        <table class="table table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th> Material</th>
+                                                    <th> Description</th>
+                                                    <th> Date <span style="color: red;">*</span></th>
+                                                    <th> Remarks</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {% if fabric_package_form.instance.material_receive_date_sample == None  %}
+                                                <tr>
+                                                    <td>{{fabric_package_form.instance.get_material_type_display}}</td>
+                                                    <td>{{fabric_package_form.instance.description}}</td>
+                                                    <td>{{fabric_package_form.material_receive_date_sample_fabric}}</td>
+                                                    <td>{{fabric_package_form.remarks}}</td>
+                                                    <td></td>
+                                                </tr>
+                                                {% else %}
+                                                    <tr>
+                                                        <td>{{fabric_package_obj.get_material_type_display}}</td>
+                                                        <td>{{fabric_package_obj.description}}</td>
+                                                        <td>{{fabric_package_obj.material_receive_date_sample}}</td>
+                                                        <td>{{fabric_package_obj.remarks}}</td>
+                                                        <td>
+                                                            <ul class="action">
+                                                                <li>
+                                                                    <a onclick="SweetDelete(event,this.href)" href="{% url 'sample_app_material_receiving_package_delete' sample.id fabric_package_obj.id %}">
+                                                                    <i class="fa fa-trash" aria-hidden="true"></i>
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </td>
+                                                    </tr>
+                                                {% endif %}
+                                            </tbody>
+
+                                        </table>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="accordion-item mt-5">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0 fw-bold"> 
+                            Accessories
+                        </h5>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="table-header">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    {% if AccessoryFormsetlen != 0 %}
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>SL</th>
+                                                <th>Application</th>
+                                                <th class="text-center" >Description</th>
+                                                <th>ERD</th>
+                                                <th>Consumption/Pc</th>
+                                                <th>Deliverable Qty</th>
+                                                <th>Received Qty <span style="color: red;">*</span></th>
+                                                <th>Date<span style="color: red;">*</span></th>
+                                                <th>Remarks</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% if  AccessoryFormset %}
+                                            {{ AccessoryFormset.management_form }}
+                                            {% for form in AccessoryFormset %}
+                                            {% for hidden in form.hidden_fields %}
+                                                   {{ hidden }}
+                                            {% endfor %}
+                                                {% if form.instance.material_receive_date_sample == None %}
+                                                <tr>
+                                                    <td class="text-center">{{forloop.counter}}</td>
+                                                    <td >{{form.instance.accessory}}</td>
+                                                    <td >{{form.instance.accessory_description}}</td>
+                                                    
+                                                    <td class="text-center">{{form.instance.edd}}</td>
+                                                    <td class="text-center">{{form.instance.consumption}}</td>
+                                                    <td class="text-center">{{form.instance.accessory_deliverable_quantity_merchant}}</td>
+                                                    <td class="text-center">{{form.accessory_deliverable_quantity_merchant}}</td>
+                                                    <td class="text-center">{{form.material_receive_date_sample}} {% if form.material_receive_date_sample.errors %}
+                                                        <div class="error">{{ form.material_receive_date_sample.errors }}</div>
+                                                    {% endif %}</td>
+                                                    <td class="text-center">{{form.remarks}}</td>
+                                                    <td class="text-center"></td>
+                                       
+                                                </tr>
+                                                {% endif %}
+                                            {% endfor %}
+                                            {% endif %}
+                                            {% for accessory in item_accessory_obj %}
+                                                    
+                                            {% if accessory.material_receive_date_sample != None %}
+                                                <tr>
+                                                    <td class="text-center">{{forloop.counter}}</td>
+                                                    <td class="">{{accessory.accessory}}</td>
+                                                    <td >{{accessory.accessory_description}}</td>
+                                                    <td class="text-center">{{accessory.edd}}</td>
+                                                    <td class="text-center">{{accessory.consumption}}</td>
+                                                    <td class="text-center">{{accessory.accessory_deliverable_quantity_merchant}}</td>
+                                                    <td class="text-center">{{accessory.accessory_required_quantity_sample}}</td>
+                                                    <td class="text-center">{{accessory.material_receive_date_sample}}</td>
+                                                    <td class="text-center">{{accessory.remarks}}</td>
+                                                    <td class="text-center">
+                                                        <ul class="action">
+                                                            <li>
+                                                                <a onclick="SweetDelete(event,this.href)" href="{% url 'sample_app_material_receiving_accessory_delete' sample.id accessory.id %}">
+                                                                <i class="fa fa-trash" aria-hidden="true"></i>
+                                                                </a>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                    
+                                                </tr>
+                                            {% endif %}
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                    {% elif accessory_item_package_obj == 1 %}
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th> Material</th>
+                                                <th> Description</th>
+                                                <th> Date <span style="color: red;">*</span></th>
+                                                <th> Remarks</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% if accessory_package_form.instance.material_receive_date_sample == None  %}
+                                            <tr>
+                                                <td>{{accessory_package_form.instance.get_material_type_display}}</td>
+                                                <td>{{accessory_package_form.instance.description}}</td>
+                                                <td>{{accessory_package_form.material_receive_date_sample}}</td>
+                                                <td>{{accessory_package_form.accessory_remarks}}</td>
+                                                <td></td>
+                                            </tr>
+                                            {% else %}
+                                                <tr>
+                                                    <td>{{accessory_package_obj.get_material_type_display}}</td>
+                                                    <td>{{accessory_package_obj.description}}</td>
+                                                    <td>{{accessory_package_obj.material_receive_date_sample}}</td>
+                                                    <td>{{accessory_package_obj.remarks}}</td>
+                                                    <td>
+                                                        <ul class="action">
+                                                            <li>
+                                                                <a onclick="SweetDelete(event,this.href)" href="{% url 'sample_app_material_receiving_package_delete' sample.id accessory_package_obj.id %}">
+                                                                <i class="fa fa-trash" aria-hidden="true"></i>
+                                                                </a>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            {% endif %}
+                                        </tbody>
+
+                                    </table>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+   
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12" style="text-align: center;" >
+                <button type="submit" class="cus-btn" >Submit</button>
+            </div>
+        </div>
+   
+    </div>  
+
+    </div>
+</form>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+
+{% block JS %}
+    <script>
+        function SweetDelete(e,href){
+            e.preventDefault()
+            var self = $(this)
+            Swal.fire({
+              title: 'Are you sure?',
+              text: "You won't be able to revert this!",
+              icon: 'warning',
+              showCancelButton: true,
+              confirmButtonColor: '#3085d6',
+              cancelButtonColor: '#d33',
+              confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+              if (result.isConfirmed) {
+                Swal.fire(
+                  'Deleted!',
+                  'Your file has been deleted.',
+                  'success',
+                  
+                )
+                location.href = href
+            
+              }
+            })
+          }
+          
+
+        $( document ).ready(function() {    
+            $('select').select2();
+          });
+          
+        $("#id_planned_submission_date").attr("type", "date");
+    </script>
+
+    <script>
+        function addQuantityValidation() {
+            const actualQuantityInputs = document.querySelectorAll('input[name$="-deliverable_quantity_merchant"]');
+            const accessoryQuantityInputs = document.querySelectorAll('input[name$="-accessory_deliverable_quantity_merchant"]');
+        
+            actualQuantityInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    const row = input.closest('tr');
+                    const deliverableQty = parseFloat(row.querySelector('td:nth-child(6)').innerText);
+                    let errorMessage = row.querySelector('.error-message');
+        
+                    if (!errorMessage) {
+                        errorMessage = document.createElement("span");
+                        errorMessage.className = "error-message";
+                        errorMessage.style.color = "red";
+                        errorMessage.style.fontSize = "12px";
+                        input.parentNode.appendChild(errorMessage);
+                    }
+        
+                    if (parseFloat(input.value) < 0) {
+                        errorMessage.textContent = "Please enter a positive value.";
+                    } else if (parseFloat(input.value) > deliverableQty) {
+                        errorMessage.textContent = "This value is bigger than deliverable quantity.";
+                    } else {
+                        errorMessage.textContent = "";
+                    }
+                });
+            });
+
+            accessoryQuantityInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    const row = input.closest('tr');
+                    const deliverableQty = parseFloat(row.querySelector('td:nth-child(6)').innerText);
+                    let errorMessage = row.querySelector('.error-message');
+        
+                    if (!errorMessage) {
+                        errorMessage = document.createElement("span");
+                        errorMessage.className = "error-message";
+                        errorMessage.style.color = "red";
+                        errorMessage.style.fontSize = "12px";
+                        input.parentNode.appendChild(errorMessage);
+                    }
+        
+                    if (parseFloat(input.value) < 0) {
+                        errorMessage.textContent = "Please enter a positive value.";
+                    } else if (parseFloat(input.value) > deliverableQty) {
+                        errorMessage.textContent = "This value is bigger than deliverable quantity.";
+                    } else {
+                        errorMessage.textContent = "";
+                    }
+                });
+            });
+
+
+        }
+        
+        document.getElementById("piForm").addEventListener("submit", function(event) {
+            let hasErrors = false;
+            document.querySelectorAll('input[name$="-accessory_deliverable_quantity_merchant"]').forEach(input => {
+                const row = input.closest('tr');
+                const deliverableQty = parseFloat(row.querySelector('td:nth-child(6)').innerText);
+                const errorMessage = row.querySelector('.error-message');
+        
+                if (parseFloat(input.value) < 0) {
+                    if (errorMessage) errorMessage.textContent = "Please enter a positive value.";
+                    hasErrors = true;
+                } else if (parseFloat(input.value) > deliverableQty) {
+                    if (errorMessage) errorMessage.textContent = "This value is bigger than deliverable quantity.";
+                    hasErrors = true;
+                } else if (errorMessage) {
+                    errorMessage.textContent = "";
+                }
+            });
+        
+            if (hasErrors) {
+                event.preventDefault();
+                alert("Please correct the errors in the form before submitting.");
+            }
+        });
+        
+        addQuantityValidation();
+    </script>
+    
+    
+ 
+    <script src="{% static 'js/merchant_app/sample/script.js' %}"></script>
+{% endblock JS %}

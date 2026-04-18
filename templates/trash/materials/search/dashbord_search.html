@@ -1,0 +1,38 @@
+  <div class="tables table-responsive" id="materals_list">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th class="text-center">Style Number</th>
+          <th>Fabrics</th>
+          <th>Trims</th>
+          <th>Thread</th>
+          <th>Washing</th>
+          <th>Team</th>
+          <th>Previews</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for style in style_list  %}
+        <tr>
+          <td class="text-center">{{forloop.counter}}</td>
+          <td class="text-center">{{ style.style_number }}</td> 
+          <td><a class="btn btn-primary" href="{% url 'fabric-create' style.id %}" role="button">Add</a></td> 
+          <td> <a class="btn btn-primary" href="{% url 'trim-create' style.id %}" role="button">Add</a></td> 
+          <td> <a class="btn btn-primary" href="{% url 'thread-create' style.id %}" role="button">Add</a></td>           
+          <td><a class="btn btn-primary" href="{% url 'washing-create' style.id %}" role="button">Add</a></td> 
+          <td>{{style.team.team}}</td> 
+          <td>
+             <ul class="action">
+              <li >
+                <a href="{% url 'materials_preview' style.id %}">
+                  <i class="fa fa-eye" aria-hidden="true"></i>
+                </a>
+              </li>
+            </ul> 
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+</div>

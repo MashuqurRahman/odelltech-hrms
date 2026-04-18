@@ -1,0 +1,277 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Sample Requisition Add</title>
+{% endblock title %}
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+    .required:after {
+        content: " *";
+        color: red;
+        font-weight: bold;
+    }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div id="divID" class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}"
+                role="alert">{{ message }}
+                <button aria-label="Close" class="btn-close" data-bs-dismiss="alert" type="button"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" id="yourForm" >
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+            <div class="card-header">
+            <h5 class="mb-0 fw-bold"> 
+                Sample Requisition Add 
+            </h5>
+            </div>
+            <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    {{sample_form.style|as_crispy_field}}
+                </div>
+      
+                <div class="col-md-4">
+                    {{sample_form.req_submission_date|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                    {{sample_form.actual_submission_date|as_crispy_field}}
+                </div>
+                
+                <div class="col-md-4">
+                    {{sample_form.sample_category|as_crispy_field}}
+                </div>     
+                <div class="col-md-4">
+                    {{sample_form.special_notes_merchant|as_crispy_field}}
+                </div>    
+                     
+            </div>
+            <div class="row" id="formLoad">
+      
+                
+            </div>
+            <div class="tables table-responsive" id="">
+                <table class="table  table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th class="required">Color</th>
+                            <th class="required">Size</th>
+                            <th class="required">Quantity(Pcs)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="size_scale_table">
+                       {{size_scale_form.management_form}}
+                            {% for item in size_scale_form %}
+                            {% for hidden in form.hidden_fields %}
+                                {{ hidden }}
+                            {% endfor %}
+                                <tr id="sizeScaleForm">
+                                    <td>{{item.color}}</td>
+                                    <td> {{item.size}}</td>
+                                    <td>{{item.quantity}}</td>
+                                </tr>
+                            {% endfor %} 
+                    </tbody>
+                </table>
+                
+
+                <div class="col-md-12">
+                    <div class="row">
+                        <ul class="action col-md-4">
+                            <li>
+                                <button type="button" id ="add_size_scale_form"  style="background-color: green; color: white" class="btn">ADD</button>
+                            </li>
+                            <li>
+                                <button type="button" id ="remove_size_scale_form" style="background-color: red; color: white" class="btn">Remove</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        <div class="row my-3">
+            <div class="row" id="materialFormLoad">
+
+
+
+                    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                      
+            </div>
+
+        </div>
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12" style="text-align: center;" >
+                <button type="submit" class="cus-btn" >Submit</button>
+            </div>
+        </div>
+    </div>  
+
+    </div>
+</form>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+    <script>
+        let formLoadUrl = "{% url 'ajax_style_form_load' %}";
+        let materialFormLoadUrl = "{% url 'material_form_load' %}"
+        $( document ).ready(function() {    
+            $('select').select2();
+        });
+
+        $("#id_style").change(function () {
+            var styleID = $(this).val();
+            $.ajax({
+            url: materialFormLoadUrl,
+            data: {
+                style_id: styleID,
+            },
+            success: function (data) {
+                
+                $("#materialFormLoad").html(data);
+
+                
+            },
+            });
+        });
+
+
+        document.getElementById('yourForm').addEventListener('submit', function(event) {
+            var name = document.getElementById('id_wash-name').value;
+            var processDetails = document.getElementById('id_wash-process_details').value;
+            var nameField = document.getElementById('id_wash-name');
+            var processDetailsField = document.getElementById('id_wash-process_details');
+        
+            if (name === "" && processDetails !== "") {
+                // Require 'name' if 'processDetails' has a value
+                nameField.setAttribute('required', 'required');
+                alert("Please fill in the 'Wash Plant Name' field.");
+                event.preventDefault();
+            } else if (processDetails === "" && name !== "") {
+                // Require 'processDetails' if 'name' has a value
+                processDetailsField.setAttribute('required', 'required');
+                alert("Please fill in the 'process details' field.");
+                event.preventDefault();
+            } else {
+                // Remove required attribute if both are empty or both have values
+                nameField.removeAttribute('required');
+                processDetailsField.removeAttribute('required');
+            }
+        });
+        document.getElementById('yourForm').addEventListener('submit', function(event) {
+            var name = document.getElementById('id_print_form-name').value;
+            var processDetails = document.getElementById('id_print_form-process_details').value;
+            var nameField = document.getElementById('id_print_form-name');
+            var processDetailsField = document.getElementById('id_print_form-process_details');
+        
+            if (name === "" && processDetails !== "") {
+                // Require 'name' if 'processDetails' has a value
+                nameField.setAttribute('required', 'required');
+                alert("Please fill in the 'Print Name' field.");
+                event.preventDefault();
+            } else if (processDetails === "" && name !== "") {
+                // Require 'processDetails' if 'name' has a value
+                processDetailsField.setAttribute('required', 'required');
+                alert("Please fill in the 'Print process details' field.");
+                event.preventDefault();
+            } else {
+                // Remove required attribute if both are empty or both have values
+                nameField.removeAttribute('required');
+                processDetailsField.removeAttribute('required');
+            }
+        });
+        document.getElementById('yourForm').addEventListener('submit', function(event) {
+            var name = document.getElementById('id_embroidery-name').value;
+            var processDetails = document.getElementById('id_embroidery-process_details').value;
+            var nameField = document.getElementById('id_embroidery-name');
+            var processDetailsField = document.getElementById('id_embroidery-process_details');
+        
+            if (name === "" && processDetails !== "") {
+                // Require 'name' if 'processDetails' has a value
+                nameField.setAttribute('required', 'required');
+                alert("Please fill in the 'Embroidery Name' field.");
+                event.preventDefault();
+            } else if (processDetails === "" && name !== "") {
+                // Require 'processDetails' if 'name' has a value
+                processDetailsField.setAttribute('required', 'required');
+                alert("Please fill in the 'Embroidery process details' field.");
+                event.preventDefault();
+            } else {
+                // Remove required attribute if both are empty or both have values
+                nameField.removeAttribute('required');
+                processDetailsField.removeAttribute('required');
+            }
+        });
+
+          let sizeScaleNumber = 0;
+
+$("#add_size_scale_form").click(function (event) {
+  event.preventDefault();
+  sizeScaleNumber += 1;
+  let cloned_node = $("#sizeScaleForm").clone();
+  let formRegex = RegExp(`size_scale_formset-(\\d){1}-`, "g");
+  cloned_node.html(
+    cloned_node.html().replace(formRegex, `size_scale_formset-${sizeScaleNumber}-`)
+  );
+  cloned_node.appendTo("#size_scale_table");
+
+  $("#size_scale_table #id_size_scale_formset-TOTAL_FORMS").attr(
+    "value",
+    `${sizeScaleNumber + 1}`
+  );
+});
+
+$("#remove_size_scale_form").click(function (event) {
+  event.preventDefault();
+  const list = document.getElementById("size_scale_table");
+  // Ensure at least one row remains
+  if (list.children.length > 5) {
+    list.removeChild(list.lastElementChild);
+    sizeScaleNumber -= 1;
+
+    // Update the TOTAL_FORMS hidden input value
+    $("#size_scale_table #id_size_scale_formset-TOTAL_FORMS").attr(
+      "value",
+      `${sizeScaleNumber}`
+    );
+  }
+});
+    </script>
+    <script src="{% static 'js/merchant_app/sample/script.js' %} "></script> 
+{% endblock JS %}

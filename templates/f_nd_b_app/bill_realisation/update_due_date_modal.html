@@ -1,0 +1,55 @@
+<form method="post" id="dueDateForm" action="{% url 'update-actual-due-date' obj.id %}">
+  {% csrf_token %}
+
+  <div class="mb-3">
+    <label>Actual Due Date</label>
+    {{ form.actual_due_date }}
+  </div>
+
+  <button type="submit" class="btn btn-success w-100">
+    Update
+  </button>
+</form>
+
+<script>
+$(document).on("submit", "#dueDateForm", function(e){
+    e.preventDefault();
+
+    let form = $(this);
+
+    $.ajax({
+        url: form.attr("action") || window.location.href,
+        type: "POST",
+        data: form.serialize(),
+        success: function(response){
+            console.log("Success:", response);
+
+            if(response.success){
+                $('#dynamicModal').modal('hide');
+                location.reload();
+            }
+        },
+        error: function(err){
+            console.log("Error:", err);
+        }
+    });
+});
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        let cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            let cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+
+$.ajaxSetup({
+    headers: { "X-CSRFToken": getCookie("csrftoken") }
+});
+</script>

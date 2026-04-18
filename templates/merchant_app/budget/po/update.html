@@ -1,0 +1,183 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% load custom_filters %}
+{% load custom_tags %}
+{% block title %}
+<title>PO Update</title>
+{% endblock title %}
+{% block Style %}
+
+<style>
+.fa-plus {
+  background: #0077b7!important;
+  color: #fff;
+
+}
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Helvetica, Arial, sans-serif; 
+}
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+{% include 'merchant_app/budget/consolidated/navbar.html' %}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+<div class="table-area mt-2">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="style-name">
+          <h5>Purchase Order Update</h5>
+        </div>
+      </div>
+        <div class="col-md-8">
+          <div class="add-btn">
+              <a  href="{% url 'budget_pos_add_file_url' lot.id purchase_order.id budget.id %}"> 
+                <button id="mother-rganization" class="cus-btn"  style="background-color:#5c7526 !important;" type="button" name="button">
+                  <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                  Add File
+                </button>
+              </a>
+             <a href="{% url 'budget_pos_lot_create_url' get_purchase.id budget.id %}"> 
+                <button id="mother-rganization" class="cus-btn" style="background-color:#af672c !important;"  type="button" name="button">
+                  <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                  Add Lot
+                </button>
+              </a>
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <form method="post" id="personForm" enctype="multipart/form-data" data-cities-url="" novalidate>
+    {% csrf_token %}
+    <div class="table-header">
+        <div class="row">
+          <div class="col-md-3 fw-bold">
+            {{ purchase_form.style|as_crispy_field }}
+          </div> 
+          <div class="col-md-3 fw-bold">
+            {{ purchase_form.purchase_order_number|as_crispy_field }}
+          </div> 
+          <div class="col-md-3 fw-bold">
+            {{ purchase_form.po_receive_date|as_crispy_field }}
+          </div> 
+          <div class="col-md-3 fw-bold">
+            {{ purchase_form.confirm_unit_price|as_crispy_field }}
+          </div> 
+        </div>
+    </div>
+
+  <div class="tables table-responsive">
+    <table class="table  table-striped table-hover">
+      <thead>
+      <td colspan=4 style="background-color:#fbd4b4;" class="fw-bold text-center">Lot Information</td>
+        <tr>
+          <th>Lot</th>
+          <th>FRI Date</th>
+          <th>Shipment Date</th>
+          <th>Quantity</th>
+        </tr>
+      </thead>
+        <tbody>
+          <tr>
+            <td>{{lotform.lot_number|add_class:"form-control"}}</td>
+            <td> {{lotform.fri_date|add_class:"form-control"}}</td>
+            <td> {{lotform.shipment_date|add_class:"form-control"}}</td>
+            <td>{{lotform.quantity|add_class:"form-control"}}</td>
+          </tr>
+      </tbody>
+    </table>
+  </div>
+    <div class="col-md-12 text-center p-4">
+        <button type="submit" class="cus-btn">Update</button>
+    </div>
+
+</form>
+
+
+{% if po_files %}
+
+    <div class="tables table-responsive">
+    <table class="table table-responsive table-hover">
+      <thead>
+        <tr>
+            <td colspan="5" style="background-color:#c2d696;" class="fw-bold text-center">PO Documents</td>
+        </tr>
+        <tr>
+            <th class="text-center">SL</th>
+            <th>File</th>
+            <th class="text-center">Action</th>
+        </tr>
+      </thead>
+        <tbody>
+          {% for file  in po_files  %}
+
+          <tr >
+            <td class="text-center">{{forloop.counter}}</td>
+            <td>{{file.file|filename}}</td>
+              <td class="text-center">
+                  <ul class="action">
+                    <li >
+                        <a href="{{ file.file.url }}"  target="_blank">
+                            <i class="fa fa-eye" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a type="button" href="{{ file.file.url }}"  download >
+                            <i class="fa fa-download bg-success" aria-hidden="true" ></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a onclick="SweetDelete(event,this.href)" href="{% url 'budget_pos_delete_file_url' file.id lot.id purchase_order.id budget.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    </ul>
+              </td>
+
+          </tr>
+            {% endfor %}
+
+      </tbody>
+    </table>
+  </div>
+
+
+{% endif %}
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+    <script src="{% static 'js/merchant_app/purchase_order/script.js' %}"></script>
+{% endblock JS %}
+

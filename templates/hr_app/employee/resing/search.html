@@ -1,0 +1,67 @@
+{% load static %}
+
+    <table class="table  table-striped table-hover" id="employeeList">
+        <thead>
+            <tr>
+                <th class="text-center">SL No</th>
+                <th>Name </th>
+                <th>Employee Code</th>
+                <th>Emplyment Status</th>
+                <th>Department</th>
+                <th>Designation</th>
+            
+                
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for employee in employee_list  %}
+            <tr>
+                <td class="text-center">{{forloop.counter}}</td>
+                <td>{{ employee.name_en }}</td>
+                {% if employee.employee_code  %}
+                <td>{{ employee.employee_code }}</td>
+                {% else %}
+                <td>{{ employee.auto_employee_code }}</td>
+                {% endif %}
+                <td>{{employee.emplyment_status|capfirst}}</td>
+                <td>{{ employee.department.name_en }}</td>
+                <td>{{ employee.designation.name_en }}</td>
+        
+                
+                
+                <td>
+                <ul class="action">
+                {% comment %} {% if 'employee_view' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                <li >
+                    <a href="{% url 'employee_details' employee.id %}">
+                    <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                </li>
+                {% endif %} {% endcomment %}
+
+                {% comment %} {% if 'employee_resign_create' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %} {% endcomment %}
+                    <li>
+                    <a type="button" href="{% url 'employee-update-resing' employee.id %}">
+                        <i class="fa fa-pencil" aria-hidden="true"></i>
+                        
+                    </a>
+                    </li>
+                    {% comment %} {% endif %} {% endcomment %}
+
+                    {% comment %} {% if 'employee_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                    
+                    <li>
+                        <a  onclick="SweetDelete(event,this.href)" href="{% url 'employee_delete' employee.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                            
+                        </a>
+                    </li>
+                    {% endif %} {% endcomment %}
+            
+                </ul>
+            </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>

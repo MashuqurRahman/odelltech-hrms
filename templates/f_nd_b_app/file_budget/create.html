@@ -1,0 +1,163 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>File Budget</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+{% if request.user.is_superuser == True or user_obj.user_type == 'dept_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Add New File Budgets
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                {{form.file|as_crispy_field}}
+                </div> 
+       
+                <div class="col-md-6">
+                    {{form.beneficiary_company|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                  {{form.budget|as_crispy_field}}
+              </div> 
+              
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                  {{form.order_no|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                  {{form.sub_order|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                  {{form.replacement_date|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                  {{form.contract_date|as_crispy_field}}
+                </div>
+
+            </div>
+            <div class="row">
+              <div class="col-md-3">
+                {{form.replaced_sales_contracts|as_crispy_field}}
+              </div>
+              <div class="col-md-3">
+                {{form.mdr_sales_contracts|as_crispy_field}}
+              </div>
+              <div class="col-md-3">
+                {{form.type|as_crispy_field}}
+              </div>
+            </div>
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Save</button>
+        </div>
+    </div>
+  </div>
+</form>
+</div>
+
+{% endif %} 
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+
+    var load_sister_organization_url = "{% url 'ajax-sister-orgazitaion-load' %}"
+    var load_branch_organization_url = "{% url 'ajax-branch-load' %}"
+    var load_bank_branch_url = "{% url 'load-bank-branch' %}"
+    var load_mdr_sales_contract_url = "{% url 'mdr_sales_contract_load' %}"
+    var budget_from_projected_beneficiary_company_url = "{% url 'budget_from_projected_beneficiary_company' %}"
+    var load_sales_contract_from_file_url = "{% url 'load_sales_contract_from_file' %}"
+
+    $("#id_beneficiary_company").change(function () {
+      var benificiaryID = $(this).val();  
+      console.log("TEST")
+      $.ajax({                       
+        url: budget_from_projected_beneficiary_company_url,
+        
+        data: {
+          'benificiaryID': benificiaryID 
+        },
+        success: function (data) { 
+          console.log(data);
+          $("#id_budget").html(data);  
+          }
+      }); 
+  });
+
+  $("#id_file").change(function () {
+      var fileID = $(this).val();  
+      console.log("TEST")
+      $.ajax({                       
+        url: load_sales_contract_from_file_url,
+        
+        data: {
+          'fileID': fileID 
+        },
+        success: function (data) { 
+          console.log(data);
+          $("#id_replaced_sales_contracts").html(data);  
+          }
+      }); 
+  });
+
+  $("#id_budget").change(function(){
+    const budgetId = $(this).val();
+    $.ajax({
+      url: load_mdr_sales_contract_url,
+      data: {
+        'budgetId': budgetId
+      },
+      success: function(data){
+        console.log(data)
+        $("#id_mdr_sales_contracts").html(data);
+      }
+    });
+  });
+
+    $(document).ready(function() {
+        $("#id_budget").select2()
+        $("#id_file").select2();
+        $("#id_beneficiary_company").select2();
+        $("#id_replaced_sales_contracts").select2();
+        $("#id_mdr_sales_contracts").select2();
+        $("#id_sub_order").select2();
+
+      });
+
+
+</script>
+<script src="{% static 'js/f_nd_b_app/file/create.js' %} "></script>
+
+{% endblock JS %}

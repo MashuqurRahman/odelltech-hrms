@@ -1,0 +1,4 @@
+<option value="">--SELECT--</option>
+{% for temp in approval_level_list %}
+<option value="{{ temp.pk }}">{{ temp.name }}</option>
+{% endfor %}

@@ -1,0 +1,47 @@
+{% load static %}
+<div class="tables table-responsive" id="">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th class="text-center">SL No</th>
+                <th>PI Number</th>
+                <th>Supplier</th>
+                <th>PI value</th>
+                <th>Budget</th>
+                <th>File</th>
+                <th>Submission Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pi in object_list %}
+            <tr>
+            <td class="text-center">{{forloop.counter}}</td>
+            <td>{{pi.pi_no}}</td>
+            <td>{{pi.supplier}}</td>
+            <td>{{pi.pi_value}}</td>
+            
+
+            <td>{{pi.parent_order}}</td>
+            <td>{{pi.parent_file}}</td>
+            <td>{{pi.get_f_nd_b_submission_display}}</td>
+                <td class="align-middle">
+                <ul class="action">
+                {% comment %} <li >
+                    <a href="{% url 'pi-details' pi.id %}"  type="button">
+                        <i aria-hidden="true" class="fa fa-eye"></i>
+                    </a>
+                </li>  {% endcomment %}
+                
+                <li>
+                    <a onclick="SweetDelete(event,this.href)" href="{% url 'pi-delete' pi.id %}">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                    </a>
+                </li>
+                </ul> 
+            </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

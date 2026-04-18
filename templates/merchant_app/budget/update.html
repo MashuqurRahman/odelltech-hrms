@@ -1,0 +1,178 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Budget Update</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+ 
+{% block MainContent %}
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="contents">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+        <div class="accordion-item">
+            <div class="card">
+                <div class="card-header">
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                          <div class="depertment-name">
+                            <h5 class="mb-0 fw-bold text-">Budget Update</h5>
+                          </div>
+                        </div>
+                        <div class="col-md-8">
+                          <div class="add-btn">
+                            <a href="{% url 'merchant_budget_po_create' budget_obj.id %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                              <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                               PO
+                          </button></a>
+                        </div>
+                        </div>
+                      </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                         <div class="col-md-4">
+                            {{form.name|as_crispy_field}}
+                        </div>
+                        <div class="col-md-4">
+                            {{form.buyer_name|as_crispy_field}}
+                        </div>
+                       
+                        <div class="col-md-4">
+                            {{form.agent|as_crispy_field}}
+                        </div>
+                        <div class="col-md-4">
+                            {{form.buyer_email|as_crispy_field}}
+                        </div>
+                        <div class="col-md-4">
+                            {{form.buyer_contact_no|as_crispy_field}}
+                        </div>
+                        <div class="col-md-4">
+                            {{form.contact_information|as_crispy_field}}
+                        </div>
+                         <div class="col-md-4">
+                            {{form.mode_of_price|as_crispy_field}}
+                        </div>
+                        <div class="col-md-4">
+                            {{form.mode_of_order|as_crispy_field}}
+                        </div>
+                     
+                        <div class="col-md-4">
+                            {{form.finance_company|as_crispy_field}}
+                        </div>
+                       {% if request.user.is_superuser or request.user.is_management_user %}
+                        <div class="col-md-4 mt-5">
+                            {{form.fnb_active|as_crispy_field}}
+                        </div>
+                        {% endif %}
+                        <div class="col-md-4">
+                            {{form.team|as_crispy_field}}
+                        </div>
+                    </div>
+                </div>
+      
+            {% if budget_pos_obj %}
+    
+                <div class="card-body">
+                    <div class="row">
+                    <div class="col-md-12 ">
+                        <div class="tables table-responsive" id="">
+                        <table class="table  table-striped table-hover">
+                            <thead>
+                            <tr>
+                                
+                                <th>Style</th>
+                                <th>PO</th>
+                           
+                            
+                                <th>Action</th>
+                            </tr>
+                            </thead>
+                            <tbody id="budget_pos_obj_list_id">
+
+                            {% for item in budget_pos_obj %}
+                            <tr>
+                                <td>{{ item.purchase_order.style }}</td>
+                             
+                                <td> {{ item.purchase_order }}</td>
+      
+                                <td>
+                                    <ul class="action">
+                                        <li>
+                                            <a href="{% url 'merchant_budget_po_delete' budget_obj.id item.id %}" onclick="SweetDelete(event,this.href)">
+                                                <i aria-hidden="true" class="fa fa-trash"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+        
+       
+            {% endif %}
+
+
+            <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+                <div class="col-md-12 text-center">
+                    <button type="submit" class="cus-btn" >Update</button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+    var load_purchase_order_url = "{% url 'merchant_purchase_order_load' %}"
+    var price_mode_budget_style_load = "{% url 'price_mode_budget_style_load' %}"
+
+    $("#id_mode_of_price").change(function () {
+        
+        var mode = $(this).val();
+        console.log("Price is changing",mode)
+        $.ajax({
+                url: price_mode_budget_style_load,
+
+                data: {
+                    mode: mode,
+                },
+                success: function (data) {
+                    console.log(data);
+                    $("#id_style").html(data);
+                },
+        });
+});
+</script>
+
+<script src="{% static 'js/merchant_app/budget/script.js' %}"></script>
+
+
+
+
+
+
+
+{% endblock JS %}

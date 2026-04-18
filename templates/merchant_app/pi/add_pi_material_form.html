@@ -1,0 +1,131 @@
+{% load widget_tweaks %}
+
+<div class="m-2">
+<div class="table-responsive" >
+
+<table class="table table-hover" style="width: 100% !important;">
+        <thead>
+        <tr class="text-center"><th colspan="10" style="font-size: 16px; background-color: #4DE0C7; color: black;">Material Details</th></tr>
+        <tr>
+        <th  class="text-center">SL No</th>
+        <th  class="text-center">PI Number</th>
+        <th class="text-center">Material</th>
+        <th class="text-center">Item</th>
+
+        <th  class="text-center">HS Code </th>
+        <th  class="text-center">PI Quantity </th>
+        <th  class="text-center">PI Value</th>
+        <th  class="text-center">Balance</th>
+        <th  class="text-center">Receive Quantity</th>
+        <th  class="text-center">Consignment Value</th>
+        </tr>
+        </thead>
+        <tbody >
+
+        {{ pi_material_formset.management_form }}
+        {% if pi_material_formset.forms %}
+        {% for form in pi_material_formset %}
+                {% for hidden in form.hidden_fields %}
+                        {{ hidden }}
+                {% endfor %}           
+        <tr style="width: 150% !important;">
+                <td >{{forloop.counter}}</td>
+                <td>{{form.instance.pi.pi_no}}</td>
+                <td class="text-capitalize" >{{form.instance.backlog_budget_costing.material_type}}</td>
+                <td >{{form.instance.backlog_budget_costing.good_description}}</td>
+                <td >{{form.instance.hs_code}}</td>
+                <td >{{form.instance.qty}}{{form.instance.backlog_budget_costing.unit}}</td>
+                <td >${{form.instance.pi_value}}</td>
+                <td >{{form.instance.balance}}</td>
+                
+                
+                
+                
+                <td >
+                        {% render_field form.id value=form.insatance.id class="form-control"%}
+                        <div class="input-group mb-3">
+                                
+                                        {% render_field form.rcv_qty class="form-control" %}
+                                <div class="input-group-append">
+                                <span class="input-group-text">{{form.instance.backlog_budget_costing.unit}}</span>
+                                </div>
+                        </div>
+                        
+                        
+                        
+                        
+                </td>
+                <td >{% render_field form.consignment_value class="form-control" name="consignment_value"  %}</td>
+                
+                
+
+
+
+
+                
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr class="text-center bg-light" >
+                <td colspan="10">Material is not available.</td>
+        </tr>
+        {% endif %}
+        </tbody>
+</table>
+
+
+</div>
+</div>
+
+
+<script>
+(function () {
+  console.log("JS: material validation script loaded");
+
+  document.addEventListener("input", function (ev) {
+    const tgt = ev.target;
+    if (!(tgt instanceof HTMLInputElement)) return;
+
+    const isTarget = tgt.name?.includes("rcv_qty") || tgt.name?.includes("consignment_value");
+    if (!isTarget) return;
+
+    const td = tgt.closest("td");
+    const errorDiv = td?.querySelector(".error-rcv") || td?.querySelector(".error-consignment");
+
+    const num = parseFloat(tgt.value);
+
+    if (!isNaN(num) && num < 0) {
+      tgt.value = "";
+      if (errorDiv) errorDiv.innerText = "Negative value is not allowed.";
+      tgt.classList.add("is-invalid");
+    } else {
+      if (errorDiv) errorDiv.innerText = "";
+      tgt.classList.remove("is-invalid");
+    }
+  });
+
+  // FIXED KEYPRESS BLOCKER
+  document.addEventListener("keydown", function (ev) {
+    const tgt = ev.target;
+    if (!(tgt instanceof HTMLInputElement)) return;
+
+    const isTarget = tgt.name?.includes("rcv_qty") || tgt.name?.includes("consignment_value");
+    if (!isTarget) return;
+
+    // block only negative signs & scientific notation
+    if (ev.key === "-" || ev.key === "Minus" || ev.key === "Subtract" || ev.key === "e" || ev.key === "E") {
+      ev.preventDefault();
+      return;
+    }
+
+    // allow only digits, dot, backspace, arrows
+    const allowed = ["0","1","2","3","4","5","6","7","8","9",".",
+                     "Backspace","ArrowLeft","ArrowRight","Tab","Delete"];
+
+    if (!allowed.includes(ev.key)) {
+      ev.preventDefault();
+    }
+  });
+
+})();
+</script>

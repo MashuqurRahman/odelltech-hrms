@@ -1,0 +1,83 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Merging Fabrics</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="table-area">
+    <div class="tables table-responsive">        
+        <h4>All merged Items</h4>
+        <hr>
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Serial</th>
+                    <th>Base Item</th>
+                    <th>Merged Item</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% if merged_fabrics %}
+                    {% regroup merged_fabrics by consolidated_base_fabric as grouped %}
+                    {% for group in grouped %}
+                    {% for obj in group.list %}
+                    <tr>
+                    {% ifchanged %}
+                    <td class="text-center align-middle" rowspan="{{ group.list|length }}">{{forloop.parentloop.counter}}</td>
+                    <td rowspan="{{ group.list|length }}" class="text-center align-middle">{{ obj.consolidated_base_fabric.base_fabric.item.fabric_name }} {{ obj.consolidated_base_fabric.base_fabric.item.composition }} {{ obj.consolidated_base_fabric.base_fabric.item.construction }}</td>
+                    {% endifchanged %}
+                    <td>{{ obj.consolidated_fabric.item.fabric_name }} {{ obj.consolidated_fabric.item.composition }} {{ obj.consolidated_fabric.item.construction }}</td>
+                    <td>
+                        <ul class="action">
+                            <li>
+                                <a href="{% url 'merchant_budget_merged_fabric_delete' obj.id %}" onclick="SweetDelete(event,this.href)">
+                                    <i aria-hidden="true" class="fa fa-trash"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </td>
+                    </tr>
+                {% endfor %}
+                {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">No Data is Found</td>
+                    </tr>
+                {% endif %}
+                {% comment %}  {% endcomment %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+    <script src="{% static 'js/merchant_app/budget/script.js' %}"></script>
+{% endblock JS %}

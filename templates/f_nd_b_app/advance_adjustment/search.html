@@ -1,0 +1,52 @@
+
+<table class="table table-hover" id="paymentReceiving">
+    <thead>
+        <tr style="background: #b9b9b9">
+        <th class="text-center">SL</th>
+        <th class="text-center">Order</th>
+        <th class="text-center">Amount</th>
+        <th class="text-center">Relevent Document</th>
+        <th class="text-center">Remarks</th>
+        <th class="text-center">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if obj_list %}
+        {% for obj in obj_list  %}
+            <tr>
+            <td class="text-center">{{forloop.counter}}</td>
+            <td class="text-center">{{ obj.order }}</td>
+            <td class="text-center">{{ obj.amount }}</td>
+            {% if obj.relevent_document %}
+            <td class="text-center"><a href="{{obj.relevent_document.url}}">View Document</a></td>
+            {% else %}
+            <td class="text-center">No Relevent Document</td>
+            {% endif %}
+            <td class="text-center">{{ obj.remarks }}</td>
+            <td class="text-center">
+                <ul class="action">
+                    {% comment %} <li >
+                    <a type="button" href="{% url 'team-details' team.id %}">
+                        
+                        <i class="fa fa-eye" aria-hidden="true"></i>
+                        </a>
+                    </li> {% endcomment %}
+                    <li>
+                        <a type="button" href="{% url 'advance_payment_receiving_update' obj.id %}">
+                        <i class="fa fa-pencil" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a onclick="SweetDelete(event,this.href)" href="{% url 'advance_payment_receiving_delete' obj.id %}">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                </ul> 
+            </td>
+            </tr>
+        {% endfor %}
+        {% else %}
+        <tr class="text-center"><td colspan='6'>Data is not found</td></tr>
+        {% endif %}
+    </tbody>
+</table>

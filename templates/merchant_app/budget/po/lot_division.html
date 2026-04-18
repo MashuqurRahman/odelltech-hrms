@@ -1,0 +1,229 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Lot Segregation</title>
+{% endblock title %}
+{% block Style %}
+
+<style>
+.fa-plus {
+  background: #0077b7!important;
+  color: #fff;
+
+}
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+body {
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Helvetica, Arial, sans-serif; 
+}
+table tbody tr th span{
+  display: inline-flex;
+  margin-top: 1em;
+}
+.req {
+  color: red;
+}
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+<div class="contents">
+    {% include 'merchant_app/budget/consolidated/navbar.html' %}
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+    <form method="POST" enctype="multipart/form-data" data-cities-url="">
+        {% csrf_token %}
+        <div class="table-area mt-2">
+            <div class="table-title">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="style-name">
+                            <h5 class="fw-bold">Lot Segregation</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-header">
+                <div class="row">
+                    <div class="col-md-3">
+                        {{form.style|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.purchase_number|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.new_po|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.lot_no|as_crispy_field}}
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        {{form.prev_lot_no|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.prev_fri_date|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.prev_shipment_date|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.prev_quantity|as_crispy_field}}
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3">
+                        {{form.lot_number|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.fri_date|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.shipment_date|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.quantity|as_crispy_field}}
+                    </div>
+                </div>
+
+                
+                <div class="row" id="load_sizescale_formset"></div>
+
+
+                <div class="text-center">
+                    <button type="submit" class="cus-btn">Submit</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+    var ajax_style_url = "{% url 'ajax_style_export_budget' %}"
+    var ajax_load_po_from_style_url = "{% url 'ajax_load_po_from_style_in_lot_segregation' %}"
+    var ajax_load_new_po_from_style_url = "{% url 'ajax_load_new_po_from_style_in_lot_segregation' %}"
+    var ajax_load_lot_no_from_po_url = "{% url 'ajax_load_lot_no_from_po' %}"
+    var ajax_load_size_scale_fromset_url = "{% url 'ajax_load_size_scale_fromset' %}"
+    var ajax_load_readonly_field_from_lot_no_url = "{% url 'ajax_load_readonly_field_from_lot_no' %}"
+
+    $(document).ready(function(){
+        $("#id_style").change(function(){
+            var style_id = $(this).val();
+            $.ajax({
+                url: ajax_load_po_from_style_url,
+                data: {
+                    'style_id': style_id
+                },
+                success: function(data){
+                    $("#id_purchase_number").html(data)
+                }
+            });
+            $.ajax({
+                url: ajax_load_new_po_from_style_url,
+                data: {
+                    'style_id': style_id
+                },
+                success: function(data){
+                    $("#id_new_po").html(data)
+                }
+            });
+        });
+
+        $("#id_purchase_number").change(function(){
+            var po_id = $(this).val()
+            $.ajax({
+                url: ajax_load_lot_no_from_po_url,
+                data: {
+                    'po_id': po_id
+                },
+                success: function(data){
+                    $("#id_lot_no").html(data)
+                }
+            });
+        });
+        
+        $("#id_lot_no").change(function(){
+            var lot_no_id = $(this).val();
+            $.ajax({
+                url: ajax_load_size_scale_fromset_url,
+                data: {
+                    'lot_no_id': lot_no_id
+                },
+                success: function(data){
+                    $("#load_sizescale_formset").html(data)
+                },
+            });
+
+            $.ajax({
+                url: ajax_load_readonly_field_from_lot_no_url,
+                data: {
+                    'lot_no_id': lot_no_id
+                },
+                success: function(data){
+                    $("#id_prev_lot_no").val(data.lot_no);
+                    $("#id_prev_fri_date").val(data.fri_date);
+                    $("#id_prev_shipment_date").val(data.shipment_date);
+                    $("#id_prev_quantity").val(data.quantity);
+                }
+            });
+
+        });
+
+        $("#id_fri_date").attr("type", "date");
+        $("#id_shipment_date").attr("type", "date");
+        $("#id_lot_no").trigger('change', true);
+    });
+</script>
+<script>
+    function calculateTotalNewQuantity(){
+        let total = 0;
+        $("input[name$='-new_quantity']").each(function(){
+            let val = parseFloat($(this).val());
+            if(!isNaN(val)){
+                total += val;
+            }
+        });
+        $("#total_new_quantity").val(total.toFixed(2));
+    }
+
+    $(document).on('input', "input[name$='-new_quantity']", function(){
+        calculateTotalNewQuantity();
+    });
+
+</script>
+<script src="{% static 'js/merchant_app/purchase_order/script.js' %}"></script>
+{% endblock JS %}
+

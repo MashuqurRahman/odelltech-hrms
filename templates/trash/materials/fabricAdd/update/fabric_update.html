@@ -1,0 +1,93 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Fabric Update</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+{% if request.user.is_superuser == True or request.user.marchant_user_type == 'mother_admin' or request.user.marchant_user_type == 'sister_admin' or request.user.marchant_user_type == 'admin' or request.user.marchant_user_type == 'regular_user' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+{% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+            <div class="card-body" id="after-add-more">
+                <div class="row">
+                    <div class="col-md-12">
+                        Fabric Update 
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-md-3">
+                        {{form.fabric_type|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.fabric_name|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.reference|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.composition|as_crispy_field}}
+                    </div> 
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        {{form.construction|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.before_wash_weight|as_crispy_field}}
+                    </div>
+                    <div class="col-md-3">
+                        {{form.after_wash_weight|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.shrinkage_length|as_crispy_field}}
+                    </div> 
+                    <div class="col-md-3">
+                        {{form.shrinkage_width|as_crispy_field}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12 text-center">
+                <button type="submit" class="cus-btn" >Update</button>
+            </div>
+        </div>
+    </div>
+</form>
+{% endif %}
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+
+$(document).ready(function() {
+    $("#id_fabric_type").select2({
+        
+    });
+  });
+    var info_messages = document.getElementsByClassName('alert');
+
+    setTimeout(function(){
+        for (var i = 0; i < info_messages.length; i ++) {
+            // Set display attribute as !important, neccessary when using bootstrap
+            info_messages[i].setAttribute('style', 'display:none !important');
+        }
+    }, 5000);
+</script>
+
+<script src="{% static 'js/merchandising/materials/fabrics/create.js' %} "></script>
+
+{% endblock JS %}

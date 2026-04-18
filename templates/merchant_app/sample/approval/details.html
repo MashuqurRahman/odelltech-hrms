@@ -1,0 +1,627 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Sample Order Details</title>
+{% endblock title %}
+
+{% block Style %}
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+
+    <div class="row mb-4">
+        <div class="col-md-10">
+            <ul class="list-group">
+                {% if sample.style.techpack %}
+                {% else %}
+                    <li class="list-group-item">Techpack is not attached</li>
+                {% endif %}
+                {% if sample.style.spec_sheet %}
+                {% else %}
+                    <li class="list-group-item">Spec Sheet is not attached</li>
+                {% endif %}
+                {% if sample.style.folding_method %}
+                {% else %}
+                    <li class="list-group-item">Folding Method is not attached</li>
+                {% endif %}
+            </ul>
+        </div>
+        <div class="col-md-1">
+            <a href="{% url 'merchant_app_sample_approve' sample.id %}">
+                <div class="add-btn mb-4">
+                    <button class="cus-btn">
+                        Approve
+                    </button>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-1">
+            <a href="{% url 'merchant_app_sample_reject' sample.id %}">
+                <div class="add-btn mb-4">
+                    <button class="cus-btn" style="background-color: red;">
+                        Reject
+                    </button>
+                </div>
+            </a>
+        </div>
+    </div>
+    
+    <div class="table-area">
+        <div class="table-title">
+            <h4>Style Details</h4>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Style Number</th>
+                                <td>{{sample.style.style_number}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Style Description</th>
+                                <td>{{sample.style.style_description}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Buyer</th>
+                                <td>{{sample.style.buyer}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Agent</th>
+                                <td>
+                                    {% if sample.style.agent %}
+                                        {{sample.style.agent}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Season</th>
+                                <td>{{sample.style.season}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Team</th>
+                                <td>
+                                    {% if sample.style.team %}
+                                        {{sample.style.team}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Ex Factory</th>
+                                <td>
+                                    {% if sample.style.ex_factory %}
+                                        {{sample.style.ex_factory}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Vendor</th>
+                                <td>
+                                    {% if sample.style.vendor %}
+                                        {{sample.style.vendor}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Coo</th>
+                                <td>
+                                    {% if sample.style.coo %}
+                                        {{sample.style.coo}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Retail</th>
+                                <td>
+                                    {% if sample.style.retail %}
+                                        {{sample.style.retail}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Brand</th>
+                                <td>
+                                    {% if sample.style.brand %}
+                                        {{sample.style.brand}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Remarks</th>
+                                <td>
+                                    {% if sample.style.remarks %}
+                                    {{sample.style.remarks}}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Consumption</th>
+                                {% if sample.style.consumption %}
+                                <td><a  href="{{sample.style.consumption.url}}" target="_blank"> Download </a></td>
+                                {% else %}
+                                <td>N/A</td>
+                                {% endif %}
+                                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Minimarker</th>
+                                {% if sample.style.minimarker %}
+                                <td><a  href="{{sample.style.minimarker.url}}" target="_blank"> Download </a></td>
+                                {% else %}
+                                <td>N/A</td>
+                                {% endif %}
+                                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Techpack</th>
+                                {% if sample.style.techpack %}
+                                <td><a  href="{{sample.style.techpack.url}}" target="_blank"> Download </a></td>
+                                {% else %}
+                                <td>N/A</td>
+                                {% endif %}
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Spec Sheet</th>
+                                {% if sample.style.spec_sheet %}
+                                <td><a  href="{{sample.style.spec_sheet.url}}" target="_blank"> Download </a></td>
+                                {% else %}
+                                <td>N/A</td>
+                                {% endif %}
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Folding Method</th>
+                                <td>
+                                    {% if sample.style.folding_method %}
+                                        {{sample.style.folding_method}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold" target="_blank">Production Factory</th>
+                                <td>
+                                    {% if sample.style.production_factory %}
+                                        {{sample.style.production_factory}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold" target="_blank">Approximate Quantity</th>
+                                <td>
+                                    {% if sample.style.approx_quantity %}
+                                        {{sample.style.approx_quantity}} Gmts
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-10">
+                    <div class="sample-name">
+                        <h4>Buyer Feedback Information</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th>Extention Date</th>
+                                <td>
+                                    {% if sample.extention_date %}
+                                        {{ sample.extention_date }}
+                                    {% else %}
+                                        Not Provided
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Courier Date</th>
+                                <td>
+                                    {% if sample.courier_date %}
+                                        {{ sample.courier_date }}
+                                    {% else %}
+                                        Not Provided
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Courier Details</th>
+                                <td>
+                                    {% if sample.courier_details %}
+                                        {{ sample.courier_details }}
+                                    {% else %}
+                                        Not Provided
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Buyer Status</th>
+                                <td>
+                                    {% if sample.buyer_status %}
+                                        {{ sample.buyer_status }}
+                                    {% else %}
+                                        Not Provided
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Remarks</th>
+                                <td>
+                                    {% if sample.remarks %}
+                                        {{ sample.remarks }}
+                                    {% else %}
+                                        Not Provided
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-area">
+        <div class="table-title">
+            <h4>Sample Size Scale Details</h4>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Color</th>
+                                <th>Size</th>
+                                <th>Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if size_scales %}
+                                {% for item in size_scales %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ item.color }}</td>
+                                        <td>{{ item.size }}</td>
+                                        <td>{{ item.quantity|floatformat:3 }} Gmt(s)</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td class="text-center" colspan="4">No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-area">
+        <div class="table-title">
+            <h4>Fabric Sample Details</h4>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Fabric Type</th>
+                                <th>Name</th>
+                                <th>Per Gmt Usage & Unit</th>
+                                <th>Req QTY/MDR</th>
+                                <th>Req QTY/Sample</th>
+                                <th>Quality Used</th>
+                                <th>Receiving Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if fabric_info_list %}
+                                {% for item in fabric_info_list %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ item.0.fabric_application }}</td>
+                                        <td>{{ item.0.fabric.fabric_name }}</td>
+                                        <td>{{ item.0.total_uses|floatformat:3 }} {{ item.0.unit }}</td>
+                                        {% if item.1.required_quantity_merchant %}
+                                            <td>{{ item.1.required_quantity_merchant|floatformat:3 }} {{ item.1.unit_merchant }}</td>
+                                        {% else %}
+                                            <td class="text-center">
+                                                <button type="button" class="cus-btn2 openModalButton" data-toggle="modal" data-target="#myModal" data-item-id="{{ item.0.id }}">
+                                                    Add
+                                                </button>
+                                            </td>
+                                        {% endif %}
+                                        {% if item.1.required_quantity_sample %}
+                                            <td>{{ item.1.required_quantity_sample|floatformat:3 }} {{ item.1.unit_sample }}</td>
+                                        {% else %}
+                                            <td class="bg-warning">Not Provided Yet</td>
+                                        {% endif %}
+                                        {% if item.1.quality_used %}
+                                            <td>{{ item.1.quality_used }}</td>
+                                        {% else %}                                        
+                                            <td class="bg-warning">Not Provided Yet</td>
+                                        {% endif %}
+                                        {% if item.1.receiving_status %}
+                                            <td>{{ item.1.receiving_status }}</td>
+                                        {% else %}                                        
+                                            <td class="bg-warning">Not Provided Yet</td>
+                                        {% endif %}
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td class="text-center" colspan="8">No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-area">
+        <div class="table-title">
+            <h4>Accessory Sample Details</h4>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Accessory Item</th>
+                                <th>Description</th>
+                                <th>Per Gmt Usage & Unit</th>
+                                <th>Req QTY/MDR</th>
+                                <th>Req QTY/Sample</th>
+                                <th>Quality Used</th>
+                                <th>Receiving Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if accessory_info_list %}
+                                {% for item in accessory_info_list %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ item.0.accesory.name }}</td>
+                                        <td>{{ item.0.material_description }}</td>
+                                        <td>{{ item.0.total_uses|floatformat:3 }} {{ item.0.unit }}</td>
+                                        {% if item.1.accessory_required_quantity_merchant %}
+                                            <td>{{ item.1.accessory_required_quantity_merchant|floatformat:3 }} {{ item.1.accessory_unit_merchant }}</td>
+                                        {% else %}
+                                            <td class="text-center">
+                                                <button type="button" class="cus-btn2 openModalButtonAccessory" data-toggle="modal" data-target="#myModalAccessory" data-item-id="{{ item.0.id }}">
+                                                    Add
+                                                </button>
+                                            </td>
+                                        {% endif %}
+                                        {% if item.1.accessory_required_quantity_sample %}
+                                            <td>{{ item.1.accessory_required_quantity_sample|floatformat:3 }} {{ item.1.accessory_unit_sample }}</td>
+                                        {% else %}
+                                            <td class="bg-warning">Not Provided Yet</td>
+                                        {% endif %}
+                                        {% if item.1.accessory_quality_used %}
+                                            <td>{{ item.1.accessory_quality_used }}</td>
+                                        {% else %}                                        
+                                            <td class="bg-warning">Not Provided Yet</td>
+                                        {% endif %}
+                                        {% if item.1.accessory_receiving_status %}
+                                            <td>{{ item.1.accessory_receiving_status }}</td>
+                                        {% else %}                                        
+                                            <td class="bg-warning">Not Provided Yet</td>
+                                        {% endif %}                         
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td class="text-center" colspan="9">No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-area">
+        <div class="table-title">
+            <h4>Wash Sample Details</h4>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Item</th>
+                                <th>Process Details</th>
+                                <th>Actual Quality Used</th>
+                                <th>Receiving Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if wash_info_list %}
+                                {% for item in wash_info_list %}
+                                    <tr>                                
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ item.0.name }}</td>
+                                        <td>{{ item.0.process_details }}</td>
+                                        {% if item.1 %}
+                                            <td>{{ item.1.actual_quality_used }}</td>
+                                            <td>{{ item.1.receiving_status }}</td>
+                                        {% else %}
+                                            <td class="bg-warning">Not Provided Yet</td>
+                                            <td class="bg-warning">Not Provided Yet</td>
+                                        {% endif %}
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td class="text-center" colspan="5">No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-area">
+        <div class="table-title">
+            <h4>Embroidery Sample Details</h4>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Item</th>
+                                <th>Process Details</th>
+                                <th>Actual Quality Used</th>
+                                <th>Receiving Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if embroidery_info_list %}
+                                {% for item in embroidery_info_list %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ item.0.name }}</td>
+                                    <td>{{ item.0.process_details }}</td>
+                                    {% if item.1 %}
+                                        <td>{{ item.1.embroidery_actual_quality_used }}</td>
+                                        <td>{{ item.1.embroidery_receiving_status }}</td>
+                                    {% else %}
+                                        <td class="bg-warning">Not Provided Yet</td>
+                                        <td class="bg-warning">Not Provided Yet</td>
+                                    {% endif %}
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td class="text-center" colspan="5">No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-area">
+        <div class="table-title">
+            <h4>Print Sample Details</h4>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Item</th>
+                                <th>Process Details</th>
+                                <th>Actual Quality Used</th>
+                                <th>Receiving Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if print_info_list %}
+                                {% for item in print_info_list %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ item.0.name }}</td>
+                                    <td>{{ item.0.process_details }}</td>
+                                    {% if item.1 %}
+                                        <td>{{ item.1.print_actual_quality_used }}</td>
+                                        <td>{{ item.1.print_receiving_status }}</td>
+                                    {% else %}
+                                        <td class="bg-warning">Not Provided Yet</td>
+                                        <td class="bg-warning">Not Provided Yet</td>
+                                    {% endif %}
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td class="text-center" colspan="5">No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+
+{% block JS %}
+{% endblock JS %}

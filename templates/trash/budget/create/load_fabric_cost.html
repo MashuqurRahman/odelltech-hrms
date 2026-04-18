@@ -1,0 +1,12 @@
+<option value="">--SELECT--</option>
+{% for cost in cost_list %}
+<option value="{{cost.id}}">{{cost}}</option>
+{% endfor %}
+
+
+{% comment %}
+<option value="">--SELECT--</option>
+{% for fabric in fabric_list %}
+<option value="{{fabric.id}}">{{fabric.fabric_name}} {{fabric.composition}} {{fabric.construction}}</option>
+{% endfor %}
+{% endcomment %}

@@ -1,0 +1,352 @@
+{% extends "sample_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load custom_filters %}
+{% block title %}
+<title>Add Submission</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+    .select2-dropdown {
+    
+        z-index: 99999999;
+    }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    
+    <div class="tabs-menus">
+        <ul>
+            <li><a href="{% url 'sample_app_sample_index' %}" class="">Home</a>
+            </li>
+            <li><a href="{% url 'sample_app_sample_details' sample.id  %}" class="{% if active_tab == 'budget_cmptw_consolidated' %}active{% endif %}">Sample Info</a>
+            </li>
+            
+            <li><a href="{% url 'sample_app_sample_planning' sample.id  %}"  class="{% if active_tab == 'cmptw-detail-budget-preview' %}active{% endif %}">Planning</a>
+                
+            </li>
+           
+                
+            </li>
+            <li><a href="{% url 'sample_app_material_receiving_create' sample.id  %}" class="{% if active_tab == 'consolidated_budget' or active_tab == 'commercial_budget'  or  active_tab == 'budget_dependancy_check' %}active{% endif %}">Material Receiving</a>
+            </li>
+
+            <li><a href="{% url 'sample_app_production_create' sample.id  %}" class="{% if active_tab == 'merchant_budget_details' %}active{% endif %}">Production </a>
+                <!-- sub -->
+   
+                <!-- sub -->
+            </li>
+
+            
+             
+            <li><a href="{% url 'sample_app_sample_submission' sample.id  %}">Submission</a>
+            </li>
+        </ul>
+    </div>
+    <!-- tabs-menu -->
+
+</div>
+
+<div class="contents">
+    <form id="submissionForm" action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+        {% csrf_token %}
+        <div class="accordion-item">
+            <div class="card">
+              <div class="card-header">
+                <h5 class="mb-0 fw-bold"> 
+                 Add Submission
+                </h5>
+              </div>
+              <div class="card-body">
+                {% if sample.sample_deliver_employee %}
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>  
+                            <th>Sample Deliver To</th>
+                            <th>Delivery To</th>
+                            <th>Submission Date</th>
+                            <th>Action</th>
+                        
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{sample.sample_deliver_employee}}</td>
+                            <td>{% if sample.delivery_to %}{{sample.delivery_to}} {% else %}N/A{% endif %}</td>
+                            <td>{{sample.sample_submission_date}}</td>
+                            <td> 
+                                <ul class="action">
+                                <li>
+                                    <a onclick="SweetDelete(event,this.href)" href="{% url 'sample_app_sample_submission_delete' sample.id %}">
+                                    <i class="fa fa-trash" aria-hidden="true"></i>
+                                    </a>
+                                </li>
+                            </ul></td>
+                        </tr>
+                    </tbody>
+                </table>
+                {% else %}
+                  <div class="row">
+                      <div class="col-md-3">
+                      {{form.sample_deliver_employee|as_crispy_field}}
+                      </div> 
+                      <div class="col-md-3">
+                      {{form.sample_submission_date|as_crispy_field}}
+                      </div> 
+                      <div class="col-md-3">
+                      {{form.delivery_to|as_crispy_field}}
+                      </div> 
+                      
+                  </div>
+                  {% endif %}
+
+                  <div class="table-header">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">Color</th>
+                                        <th class="text-center" >Size</th>
+                                        <th class="text-center">Quantity</th>
+                                        <th class="text-center">Submission Qty</th>
+                                        <th class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if  SampleFormset %}
+                                    {{ SampleFormset.management_form }}
+                                    {% for form in SampleFormset %}
+                                    {% for hidden in form.hidden_fields %}
+                                           {{ hidden }}
+                                    {% endfor %}
+                                        {% if form.instance.submission_quantity == None %}
+                                        <tr>
+                                            <td class="text-center">{{form.instance.color}}</td>
+                                            <td class="text-center">{{form.instance.size}}</td>
+                                            <td class="text-center" data-quantity="{{ form.instance.quantity }}">{{form.instance.quantity}}</td>
+
+                                            <td class="text-center">
+                                                {{form.submission_quantity}}
+                                                <span class="error-message text-danger" style="display: none;"></span>
+                                            </td>
+
+                                
+                                            <td class="text-center"></td>
+                               
+                                        </tr>
+                                        {% endif %}
+                                        
+
+                                    {% endfor %}
+                                    {% endif %}
+                                    {% for item in sample_size_obj %}
+                                            
+                                    {% if item.submission_quantity != None %}
+                                        <tr>
+                                            <td class="text-center">{{item.color}}</td>
+                                            <td class="text-center">{{item.size}}</td>
+                                            <td class="text-center">{{item.quantity}}</td>
+                                            <td class="text-center">{{item.submission_quantity}}</td>
+                                            <td class="text-center">
+                                                <ul class="action">
+                                                    <li>
+                                                        <a onclick="SweetDelete(event,this.href)" href="{% url 'sample_app_sample_size_wise_qty_delete' sample.id item.id %}">
+                                                        <i class="fa fa-trash" aria-hidden="true"></i>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </td>
+                            
+                                        </tr>
+                                    {% endif %}
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="card">
+                      <div class="card-header">
+                        <h5 class="mb-0 fw-bold"> 
+                          Special Comments
+                        </h5>
+                      </div>
+                      <div class="card-body">
+                          
+                        <table class="table table-bordered">
+                            <tbody>
+                                <tr>
+                                    <th scope="row" class="fw-bold">Smooth Production</th>
+                                    <td>
+                                        {{special_form.smooth_production_remarks}}
+                                    </td>
+                                </tr>    
+                                <tr>
+                                    <th scope="row" class="fw-bold">Better Workmanship</th>
+                                    <td>
+                                        {{special_form.better_workmanship_remarks}}
+                                    </td>
+                                </tr> 
+                                <tr>
+                                    <th scope="row" class="fw-bold">Increasing Output</th>
+                                    <td>
+                                        {{special_form.increasing_output_remarks}}
+                                    </td>
+                                </tr> 
+                                <tr>
+                                    <th scope="row" class="fw-bold">Iron Section</th>
+                                    <td>
+                                        {{special_form.iron_section_remarks}}
+                                    </td>
+                                </tr> 
+                                <tr>
+                                    <th scope="row" class="fw-bold">Finishing Section</th>
+                                    <td>
+                                        {{special_form.finishing_section_remarks}}
+                                    </td>
+                                </tr> 
+                            </tbody>
+                        </table>
+                      </div>
+                    </div>
+                </div>
+              </div>
+              </div>
+            </div>
+            <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+              <div class="col-md-12 text-center">
+                  <button type="submit" class="cus-btn" >Save</button>
+              </div>
+          </div>
+      </div>
+      </form>
+      </div>
+    
+    
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+
+{% block JS %}
+    <script>
+        $( document ).ready(function() {    
+            $('select').select2();
+          });
+          
+        $("#id_sample_submission_date").attr("type", "date");
+
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('form');
+            const submissionFields = document.querySelectorAll('input[name$="submission_quantity"]');
+            
+            submissionFields.forEach(function (field) {
+                field.addEventListener('input', function () {
+                    validateField(field);
+                });
+            });
+        
+            form.addEventListener('submit', function (event) {
+                let valid = true;
+                submissionFields.forEach(function (field) {
+                    if (!validateField(field)) {
+                        valid = false;
+                    }
+                });
+            });
+        
+            function validateField(field) {
+                const row = field.closest('tr');
+                const quantityCell = row.querySelector('[data-quantity]');
+                const maxQuantity = parseInt(quantityCell.dataset.quantity, 10);
+                const errorMessage = row.querySelector('.error-message');
+                const submissionValue = parseInt(field.value, 10);
+        
+                if (isNaN(submissionValue) || submissionValue < 0) {
+                    errorMessage.textContent = "Value must be greater than or equal to 0";
+                    errorMessage.style.display = "inline";
+                    field.setCustomValidity("Invalid");
+                    return false;
+                } else if (submissionValue > maxQuantity) {
+                    errorMessage.textContent = "Enter a value below the Quantity";
+                    errorMessage.style.display = "inline";
+                    field.setCustomValidity("Invalid");
+                    return false;
+                } else {
+                    errorMessage.style.display = "none";
+                    field.setCustomValidity("");
+                    return true;
+                }
+            }
+        });
+
+
+
+
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('form');
+            const submissionFields = document.querySelectorAll('input[name$="submission_quantity"]');
+            
+            submissionFields.forEach(function (field) {
+                field.addEventListener('input', function () {
+                    validateField(field);
+                });
+            });
+        
+            form.addEventListener('submit', function (event) {
+                let valid = true;
+                submissionFields.forEach(function (field) {
+                    if (!validateField(field)) {
+                        valid = false;
+                    }
+                });
+            });
+        
+            function validateField(field) {
+                const row = field.closest('tr');
+                const quantityCell = row.querySelector('[data-quantity]');
+                const maxQuantity = parseInt(quantityCell.dataset.quantity, 10);
+                const errorMessage = row.querySelector('.error-message');
+                const submissionValue = parseInt(field.value, 10);
+        
+                if (isNaN(submissionValue) || submissionValue < 0) {
+                    errorMessage.textContent = "Value must be greater than or equal to 0";
+                    errorMessage.style.display = "inline";
+                    field.setCustomValidity("Invalid");
+                    return false;
+                } else if (submissionValue > maxQuantity) {
+                    errorMessage.textContent = "Enter a value below the Quantity";
+                    errorMessage.style.display = "inline";
+                    field.setCustomValidity("Invalid");
+                    return false;
+                } else {
+                    errorMessage.style.display = "none";
+                    field.setCustomValidity("");
+                    return true;
+                }
+            }
+        });
+    </script>
+ 
+    <script src="{% static 'js/merchant_app/sample/script.js' %}"></script>
+{% endblock JS %}

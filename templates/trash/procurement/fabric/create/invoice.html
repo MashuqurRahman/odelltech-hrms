@@ -1,0 +1,212 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <!-- Meta Tag -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="keywords" content="Responsive, Multipurpose, one page, Portfolio, Business">
+    <meta name="description" content="Responsive HTML Business Template">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- CSS style  links-->
+    
+    <link rel="stylesheet" href="{% static 'css/apexcharts.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datetimepicker.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <link rel="stylesheet" href="{% static 'css/select2.min.css' %}">
+    
+  </head>
+  <style>
+   <style>
+    @media(min-width:768px){
+        #watermark {
+  /* the image you want to 'watermark' */
+        /*height: 50% !important; /* or whatever, equal to the image you want 'watermarked' */
+        /*width: 100% !important ; /* as above */
+        background-image: url(../img//odell.jpg)!important;
+        background-position: 0 0 !important;
+        background-repeat: no-repeat !important;
+        position: absolute !important;
+        opacity: 0.5 !important;
+        text-align: center !important;
+        margin-top: 10% !important;
+        margin-left: 5% !important;
+        }
+    }
+     @media(max-width:768px){
+        .right{
+            text-align:center
+        }
+    }
+  </style>
+  
+  <body>
+<div class="contents">
+          <div class="tables table-responsive"  id="employee-attendance-general-report-table-pdf">
+              <div id="watermark">
+                </div>
+                <div class="invoice" id="content" >
+                <div class="table-title" style="border-bottom:none">
+                <div class="">
+                    <div class="invoice-title">
+                      <h4>O'Dell Group. <small>Date: {{booking.created_date}}</small></h4>
+                    </div>
+                  <div class="row invoice-info">
+                    <div class="col-4 invoice-col">
+                      <p class="fw-bold"> P/I Address</p>
+                      <address>
+                        <strong>{{booking.pi_address.name}}</strong>
+                        <br> {{booking.pi_address.section_address}}, {{booking.pi_address.thana}}, {{booking.pi_address.district}}, {{booking.pi_address.division}}   <br> Email: {{booking.pi_address.email}}
+                      </address>
+                    </div>
+                    <div class="col-4 invoice-col">
+                    <p class="fw-bold">Supplier, </p> 
+                    <address>
+                        <strong>{{supplier}}</strong>
+                        <br> {{booking.supplier_address}}<br> 
+                        {% comment %} San Francisco, CA 94107 <br> Phone: (555) 539-1037 <br> Email: john.doe@example.com {% endcomment %}
+                      </address>
+                    </div>
+                    <div class="col-4 invoice-col">
+                      <b><span class="fw-bold">Invoice</span> #{{booking.booking_number}}</b><br>
+                      <b><span class="fw-bold">Item  :</span> {{ booking.fabric.fabric_type }}, {{ booking.fabric.fabric_name }}, {{ booking.fabric.composition }}, {{ booking.fabric.construction }}  </b>
+                      
+                      <br>
+                      {% comment %} <b><span class="fw-bold">Style Number :</span>  </b> {{booking.style}} <br> {% endcomment %}
+                      {% comment %} <b><span class="fw-bold">Buyer  :</span></b> {{booking.style.buyer}}<br> {% endcomment %}
+                      <b><span class="fw-bold">Factory  :</span></b> {{booking.factory}} <br>
+                      {% comment %} <b><span class="fw-bold">PO :</span></b> {% for po in booking_pos  %}
+                          {{po.po_number}},
+                      {% endfor %} <br> {% endcomment %}
+                      <b><span class="fw-bold">From   :</span></b> {{booking.team}}<br>
+                      <b><span class="fw-bold">Remarks :</span></b> {{ booking.remarks }}<br>
+                    </div>
+                  </div>
+                  <div class="row invoice-info">
+                    <div class="col-4 invoice-col">
+                      <p class="fw-bold"> Delivery Address</p>
+                      <address>
+                        <strong>{{booking.factory.name}}</strong>
+                        <br> {{booking.factory.section_address}}, {{booking.factory.thana}}, {{booking.factory.district}}, {{booking.factory.division}}   <br> Email: {{booking.factory.email}}
+                      </address>
+                    </div>                    
+                  </div>
+                  <div class="row mt-3">
+                    <div class="col-12 table-responsive">
+                      <table class="table table-hover">
+                        <thead>
+                          <tr>
+                            <th>SL</th>
+                            <th>Color</th>
+                            <th>Description</th>
+                            <th>Total QTY</th>
+                            <th>Delivery Date</th>
+                          
+                          </tr>
+                        </thead>
+                        <tbody>
+                         {% for item_specification in booking_specifications  %}
+                          <tr>
+                              <td>{{forloop.counter}}</td>
+                              <td>{{item_specification.color}}</td>
+                              <td>{{item_specification.description}}</td>
+                              <td>{{item_specification.quantity}} {{item_specification.unit}}</td>
+                              <td>{{ item_specification.delivery_date }}
+                          </tr>
+                          {% endfor %}
+                         
+                     
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div class="row">
+                  <div class="col-md-6 col-sm-6"></div>
+                  <div class="col-md-6 col-sm-6 right">
+                  <div class="subtotal table-responsive">
+                        <table class="table">
+                          <tbody>
+                            <tr>
+                              <th style="width:50%">Total QTY:</th>
+                              <td>{{total_qty}} {{ unit_selection }}</td>
+                            </tr>
+                            {% comment %} <tr>
+                              <th>Total Prices</th>
+                              <td>$ {{booking.amount}}</td>
+                            </tr> {% endcomment %}
+                            {% comment %} <tr>
+                              <th>Shipping:</th>
+                              <td>$5.80</td>
+                            </tr>
+                            <tr>
+                              <th>Total:</th>
+                              <td>$265.24</td>
+                            </tr> {% endcomment %}
+                          </tbody>
+                        </table>
+                      </div>
+                  </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm">
+                      <p class="lead">Terms and Conditions</p>
+                      <div class="">
+                        <ul>
+                          <li style="font-size: 12px;">
+                           * All test must be passed in the first attempt. Further test cost will be deducted from 
+                          </li>
+                          <li style="font-size: 12px;">
+                           * All test must be passed in the first attempt. Further test cost will be deducted from 
+                          </li>
+                          <li style="font-size: 12px;">
+                           * All test must be passed in the first attempt. Further test cost will be deducted from 
+                          </li>
+                          <li style="font-size: 12px;">
+                          * All test must be passed in the first attempt. Further test cost will be deducted from 
+                          </li>
+                          <li style="font-size: 12px;">
+                          * All test must be passed in the first attempt. Further test cost will be deducted from 
+                          </li>
+                          
+                         </ul>
+                    </div>
+                      <!-- <img class="img-fluid" src="assets/img/visa.png" alt="Visa">
+                      <img class="img-fluid" src="assets/img/mastercard.png" alt="Mastercard">
+                      <img class="img-fluid" src="assets/img/american-express.png" alt="American Express">
+                      <img class="img-fluid" src="assets/img/paypal2.png" alt="Paypal">
+                      <p class="hins"> Etsy doostang zoodles disqus groupon greplin oooj voxy zoodles, weebly ning heekya handango imeem plugg dopplr jibjab, movity jajah plickers sifteo edmodo ifttt zimbra. </p> -->
+                    </div>
+                    <div class="col-sm">
+                      {% comment %} <p class="lead">Amount Due 2/22/2014</p> {% endcomment %}
+                      
+                    </div>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          
+            <div class="row no-print text-end" id="btn_hidd">
+              <div class="col-12">
+                <button type="button" onclick="generate_pdf(event)" id="generate-load" class="cus-btn2" target="_blank"<i class="fa fa-download" aria-hidden="true"></i> Generate PDF </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+<script>
+  function generate_pdf(event){
+    btn_hidd.style.visibility = 'hidden'
+    print()
+  }
+    
+</script>
+
+

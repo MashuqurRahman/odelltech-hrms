@@ -1,0 +1,333 @@
+{% extends "support_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Support List</title>
+{% endblock title %}
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+    @media(min-width:768px){
+        .right{
+            text-align:right
+        }
+    }
+     @media(max-width:768px){
+        .right{
+            text-align:center
+        }
+    }
+    .search {
+      width: 94%!important;
+    }
+    div#supportList table tr th {
+        color: black;
+    }
+    .pending{
+        background-color: red
+    }
+    td div p {
+      margin: 0 0 5px 0;
+    }
+    td div strong {
+      font-weight: bold;
+    }
+    td div em {
+      font-style: italic;
+    }
+    td div u {
+      text-decoration: underline;
+    }
+    .description p {
+      font-size: 11px;
+    }
+    .description {
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+  </style>
+
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endfor %}
+{% endif %}
+<div class="contents" style="padding: 10px;">
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+            <div class="col-md-3">
+                <div class="depertment-name">
+                <h4 class="fw-bold">Support List</h4>
+                </div>
+            </div>
+         
+            <div class="col-md-9">
+                <div class="add-btn">
+                <a href="{% url 'support-create'%}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                    <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                    Support
+                </button></a>
+               </div>
+            </div>
+       
+            </div>
+        </div>
+
+        {% if request.user.is_superuser or 'support_permission' in request.user.odelltech_permissions %}
+        <div class="table-header">
+            <form id="submit_form" action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+              {% csrf_token %}
+              <div class="accordion-item">
+                  <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                {{form.module|as_crispy_field}}
+                            </div>
+                            <div class="col-md-3">
+                                {{form.sub_module|as_crispy_field}}
+                            </div>  
+                            <div class="col-md-3">
+                                {{form.support_type|as_crispy_field}}
+                            </div>
+                            <div class="col-md-3">
+                                {{form.status|as_crispy_field}}
+                            </div>
+
+                        </div>
+                        
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 text-center" style="padding-bottom: 20px;">
+                            <button id="submit_btn" type="submit" class="cus-btn" ><i class="fa fa-filter" aria-hidden="true"></i> Filter</button>
+                        </div>
+                    </div>
+              
+                  </div>
+              
+                  
+            </div>
+            </form>
+        </div>
+        {% endif %}
+
+    <div class="tables mt-2 pt-0 table-responsive" id="supportList">
+        <table class="table table-hover">
+            <thead>
+                <tr style="background-color: #9BB4C0;">
+                    <th>SL</th>
+                    <th>Module Name</th>
+                    <th>Sub Module Name</th>
+                    <th>Support Id</th>
+                    <th>Support Type</th>
+                    <th>Description</th> 
+                    <th>Created By/On Behalf Of</th> 
+                    <th>Tentative Release Date</th> 
+                    <th>Comment</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% if support_list %}
+            {% for item in support_list  %}
+                <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ item.module_name}}</td>
+                <td>{{ item.sub_module_name}}</td>
+                <td>{{ item.odelltech_id}}</td>
+                {% if item.support_type == 'bug'%}
+                <td  style="background-color:#DD7E6B;color:black">Bug</td>
+                {% elif item.support_type == 'new'%}
+                    <td  style="background-color:#B7D7A8;color:black">New Request</td>
+                {% elif item.support_type == 'change'%}
+                    <td  style="background-color:#B4A7D7;color:black">Change Request</td>
+                {% else %}
+                    <td  style="background-color:#EAD1DD;color:black">Query</td>
+                {% endif %}
+                <td style="white-space: normal;">
+                  <div class="description" style="white-space: normal; word-break: break-word; overflow-wrap: anywhere;">
+                      {{ item.brief_discirption|safe }}
+                  </div> <br>
+                  <p style="font-size: 10px;"><span class="text-primary fw-bold">Created Date: </span> <span>{{item.created_date}}</span></p>
+
+                </td>
+                <td>
+                  {% if item.on_behalf_of %}
+                  {{item.created_by}} / {{item.on_behalf_of}}
+                  {% else %}
+                  {{ item.created_by|default:"N/A" }}
+                  {% endif %}
+                </td>
+                <td> {{ item.development_details.tentative_release_date|default:"N/A"}}</td>
+                <td> {{ item.odelltech_comment|default:"N/A" }}</td>
+
+                {% if item.status == 'pending'%}
+                <td style="background-color:#6C9EEB;color:black" class="text-capitalize">{{ item.get_status_display }}</td>
+                {% elif item.status == 'acknowledged'%}
+                    <td style="background-color:#E6B8AF;color:black" class="text-capitalize" >{{ item.get_status_display }}</td>
+                {% elif item.status == 'processing'%}
+                    <td style="background-color:#FFF3CC;color:black" class="text-capitalize">{{ item.get_status_display }} </td>    
+                {% elif item.status == 'testing'%}
+                <td style="background-color:#D9EAD3;color:black" class="text-capitalize">{{ item.get_status_display }}</td>    
+                {% elif item.status == 'completed'%}
+                <td style="background-color:#6AA84F;color:black" class="text-capitalize">{{ item.get_status_display }}</td>   
+                {% elif item.status == 'closed'%}
+                <td style="background-color:#CC4224;color:black" class="text-capitalize">{{ item.get_status_display }}</td>   
+                {% else %}
+                <td style="background-color:#b273e5;color:black" class="text-capitalize">{{ item.get_status_display }}</td>   
+                {% endif %}
+                {% comment %} <td> {{ item.expected_delivery_date }}</td> {% endcomment %}
+                
+                <td>
+                
+                    <ul class="action">
+                   
+                    <li >
+                        <a href="{% url 'support_details' item.id %}">
+                          <i class="fa fa-eye" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    
+                    <li><a type="button" class="update-dept" href="{% url 'support_update' item.id %}"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+                    {% if item.status == 'pending' or request.user.is_superuser == True %}
+                    <li><a onclick="SweetDelete(event,this.href)" href="{% url 'support_delete' item.id %}"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+                    </ul>
+                    {% endif %}
+                </td>
+                
+            </tr>
+            
+
+        {% endfor %}
+        {% else %}
+        <tr class="text-center">
+          <td colspan="11">Data is not found</td>
+        </tr>
+        {% endif%}
+            </tbody>
+        </table>
+        </div>
+
+        <div class="table-footer">
+            {% if support_list.has_other_pages %}
+            <nav aria-label="Page navigation example">
+                <ul class="pagination justify-content-end">
+                    {% if support_list.has_previous %}
+                      <li class="page-item" >
+                            <a href="?page={{ support_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+                        </li>
+                      {% if support_list.number > 3 %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page=1">1</a>
+                      </li>
+                        {% if support_list.number > 4 %}
+
+                        <li class="page-item">
+                        <span class="page-link">...</span>
+                        </li>
+                        {% endif %}
+                      {% endif %}
+                    {% endif %}
+
+                    {% for num in support_list.paginator.page_range %}
+                      {% if support_list.number == num %}
+                      <li class="page-item active">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                      </li>
+                      {% elif num > support_list.number|add:'-3' and num < support_list.number|add:'3' %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                      </li>
+                      {% endif %}
+                    {% endfor %}
+
+                    {% if support_list.has_next %}
+                      {% if support_list.number < support_list.paginator.num_pages|add:'-3' %}
+                        <li class="page-item">
+                        <span class="page-link">...</span>
+                        </li>
+                        <li class="page-item">
+                        <a class="page-link" href="?page={{ support_list.paginator.num_pages }}">{{ support_list.paginator.num_pages }}</a>
+                        </li>
+                      {% elif support_list.number < support_list.paginator.num_pages|add:'-2' %}
+                      <li class="page-item">
+                        <a class="page-link" href="?page={{ support_list.paginator.num_pages }}">{{ support_list.paginator.num_pages }}</a>
+                      </li>
+                      {% endif %}
+                      <li class="page-item">
+                      <a href="?page={{ support_list.next_page_number }}" class="page-link">Next</a>
+                      </li>
+                    {% endif %}
+                </ul>  
+              </nav> 
+            {% endif%}
+        </div>
+    </div>
+        
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}             
+{% endblock meassage %}
+{% block JS %}
+
+<script type=text/javascript>
+    var redirect_url = "{% url 'support-index' %}"
+    var ajax_search_url = "{% url 'support-search' %}"
+    var load_sub_modules_from_modules_url = "{% url 'load_sub_modules_from_modules' %}"
+
+    $(document).ready(function() {
+      $("#id_module").select2();
+      $("#id_sub_module").select2();
+      $("#id_support_type").select2();
+      $("#id_status").select2();
+
+      $("#id_module").change(function () {
+        var moduleID = $(this).val();
+
+        $.ajax({
+          url: load_sub_modules_from_modules_url,
+          data: {
+              moduleID: moduleID,
+          },
+          success: function (data) {
+              $("#id_sub_module").html(data);
+          },
+          });
+        });
+      });
+    function SweetDelete(e,href){
+      e.preventDefault()
+      var self = $(this)
+      Swal.fire({
+        title: 'Are you sure?',
+        text: "You won't be able to revert this!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, delete it!'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          Swal.fire(
+            'Deleted!',
+            'Your file has been deleted.',
+            'success',
+            
+          )
+          location.href = href
+        }
+      })
+    }
+</script>
+{% endblock JS %}

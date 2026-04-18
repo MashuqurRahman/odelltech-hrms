@@ -1,0 +1,174 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>PI Upload</title>
+{% endblock title %}
+
+{% block MainContent %}
+<div class="contents">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <form id="piForm" action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="table-area">
+      <div class="table-title">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="depertment-name">
+              <h4>New PI Upload</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="table-header bg-white">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="row">
+              <div class="col-md-3">{{ form.supplier|as_crispy_field }}</div>
+              <div class="col-md-3">{{ form.supplier_type|as_crispy_field }}</div>
+              <div class="col-md-3">{{ form.budget|as_crispy_field }}</div>
+              <div class="col-md-3">{{ form.booking|as_crispy_field }}</div>
+              <div class="col-md-3">{{ form.sales_contract|as_crispy_field }}</div>
+              <div class="col-md-3">{{ form.tenor|as_crispy_field }}</div>
+              <div class="col-md-3">{{ form.pi_receive_date|as_crispy_field }}</div>
+
+              <div class="col-md-3">{{ form.pi_no|as_crispy_field }} {% if form.pi_no.errors %}
+                <div class="text-danger">
+                    {% for error in form.pi_no.errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}</div>
+              <div class="col-md-3">{{ form.pi_value|as_crispy_field }}</div>
+              <div class="col-md-3">{{ form.documents|as_crispy_field }}</div>
+              <div class="col-md-3">{{ form.team|as_crispy_field }}</div>
+            </div>
+
+            <div id="fabric_list"></div>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top: 10px; margin-bottom: 8px;">
+          <div class="col-md-12" style="text-align: center;">
+            <button type="submit" class="cus-btn">Submit</button>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+    </div>
+  </form>
+</div>
+{% endblock MainContent %}
+
+{% block JS %}
+<script type="text/javascript">
+  var loadbooking = "{% url 'booking-load' %}";
+  var loadsalescontract = "{% url 'sales-contract-load' %}";
+  var loadbookingItem = "{% url 'booking-item-load' %}";
+
+  $("#id_budget").change(function() {
+    var budgetID = $("#id_budget").val();
+    if (budgetID) {
+      $.ajax({
+        url: loadbooking,
+        data: { 'budget': budgetID },
+        success: function(data) {
+          $("#id_booking").html(data);
+        }
+      });
+      $.ajax({
+        url: loadsalescontract,
+        data: { 'budget': budgetID },
+        success: function(data) {
+          $("#id_sales_contract").html(data);
+        }
+      });
+    }
+  });
+
+  $("#id_booking").change(function() {
+    var bookingID = $("#id_booking").val();
+    if (bookingID) {
+      $.ajax({
+        url: loadbookingItem,
+        data: { 'booking': bookingID },
+        success: function(data) {
+          $("#fabric_list").html(data);
+          addQuantityValidation();
+        }
+      });
+    }
+  });
+
+  function addQuantityValidation() {
+    const actualQuantityInputs = document.querySelectorAll('input[name$="-quantity"]');
+
+    actualQuantityInputs.forEach(input => {
+      input.addEventListener('input', function() {
+        const row = input.closest('tr');
+        const bookingQuantity = parseFloat(row.querySelector('td:nth-child(4)').innerText);
+        const errorMessage = row.querySelector('.error-message');
+
+        if (parseFloat(input.value) < 0) {
+          if (!errorMessage) {
+            const errorSpan = document.createElement("span");
+            errorSpan.className = "error-message";
+            errorSpan.style.color = "red";
+            errorSpan.style.fontSize = "12px";
+            errorSpan.textContent = "Value must be greater than or equal 0";
+            input.parentNode.appendChild(errorSpan);
+          }
+        } else if (parseFloat(input.value) > bookingQuantity || parseFloat(input.value) < 0) {
+          if (!errorMessage) {
+            const errorSpan = document.createElement("span");
+            errorSpan.className = "error-message";
+            errorSpan.style.fontSize = "12px";
+            errorSpan.style.color = "red";
+            errorSpan.textContent = "This value is bigger than booking quantity.";
+            input.parentNode.appendChild(errorSpan);
+          }
+        } else {
+          if (errorMessage) {
+            errorMessage.remove();
+          }
+        }
+      });
+    });
+  }
+
+  document.getElementById("piForm").addEventListener("submit", function(event) {
+    let hasErrors = false;
+    document.querySelectorAll('input[name$="-quantity"]').forEach(input => {
+      const row = input.closest('tr');
+      const bookingQuantity = parseFloat(row.querySelector('td:nth-child(4)').innerText);
+      if (parseFloat(input.value) === 0 || parseFloat(input.value) > bookingQuantity || parseFloat(input.value) < 0) {
+        hasErrors = true;
+      }
+    });
+
+    if (hasErrors) {
+      event.preventDefault();
+      alert("Please correct the errors in the form before submitting.");
+    }
+  });
+
+  $(document).ready(function() {
+    $("#id_booking, #id_budget, #id_sales_contract, #id_supplier, #id_supplier_type, #id_team, #id_tenor, #id_po, #id_item, #id_currancy, #id_factory, #id_btb_supplier, #id_original_supplier, #id_name_of_suuplier, #id_pi_address, #id_warehouse, #id_supplier_origin").select2();
+    $("#id_po").attr("multiple", "multiple").select2({ placeholder: "--SELECT--" });
+    $("#id_pi_receive_date").attr("type", "date");
+  });
+</script>
+{% endblock JS %}
+

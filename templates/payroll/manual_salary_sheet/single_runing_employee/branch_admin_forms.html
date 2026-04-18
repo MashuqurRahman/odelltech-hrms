@@ -1,0 +1,57 @@
+{% load crispy_forms_tags %}
+
+<form method="post" id="personForm" data-cities-url="" novalidate>
+  {% csrf_token %}
+  <div class="table-header">
+    <div class="col-md-6" style="float: left;">
+      <div class="row">
+        <div class="col-md-11 fw-bold">
+            {{form.employee|as_crispy_field }}
+          </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.month|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.year|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.on_which_penalty_permanent|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.on_which_penalty_provision|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.stamp|as_crispy_field }}
+        </div> 
+      </div>
+    </div>
+    <div class="col-md-6" style="float: right;">
+      <div class="row">
+
+    
+        <div class="col-md-11 fw-bold">
+          {{form.deduction_process|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.total_present_day|as_crispy_field }}
+        </div> 
+        <div class="col-md-11 fw-bold">
+          {{form.cl|as_crispy_field }}
+        </div>
+        <div class="col-md-11 fw-bold">
+          {{form.absent_day|as_crispy_field }}
+        </div>
+        <div class="col-md-11 fw-bold">
+          {{form.over_time_hours|as_crispy_field }}
+        </div>
+        <div class="col-md-11 fw-bold">
+          {{form.attendance_bonus_amount|as_crispy_field }}
+        </div>
+      </div>
+    </div>
+    <div class="col-md-1 m-auto" style="margin-top: 31px;">
+      <button type="submit" class="cus-btn">Submit</button>
+    </div>
+    </div>
+  </div>
+</form>

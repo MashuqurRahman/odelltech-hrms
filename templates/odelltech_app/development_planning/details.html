@@ -1,0 +1,220 @@
+{% extends "odelltech_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Development Plan Details</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    <div class="accordion-item">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0 fw-bold"> 
+                    Development Plan Details
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-bordered table-responsive">
+                            <tr>
+                                <th class="fw-bold">Client User</th>
+                                <td>{{object.client_user|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Outside User</th>
+                                <td>{{object.outside_user|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Task</th>
+                                <td>{{object.task}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Module</th>
+                                <td>{{object.get_module_display}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Task Type</th>
+                                <td>{{object.get_task_type_display|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Priority</th>
+                                <td>{{object.get_priority_display|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Description</th>
+                                <td>{{planning_object.description|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Document</th>
+                                {% if planning_object.document %}
+                                <td><a href="{{planning_object.document.url}}">View Document</a></td>
+                                {% else %}
+                                <td>Document not found</td>
+                                {% endif %}
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-bordered table-responsive">
+                            <tr>
+                                <th class="fw-bold">Dev Start Date</th>
+                                <td>{{object.dev_start_date|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Dev End Date</th>
+                                <td>{{object.dev_end_date|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Tentitive Release Date</th>
+                                <td>{{object.tentitive_release_date}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">BRS</th>
+                                <td>{{object.get_brs_display|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Delivery Message</th>
+                                <td>{{object.delivery_message|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Git Branch</th>
+                                <td>{{object.git_branch|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Task Status</th>
+                                <td>{{object.get_task_status_display}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Actual Release Date</th>
+                                <td>{{object.actual_release_date|default:"N/A"}}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+
+                <div class="tables table-responsive">
+        <table id='reqTable' class="table bordered-table table-hover table-responsive"  >
+            <thead>
+              <tr style="background-color: #e8e8e8;">
+                <th>SL</th>
+                <th>Module</th>
+                <th>Sub Module</th>
+                <th>Task</th>
+                <th>Task Type</th>
+                <th>Client User</th>
+                <th>Document</th>
+               
+                <th>Delv Eng</th>
+                <th>Cr </th>
+                <th>Upd.</th>
+                <th>Dev. Code</th>
+                <th>Tent. Rel. Date</th>
+                <th>Act. Rel. Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if obj_list %}
+              {% for item in obj_list  %}
+                <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td>{{ item.module }}</td>
+                  <td>{{ item.sub_module }}</td>
+                  <td>{{ item.task }}</td>
+                  <td>{{ item.get_task_type_display }}</td>
+                  <td>{{ item.client_user }}</td>
+                 
+                  {% if item.document %}
+                  <td><a href="{{item.document.url}}">View Document</a></td>
+                  {% else %}
+                  <td>Document not found</td>
+                  {% endif %}
+                   
+                   <td>{{ item.assigned_delivery_engineer|default:"Not Assigned" }}</td>
+                   <td>{{ item.created_by}}</td>
+                   <td>{{ item.updated_by }}</td>
+                   <td>{{ item.dev_planning.id|default:"No Dev Plan" }}</td>
+                   <td>{{ item.tentative_release_date }}</td>
+                   <td>{{ item.actual_release_date|default:"Not Released Yet" }}</td>
+                   {% if item.task_status == 'added_for_dev' %}
+                    <td class="bg-warning ">{{ item.get_task_status_display }}</td>
+                  {% elif item.task_status == 'close' %}
+                    <td class="bg-success text-white">{{ item.get_task_status_display }}</td>
+                  {% elif item.task_status == 'rejected' %}
+                    <td class="bg-danger text-white">{{ item.get_task_status_display }}</td>
+                  {% elif item.task_status == 'open' %}
+                    <td class="bg-primary text-white">{{ item.get_task_status_display }}</td>
+                   {% else %}
+                    <td class="bg-info text-white">{{ item.get_task_status_display }}</td>
+
+                   {% endif %}
+                   
+                  <td>
+                    <ul class="action">
+                        {% if request.user.is_superuser or request.user.odelltech_user %}
+                         <li>
+                            <a type="button" href="{% url 'initial_requirements_details' item.id %}">
+                              <i class="fa fa-eye" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                        <li>
+                            <a type="button" href="{% url 'initial_requirements_update' item.id %}">
+                              <i class="fa fa-pencil" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                        <li>
+                            <a onclick="SweetDelete(event,this.href)" href="{% url 'initial_requirements_delete' item.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul> 
+                  </td>
+                </tr>
+              {% endfor %}
+              {% else %}
+              <tr class="text-center"><td colspan="14">Data not found</td></tr>
+              {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+
+
+
+
+
+
+
+            </div>
+    
+        </div>
+    </div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script src="{% static 'js/f_nd_b_app/file/create.js' %} "></script>
+
+{% endblock JS %}

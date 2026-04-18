@@ -1,0 +1,227 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Booking Index</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 100%!important;
+  }
+
+  .fa-plus {
+    background: #0077b7!important;
+    color: #fff;
+  
+  }
+  .fa {
+    display: inline-block;
+    font: normal normal normal 14px/1 FontAwesome;
+    font-size: inherit;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+<div class="contents">
+
+
+  <div class="contents">
+    <div class="table-area">
+      <div class="table-title">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="sample-name">
+              <h4>Booking Index</h4>
+            </div>
+          </div>
+          <div class="col-md-8">
+            <div class="add-btn">
+                <a href="{% url 'booking' %}"> 
+                  <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                    <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                    Work Order
+                  </button>
+                </a>
+            </div>
+          </div>
+        </div>
+
+        {% if booking_obj %}
+
+
+          <div class="tables table-responsive" id="fabric_list">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th class="text-center">SL No</th>
+                        <th>Booking Number</th>
+                        <th>Budget</th>
+                        <th>BTB Supplier </th>
+                        <th>Team</th>
+                        <th>PI Address</th>
+                        <th>Warehouse</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                  
+                  {% for booking in booking_obj %}
+                  <tr>
+                    <td class="text-center">{{forloop.counter}}</td>
+                    <td>{{booking.booking_number}}</td>
+                    <td>{{booking.budget}}</td>
+                    <td>{{booking.btb_supplier}}</td>
+                    <td>{{booking.team}}</td>
+                    <td>{{booking.pi_address}}</td>
+                    <td>{{booking.warehouse}}</td>
+    
+                
+                   
+
+
+                      <td class="align-middle">
+                        <ul class="action">
+                            <li >
+                            <a href="{% url 'booking-index' booking.id %}"  type="button" target="_blank">
+                              <i aria-hidden="true" class="fa fa-eye"></i>
+                          </a>
+                        </li>
+
+                        <li>
+                            <a onclick="SweetDelete(event,this.href)" href="{% url 'booking_delete' booking.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        
+                            <li >
+                            <a href="{% url 'booking_invoice' booking.id %}"  type="button" target="_blank">
+                              <i aria-hidden="true" class="fa fa-print" style="background-color:green;"></i>
+                          </a>
+                        </li>
+                        
+                        </ul>
+                    </td> 
+                    
+                  </tr>
+                  {% endfor %}
+                    
+                
+
+             
+                  
+                </tbody>
+            </table>
+            {% if booking_obj.has_other_pages %}
+            <nav aria-label="Page navigation example">
+              <ul class="pagination justify-content-end">
+                  {% if booking_obj.has_previous %}
+                    <li class="page-item" >
+                          <a href="?page={{ booking_obj.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+                      </li>
+                    {% if booking_obj.number > 3 %}
+                    <li class="page-item">
+                      <a class="page-link" href="?page=1">1</a>
+                    </li>
+                      {% if booking_obj.number > 4 %}
+            
+                      <li class="page-item">
+                      <span class="page-link">...</span>
+                      </li>
+                      {% endif %}
+                    {% endif %}
+                  {% endif %}
+            
+                  {% for num in booking_obj.paginator.page_range %}
+                    {% if booking_obj.number == num %}
+                    <li class="page-item active">
+                      <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% elif num > booking_obj.number|add:'-3' and num < booking_obj.number|add:'3' %}
+                    <li class="page-item">
+                      <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                    {% endif %}
+                  {% endfor %}
+            
+                  {% if booking_obj.has_next %}
+                    {% if booking_obj.number < booking_obj.paginator.num_pages|add:'-3' %}
+                      <li class="page-item">
+                      <span class="page-link">...</span>
+                      </li>
+                      <li class="page-item">
+                      <a class="page-link" href="?page={{ booking_obj.paginator.num_pages }}">{{ booking_obj.paginator.num_pages }}</a>
+                      </li>
+                    {% elif booking_obj.number < booking_obj.paginator.num_pages|add:'-2' %}
+                    <li class="page-item">
+                      <a class="page-link" href="?page={{ booking_obj.paginator.num_pages }}">{{ booking_obj.paginator.num_pages }}</a>
+                    </li>
+                    {% endif %}
+                    <li class="page-item">
+                    <a href="?page={{ booking_obj.next_page_number }}" class="page-link">Next</a>
+                    </li>
+                  {% endif %}
+              </ul>  
+            </nav> 
+            {% endif %}  
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script>
+function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+        )
+        location.href = href
+      }
+    })
+  }
+</script>
+
+{% endblock JS %}
+

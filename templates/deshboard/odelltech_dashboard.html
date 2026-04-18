@@ -1,0 +1,79 @@
+{% extends "odelltech_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<style>
+.bgc-lightgreen {
+  background-color: #90ee90;
+}
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="new-boxs mt-3">
+    <div class="row">
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="{% url 'support_views' %}" class="newboxs {% if total_pending == 0 %} bgc-green {% else %}bg-warning {% endif %} card f_nd_b_dashboard_card " >
+                <div class="newbox2 d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fa fa-folder-open green" aria-hidden="true"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        
+                        {% if total_pending == 0 %}
+                            <h2>0</h2>
+                        {% else %}
+                            <h2>{{total_pending}}</h2>
+                        {% endif %}
+                        
+                        <h3>Pending Support</h3>
+                        <p></p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <a href="{% url 'support_views' %}" class="newboxs {% if total_acknowledged == 0 %} bgc-green {% else %}bg-info {% endif %} card f_nd_b_dashboard_card " >
+                <div class="newbox2 d-flex align-items-center">
+                    <div class="flex-shrink-0">
+                        <i class="fa fa-book" aria-hidden="true"></i>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        
+                        {% if total_acknowledged == 0 %}
+                            <h2>0</h2>
+                        {% else %}
+                            <h2>{{total_acknowledged}}</h2>
+                        {% endif %}
+                        
+                        <h3>Acknowledged Support</h3>
+                        <p></p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+
+
+    </div>
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+
+{% block JS %}
+
+{% endblock JS %}
+
+
+

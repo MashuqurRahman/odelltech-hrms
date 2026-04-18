@@ -1,0 +1,53 @@
+{% load custom_filters %}
+{% if lend_to_other_order_pis %}
+<div class="d-flex justify-content-end mb-2">
+    <button onclick="printTable()" 
+        class="btn btn-sm text-white"
+        style="background:#FC6736; border:none;">
+        Print
+    </button>
+</div>
+
+{% endif %}
+
+
+<div id="printArea">
+<table class="table table-bordered" style="font-size:12px; border:1px solid black; border-collapse: collapse;">
+  <tbody>
+
+  {% if lend_to_other_order_pis %}
+  
+    <tr style="background-color:#f3f3cc">
+      <td colspan="9" class="text-center fw-bold">{{order_no}}</td>
+    </tr>
+
+    <tr class="fw-bold">
+      <td>File</td>
+      <td>Order No</td>
+      <td colspan="6">PI</td>
+      <td>Value</td>
+    </tr>
+
+    {% for pi in lend_to_other_order_pis %}
+    <tr>
+      <td>{{ pi.parent_file }}</td>
+      <td>{{ pi.parent_order.order_no }}</td>
+      <td colspan="6">{{ pi }}</td>
+      <td>${{ pi.pi_value|money }}</td>
+    </tr>
+    {% endfor %}
+
+    <tr class="fw-bold">
+      <td colspan="8">Grand Total (Management Approved)</td>
+      <td>${{ total_lending|money }}</td>
+    </tr>
+
+  {% else %}
+    <tr>
+      <td colspan="9" class="text-center text-danger fw-bold">No data found</td>
+    </tr>
+  {% endif %}
+
+  </tbody>
+</table>
+</div>

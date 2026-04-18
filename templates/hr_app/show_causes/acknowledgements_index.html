@@ -1,0 +1,196 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Acnowledgements</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="modal fade" tabindex="-1" role="dialog" id="modal">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content"></div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="create-modal" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+    </div>
+  </div>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+            <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+    {% endfor %}
+{% endif %}
+
+<div class="table-area">
+
+{% if show_causes_list %}
+<div>
+  <div class="tables table-responsive" id="showcauseslist">
+      <table class="table  table-striped table-hover">
+          <thead>
+              <tr>
+                  <th>SL No</th>
+                  <th>Employee </th>
+                  <th>Subject </th>
+                  <th>Status </th>
+                  <th>Causes Date</th>
+                  <th>Ans Date</th>
+                  <th>Action</th>
+              </tr>
+          </thead>
+          <tbody>
+            {% for show_causes in show_causes_list  %}
+              <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td>{{ show_causes.employee.name_en }}</td>
+                  <td>{{ show_causes.subject }}</td>
+                  <td style="text-transform: capitalize;">{{ show_causes.status }}</td>
+                  <td> {{show_causes.date_time}}</td>
+                  {% if show_causes.ans_date != 'NULL' %}
+                  <td> {{show_causes.ans_date}}</td>
+                  {% endif %}
+                  <td>
+                    <ul class="action">
+                      <li>
+                        <a type="button" href="{% url 'show_causes_ans_update' show_causes.id %}">
+                          <i class="fa fa-eye" aria-hidden="true"></i>
+                          
+                        </a>
+                      </li> 
+                  </ul>
+                </td>
+              </tr>
+              {% endfor %}
+          </tbody>
+      </table>
+      </div>
+  </div>
+</div>
+
+
+<div class="table-footer">
+  {% if show_causes_list.has_other_pages %}
+  <nav aria-label="Page navigation example">
+      <ul class="pagination justify-content-end">
+          {% if show_causes_list.has_previous %}
+          <li class="page-item" >
+              <a href="?page={{ show_causes_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+          </li>
+          {% else %}
+          <li class="page-item disabled">
+              <a class="page-link" href="#" tabindex="-1">Previous</a>
+          </li>
+          {% endif %}
+          {% for i in show_causes_list.paginator.page_range %}
+          {% if show_causes_list.number == i %}
+              <li class="page-item active">
+              
+                <a class="page-link" href="#">{{i}}</a>
+
+              </li>
+          {% else %}
+              <li class="page-item">
+                  <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+              </li>
+          {% endif %}
+          {% endfor %}
+          {% if show_causes_list.has_next %}
+          
+          <li class="page-item">
+              <a href="?page={{ show_causes_list.next_page_number }}" class="page-link">Next</a>
+          </li>
+
+              
+          {% else %}
+          <li class="disabled page-item">
+              <a href="#" class="page-link">Next</a>
+              
+          </li>
+          {% endif %}
+      </ul>
+  
+          
+  </nav>
+  {% endif %}  
+</div>
+  
+</div>
+</div>
+
+
+<!-- table-area  -->
+{% else %}
+
+</div>
+
+<div class="table-area">
+  <div class="tables">
+      <table class="table table-striped table-hover">
+          <thead>
+            <tr>
+              <th>SL No</th>
+              <th>Employee </th>
+              <th>Subject </th>
+              <th>Date/Status </th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                  <td style="text-align: center;" colspan="10">No Data Found</td>
+              </tr>
+          </tbody>
+      </table>
+  </div>
+</div>
+
+{% endif %}  
+
+{% endblock MainContent %}
+{% block meassage %}
+<li class="dropdown notifica">
+  <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa fa-envelope-o" aria-hidden="true"></i> <span class="num">{{notification.all_messages}}</span> </a>
+
+  <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+      <li><a class="dropdown-item" href="{% url 'leave_manage_index'%}"> leave Approvals<span class="ml-3 fw-bold"> &nbsp &nbsp{{notification.leave_approvals}}</span></a></li>
+      <li><a class="dropdown-item" href="{% url 'movement_manage'  %}">Movement Approvals <span class="ml-3 fw-bold">&nbsp &nbsp{{notification.movement_approvals}}</span></a></li>
+      <li><a class="dropdown-item" href="{% url 'show_causes_index' %}">ShowCause <span class="ml-3 fw-bold">&nbsp &nbsp{{notification.causes_is_not_ans}}</span></a></li>
+      <li><a class="dropdown-item" href="{% url 'show_causes_index' %}">ShowCause Answered <span class="ml-3 fw-bold">&nbsp &nbsp{{notification.causes_is_answered}}</span></a></li> 
+      <li><a class="dropdown-item" href="{% url 'show_causes_index' %}">ShowCause Notification <span class="ml-3 fw-bold">&nbsp &nbsp{{notification.employee_show_causes}}</span></a></li> 
+ </ul>
+
+  
+</li>                    
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  
+  var create = "{% url 'show_causes_create' %}"
+  var redirect_url = "{% url 'show_causes_index' %}"
+
+  $('#id_action').change(function(){
+    $('#id_search').click();
+ })
+
+</script>
+<script src="{% static 'js/hr_app/show_causes/index.js' %} "></script>
+{% endblock JS %}

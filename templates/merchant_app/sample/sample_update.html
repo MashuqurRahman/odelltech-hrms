@@ -1,0 +1,157 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Sample Requisition Update</title>
+{% endblock title %}
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div id="divID" class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}"
+                role="alert">{{ message }}
+                <button aria-label="Close" class="btn-close" data-bs-dismiss="alert" type="button"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+    
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+            <div class="card-header">
+            <div class="row">
+                <div class="col-md-9">
+                    <h5 class="mb-0 fw-bold"> 
+                        Sample Requisition Update 
+                    </h5>
+                </div>
+                <div class="col-md-3">
+                    <input type="checkbox" name="booleanField" value="ok" id="id_my_boolean_field">
+                    <label for="vehicle1">Do you want to update size scales by removing previous sizescales?</label>
+                </div>
+            </div>
+            <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    {{sample_form.style|as_crispy_field}}
+                </div>
+                <div class="col-md-4" id="readOnly" style="display:none;">
+                    {{sample_form.sample_quantity|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                    {{sample_form.req_submission_date|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                    {{sample_form.actual_submission_date|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                    {{sample_form.last_date_of_buyer_comment|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                    {{sample_form.sample_category|as_crispy_field}}
+                </div>            
+            </div>
+            <div class="row" id="formLoad">
+                <div class="col-md-4">
+                    {{style_form.spec_sheet|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                    {{style_form.folding_method|as_crispy_field}}
+                </div>    
+                <div class="col-md-4">
+                    {{style_form.techpack|as_crispy_field}}
+                </div>           
+            </div>
+            <div class="tables table-responsive" id="">
+                <h1 class="text-center">Sample Size Scale Information</h1>
+                <table class="table  table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Color</th>
+                            <th>Size</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in size_scales %}
+                            <tr>
+                                <td>{{item.color}}</td>
+                                <td> {{item.size}}</td>
+                                <td>{{item.quantity}}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="tables table-responsive" id="hiddenDiv" style="display:none;">
+                <table class="table  table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Color</th>
+                            <th>Size</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="size_scale_table">
+                        {{size_scale_form.management_form}}
+                            {% for item in size_scale_form %}
+                                <tr id="sizeScaleForm">
+                                    <td>{{ item.color }}</td>
+                                    <td>{{ item.size }}</td>
+                                    <td>{{ item.quantity }}</td>
+                                </tr>
+                            {% endfor %}
+                    </tbody>
+                </table>
+                <div class="col-md-12">
+                    <div class="row">
+                        <ul class="action col-md-4">
+                            <li>
+                                <button type="button" id ="add_size_scale_form"  style="background-color: green; color: white" class="btn">ADD</button>
+                            </li>
+                            <li>
+                                <button type="button" id ="remove_size_scale_form" style="background-color: red; color: white" class="btn">Remove</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>  
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+            <div class="col-md-12" style="text-align: center;" >
+                <button type="submit" class="cus-btn" >Submit</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+    <script>
+        let formLoadUrl = "{% url 'ajax_style_form_load' %}";
+        
+        $( document ).ready(function() {    
+            $('select').select2();
+            
+            $('#id_my_boolean_field').on('change', function() {
+                $("#hiddenDiv").removeAttr("style");
+                $("#readOnly").removeAttr("style");
+            });
+        });
+    </script>   
+    <script src="{% static 'js/merchant_app/sample/script.js' %}"></script>
+{% endblock JS %}

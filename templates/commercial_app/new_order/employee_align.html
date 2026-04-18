@@ -1,0 +1,121 @@
+{% extends "commercial_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>employee align</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Employee Align
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              {{form.commercial_employee|as_crispy_field}}
+            </div> 
+          </div>
+        </div>
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" >Save</button>
+        </div>
+    </div>
+
+     <div class="tables table-responsive">
+              <table id="upcoming-exports-table" class="table table-hover mt-4">
+                <thead>
+                  <tr style="background-color: rgba(232, 156, 232, 0.53) !important;">
+                    <th class="text-center">SL No</th>
+                    <th>File</th>
+                    <th>Budget</th>
+                    <th>Employee</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for export in employee_list %}
+                    <tr>
+                      <td class="text-center">{{forloop.counter}}</td>
+                      <td>{{ export.budget.file }} ({{export.budget.order_no}})</td>
+                      <td>{{ export.budget.budget_name }}</td>
+                      <td>{{export.commercial_employee|default:"N/A"}}</td>
+                      <td>
+                        <ul class="action">
+                         
+                        <li>
+                            <a onclick="SweetDelete(event,this.href)" href="{% url 'delete_employee_align' export.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        </ul>
+                      </td>
+                    </tr>
+                  {% empty %}
+                    <tr>
+                      <td colspan="11" class="text-center">No data found.</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+</div>
+</form>
+</div>
+    
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+    $(document).ready(function() {
+        $("#id_commercial_employee").select2();
+        
+      });
+    
+</script>
+<script>
+      function SweetDelete(e,href){
+        e.preventDefault()
+        var self = $(this)
+        Swal.fire({
+          title: 'Are you sure?',
+          text: "You won't be able to revert this!",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.fire(
+              'Deleted!',
+              'Your file has been deleted.',
+              'success',
+              
+            )
+            location.href = href
+        
+          }
+        })
+      }
+      
+</script>
+{% endblock JS %}

@@ -1,0 +1,126 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>quotation Index</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 100%!important;
+  }
+
+  .fa-plus {
+    background: #0077b7!important;
+    color: #fff;
+  
+  }
+  .fa {
+    display: inline-block;
+    font: normal normal normal 14px/1 FontAwesome;
+    font-size: inherit;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+
+  {% include 'merchant_app/quotation/menubar.html' %}
+
+
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+<div class="table-area mt-3">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="sample-name">
+          <h4>Terms and Conditions</h4>
+        </div>
+      </div>
+      <div class="col-md-8">
+           <div class="add-btn">
+              <a href="{% url 'quotation_terms_condtion_create' quotation_list.id %}"> 
+                <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                  <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                  Add New
+                </button>
+              </a>
+          </div> 
+        </div>
+    </div>
+  </div>
+  <!-- table-title -->
+  <div class="table-header">
+    
+  </div>
+  <div class="tables table-responsive" id="quotation">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th>Terms</th>
+          <th>Conditions</th>
+         
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      
+     
+        {% for item in terms_conditions  %}
+        
+        <tr>
+          <td class="text-center">{{forloop.counter}}</td>
+          <td>{{ item.term }}</td>          
+          
+          <td> {{ item.condition }}</td>
+         
+           <td>
+              <ul class="action">
+
+              <li>
+                <a onclick="SweetDelete(event,this.href)" href="{% url 'quotation_terms_condition_delete' item.id quotation_list.id %}">
+                    <i class="fa fa-trash" aria-hidden="true"></i>
+                </a>
+            </li>
+    
+            </ul>
+          </td>
+        </tr>
+        {% endfor %}
+       
+        
+      </tbody>
+    </table>
+  
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script src="{% static 'js/merchant_app/budget/script.js' %}"></script>
+
+{% endblock JS %}
+

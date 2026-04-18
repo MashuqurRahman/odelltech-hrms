@@ -1,0 +1,64 @@
+{% if specifications %}
+<div class="tables table-responsive" id="style_specification">
+  <table class="table  table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Serial Number</th>
+        <th>Style Number</th>
+        <th>Purchase Order and Lot Number Information</th>
+        <th>Colour</th>
+        <th>Size</th>
+        <th>Quantity</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for specification in specifications %}
+      <tr>
+          <td class="text-center">{{ forloop.counter }}</td>
+          <td>{{ specification.style_number }}</td>
+          <td>{{ specification.lot_number }}</td>
+          <td>{{ specification.color }}</td>
+          <td>{{ specification.size }}</td>
+          <td>{{ specification.quantity }}</td>
+          <td>
+              <ul class="action">     
+                  <li>
+                      <a href="{% url 'specification_update' specification.id %}" type="button">
+                          <i aria-hidden="true" class="fa fa-pencil"></i>
+                      </a>
+                  </li>    
+                  <li>
+                      <a href="{% url 'specification_delete' specification.id %}" onclick="SweetDelete(event,this.href)">
+                          <i aria-hidden="true" class="fa fa-trash"></i>
+                      </a>
+                  </li>
+              </ul>
+          </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{%else%}
+<div class="tables table-responsive" id="style_specification">
+  <table class="table  table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Serial Number</th>
+        <th>Style Number</th>
+        <th>Purchase Order and Lot Number Information</th>
+        <th>Colour</th>
+        <th>Size</th>
+        <th>Quantity</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+      <td colspan="7" class="text-center">No Data Found </td>
+      </tr>
+    </tbody>
+{% endif %}
+
+
+

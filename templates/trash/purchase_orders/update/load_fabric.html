@@ -1,0 +1,4 @@
+<option value="">--SELECT--</option>
+{% for fabric in fabric_list %}
+<option value="{{fabric.id}}">{{fabric.fabric_name}} {{fabric.composition}} {{fabric.construction}}</option>
+{% endfor %}

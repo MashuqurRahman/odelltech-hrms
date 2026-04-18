@@ -1,0 +1,51 @@
+{% load static %}
+<div class="tables table-responsive" id="budget">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th>Budget Name</th>
+          <th>Buyer Name</th>
+          <th>Team</th>
+          <th>Finance Company</th>
+          <th>Mode Of Price</th>
+          <th>File Name</th>
+          <th>Status <br> Comment</th>
+          <th>Management Approvals</th>
+          <th>Preview</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% if budget_style %}
+        {% for budget in budget_style  %}
+        {% if budget.management_budget_submit_status == 'Pending' %}
+        <tr style="background-color: #d4edda;color: #155724;">
+        {% else %}
+        <tr>
+        {% endif %}
+          <td class="text-center">{{forloop.counter}}</td>
+          <td>{{ budget.name }}</td>          
+          <td>{{ budget.buyer_name }}</td>          
+          <td>{{ budget.team }}</td>   
+          <td>{{ budget.finance_company }}</td>   
+          <td>{{ budget.get_mode_of_price_display }}</td>   
+          <td> Not Assigned</td>   
+          <td>{% if  budget.comment   %} {{budget.comment  }} {% else %}New Submission {% endif %}</td>      
+          <td> {{ budget.get_management_budget_submit_status_display }}</td>   
+           <td>
+              <ul class="action">
+              <li>
+                <a href="{% url 'consolidated_budget_report_final_approval' budget.id 1 %}"  target="_blank">
+                  <button type="button" class="cus-btn">Preview</button>
+                </a>
+              </li>
+            </ul>
+          </td> 
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr><td colspan="8" class="text-center">No Data Found</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+</div>

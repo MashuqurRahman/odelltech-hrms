@@ -1,0 +1,79 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% block title %}
+<title>Purchase Order Details</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+<div class="table-area">
+  <div class="table-title">
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Purchase Order Details
+      <h5>Style Number - {{style}}</h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+      {% for lot_number in lot_number_list%}
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Purchase Number</th>
+                <td>{{lot_number.purchase_number}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Shipment Date</th>
+                <td>{{lot_number.shipment_date}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Quantity</th>
+                <td>{{lot_number.quantity}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Lot Number</th>
+                <td>{{lot_number.lot_number}}</td>
+              </tr>
+            </tbody>
+            </table>
+          </div>
+          <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Value</th>
+                <td>{{lot_number.value|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">purchase Order Number</th>
+                <td>{{lot_number.purchase_number.purchase_order_number}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Purchase Order File</th>
+                {% comment %} <td>{{lot_number.purchase_number.purchase_order_file}}</td> {% endcomment %}
+                {% if lot_number.purchase_number.purchase_order_file %}
+                <td><a href="{{ lot_number.purchase_number.purchase_order_file.url }}" class="float-right"  target="_blank">Download</a></td> 
+                {% else %}
+                <td>N/A</td>
+                {% endif %}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+

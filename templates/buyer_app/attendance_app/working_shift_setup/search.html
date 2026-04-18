@@ -1,0 +1,44 @@
+ {% load static %}
+ <table class="table  table-striped table-hover" id="working-shift">
+            <thead>
+              <tr>
+                <th class="text-center">SL No</th>
+                <th>Mother Organization</th>
+                <th>Sister Organization</th>
+                <th>Branch</th>
+                <th>Work Shift</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for working_shift in working_shift_setup_list  %}
+                <tr>
+                  <td class="text-center">{{forloop.counter}}</td>
+                  <td>{{ working_shift.mother_organization }}</td>
+                  <td>{{ working_shift.sister_organization }}</td>
+                  <td>{{ working_shift.branch }}</td>
+                  <td>{{ working_shift.shift_name }}</td>
+              
+                  <td>
+                    <ul class="action">
+                        
+                        <li>
+                            <a type="button" href="{% url 'working-shift-setup-update' working_shift.id %}">
+                              <i class="fa fa-pencil" aria-hidden="true"></i>
+                              
+                            </a>
+                          </li>
+                        
+                        <li>
+                            <a  onclick="SweetDelete(event,this.href)" href="{% url 'working-shift-setup-delete' working_shift.id %}">
+                                <i class="fa fa-trash" aria-hidden="true"></i>
+                                
+                            </a>
+                        </li>
+                
+                    </ul>
+                  </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>

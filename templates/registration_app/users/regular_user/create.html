@@ -1,0 +1,152 @@
+
+{% load widget_tweaks %}
+{% block title %}
+<title>Add Admin</title>
+{% endblock title %}
+{% block Style %}
+{% load static %}
+<style>
+.invalid{
+    color: red
+}
+</style>
+{% endblock Style %}
+
+<div class="modal-header">
+  <h5 class="modal-title" id="exampleModalLabel"><i class="fa fa-user" aria-hidden="true"></i> Create User</h5>
+  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="modal-body">
+  <div class="form">     
+    <form method="POST" action="">
+      {% csrf_token %}
+      <div class="mb-3">
+        {% if request.user.user_type == 'Branch' %}
+          {{ form.first_name.label }}
+          {% render_field form.first_name class="form-control" placeholder=form.first_name.label required=form.first_name.required %}
+          {{ form.username.label }}
+          {% render_field form.username class="form-control" placeholder=form.username.label required=form.username.required %}
+          {{ form.email.label }}
+          {% render_field form.email class="form-control" placeholder=form.email.label required=form.email.required %}
+          {{ form.user_type.label }}
+          {% render_field form.user_type class="form-control" placeholder=form.user_type.label required=form.user_type.required %}
+          {{ form.password1.label }}
+          {% render_field form.password1 class="form-control" placeholder=form.password1.label required=form.password1.required %}
+          {{ form.password2.label }}
+          {% render_field form.password2 class="form-control" placeholder=form.password2.label required=form.password2.required %}
+          {{ form.signature.label }}
+          {% render_field form.signature class="form-control" placeholder=form.signature.label required=form.signature.required %}
+          
+        {% endif %}
+
+        {% if request.user.user_type == 'Sister_Organization_admin' %}
+          {{ form.first_name.label }}
+          {% render_field form.first_name class="form-control" placeholder=form.first_name.label required=form.first_name.required %}
+
+          {{ form.username.label }}
+          {% render_field form.username class="form-control" placeholder=form.username.label required=form.username.required %}
+
+          {{ form.email.label }}
+          {% render_field form.email class="form-control" placeholder=form.email.label required=form.email.required %}
+
+          {{ form.user_type.label }}
+          {% render_field form.user_type class="form-control" placeholder=form.user_type.label required=form.user_type.required %}
+
+          {{ form.branch.label }}
+          {% render_field form.branch class="form-control" placeholder=form.branch.label required=form.branch.required %}
+
+          {{ form.password1.label }}
+          {% render_field form.password1 class="form-control" placeholder=form.password1.label required=form.password1.required %}
+
+          {{ form.password2.label }}
+          {% render_field form.password2 class="form-control" placeholder=form.password2.label required=form.password2.required %}
+        {% endif %}
+
+        {% if request.user.user_type == 'Mother_Organization_admin' %}
+          {{ form.first_name.label }}
+          {% render_field form.first_name class="form-control" placeholder=form.first_name.label required=form.first_name.required %}
+
+          {{ form.username.label }}
+          {% render_field form.username class="form-control" placeholder=form.username.label required=form.username.required %}
+
+          {{ form.email.label }}
+          {% render_field form.email class="form-control" placeholder=form.email.label required=form.email.required %}
+
+          {{ form.user_type.label }}
+          {% render_field form.user_type class="form-control" placeholder=form.user_type.label required=form.user_type.required%}
+
+          {{ form.sister_organization.label }}
+          {% render_field form.sister_organization class="form-control" placeholder=form.sister_organization.label required=form.sister_organization.required %}
+
+          {{ form.branch.label }}
+          {% render_field form.branch class="form-control" placeholder=form.branch.label required=form.branch.required %}
+
+          {{ form.password1.label }}
+          {% render_field form.password1 class="form-control" placeholder=form.password1.label required=form.password1.required %}
+
+          {{ form.password2.label }}
+          {% render_field form.password2 class="form-control" placeholder=form.password2.label required=form.password2.required %}
+        {% endif %}
+
+        {% if request.user.is_superuser == True %}
+          {{ form.first_name.label }}
+          {% render_field form.first_name class="form-control" placeholder=form.first_name.label required=form.first_name.required %}
+
+          {{ form.username.label }}
+          {% render_field form.username class="form-control" placeholder=form.username.label required=form.username.required %}
+
+          {{ form.email.label }}
+          {% render_field form.email class="form-control" placeholder=form.email.label required=form.email.required %}
+
+          {{ form.user_type.label }}
+          {% render_field form.user_type class="form-control" placeholder=form.user_type.label required=form.user_type.required %}
+
+          {{ form.mother_organization.label }}
+          {% render_field form.mother_organization class="form-control" placeholder=form.mother_organization.label required=form.mother_organization.required %}
+
+          {{ form.sister_organization.label }}
+          {% render_field form.sister_organization class="form-control" placeholder=form.sister_organization.label required=form.sister_organization.required %}
+
+          {{ form.branch.label }}
+          {% render_field form.branch class="form-control" placeholder=form.branch.label required=form.branch.required %}
+          
+          {{ form.signature.label }}
+          {% render_field form.signature class="form-control" placeholder=form.signature.label required=form.signature.required %}
+
+          {{ form.password1.label }}
+          {% render_field form.password1 class="form-control" placeholder=form.password1.label required=form.password1.required %}
+
+          {{ form.password2.label }}
+          {% render_field form.password2 class="form-control" placeholder=form.password2.label required=form.password2.required %}
+
+
+        {% endif %}
+      </div>
+      <div class="modal-footer">   
+        <button type="submit" class="cus-btn" ><i class="fa fa-floppy-o" ></i> Save</button>
+      </div>
+    </form>
+  </div>  
+</div>
+
+
+{% block JS %}
+
+<script type=text/javascript>
+  var redirect_url = "{% url 'user_index' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+</script>
+
+
+{% comment %} <script src="{% static 'js/registration_app/user/regular_user/create.js' %} "></script>
+<script src="{% static 'js/registration_app/user/create_user_modal.js' %}"></script> {% endcomment %}
+
+<script src="{% static 'js/registration_app/user/regular_user/create.js' %} "></script>
+
+
+{% endblock JS %}
+
+
+
+

@@ -1,0 +1,51 @@
+{% extends "commercial_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+ 
+{% endblock Style %}
+
+{% block MainContent %}
+
+    <div class="new-boxs mt-3">
+        <div class="row">
+            <div class="col-sm-6 col-md-4 col-lg-3">
+                <a href="{% url 'new_order_list' %}" class="newboxs {% if totat_order == 0 %} bgc-green {% else %}bg-warning {% endif %} card f_nd_b_dashboard_card " >
+                    <div class="newbox2 d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fa fa-folder-open green" aria-hidden="true"></i>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            
+                            {% if totat_order == 0 %}
+                                <h2>0</h2>
+                            {% else %}
+                                <h2>{{totat_order}}</h2>
+                            {% endif %}
+                            
+                            <h3>New Order</h3>
+                            <p></p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+
+{% block JS %}
+
+{% endblock JS %}
+
+
+

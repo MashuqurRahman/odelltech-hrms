@@ -1,0 +1,83 @@
+{% extends "factory_base.html" %}
+{% load static %}
+{% block title %}
+
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  {% if employee.image %}
+  <div class="row">
+      <div class=" offset-md-9 col-md-3 right">
+          <img src = "{{employee.image.url}}" class="img-fluid img-thumbnail" style="height:auto; max-width: 50%; float: right;" />
+      </div>
+  </div>
+  {% endif %}
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      User Information
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">User Name</th>
+                <td>{{user_info.username}}</td>
+              </tr>
+              {% if user_info.email %}
+             <tr>
+                <th scope="row" class="fw-bold">Email address</th>
+                <td class="text-capitalize">{{user_info.email}}</td>
+             </tr>
+             {% endif %}
+             {% if user_info.mother_organization %}
+             <tr>
+              <th scope="row" class="fw-bold">Mother Organization</th>
+              <td>{{user_info.mother_organization}}</td>
+             </tr>
+             {% endif %}
+             {% if user_info.branch %}
+            <tr>
+              <th scope="row" class="fw-bold">Branch</th>
+              <td>{{user_info.branch}}</td>
+            </tr>
+            {% endif %}
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                  <th scope="row" class="fw-bold">First name</th>
+                  <td>{{user_info.first_name}}</td>
+               </tr>
+              {% if user_info.user_type %}
+              <tr>
+                  <th scope="row" class="fw-bold">User type</th>
+                  <td>{{user_info.user_type}}</td>
+              </tr>
+              {% endif %}
+            {% if user_info.sister_organization %}
+            <tr>
+              <th scope="row" class="fw-bold">Sister Organization</th>
+              <td>{{user_info.sister_organization}}</td>
+            </tr>
+            {% endif %}
+          </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}

@@ -1,0 +1,33 @@
+<table class="table table-sm">
+    <thead>
+       
+      <tr class='table-warning'>
+        <th scope="col">#</th>
+        <th scope="col">Item</th>
+        <th scope="col">Style</th>
+        <th scope="col">Gmt Qty</th>
+        <th scope="col">Consumption</th>
+        
+        
+      </tr>
+    </thead>
+    <tbody>
+        {% for item in accessory_consumption_list %}
+        <tr>
+            <th scope="row">{{forloop.counter}}</th>
+            <td>{{item.0.consolidated_accessories.item}}</td>
+            <td>{{item.1}}</td>
+            <td>{{item.2}}</td>
+            {% comment %} <td>{{item.3}} {{item.4}} </td> {% endcomment %}
+            <td>{{item.5}} {{item.6.name}} </td>
+            {% comment %} <td>{{item.3}} {{item.4}} </td> {% endcomment %}
+           
+            
+          </tr>
+        
+        {% endfor %}
+      
+     
+     
+    </tbody>
+  </table>

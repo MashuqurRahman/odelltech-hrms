@@ -1,0 +1,36 @@
+ {% load static %}
+ <table class="table table-striped table-hover" id="eid_bonus">
+          <thead>
+              <tr>
+                <th>
+                    SL
+                </th>
+                <th>
+                    Name
+                </th>
+                <th>
+                    Designation
+                </th>
+                <th>
+                    Amount
+                </th>
+              </tr>
+          </thead>
+          <tbody>
+            {% for item in eid_bonus_list  %}
+              <tr>
+                <td>
+                    {{ forloop.counter }}
+                </td>
+                <td>
+                    {{ item.employee_name}}   
+                </td>
+                 <td>
+                    {{ item.employee.designation.name_en}}
+                </td>
+                <td>
+                    {{ item.amount}}
+                </td>
+               {% endfor %}
+          </tbody>
+      </table>

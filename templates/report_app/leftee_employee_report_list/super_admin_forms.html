@@ -1,0 +1,109 @@
+{% load crispy_forms_tags %}
+
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold"> 
+        Leftee Employee List
+        </h5>
+      </div>
+      <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="row">
+                <div class="col-md-4">
+                  {{leftee_sheet_form.mother_organization.label}}
+                </div>
+                <div class="col-md-6">
+                    {{leftee_sheet_form.mother_organization}}
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{leftee_sheet_form.sister_organization.label}}
+                </div>
+                <div class="col-md-6">
+                    {{leftee_sheet_form.sister_organization}}
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{leftee_sheet_form.branch.label}}
+                </div>
+                <div class="col-md-6">
+                    {{leftee_sheet_form.branch}}
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{leftee_sheet_form.department.label}}
+                </div>
+                <div class="col-md-6">
+                    {{leftee_sheet_form.department}}
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{leftee_sheet_form.designation.label}}
+                </div>
+                <div class="col-md-6">
+                    {{leftee_sheet_form.designation}}
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{leftee_sheet_form.employee.label}}
+                </div>
+                <div class="col-md-6">
+                    {{leftee_sheet_form.employee}}
+                </div>
+              </div>
+            </div>
+
+          
+            <div class="col-md-6">
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{year_month_wise_form.year.label}}
+                </div>
+                <div class="col-md-6">
+                    {{year_month_wise_form.year}}
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{year_month_wise_form.month.label}}
+                </div>
+                <div class="col-md-6">
+                    {{year_month_wise_form.month}}
+                </div>
+                
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{leftee_sheet_form.process.label}}
+                </div>
+                <div class="col-md-6">
+                    {{leftee_sheet_form.process}}
+                </div>
+              </div>
+              <div class="row mt-2">
+                <div class="col-md-4">
+                  {{leftee_sheet_form.number_of_days.label}}
+                </div>
+                <div class="col-md-6">
+                    {{leftee_sheet_form.number_of_days}}
+                </div>
+              </div>
+            </div>
+          </div>
+      </div> 
+    </div>
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px; ">
+      <div class="col-md-12" style="text-align: right;">
+          <button type="submit" class="cus-btn" >Submit</button>
+      </div>
+  </div>
+</form>

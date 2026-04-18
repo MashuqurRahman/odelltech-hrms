@@ -1,0 +1,57 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}<title>Copy Style</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+<div class="contents">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+        <div class="accordion-item">
+            <div class="card">
+                
+                <div class="card-header">
+                    <h5 class="mb-0 fw-bold">Add New Style</h5>
+                </div>
+
+                <div class="card-body">
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                                {{form.style|as_crispy_field}}
+                        </div>
+                        <div class="col-md-4">
+                            {{form.inquiry_receive_date|as_crispy_field}}
+                        </div>  
+                        <div class="col-md-4">
+                            {{form.season|as_crispy_field}}
+                        </div>
+                       
+                    </div>
+
+                    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+                        <div class="col-md-12 text-center">
+                            <button type="submit" class="cus-btn" >Submit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+    <script src="{% static 'js/merchant_app/query/style/script.js' %} "></script>
+    <script>
+ 
+    </script>
+{% endblock JS %}

@@ -1,0 +1,469 @@
+{% extends "base.html" %}
+{% load static %}
+{% load custom_filters %}
+{% load custom_tags %}
+{% debug %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}<title>Increment Approval Level</title>{% endblock title %}
+{% block Style %}
+
+
+
+<style>
+
+thead th{
+  font-weight: bold;
+}
+thead th,tbody td{
+  line-height: 1.3 !important;
+  padding: 5px;
+}
+
+.form-control:focus {
+  border-color: #dc3545;
+  outline: 0;
+  box-shadow: inherit;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 0.53rem 0.2rem;
+    font-size: 13px;
+    font-weight: normal;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #000000;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 0.2rem solid rgb(245, 233, 197);
+     /*border: 0.2rem solid #E9ECEF;*/
+
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border-radius: 0.2rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    text-decoration-skip-ink: none;
+}
+
+.row>* {
+    
+    max-width: 100%;
+    /* padding-right: calc(var(--bs-gutter-x)* .1);/
+    padding-left: calc(var(--bs-gutter-x)* .1); */
+    
+    margin-top: var(--bs-gutter-y);
+}
+
+
+
+
+  .fixed-width-select {
+    width: 100%; /* Make the select fill the column */
+    overflow: hidden;
+    white-space: nowrap; /* Prevent text wrapping */
+    text-overflow: ellipsis; /* Add ellipsis for long text */
+  }
+
+
+  .fixed-width-select option {
+    display: block;
+    white-space: nowrap;
+  }
+  
+  .btnn{
+      text-align: right;
+  }
+  
+  
+  
+.right{
+text-align: right !important;
+}
+.rowhight{
+height:5px !important;
+}
+.highlighted-row {
+        background-color: yellow !important; /* Replace with your desired background color */
+        /* Add any other CSS properties you want to apply to the highlighted row */
+    }
+
+
+table, th, td {
+    border: 1px solid #d3ced2;
+    border-collapse: collapse;
+    
+    }
+
+.table-container {
+        width: 100%;
+        overflow-x: scroll; /* Always show horizontal scrollbar */
+        position: relative;
+        border: 1px solid #ccc;
+        padding-bottom: 20px; /* Space for scrollbar */
+        height: auto; /* Adjust height as needed */
+    }
+table{
+    width:100%;
+    table-layout: fixed;
+    overflow-x: auto;
+}
+/* Ensure scrollbar is always visible */
+.table-container::-webkit-scrollbar {
+    height: 20px; /* Adjust scrollbar height */
+    background-color:rgb(252, 252, 252);
+    width:10% !important;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background-color: #6b99c3;
+    border-radius: 6px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background-color: #6b99c3;
+}
+.td50{
+    width:50%;
+    margin-left: 2px !important;
+}
+
+tr{
+    line-height: 40px !important;
+}
+
+.image-preview {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+#preview {
+    max-width: 97%;
+    max-height: 300px;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+}
+
+.required::after {
+        content: " *";
+        color: red;
+   
+    }
+
+.bg-pink{
+    background-color: #fbd4b4 !important;
+}
+
+.table-title {
+    padding: 1px 1px !important;
+    border-bottom: 1px solid #ebedf2;
+    position: relative;
+}
+.table-header {
+    padding: 0px;
+}
+
+
+.fixed-width-column {
+    width: 200px; /* Fixed column width */
+    min-width: 200px;
+    max-width: 200px;
+  }
+
+
+.width-class{
+    height:300px !important;
+    width:300px !important;
+
+}
+
+.table-container{
+  position: relative;
+  overflow-x: auto;
+  overflow-y: auto;
+  height: 45vh;
+}
+thead tr, td, th {
+  font-size: 12px !important;
+}
+.fixed th,
+.fixed tr,
+.fixed td {
+  position: sticky;
+  z-index: 2;
+}
+.fixed th{
+  position: sticky;
+  top: -2px;
+  background: rgb(204 231 236)!important; 
+}
+.fixed td {
+  position: sticky;
+  background: #fff;
+}
+.fixed thead tr:nth-child(1){
+  top: -30px;
+  z-index: 4;
+}
+.fixed th:nth-child(1),
+.fixed td:nth-child(1) {
+  left: -0.01%;
+  z-index: 4;
+}
+.fixed th:nth-child(2),
+.fixed td:nth-child(2) {
+  left: 5.9%;
+  z-index: 4;
+}
+
+
+</style>
+
+
+
+
+
+
+
+
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents" style="font-size: 12px !important; font-family: Arial, Helvetica, sans-serif !important; font-weight: 200;">
+{% if messages %}
+{% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+{% endfor %}
+{% endif %}
+
+
+
+
+
+{% comment %} modal section- Accessory Update MODAL {% endcomment %}
+
+<div class="modal fade" id="accessoryUpdateModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="accessoryUpdateModalLabel" aria-hidden="true">
+ <form action=""  method="POST" enctype="multipart/form-data" autocomplete="off" id="accessoryUpdateForm">
+
+    {% csrf_token %}
+
+
+
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" ><i class="fa fa-university" aria-hidden="true"></i>Accessory </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                
+            </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div class="card mt-2">
+    <div class="bg-light card-header fw-bold">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="d-flex justify-content-start">
+                    <h5>Increment Approval</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="filter_form m-3">
+      <form method="POST" id="personForm" novalidate>
+        {% csrf_token %}
+          <div class="row">
+           <div class="col-md-3">
+                {{month_form.month|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{month_form.year|as_crispy_field }}
+            </div>  
+  
+            <div class="col-md-1" style="margin-top: 32px;">
+              <button type="submit" class="cus-btn">Show</button>
+            </div>
+            </div>
+        </div>
+      </form>
+    </div>
+
+    {% if requests_data %}
+   
+      <div class="card mt-2">
+      <div class="bg-light card-header fw-bold">
+          <div class="row">
+            <div class="col-md-12 right bg-light">
+              <a href="{% url 'approval-entry-index' %}" type="button" style="" class="cus-btn bg-success" >All Done</a>
+            </div>
+          </div>
+      </div> 
+   
+    {% for increment_type, data_list in requests_data.items %}
+    {% if data_list %}
+    <form method="POST">
+      {% csrf_token %}
+      <div class="card mt-2">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="card-header bg-light fw-bold">                
+              {{ increment_type|title }} ({{month}}-{{year}})
+            </div>
+          </div>
+            <div class="col-md-8 right bg-light">
+              <button type="submit" style="background:#FC6736" class="cus-btn" name="{{ increment_type|title }}">Approve</button>
+            </div>
+            
+         
+        </div>
+          
+
+      <div class="table-header table-container">
+
+          <table class="table-hover fixed" id="accessory-table" style="width:200% !important;">
+              <thead style="background-color: rgb(204 231 236)!important;">
+
+                  <tr>
+                      <th class="text-center" style="width: 3% !important;">SL</th>
+                      <th style="width: 8% !important;">Employee</th>
+                      <th>Department</th>
+                      <th>Designation</th> 
+                      <th>Joining Date</th>
+                      <th>Gross Salary</th>
+                      <th>Last Inc</th>
+                      <th>Last Inc Amt</th>
+                      <th>Inc Amt</th> 
+                      {% for level in approval_levels %}
+                          <th style="width: 8% !important;">{{ level.name }}</th>
+                      {% endfor %}
+                      <th>Action</th>
+
+                  </tr>
+              </thead>
+              <tbody>
+                  {% for data in data_list %}
+                      {% ifchanged data.request.employee.branch %}
+                          <tr>
+                              <td colspan="15" class="fw-bold text-center bg-light">
+                                  {{ data.request.employee.branch }}
+                              </td>
+                          </tr>
+                      {% endifchanged %}
+                      <tr>
+                          <td class="text-center">{{forloop.counter}}</td>
+
+                          <td class="text-break">{{ data.request.employee.name_en }} : {{ data.request.employee.employee_code }}</td>
+                          <td>{{ data.request.employee.department }}</td>
+                          <td>{{ data.request.employee.designation}}</td> 
+                          <td>{{ data.request.employee.joining_date}}</td>
+                          <td class="gross-salary">{{ data.request.previous_gross }}</td>
+                          <td>{% if data.request.recent_increment %}{{ data.request.recent_increment.month_year }} {% else %} N/A{% endif %}</td>
+                          <td>{% if data.request.recent_increment %}{{ data.request.recent_increment.amount }} {% else %} 0{% endif %}</td>
+                          <td>{{ data.request.increment_amount }}</td>
+                          {% for level in approval_levels %}
+                              <td>
+                                  {% with approval=data.approvals|get_item:level.id %}
+                                      {% if approval %}
+                                          {% if approval.ap_status.status == "approved" %}
+
+                               
+                                            {{ approval.ap_status.approved_amount }} <span class="m-2">({{ approval.ap_status.percentage }}%)</span>
+
+                                            
+                                              
+                                          {% elif approval.is_form %}
+                                            {% comment %} <div class="input-group">
+                                              <input type="hidden" name="approval_ids[]" value="{{ approval.ap_status.id }}">
+                                              <input type="number" class="form-control dgm-input" name="approved_amount_{{ approval.ap_status.id }}" 
+                                                     value="{{ approval.initial }}" required >
+                                                      <div class="input-group-prepend">
+                                                        <span class="input-group-text percentage-span" id="validationTooltipUsernamePrepend" style="font:5px">  </span>
+                                                      </div>
+                                                    </div> {% endcomment %}
+                                                    <div class="d-flex align-items-center">
+                                                        <input type="hidden" name="approval_ids[]" value="{{ approval.ap_status.id }}">
+                                                        <input type="number" class="form-control dgm-input flex-grow-1" name="approved_amount_{{ approval.ap_status.id }}" 
+                                                               value="{{ approval.initial }}" required style="width: 60%;">
+                                                        <span class="input-group-text percentage-span text-center" style="width: 40%;">%</span>
+                                                    </div>
+                                          {% else %}
+                                              ⏳ Pending
+                                          {% endif %}
+                                      {% else %}
+                                          ⏳ Pending
+                                      {% endif %}
+                                  {% endwith %}
+                              </td>
+                          {% endfor %}
+                          <td>
+                            <ul class="action">
+                   
+                              <li>
+                                 <a type="button" href="{% url 'approval-level-wise-update' data.request.id %}">
+                                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                                  </a> 
+                                  
+                                </li>
+                          </ul>
+                          </td>
+                      </tr>
+
+                  {% endfor %}
+              </tbody>
+          </table>
+        </form>
+
+        </div>
+        
+      </div>
+   
+    {% endif %}
+    {% endfor %}
+
+    {% endif %}
+</div>
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+  $(document).ready(function() {
+    $("#id_month").select2();
+    $("#id_year").select2();
+  });
+
+  document.querySelectorAll('.dgm-input').forEach(input => {
+    function updatePercentage() {
+        let row = input.closest('tr');
+        let grossSalary = parseFloat(row.querySelector('.gross-salary').textContent);
+        
+        Salary = grossSalary-2450;
+        let dgmValue = parseFloat(input.value) || 0;
+        let percentage = ((dgmValue / Salary) * 100).toFixed(2); // Calculate %
+        row.querySelector('.percentage-span').textContent = percentage + '%'; // Update span
+    }
+
+    // Run initially to set percentage values
+    updatePercentage();
+
+    // Update on input event
+    input.addEventListener('input', updatePercentage);
+});
+
+</script>
+{% endblock JS %}

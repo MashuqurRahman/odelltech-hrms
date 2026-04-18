@@ -1,0 +1,2413 @@
+{% extends "merchant_base.html" %}
+
+{% load static %}
+{% load custom_filters %}
+{% debug %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}<title>Update Style</title>{% endblock title %}
+{% block Style %}
+
+
+
+<style>
+
+.form-control:focus {
+  border-color: #dc3545;
+  outline: 0;
+  box-shadow: inherit;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 0.53rem 0.2rem;
+    font-size: 13px;
+    font-weight: normal;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #000000;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ffffff;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border-radius: 0rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    text-decoration-skip-ink: none;
+}
+
+.row>* {
+    
+    max-width: 100%;
+    /* padding-right: calc(var(--bs-gutter-x)* .1);/
+    padding-left: calc(var(--bs-gutter-x)* .1); */
+    
+    margin-top: var(--bs-gutter-y);
+}
+.select2-container .select2-selection--single {
+    height: 100% !important;
+    border-radius: 0rem !important;
+    border-color: #ffffff !important;
+  
+
+
+}
+
+.select2-container .select2-selection--single .select2-selection__rendered {
+    display: block;
+    
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px !important;
+    border-radius: 0rem !important;
+    border-color: #ffffff !important;
+    
+}
+
+
+
+.select2-selection__arrow {
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0px !important;
+    background: #c2d696 !important;
+    border-top-right-radius: 0px !important;
+    border-bottom-right-radius: 0px !important;
+  }
+  .select2-container--open .select2-dropdown {
+    width: auto !important; /* Allow the dropdown to expand */
+    /*min-width: 100%;  Ensure it takes full width */
+    z-index: 99999999;
+  } 
+
+  .fixed-width-select {
+    width: 100%; /* Make the select fill the column */
+    overflow: hidden;
+    white-space: nowrap; /* Prevent text wrapping */
+    text-overflow: ellipsis; /* Add ellipsis for long text */
+  }
+
+
+  .fixed-width-select option {
+    display: block;
+    white-space: nowrap;
+  }
+  
+  .btnn{
+      text-align: right;
+  }
+  
+  
+  
+.right{
+text-align: right !important;
+}
+.rowhight{
+height:5px !important;
+}
+.highlighted-row {
+        background-color: yellow !important; /* Replace with your desired background color */
+        /* Add any other CSS properties you want to apply to the highlighted row */
+    }
+
+
+table, th, td {
+    border: 1px solid #b0b5d4;
+    border-collapse: collapse;
+    
+    }
+
+.table-container {
+        width: 100%;
+        overflow-x: scroll; /* Always show horizontal scrollbar */
+        position: relative;
+        border: 1px solid #ccc;
+        padding-bottom: 20px; /* Space for scrollbar */
+        height: auto; /* Adjust height as needed */
+    }
+table{
+    width:100%;
+    table-layout: fixed;
+    overflow-x: auto;
+}
+/* Ensure scrollbar is always visible */
+.table-container::-webkit-scrollbar {
+    height: 15px; /* Adjust scrollbar height */
+    background-color: #f1f1f1;
+    width:10% !important;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background-color:rgb(121, 173, 221);
+    border-radius: 6px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background-color: #6b99c3;
+}
+.td50{
+    width:50%;
+    margin-left: 2px !important;
+}
+
+tr{
+    line-height: 40px !important;
+}
+
+.image-preview {
+
+        flex-direction: column;
+        align-items: center;
+    }
+#preview {
+    max-width: 97%;
+    max-height: 300px;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+}
+
+.required::after {
+        content: " *";
+        color: red;
+   
+    }
+
+.bg-pink{
+    background-color: #fbd4b4 !important;
+}
+
+.table-title {
+    padding: 1px 1px !important;
+    border-bottom: 1px solid #ebedf2;
+    position: relative;
+}
+.table-header {
+    padding: 0px;
+}
+
+
+.fixed-width-column {
+    width: 200px; /* Fixed column width */
+    min-width: 200px;
+    max-width: 200px;
+  }
+
+
+.width-class{
+    height:300px !important;
+    width:300px !important;
+
+}
+
+   
+</style>
+
+
+
+
+
+
+
+
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents" style="font-size: 12px !important; font-family: Arial, Helvetica, sans-serif !important; font-weight: 200;">
+{% if messages %}
+{% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+{% endfor %}
+{% endif %}
+
+
+
+
+
+{% comment %} modal section- Accessory Update MODAL {% endcomment %}
+
+<div class="modal fade" id="accessoryUpdateModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="accessoryUpdateModalLabel" aria-hidden="true">
+ <form action=""  method="POST" enctype="multipart/form-data" autocomplete="off" id="accessoryUpdateForm">
+
+    {% csrf_token %}
+
+
+
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" ><i class="fa fa-university" aria-hidden="true"></i>Accessory </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                
+            </div>
+                       
+            
+
+            </div>
+            
+            
+            
+        </div>
+    </div>
+</form>
+
+
+{% comment %} End modal section {% endcomment %}
+
+<div class="card mt-2">
+    <div class="bg-light card-header fw-bold">
+        <div class="row">
+            <!-- Left Section for Style Summary -->
+            <div class="col-md-8">
+                <div class="d-flex justify-content-start">
+                    <span>MOQ Wise Budget Assumption</span>
+                </div>
+            </div>
+
+            <!-- Right Section for Form and Button -->
+            <div class="col-md-4">
+                <div class="d-flex justify-content-end align-items-center">
+                    <form method="GET" id="decimal-form" class="mr-2">
+                        <!-- Render the form -->
+                        {% render_field decimal_form.decimal_places class="form-control" %}
+                    </form>
+                    <a href="{% url 'merchant_style_index' %}">
+                        <button style="background-color: #ff9a00 !important" class="cus-btn">
+                            ALL DONE
+                        </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="table-header" style="background-color: #FFF1D5">
+
+    <div class="row" >
+        <div class="col-md-4">
+            <table class="" >
+            <tbody >
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Style Number</span></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style}}</p>  </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Buyer</span></th>
+                    <td> <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.buyer_display.buyer}} </p></td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Fabric</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{moq_budgets.moq_fabric_cost|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Accessory</span></th>
+                    <td >
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{moq_budgets.moq_accessory_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Wash</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{moq_budgets.moq_wash_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Embroidery</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{moq_budgets.moq_embroidery_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Print</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{moq_budgets.moq_print_cost|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+
+
+                
+            
+            </tbody>
+            </table>
+        </div>
+
+
+        <div class="col-md-4">
+            <table class="">
+            <tbody>
+                
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Test</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{moq_budgets.moq_test_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">CM</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{moq_budgets.moq_cm_cost|floatformat:decimal_places}} </p>
+                    </td>
+                    
+                </tr>
+
+                
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Commercial</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{moq_budgets.moq_commercial_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Agent Com1</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{moq_budgets.moq_agent_com1_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Agent Com2</span></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{moq_budgets.moq_agent_com2_cost|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Freight</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{moq_budgets.moq_freight|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Insurance</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{moq_budgets.moq_insurance|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                
+
+                    
+                
+            </tbody>
+            </table>
+        
+
+        
+        </div>
+
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Profit Margin</span></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{moq_budgets.moq_profit_margin|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Duty</span></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{moq_budgets.moq_duty|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Courier Cost</span></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{moq_budgets.moq_courrier_cost|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Others</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{moq_budgets.moq_others|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">{{style.get_mode_of_price_display}}</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{total_quoted_value|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Team</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> {{style.team}} </p>
+                    </td>
+
+                </tr>
+                
+                {% if request.user.is_superuser %}
+
+                <tr>
+                    <th style="font-size: 12px !important; line-height:1.3" scope="row" class="fw-bold td50"><p style="font-size: 12px !important;" class="m-2">Approvals</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.is_cost_submit_status}}</p>
+                    </td>
+
+                </tr>
+                
+                {% endif %}
+
+
+                
+            
+            </tbody>
+            </table>
+        </div>
+
+
+
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="card mt-2">
+    <div class="bg-light card-header fw-bold">
+        <div class="row">
+            <!-- Left Section for Style Summary -->
+            <div class="col-md-8">
+                <div class="d-flex justify-content-start">
+                    <span>Style Summary</span>
+                </div>
+            </div>
+
+            <!-- Right Section for Form and Button -->
+            <div class="col-md-4">
+               
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="table-header" style="background-color: #d7d7d7">
+
+    <div class="row" >
+        <div class="col-md-4">
+            <table class="" >
+            <tbody >
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Style Number</span></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style}}</p>  </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Buyer</span></th>
+                    <td> <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.buyer_display.buyer}} </p></td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Fabric</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{style_summary.total_fabric_cost|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Accessory</span></th>
+                    <td >
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{style_summary.grand_total_accessory_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Wash</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{style_summary.total_washing_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Embroidery</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{style_summary.total_embroidary_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Print</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{style_summary.grand_total_print_cost|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+
+
+                
+            
+            </tbody>
+            </table>
+        </div>
+
+
+        <div class="col-md-4">
+            <table class="">
+            <tbody>
+                
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Test</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{style_summary.total_test_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">CM</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{style_summary.cm|floatformat:decimal_places}} </p>
+                    </td>
+                    
+                </tr>
+
+                
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Commercial</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{style_summary.commercial_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Agent Com1</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{style_summary.agent_commission1|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Agent Com2</span></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{style_summary.agent_commission2|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Freight</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{style_summary.freight|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Insurance</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{style_summary.insurance|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                
+
+                    
+                
+            </tbody>
+            </table>
+        
+
+        
+        </div>
+
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Profit Margin</span></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{style_summary.profit_margin|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Duty</span></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{style_summary.duty|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Courier Cost</span></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">  ${{style_summary.courier_cost|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Others</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{style_summary.others|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">{{style.get_mode_of_price_display}}</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{total_cost|floatformat:decimal_places }} </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Team</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> {{style.team}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2">Total Quoted Value(MOQ)</span></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{total_quoted_value|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                {% if request.user.is_superuser %}
+
+                <tr>
+                    <th style="font-size: 12px !important; line-height:1.3" scope="row" class="fw-bold td50"><p style="font-size: 12px !important;" class="m-2">Approvals</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.is_cost_submit_status}}</p>
+                    </td>
+
+                </tr>
+                
+                {% endif %}
+
+
+                
+            
+            </tbody>
+            </table>
+        </div>
+
+
+
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" id="styleCreateForm">
+        {% csrf_token %}
+                    
+                        <div class="card mt-2">
+                            <div class="bg-light card-header fw-bold">
+                            Style Details
+                        
+                            <a href=""> 
+                                <button  style="float: right; background-color: #4A90E2!important"  class="cus-btn right"  type="submit" name="style_submit">
+                                    
+                                  Style  Save
+                                    
+                                </button>
+                            </a>
+                            </div>
+                        <div class="table-header">
+                    
+                        <div class="row">
+                        <div class="col-md-6">
+                            <table class="" >
+                            <tbody>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Inquiry Receive Date</span></th>
+                                    <td>{% render_field form.inquiry_recevie_date class="form-control" %}  </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Buyer</span></th>
+                                    <td> {% render_field form.buyer class="form-control" %}</td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Brand</span></th>
+                                    <td>
+                                        {% render_field form.brand class="form-control" %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Agent</span></th>
+                                    <td>{% render_field form.agent class="form-control" %}</td>
+                                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Season</span></th>
+                                    <td>{% render_field form.season class="form-control" %}</td>
+                    
+                                </tr>
+                    
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Style Number</span></th>
+                                    <td>{% render_field form.style_number class="form-control" %}</td>
+                    
+                                </tr>
+                    
+                    
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Style Description</span></th>
+                                    <td>{% render_field form.style_description class="form-control" %}</td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Approximate Quantity</span></th>
+                                    <td>{% render_field form.approx_quantity class="form-control" %}</td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">MOQ</span></th>
+                                    <td>{% render_field form.moq class="form-control" %}</td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Org. Sample Rcv Status</span></th>
+                                    <td>{% render_field form.original_sample_recevied_status class="form-control" %}</td>
+                                    
+                                </tr>
+                               
+                            </tbody>
+                            </table>
+                        </div>
+                    
+                    
+                        <div class="col-md-6">
+                            <table class="">
+                            <tbody>
+                                
+                    
+                                
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Folding Method</span></th>
+                                    <td>{% render_field form.folding_method class="form-control" %}</td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Buyer Target Price($)</span></th>
+                                    <td>{% render_field form.buyer_target_price class="form-control" %}</td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Mode of Price</span></th>
+                    
+                                    <td>
+                                        {% render_field form.mode_of_price class="form-control" %}
+                    
+                    
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Mode of Order</span></th>
+                                    <td>{% render_field form.mode_of_order class="form-control" %}</td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Ex Factory</span></th>
+                                    <td> {% render_field form.ex_factory class="form-control" %}</td>
+                    
+                                </tr>
+
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Destination</span></th>
+                                    <td> {% render_field form.destination class="form-control" %}</td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Beneficiary Factory</span></th>
+                    
+                                    <td>
+                                        {% render_field form.factory class="form-control" %}
+                    
+                    
+                                    </td>
+                                </tr>
+                    
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Production Factory(Own)</span></th>
+                    
+                                    <td>
+                                        {% render_field form.production_factory class="form-control" %}
+
+                                        
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Sub Contract Factory</span></th>
+                                    <td>{% render_field form.sub_contract_factroy class="form-control" %}</td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2 required">Team</span></th>
+                                    <td>
+                                        {% render_field form.team class="form-control" %}
+
+                    
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Remarks</span></th>
+                                    <td>{% render_field form.remarks class="form-control" %}</td>
+                    
+                                </tr>
+                                
+                                
+                                
+                            </tbody>
+                            </table>
+                                                     
+                        </div>
+
+                        <div class="col-md-12 mt-3">
+                            <table class="">
+                            <tbody>
+                               
+                               
+                                <tr>
+                                    <th scope="row" class="fw-bold td50 text-center" colspan="2" style="background-color:rgb(207, 210, 231);">Files and Documents </span></th>
+                                    
+                    
+                                </tr>
+                    
+
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Techpack</span></th>
+                                    {% comment %} <td>{% render_field form.techpack class="form-control" %}</td> {% endcomment %}
+                                    <td>{{ form.techpack|as_crispy_field}}</td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Consumption</span></th>
+                                  
+                                    <td>{{ form.consumption|as_crispy_field}}</td>
+                    
+                                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Minimarker</span></th>
+                                  
+                                    <td>{{ form.minimarker|as_crispy_field}}</td>
+                    
+                                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Spec Sheet</span></th>
+                                   
+                                    <td>{{ form.spec_sheet|as_crispy_field}}</td>
+
+                                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold td50"><span class="m-2">Sketch</span></th>
+                                    <td>
+                                        <div class="image-preview">
+                                            {{ form.sketch|as_crispy_field}}
+                                            
+                                            {% comment %} {% render_field form.sketch class="form-control" id="imageInput" accept="image/*"  %} {% endcomment %}
+                                            {% comment %} <input type="file" id="imageInput"  class="form-control" accept="image/*"> {% endcomment %}
+                                            
+                                        </div>
+
+
+                                        <div class="row">
+                                            <div class="col-md-6"></div>
+                                            <div class="col-md-6">
+                                                <img id="preview"  width=100% class="right" style="height:300px !important; width: 300px !important; display: none; float: right;" alt="Image Preview" >
+                                          
+                                                {% if form.instance.sketch %}
+                                               
+                                                   <img id="imagePreview"    src="{{ form.instance.sketch.url }}" class="right"
+                                                     class="right" style="height:300px !important; width: 300px!important; float: right;">
+                                              
+                                               {% endif %}
+                                            </div>                           
+                                       </div>
+                    
+                    
+                                    </td>
+                                </tr>
+                                
+                            </tbody>
+                            
+                            </table>
+
+                            
+                           
+                        </div>
+
+                        </div>
+                        </div>
+                    </div>
+                    
+                    
+
+    
+
+
+
+                </form>
+    
+
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" id="">
+        {% csrf_token %}
+        <div class="card mt-2">
+            <div class="card-header bg-light fw-bold">                
+              Fabrics
+
+              <a href=""> 
+                <button  style="float: right; background-color: #4A90E2!important"  class="cus-btn right"  type="submit" name="fab_submit">
+                    
+                  Save Fabrics
+                    
+                </button>
+            </a>
+        
+            
+
+        </div>
+        <div class="table-header table-container">
+            <table class="table-hover" id="fabric-table" style="width:120% !important;">
+                <thead style="background-color: rgb(204 231 236);">
+                    <tr>
+                        <th class="fw-bold" width="1.5%" style="font-size:12px !important;">SL</th>
+                        <th width="7.1%" class="fw-bold text-center required" style="font-size:12px !important;" >Fab Cat</th>
+                        <th  width="7.3%"  class="fw-bold text-center" style="font-size:12px !important;">Reference</th>
+                        <th  width="10.15%"  class="fw-bold text-center required" style="font-size:12px !important;">Composition</th>
+                        <th  width="7.1%"  class="fw-bold text-center required" style="font-size:12px !important;">Type</th>
+                        <th  width="7.1%"  class="fw-bold text-center required" style="font-size:12px !important;">Application</th>
+                        <th  width="7.1%"  class="fw-bold text-center" style="font-size:12px !important;">Mill</th>
+                        <th  width="7.1%"  class="fw-bold text-center" style="font-size:12px !important;">Mill type</th>
+                        <th  width="7.1%"  class="fw-bold text-center" style="font-size:12px !important;">Mill Origin</th>
+                        <th  width="7.1%"  class="fw-bold text-center required" style="font-size:12px !important;">Consump</th>
+                        <th  width="5.1%"  class="fw-bold text-center required" style="font-size:12px !important;">Wastage %</th>
+                        <th  width="5.1%"  class="fw-bold text-center required" style="font-size:12px !important;">Unit</th>
+                        <th  width="7.1%"  class="fw-bold text-center" style="font-size:12px !important;">Usage</th>
+                        <th  width="7.1%"  class="fw-bold text-center"style="font-size:12px !important;">Cost/unit</th>
+                        <th  width="10%"  class="fw-bold text-center"style="font-size:12px !important;">Total Cost</th>
+                        <th  width="4%"  class="fw-bold text-center"style="font-size:12px !important;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="fabric_table_body">
+                
+                    {{ fabric_material_formset.management_form }}
+                {% for form in fabric_material_formset %}
+                        {% for hidden in form.hidden_fields %}
+                                {{ hidden }}
+                        {% endfor %}
+                <tr id="fabric_form">
+                    <td id="id_sl" class="text-center">{{forloop.counter}}</td>
+                    <td class="text-center">
+                          {% render_field form.fabric_category class="form-control select2"   %}
+                    </td> 
+                    <td>
+                        {% render_field form.reference class="form-control"   %}
+                     </td>
+                    <td style="line-height: 1.5;" class="text-center">
+                        {% render_field form.composition class="form-control"   %}
+                    </td>
+                    <td class="text-center">
+                        {% render_field form.fabric_type class="form-control"   %}
+                    </td>
+                    <td class="text-center">
+                        
+                        {% render_field form.fabric_application_model class="form-control select2"   %}
+
+                    </td>
+                    <td class="text-center fixed-width-column">
+                        {% render_field form.mill_name class="form-control select2 .fixed-width-select"   %}
+
+                    </td>
+                    <td class="text-center">
+                        {% render_field form.mill_type class="form-control select2"   %}
+                       
+                    </td>
+                    <td class="text-center">
+                        {% render_field form.mill_origin class="form-control"   %}
+                        
+                    </td>
+                    <td class="text-center">
+                        {% render_field form.consumption class="form-control consumption"   %}
+
+                    </td>
+                    <td class="text-center">
+                        {% render_field form.wastage class="form-control wastage"   %}
+
+                    </td>
+                    <td class="text-center">
+                        {% render_field form.unit class="form-control select2"   %}
+
+                    </td>
+                    <td class="text-center">{% render_field form.total_usages class="form-control total_usages"   %}</td>
+
+                    <td class="text-center">
+                        {% render_field form.cost_per_unit class="form-control cost_per_unit "   %}
+
+                    </td>
+                    
+                    <td class="text-center">{% render_field form.total_cost class="form-control total_cost"   %}</td>
+                    {% if form.instance  and form.instance.pk%}
+                        <td>
+                            <ul class="action text-center">
+                                
+
+                                <li>
+                                   
+                                    <a href="{% url 'fabric_mat_costing_delete' form.instance.id %}" onclick="SweetDeleteFabric(event,this.href)">
+                                        <i aria-hidden="true" class="fa fa-trash"></i>
+                                    </a> 
+                                </li>
+                            </ul>
+                        </td>
+                    {% endif %}
+
+
+                </tr>
+                
+                {% endfor %}
+
+
+                
+                </tbody>
+            </table>
+            <div class="btn">
+                <button id="fabric_add_row" class="btn mt-2" style="background-color: #37a000; color: white;"><i class="fa fa-plus " aria-hidden="true"></i></button>
+                <button id="fabric_remove_row" class="btn mt-2 mx-1" style="background-color: red; color: white;"><i class="fa fa-minus" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>
+
+
+    </form>
+
+
+
+
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" id="">
+        {% csrf_token %}
+
+        <div class="card mt-2">
+            <div class="card-header bg-light fw-bold">                
+              Accessories
+
+              <a href=""> 
+                <button  style="float: right; background-color: #4A90E2!important"  class="cus-btn right"  type="submit" name="acc_submit">
+                    
+                  Save Accessories
+                    
+                </button>
+            </a>
+               
+          
+
+        </div>
+        <div class="table-header table-container">
+            <table class="table-hover" id="accessory-table" style="width:120% !important;">
+                <thead style="background-color: rgb(204 231 236);">
+                    <tr>
+                        <th class="fw-bold text-center" width="3.5%" style="font-size:12px !important;">SL</th>
+                        <th width="8.4%" class="fw-bold text-center required" style="font-size:12px !important;" >Accessory</th>
+                        <th  width="10.3%"  class="fw-bold text-center" style="font-size:12px !important;">Description</th>
+                        
+                        <th  width="12.1%"  class="fw-bold text-center" style="font-size:12px !important;">Supplier</th>
+                       
+                        
+                        <th  width="7.1%"  class="fw-bold text-center " style="font-size:12px !important;">S. Type</th>
+                        <th  width="7.1%"  class="fw-bold text-center " style="font-size:12px !important;">S. origin</th>
+                        <th  width="7.1%"  class="fw-bold text-center required" style="font-size:12px !important;">Consump</th>
+                        <th  width="7.1%"  class="fw-bold text-center required" style="font-size:12px !important;">Wastage %</th>
+                        <th  width="7.1%"  class="fw-bold text-center required" style="font-size:12px !important;">Unit</th>
+                        <th  width="7.1%"  class="fw-bold text-center" style="font-size:12px !important;">Usage</th>
+                        <th  width="7.1%"  class="fw-bold text-center"style="font-size:12px !important;">Cost/unit</th>
+                        <th  width="10%"  class="fw-bold text-center"style="font-size:12px !important;">Total Cost</th>
+                        <th  width="6%"  class="fw-bold text-center"style="font-size:12px !important;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="accessory_table_body">
+                    {% for accessory in accessory_costing  %}
+
+                    <tr style="line-height:1.3 !important;" >
+                        <td class="text-center">{{forloop.counter}}</td>
+                        
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> {{accessory}}</p></td>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> {{accessory.material_description}}</p></td>
+                        <td style="font-size: 12px !important;"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> {{accessory.supplier}}</p></td>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> {{accessory.supplier_type}}</p></td>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> {{accessory.supplier_origin}}</p></td>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> {{accessory.consumption|floatformat:decimal_places}}</p></td>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> {{accessory.wastage|floatformat:decimal_places}}</p></td>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> {{accessory.unit}}</p></td>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> {{accessory.total_uses|floatformat:decimal_places}}</p></td>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{accessory.cost_accessory.cost_per_unit|floatformat:decimal_places}}</p></td>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;"> ${{accessory.cost_accessory.total_cost|floatformat:decimal_places}}</p> </td>  {% comment %}cost_accessory is related object {% endcomment %}
+
+                        <td>
+                            <ul class="action">
+                                <li>
+                                    <a href="" type="button" data-bs-toggle="modal" data-bs-target="#accessoryUpdateModal" aria-hidden="true" data-id="{{accessory.id}}">
+                                        <i aria-hidden="true" class="fa fa-pencil" ></i>
+                                    </a>
+                               
+                                </li>
+
+                                <li>
+                                     <a href="{% url 'accessory_mat_costing_delete' accessory.id %}" onclick="SweetDelete(event,this.href)">
+                                        <i aria-hidden="true" class="fa fa-trash"></i>
+                                    </a> 
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    {% endfor %}
+
+                    {% if accessory_costing %}
+
+                    <tr style="background-color: #e3f2e3">
+                        <td></td>
+                        <td colspan=12 class="fw-bold text">ADD NEW</td>
+                    </tr>
+
+                    <tr>
+                        <th class="fw-bold text-center" width="3.5%" style="font-size:12px !important;">SL</th>
+                        <th width="8.4%" class="fw-bold text-center required" style="font-size:12px !important;" >Accessory</th>
+                        <th  width="10.3%"  class="fw-bold text-center" style="font-size:12px !important;">Description</th>
+                        
+                        <th  width="12.1%"  class="fw-bold text-center" style="font-size:12px !important;">Supplier</th>
+                       
+                        
+                        <th  width="7.1%"  class="fw-bold text-center " style="font-size:12px !important;">S. Type</th>
+                        <th  width="7.1%"  class="fw-bold text-center " style="font-size:12px !important;">S. origin</th>
+                        <th  width="7.1%"  class="fw-bold text-center required" style="font-size:12px !important;">Consump</th>
+                        <th  width="7.1%"  class="fw-bold text-center required" style="font-size:12px !important;">Wastage %</th>
+                        <th  width="7.1%"  class="fw-bold text-center required" style="font-size:12px !important;">Unit</th>
+                        <th  width="7.1%"  class="fw-bold text-center" style="font-size:12px !important;">Usage</th>
+                        <th  width="7.1%"  class="fw-bold text-center"style="font-size:12px !important;">Cost/unit</th>
+                        <th  width="10%"  class="fw-bold text-center"style="font-size:12px !important;">Total Cost</th>
+                        <th  width="6%"  class="fw-bold text-center"style="font-size:12px !important;">Action</th>
+                    </tr>
+
+                    {% endif %}
+
+
+                
+                    {{ accessory_material_formset.management_form }}
+                {% for form in accessory_material_formset %}
+                        {% for hidden in form.hidden_fields %}
+                                {{ hidden }}
+                        {% endfor %}
+                <tr id="accessory_form">
+                    <td id="id_accessory_sl" class="text-center">{{forloop.counter}}</td>
+                    <td class="text-center">
+                          {% render_field form.accesory class="form-control select2"   %}
+                    </td> 
+                    <td>
+                        {% render_field form.material_description class="form-control"   %}
+                     </td>
+                    <td style="line-height: 1.5;" class="text-center">
+                        {% render_field form.supplier class="form-control select2"   %}
+                    </td>
+                    <td class="text-center">
+                        {% render_field form.supplier_type class="form-control"   %}
+                    </td>
+                    <td class="text-center">
+                        
+                        {% render_field form.supplier_origin class="form-control"   %}
+
+                    </td>
+                   
+                    <td class="text-center">
+                        {% render_field form.consumption class="form-control consumption"   %}
+
+                    </td>
+                    <td class="text-center">
+                        {% render_field form.wastage class="form-control wastage"   %}
+
+                    </td>
+                    <td class="text-center">
+                        {% render_field form.unit class="form-control "   %}
+
+                    </td>
+                    <td class="text-center">{% render_field form.total_usages class="form-control total_usages"   %}</td>
+
+                    <td class="text-center">
+                        {% render_field form.cost_per_unit class="form-control cost_per_unit "   %}
+
+                    </td>
+                    
+                    <td class="text-center">{% render_field form.total_cost class="form-control total_cost"   %}</td>
+                    <td></td>
+
+
+
+                </tr>
+                
+                {% endfor %}
+
+
+                
+                </tbody>
+            </table>
+            <div class="btn">
+                <button id="accessory_add_row" class="btn mt-2 bg-success" style="background-color:; color: white;"><i class="fa fa-plus " aria-hidden="true"></i></button>
+                <button id="accessory_remove_row" class="btn mt-2 mx-1 bg-danger" style="background-color: ; color: white;"><i class="fa fa-minus " aria-hidden="true"></i> </a></button>
+            </div>
+          </div>
+        </div>
+
+
+    </form>
+
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" id="">
+        {% csrf_token %}
+
+        <div class="table-are">
+            <div class="table-titl">
+            <div class="card mt-2">
+                    <div class="card-header bg-light fw-bold">                
+                        Wash /Print/Embroidery/Test/CM
+
+                        <a href=""> 
+                            <button  style="float: right; background-color: #4A90E2 !important"  class="cus-btn right"  type="submit" name="wash_print_submit">
+                                
+                              Save
+                                
+                            </button>
+                        </a>
+                    
+                </div>
+            
+                <div class="row table-header">
+                    <div class="col-md-4">
+                        <table class="" >
+                        <tbody>
+                            <tr>
+                                <th scope="row" colspan="2" class="fw-bold text-center bg-pink">Wash</th>
+                                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold required"><span class="m-2">Plant name</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.supplier class="form-control select2"   %}
+                                    
+                                </td>
+                                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold"><span class="m-2">Plant Type</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.plant_type class="form-control"   %}
+                                </td>
+                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold"><span class="m-2">Plant Origin</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.plant_origin class="form-control"   %}
+                                </td>
+                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold required"><span class="m-2">Process details</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.process_details class="form-control"   %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold"><span class="m-2">Wet process cost</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.process_cost class="form-control"   %}
+                                </td>
+                                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold"><span class="m-2">Sand Blasting</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.sand_blasting class="form-control"   %}
+                                </td>
+                                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold"><span class="m-2">3D crinkle</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.d_crinkle class="form-control"   %}
+                                </td>
+                
+                            </tr>
+                
+                            <tr>
+                                <th scope="row" class="fw-bold"><span class="m-2">Over dye</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.over_dye class="form-control"   %}
+                                </td>
+                
+                            </tr>
+                
+                
+                            <tr>
+                                <th scope="row" class="fw-bold"><span class="m-2">Pp spray</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.pp_spray class="form-control"   %}
+                                </td>
+                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold"><span class="m-2">Destroy</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.destroy class="form-control"   %}
+                                </td>
+                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold"><span class="m-2">Whisker</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.whisker class="form-control"   %}
+                                </td>
+                
+                            </tr>
+                
+                            <tr>
+                                <th scope="row" class="fw-bold"><span class="m-2">Tagging</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.tagging class="form-control"   %}
+                                </td>
+                                
+                            </tr>
+                           
+                            <tr>
+                                <th scope="row" class="fw-bold"><span class="m-2">Other</span></th>
+                                <td>
+                                    {% render_field wash_material_costing_form.other class="form-control"   %}
+                                </td>
+                
+                            </tr>
+                            {% if washing_exisiting_status  %}
+                            <tr>
+
+                                    
+                                <th scope="row" class="fw-bold"><span class="m-2">Delete</span></th>
+                                <td class="text-center">
+                                    <ul class="action">
+                                        <li>
+                                            <a href="{% url 'style_wash_delete' style.id %}" onclick="SweetDelete(event,this.href)">
+                                                <i aria-hidden="true" class="fa fa-trash"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            {% endif %}
+                            
+                            
+                        </tbody>
+                      </table>
+                    </div>
+            
+                  
+                        <div class="col-md-4">
+                            <table class="" >
+                            <tbody>
+                                <tr>
+                                    <th scope="row" colspan="2" class="fw-bold text-center bg-pink">Embroidery</th>
+                                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold required"><span class="m-2">Embroidery Name</span></th>
+                                    <td>
+                                        {% render_field embroidery_form.name class="form-control"   %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold required"><span class="m-2">Process Details</span></th>
+                                    <td>
+                                        {% render_field embroidery_form.process_details class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Cost</span></th>
+                                    <td>
+                                        {% render_field embroidery_form.cost_per_unit class="form-control"   %}
+                                    </td>
+                                </tr>
+                                {% if embroidery_exisiting_status %}
+                                <tr>
+                                    
+                                    <th scope="row" class="fw-bold"><span class="m-2">Delete</span></th>
+                                    <td class="text-center">
+                                        <ul class="action">
+                                            <li>
+                                                <a href="{% url 'style_embroidery_delete' style.id %}" onclick="SweetDelete(event,this.href)">
+                                                    <i aria-hidden="true" class="fa fa-trash"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                {% endif %}
+
+
+                                
+                                <tr>
+                                    <th scope="row" class="fw-bold bg-pink text-center" colspan=2>Print</th>
+                               
+                                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold required"><span class="m-2">Print Name</span></th>
+                                    <td>
+                                        {% render_field print_form.name class="form-control"   %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold required"><span class="m-2">Process Details</span></th>
+                                    <td>
+                                        {% render_field print_form.process_details class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                                <tr>
+                                    
+                                    <th scope="row" class="fw-bold"><span class="m-2">Cost</span></th>
+                                    <td>
+                                        {% render_field print_form.cost_per_unit class="form-control"   %}
+                                    </td>
+                                </tr>
+                                {% if print_exisiting_status %}
+                                <tr>
+                                    
+                                    <th scope="row" class="fw-bold"><span class="m-2">Delete</span></th>
+                                    <td class="text-center">
+                                        <ul class="action">
+                                            <li>
+                                                <a href="{% url 'style_print_delete' style.id %}" onclick="SweetDelete(event,this.href)">
+                                                    <i aria-hidden="true" class="fa fa-trash"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                {% endif %}
+
+                              
+                                
+                                
+                                <tr>
+                                    <th scope="row" class="fw-bold text-center bg-pink" colspan=2><span class="m-2">Test Cost</th>
+                                   
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Fabric Test Des.</span></th>
+                                    <td>
+                                        {% render_field material_test_cost_form.fabric_test_description class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                    
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Fabric Test Cost</span></th>
+                                    <td>
+                                        {% render_field material_test_cost_form.fabric_test_cost class="form-control"   %}
+                                    </td>
+                                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Accessories Test</span></th>
+                                    <td>
+                                        {% render_field material_test_cost_form.trim_test_description class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Accessories Test Cost</span></th>
+                                    <td>
+                                        {% render_field material_test_cost_form.trim_test_cost class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Wash Test</span></th>
+                                    <td>
+                                        {% render_field material_test_cost_form.wash_test_description class="form-control"   %}
+                                    </td>
+                                    
+                                </tr>
+                                
+                                
+                            </tbody>
+                          </table>
+                        </div>
+            
+                   
+                    
+            
+                   
+                        <div class="col-md-4">
+                            <table class="" >
+                            <tbody>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Wash Test Cost</span></th>
+                                    <td>
+                                        {% render_field material_test_cost_form.wash_test_cost class="form-control"   %}
+                                    </td>
+                                </tr>
+                                
+                                
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Embroidery Test</span></th>
+                                    <td>
+                                        {% render_field material_test_cost_form.embroidery_test_description class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Embroidery Test Cost</span></th>
+                                    <td>
+                                        {% render_field material_test_cost_form.embroidery_test_cost class="form-control"   %}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Print Test</span></th>
+                                    <td>
+                                        {% render_field material_test_cost_form.print_test_description class="form-control"   %}
+                                    </td>
+                                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Print Test Cost</span></th>
+                                    <td>
+                                        {% render_field material_test_cost_form.print_test_cost class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                    
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Garments Test Cost</span></th>
+                                    <td>
+                                        {% render_field material_test_cost_form.garment_test_cost class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Remarks</span></th>
+                                    <td>
+                                        {% render_field material_test_cost_form.remarks class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+
+                                {% if test_exisiting_status %}
+
+                          
+                                <tr>
+                                    
+                                    <th scope="row" class="fw-bold"><span class="m-2">Delete</span></th>
+                                    <td class="text-center">
+                                        <ul class="action">
+                                            <li>
+                                                <a href="{% url 'style_test_delete' style.id %}" onclick="SweetDelete(event,this.href)">
+                                                    <i aria-hidden="true" class="fa fa-trash"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                {% endif %}
+                               
+            
+                                <tr>
+                                    <th scope="row" colspan="2" class="fw-bold bg-pink text-center"><span class="m-2">CM</span></th>
+                                    
+                                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">SMV</span></th>
+                                    <td>
+                                        {% render_field  cm_cost_form.smv class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                    
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Efficiency</span></th>
+                                    <td>
+                                        {% render_field  cm_cost_form.efficiency class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Number Of Machine</span></th>
+                                    <td>
+                                        {% render_field  cm_cost_form.number_of_machine class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Man Power</span></th>
+                                    <td>
+                                        {% render_field  cm_cost_form.man_power class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Target Production Per Minute</span></th>
+                                    <td>
+                                        {% render_field  cm_cost_form.target_production_per_minute class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Cost Per Min.</span></th>
+                                    <td>
+                                        {% render_field  cm_cost_form.machine_cost_per_minute class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                                <tr>
+                                    <th scope="row" class="fw-bold"><span class="m-2">Others Cost</span></th>
+                                    <td>
+                                        {% render_field  cm_cost_form.others class="form-control"   %}
+                                    </td>
+                    
+                                </tr>
+                                <tr>
+                                    {% if cm_exisiting_status %} 
+                                    <th scope="row" class="fw-bold"><span class="m-2">Delete</span></th>
+                                    <td class="text-center">
+                                        <ul class="action">
+                                            <li>
+                                                <a href="{% url 'style_cm_delete' style.id %}" onclick="SweetDelete(event,this.href)">
+                                                    <i aria-hidden="true" class="fa fa-trash"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </td>
+                                    {% endif %}
+                                </tr>
+                              
+                               
+                                       
+                    
+                                
+                            </tbody>
+                          </table>
+                        </div>
+                
+                    </div>
+               
+            
+            </div>
+            </div>
+        </div>
+
+    </form>
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" id="">
+        {% csrf_token %}
+
+        <div class="">
+            <div class="">
+            <div class="card mt-2">
+                    <div class="card-header bg-light fw-bold ">                
+                        Commercial and Others
+
+                        <a href=""> 
+                            <button  style="float: right; background-color: #4A90E2!important"  class="cus-btn right"  type="submit" name="comm_submit">
+                                
+                              Save Comm & Others
+                                
+                            </button>
+                        </a>
+                        
+                        </div>
+            
+                        <div class="row table-header">
+                            <div class="col-md-12">
+                                <table class="" >
+                                <tbody>
+                                    
+                                    <tr>
+                                        <th scope="row" class="fw-bold"><span class="m-2">Agent Comm 1</span></th>
+                                        <td>
+                                            <div class="input-group ">
+                                                
+                                                {% render_field  commercial_form.agent_commision1 class="form-control"   %}
+                                                <div class="input-group-append">
+                                                  <span class="input-group-text">
+            
+                                                    <div class="form-check">
+                                                        {% render_field  commercial_form.agent_commision1_is_percent class="form-check-input"   %}
+                                                        
+                                                        <label class="form-check-label" for="defaultCheck1">
+                                                          %
+                                                        </label>
+                                                      </div>
+                                                  </span>
+                                                </div>
+                                            </div>
+                                        </td>
+            
+                                        <td scope="row" class="fw-bold"><span class="m-2">Agent Comm 2</span></td>
+                                        <td>
+                                            <div class="input-group ">
+                                                
+                                                {% render_field  commercial_form.agent_commision2 class="form-control"   %}
+                                                <div class="input-group-append">
+                                                  <span class="input-group-text">
+            
+                                                    <div class="form-check">
+                                                        {% render_field  commercial_form.agent_commision2_is_percent class="form-check-input"   %}
+                                                        <label class="form-check-label" for="defaultCheck1">
+                                                          %
+                                                        </label>
+                                                      </div>
+                                                  </span>
+                                                </div>
+                                            </div>
+                                        </td>
+            
+                                        <td scope="row" class="fw-bold"><span class="m-2">Commercial Cost</span></td>
+                                        <td>
+                                            <div class="input-group ">
+                                                
+                                                {% render_field  commercial_form.commercial_cost class="form-control"   %}
+                                                <div class="input-group-append">
+                                                  <span class="input-group-text">
+            
+                                                    <div class="form-check">
+                                                        {% render_field  commercial_form.commercial_cost_is_percent  class="form-check-input"   %}
+                                                        <label class="form-check-label" for="defaultCheck1">
+                                                          %
+                                                        </label>
+                                                      </div>
+                                                  </span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        
+            
+            
+            
+            
+            
+            
+                                    </tr>
+                                    <tr>
+                                        <td scope="row" class="fw-bold"><span class="m-2">Profit Margin</span></td>
+                                        <td>
+                                            <div class="input-group ">
+                                                
+                                                {% render_field  commercial_form.profit_margin class="form-control"   %}
+                                                <div class="input-group-append">
+                                                  <span class="input-group-text">
+            
+                                                    <div class="form-check">
+                                                        {% render_field  commercial_form.profit_margin_is_percent   class="form-check-input"   %}
+                                                        <label class="form-check-label" for="defaultCheck1">
+                                                          %
+                                                        </label>
+                                                      </div>
+                                                  </span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <th scope="row" class="fw-bold"><span class="m-2">Freight</span></th>
+                                        <td> {% render_field  commercial_form.freight class="form-control"   %}</td>
+            
+                                        <th scope="row" class="fw-bold"><span class="m-2">Insurance</span></th>
+                                     
+                                            <td> {% render_field  commercial_form.insurance class="form-control"   %}</td>
+                                      
+                        
+                                    </tr>
+                                    <tr>
+                                        
+                                    
+                                        <td scope="row" class="fw-bold"><span class="m-2">Duty</span></td>
+                                        <td>
+                                            <div class="input-group ">
+                                                
+                                                {% render_field  commercial_form.duty class="form-control"   %}
+                                                <div class="input-group-append">
+                                                  <span class="input-group-text">
+            
+                                                    <div class="form-check">
+                                                        {% render_field  commercial_form.duty_is_percent   class="form-check-input"   %}
+                                                        <label class="form-check-label" for="defaultCheck1">
+                                                          %
+                                                        </label>
+                                                      </div>
+                                                  </span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        
+                                    
+                                        <th scope="row" class="fw-bold"><span class="m-2">Courier cost</span></th>
+                                        <td>
+                                            {% render_field  commercial_form.courier_cost class="form-control"   %}
+                                        </td>
+                        
+                                    
+                                        <th scope="row" class="fw-bold"><span class="m-2">Others</span></th>
+                                        <td>
+                                            {% render_field  commercial_form.others class="form-control"   %}
+                                        </td>
+                        
+                                    </tr>
+                        
+                        
+                                    <tr>
+                                        <th scope="row" class="fw-bold"><span class="m-2">Remarks</span></th>
+                                        <td>{% render_field  commercial_form.remarks class="form-control"   %}</td>
+                                        
+                                        {% if commercial_exisiting_status %}
+                                            <th scope="row" class="fw-bold"><span class="m-2">Delete</span></th>
+                                            <td class="text-center">
+                                                <ul class="action">
+                                                    <li>
+                                                        <a href="{% url 'style_commercical_cost_delete' style.id %}" onclick="SweetDelete(event,this.href)">
+                                                            <i aria-hidden="true" class="fa fa-trash"></i>
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </td>
+                                        
+                                        {% endif %}
+
+                                        
+                        
+                                    </tr>
+                                 
+                                  
+                                    
+                                </tbody>
+                              </table>
+                            </div>
+                    
+                        
+                    <div>
+                </div>
+            </div>
+                  </div>
+            
+            </div>
+            </div>
+            
+            
+            </div>
+        </div>
+
+
+    </form>
+
+
+
+
+        
+
+
+   
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+
+<script>
+    let unitURL = "{% url 'merchant_accessory_material_unit_load' %}"
+    let ajax_merchant_accessory_update_url = "{% url 'ajax_merchant_accessory_update' %}"
+    function SweetDelete(e,href){
+        e.preventDefault()
+        var self = $(this)
+        Swal.fire({
+          title: 'Are you sure?',
+          text: "You won't be able to revert this!",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.fire(
+              'Deleted!',
+              'Your file has been deleted.',
+              'success',
+              
+            )
+            localStorage.setItem("scrollAfterReload", "#accessory-table");
+
+                    // Reload the page
+            location.href = href
+
+        
+          }
+        })
+      }
+      function SweetDeleteFabric(e,href){
+        e.preventDefault()
+        var self = $(this)
+        Swal.fire({
+          title: 'Are you sure?',
+          text: "You won't be able to revert this!",
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.fire(
+              'Deleted!',
+              'Your file has been deleted.',
+              'success',
+              
+            )
+            location.href = href
+        
+          }
+        })
+      }
+    
+</script>
+<script>
+    $(document).ready(function () {
+        document.getElementById("decimal-dropdown").addEventListener("change", function() {
+            document.getElementById("decimal-form").submit();  // Auto-submit the form
+        });
+
+
+        var scrollTarget = localStorage.getItem("scrollAfterReload");
+        if (scrollTarget) {
+            $('html, body').animate({
+                scrollTop: $(scrollTarget).offset().top
+            }, 500); // Adjust scroll speed if needed
+    
+            // Remove the flag to prevent scrolling on normal reloads
+            localStorage.removeItem("scrollAfterReload");
+        }
+
+        
+    // Handle modal show event
+    $('#accessoryUpdateModal').on('show.bs.modal', function (e) {
+        var button = $(e.relatedTarget);  // Button that triggered the modal
+        var id = button.data('id');  // Extract data-id attribute
+
+        var modal = $(this);
+        modal.find('.modal-body').html("Loading...");
+        console.log("Opening Modal - ID:", id);
+
+        // Store the ID in a hidden input field inside the form
+        modal.find('input[name="accID"]').val(id);
+
+        // AJAX Call to fetch data
+        $.ajax({
+            url: ajax_merchant_accessory_update_url,
+            type: "GET",
+            data: { accID: id },
+            success: function (response) {
+                modal.find('.modal-body').html(response); // Populate modal with response data
+            },
+            error: function () {
+                modal.find('.modal-body').html("Error loading data.");
+            }
+        });
+    });
+
+    
+
+    // Handle form submission
+    $('#accessoryUpdateForm').on('submit', function (e) {
+        e.preventDefault(); // Prevent default form submission
+
+        var modal = $('#accessoryUpdateModal'); // Get the modal
+        var formData = $(this).serialize(); // Serialize form data
+
+        modal.find('.modal-body').html("Updating...");
+
+        $.ajax({
+            url: ajax_merchant_accessory_update_url,
+            type: 'POST',
+            data: formData,
+            success: function (response) {
+                console.log(response)
+                if (response.success) {
+                    console.log("Success:", response);
+                    modal.modal('hide'); // Hide modal on success (optional)
+                    localStorage.setItem("scrollAfterReload", "#accessory-table");
+
+                    // Reload the page
+                    location.reload();
+                } else {
+                    console.log("Errors:", response.errors);
+                    modal.find('.modal-body').html("Failed to update. Please check input.");
+                }
+            },
+            error: function (response) {
+                modal.find('.modal-body').html(response);
+              
+            }
+        });
+    });
+
+
+
+    
+
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+        $(".select2").select2({ width: 'resolve', })
+        $('.select2').on('select2:open', function () {
+            let dropdown = $('.select2-dropdown');
+            dropdown.css('width', 'auto'); // Expand the dropdown width
+            dropdown.css('min-width', $(this).closest('td').width()); // Match the table column width
+            });
+        
+        $('.select2').on('select2:close', function () {
+                        // Optional: Reset dropdown styles if needed
+        });
+
+    })
+
+    function updateTotal() {
+        const rows = document.querySelectorAll("tr");
+        rows.forEach(row => {
+            const consumptionInput = row.querySelector(".consumption");
+            const wastageInput = row.querySelector(".wastage");
+            const totalUsagsInput = row.querySelector(".total_usages");
+            const totalCostInput = row.querySelector(".total_cost");
+            const costPerUnitInput = row.querySelector(".cost_per_unit");
+            
+            
+
+            if (consumptionInput && wastageInput && totalUsagsInput && totalCostInput && costPerUnitInput) {
+                const calculateTotal = () => {
+                    const consumption = parseFloat(consumptionInput.value);
+                    const wastage = parseFloat(wastageInput.value);
+                    const usages = (consumption+(consumption*wastage)/100)
+                    totalUsagsInput.value = usages.toFixed(10); // Update total
+                    const cost_per_unit = parseFloat(costPerUnitInput.value)
+                    const total_cost =(usages*cost_per_unit)
+                    totalCostInput.value = total_cost.toFixed(10);
+                    grandTotalCost = grandTotalCost+total_cost
+                    
+                };
+
+                // Add event listeners to quantity and price inputs
+                consumptionInput.addEventListener("input", calculateTotal);
+                wastageInput.addEventListener("input", calculateTotal);
+                costPerUnitInput.addEventListener("input", calculateTotal);
+              
+            }
+        });
+        
+    }
+
+    // Initialize the dynamic total update
+    document.addEventListener("DOMContentLoaded", updateTotal);
+    
+
+
+
+</script>
+
+
+<script>
+    $(document).ready(function () {
+        
+        updateTotal()
+
+       
+
+        function updateFabricTotalForms() {
+            let totalForms = $('#fabric-table tbody #fabric_form').length; // Count the current rows
+            $('#id_fabric_material_formset-TOTAL_FORMS').val(totalForms); // Update the TOTAL_FORMS hidden field
+         }
+
+
+        let formIdx = `{{ fabric_material_formset.total_form_count|default:0 }}`;
+
+        $('#fabric_add_row').click(function () {
+            event.preventDefault()
+          
+            let newRow = $('#fabric-table tbody #fabric_form:last').clone();
+
+            newRow.find('.select2').each(function () {
+                $(this).next('.select2-container').remove(); // Remove the Select2 container
+                $(this).removeClass('select2-hidden-accessible'); // Reset the select element
+            });
+            
+            newRow.find(':input').each(function () {
+                let name = $(this).attr('name').replace(/-\d+-/, `-${formIdx}-`);
+                let id = $(this).attr('id').replace(/-\d+-/, `-${formIdx}-`);
+
+                $(this).attr({'name': name, 'id': id}).val('');
+
+                
+                
+            });
+
+            
+           
+
+            $('#fabric-table tbody').append(newRow);
+
+            newRow.find('.select2').select2({ width: 'resolve',});
+
+            $('.select2').on('select2:open', function () {
+            let dropdown = $('.select2-dropdown');
+            dropdown.css('width', 'auto'); // Expand the dropdown width
+            dropdown.css('min-width', $(this).closest('td').width()); // Match the table column width
+            });
+        
+        $('.select2').on('select2:close', function () {
+                        // Optional: Reset dropdown styles if needed
+        });
+
+            formIdx++;
+
+            let firstTd = newRow.find('td:first');
+            firstTd.text(formIdx)
+
+            updateTotal()
+            updateFabricTotalForms();
+        });
+
+        // Remove a row
+
+        $('#fabric_remove_row').click(function () {
+            event.preventDefault()
+            if ($('#fabric-table tbody #fabric_form').length > 1) {
+                $('#fabric-table tbody #fabric_form:last').remove(); // Remove the last row
+                updateFabricTotalForms(); // Update TOTAL_FORMS
+                formIdx--;
+            } else {
+                alert("At least one form must remain."); // Optional: Notify the user
+            }
+    });
+        
+
+
+    });
+</script>
+
+
+
+<script>
+    $(document).ready(function () {
+        
+        // updateTotal()
+
+
+             $(document).on('change select2:select', 'select', function(event) {
+                    const id = event.target.id; // Get the id of the select element
+                    const value = $(this).val(); // Get the selected value
+                    console.log(`ID: ${id}, New Value: ${value}`);
+
+                    if (id.includes("id_accessory_material_formset") && id.includes("-accesory"))  {
+                    console.log("Match found!"); // Outputs: Match found! if any element with matching id exists
+                    const parts = id.split("-");
+                    form_number_id = parts[1]
+                    ajax_id_accessory = `#${id}`
+                    console.log(ajax_id_accessory)
+
+                    
+                    console.log("Test")
+                    var accessoryId = $(this).val();  
+                    $.ajax({                       
+                    url: unitURL,      
+                    data: {
+                        'accessoryId': accessoryId   
+                    },
+                    success: function (data) {
+                        console.log(data)
+                       
+
+                        $(`#id_accessory_material_formset-${form_number_id}-unit`).html(data);  
+                        }
+                    }); 
+              
+
+
+
+                }
+
+
+                
+                 
+            }
+        );
+
+       
+
+        function updateAccessoryTotalForms() {
+            let totalForms = $('#accessory-table tbody #accessory_form').length; // Count the current rows
+            $('#id_accessory_material_formset-TOTAL_FORMS').val(totalForms); // Update the TOTAL_FORMS hidden field
+         }
+
+
+        let accformIdx = `{{ accessory_material_formset.total_form_count|default:0 }}`;
+
+        $('#accessory_add_row').click(function () {
+            event.preventDefault()
+          
+            let newRow = $('#accessory-table tbody #accessory_form:last').clone();
+
+            newRow.find('.select2').each(function () {
+                $(this).next('.select2-container').remove(); // Remove the Select2 container
+                $(this).removeClass('select2-hidden-accessible'); // Reset the select element
+            });
+            
+            newRow.find(':input').each(function () {
+                let name = $(this).attr('name').replace(/-\d+-/, `-${accformIdx}-`);
+                let id = $(this).attr('id').replace(/-\d+-/, `-${accformIdx}-`);
+
+                $(this).attr({'name': name, 'id': id}).val('');
+
+                
+                
+            });
+
+            
+           
+
+            $('#accessory-table tbody').append(newRow);
+
+            newRow.find('.select2').select2({ width: 'resolve',});
+
+            $('.select2').on('select2:open', function () {
+            let dropdown = $('.select2-dropdown');
+            dropdown.css('width', 'auto'); // Expand the dropdown width
+            dropdown.css('min-width', $(this).closest('td').width()); // Match the table column width
+            });
+        
+        $('.select2').on('select2:close', function () {
+                        // Optional: Reset dropdown styles if needed
+        });
+
+                accformIdx++;
+
+            let firstTd = newRow.find('td:first');
+            firstTd.text(accformIdx)
+
+            updateTotal()
+            updateAccessoryTotalForms();
+        });
+
+        // Remove a row
+
+        $('#accessory_remove_row').click(function () {
+            event.preventDefault()
+            if ($('#accessory-table tbody #accessory_form').length > 1) {
+                $('#accessory-table tbody #accessory_form:last').remove(); // Remove the last row
+                updateAccessoryTotalForms(); // Update TOTAL_FORMS
+                accformIdx--;
+            } else {
+                alert("At least one form must remain."); // Optional: Notify the user
+            }
+    });
+        
+
+
+    });
+</script>
+
+
+
+    <script>
+
+
+
+
+        const imageInput = document.getElementById('imageInput');
+        const preview = document.getElementById('preview');
+        const existingPreview = document.getElementById('imagePreview')
+
+        imageInput.addEventListener('change', function (event) {
+            const file = event.target.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    existingPreview.style.display='none';
+                };
+
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = '';
+                preview.style.display = 'none';
+            }
+        });
+
+
+
+
+
+
+        
+
+    </script>
+{% endblock JS %}

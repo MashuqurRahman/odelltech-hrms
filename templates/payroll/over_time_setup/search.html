@@ -1,0 +1,55 @@
+{% load static %}
+<table class="table table-striped table-hover" id="over_time_setup">
+    <thead>
+        <tr>
+            <th>
+                SL
+            </th>
+            <th>
+            Working Hours
+            </th>
+            <th>
+            Working Days
+            </th>
+            <th>
+            Which Amount
+            </th>
+            <th>
+            Multification Time
+            </th>
+            <th>    
+            Action 
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in over_time_list  %}
+        <tr>
+            <td>
+                {{ forloop.counter }}
+            </td>
+            <td>
+                {{ item.working_hours}}   
+            </td>
+            <td>
+                {{ item.working_days}}
+            </td>
+            <td>
+            {{ item.which_amount}}
+            </td>
+            <td>
+            {{item.multification_time}}
+            </td>
+            <td>
+                <ul class="action">
+                
+                <li><a type="button" class="update-dept" href="{% url 'over-time-setup-update' item.id %}"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
+                
+                
+                <li><a  onclick="SweetDelete(event,this.href)" href="{% url 'over-time-setup-delete' item.id %}"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+            
+            </ul> 
+            </td>
+        {% endfor %}
+    </tbody>
+</table>

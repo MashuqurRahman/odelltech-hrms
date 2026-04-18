@@ -1,0 +1,199 @@
+{% extends "odelltech_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Development Plan Details</title>
+{% endblock title %}
+{% block Style %}
+<style>
+    td div p {
+      margin: 0 0 5px 0;
+    }
+    td div strong {
+      font-weight: bold;
+    }
+    td div em {
+      font-style: italic;
+    }
+    td div u {
+      text-decoration: underline;
+    }
+    .description p {
+      font-size: 11px;
+    }
+    td div p,
+  .description p{
+      margin: 0 0 5px 0;
+    }
+    td div strong,
+    .description strong {
+      font-weight: bold;
+    }
+    td div em
+    .description em {
+      font-style: italic;
+    }
+    td div u,
+    .description u {
+      text-decoration: underline;
+    }
+    .description p {
+      font-size: 14px;
+    }
+    input#id_send_to_requirements {
+        height: 12px;
+    }
+
+
+    .description-card {
+      background: #f9fafb;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 10px;
+    }
+
+
+    .description {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .description p {
+      margin-bottom: 0.8rem;
+    }
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    <div class="accordion-item">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0 fw-bold"> 
+                    Development Plan Details
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-bordered table-responsive">
+                            <tr>
+                                <th class="fw-bold">Client User</th>
+                                <td>{{object.support.created_by|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Support User</th>
+                                <td>{{object.support.support_user|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Module</th>
+                                <td>{{object.module|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Sub Module</th>
+                                <td>{{object.sub_module}}</td>
+                            </tr>
+                            
+                            <tr>
+                                <th class="fw-bold">Task Type</th>
+                                <td>{{object.get_task_type_display|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Task Status</th>
+                                <td>{{object.get_task_status_display}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Priority</th>
+                                <td>{{object.get_priority_display|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Planning Document</th>
+                                {% if planning_object.document %}
+                                <td><a href="{{planning_object.document.url}}" target="blank">View Document</a></td>
+                                {% else %}
+                                <td>Document not found</td>
+                                {% endif %}
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-bordered table-responsive">
+                            <tr>
+                                <th class="fw-bold">Planning</th>
+                                <td>{{planning_object.description|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Dev Start Date</th>
+                                <td>{{object.dev_planning.dev_start_date|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Dev End Date</th>
+                                <td>{{object.dev_planning.dev_end_date|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Tentitive Release Date</th>
+                                <td>{{object.dev_planning.tentitive_release_date}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Why This Requirements</th>
+                                <td>{{object.why_this_req|default:"N/A"}}</td>
+                            </tr>
+                            
+                        
+                            <tr>
+                                <th class="fw-bold">Actual Release Date</th>
+                                <td>{{object.dev_planning.actual_release_date|default:"N/A"}}</td>
+                            </tr>
+                            <tr>
+                                <th class="fw-bold">Supportive Docs</th>
+                                {% if object.support_documents %}
+                                <td>
+                                {% for doc in object.support_documents %}
+                                    <p><a href="{{doc.document.url}}" style="font-size: 12px;">{{forloop.counter}}. {{doc.document.name|cut:"support/documets/"}}</a></p>
+                                {% endfor %}
+                                </td>
+                                {% else %}
+                                <td>Document not found</td>
+                                {% endif %}
+
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="row m-2">
+                    <div class="col-md-8 offset-2">
+                        <div class="card shadow-sm border-1 p-4 description-card">
+                        <h6 class="mb-3 fw-bold text-center">
+                            <i class="bi bi-info-circle"></i> <u>Task</u>
+                        </h6>
+                        <div class="description text-secondary" style="white-space: normal;">
+                            {{ object.task|safe }}
+                        </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+    
+        </div>
+    </div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script src="{% static 'js/f_nd_b_app/file/create.js' %} "></script>
+
+{% endblock JS %}

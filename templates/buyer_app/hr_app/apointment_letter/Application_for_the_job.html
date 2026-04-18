@@ -1,0 +1,132 @@
+{% extends "factory_base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Appoinment Employee</title>
+  
+{% endblock title %}
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<style>
+    .b{
+        font-weight: bold
+    }
+    .input_style{
+    background-color:transparent;
+    border: 0px solid;
+    border-bottom: 1px dotted black;
+    height:30px;
+              
+    }
+    .input_style1{
+    background-color:transparent;
+    border: 0px solid;
+    height:30px;
+              
+    }
+    input:focus {
+    outline:none;
+    }
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+<!-- appointment-letter -->
+{% if employee_list %}
+<div class="right">
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+  </div>
+<div id="appointment-letter">
+    <div class="appointment-letter">
+        <div class="letter-header text-start border-bottom">
+            <div class="row">
+                <div class="col-md-8">
+                    <p>পরিচালক,</p>
+                    <h2>{{employee_list.branch.name_bn}}</h2>
+                    <p>{{employee_list.branch.address_details}}</p>
+                    <h4>বিষয় : চাকুরির জন্য আবেদন।</h4>
+                </div>
+                {% comment %} <div class="col-md-4 mt-0">
+                    <div class="user-photo">
+                    {% if employee_list.image  %}
+                   <img  class="user-photo" src ="{{employee_list.image.url}}" />
+                   {% endif %}
+                    </div>
+                </div> {% endcomment %}
+            </div>
+        </div>
+
+        <div class="sotota">
+            <p>জনাব,</p>
+            <p>বিনীত নিবেদন এই যে, আমি বিশ্বস্ত সূত্রে জানিতে পারিলাম যে, আপনার শিল্প প্রতিষ্ঠানে <b class="b">{{employee_list.designation}}</b> পদে কিছু সংখ্যাক লোক নিয়োগ কর৷ হইবে । উক্ত পদে আমি একজন প্রার্থী । নিম্নে আমার বিস্তারিত তথ্যাদি পেশ করিলাম।</p>
+            <p>১। নাম:- <b class="b">{{employee_list.name_bn}}</b> </p>
+            <p>২। পিতার নাম/স্বামীর নাম:- <b class="b">{{employee_list.father_name_bn}}</b> </p>
+            <p>৩। মাতার নাম:- <b class="b">{{employee_list.mother_name_bn}}</b> </p>
+            <p>৪। স্থায়ী ঠিকানা: গ্রাম: ................................... ডাকঘর : <b class="b">{{employee_list.permanent_PostOffice}}</b> উপ-জেলা: <b class="b">{{employee_list.permanent_thana.bn_name}}</b> জেলা : <b class="b">{{employee_list.permanent_district.bn_name}}</b> </p>
+            <p>৫। বর্তমান ঠিকানা: বাড়ী নং <b class="b">{{employee_list.present_house_no}}</b> রোড নং <b class="b">{{employee_list.present_road_no}}</b> ব্লক নং ................................ সেকশন:<b class="b">{{employee_list.present_section_no}}</b></p>
+            <p>৬। জন্ম তারিখ: <b class="b">{{employee_list.birth_date}}</b> এন, আই, ডি নং: <b class="b">{{employee_list.nid}}</b></p>
+            <p>৭। ধর্ম:................................. জাতীয়তা: <b class="b">{{employee_list.nationality}}</b></p>
+            <p>৮। বৈবাহিক অবস্থা : {% if employee_list.marital_status == 'married'%}
+            [&#x2713;]  বিবাহিত [ ] অবিবাহিত {% endif %}{% if employee_list.marital_status == 'unmarried' %}[&#x2713;] অবিবাহিত [ ] বিবাহিত {% endif %}</p>
+            <p> ৯। পূর্বের কাজের অভিজ্ঞতা : ........................................ ১০। শিক্ষাগত যোগ্যতাঃ......................................</p>
+            <p> ১১। রেফারেন্সঃ........................................... ১২।রক্তের গ্রুপ ................................. ১৩। মোবাইল নং :..........................</p>
+
+            <p>অতএব, জনাবের নিকট আকুল আবেদন উপরে উল্লেখিত তথ্যাদি বিবেচনা করিয়৷ আমাকে উক্ত পদে নিয়োগ করিতে আপনার মর্জি হয়।</p>
+            <div class="footers">
+                <div class="row">
+                    <div class="offset-md-6 col-md-6 text-end ">
+                        <p> নিবেদক/নীবেদিকা</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="foroffice">
+                <div class="title">
+                    <h3>অফিস পুরন করিবে</h3>
+                </div>
+                <div class="row">
+                    <div class="col-6">
+                        <p>পদের নাম: <input class="input_style" type="text" id="lname" name="lname"></p>
+                        <p>আইডি নং: <input class="input_style" type="text" id="lname" name="lname"></p>
+                        <p>যোগদানের তাং: <input class="input_style1" type="text" id="lname" name="lname"></p>
+                        <h4>বিভাগীয় প্রধান</h4>
+                    </div>
+                    <div class="col-6">
+                        <p>সেকশন : <input class="input_style" type="text" id="lname" name="lname"></p>
+                        <p>ইউনিট : <input style="width:80px" class="input_style" type="text" id="lname" name="lname">লাইন নং <input  style="width:80px" class="input_style" type="text" id="lname" name="lname"></p>
+                        <p>বেতন:  <input class="input_style1" type="text" id="lname" name="lname"></p>
+
+                        <h4 class="text-center">অনুমোদনকারী</h4>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    jQuery(document).ready(function(){
+        $('#employee-attendance-general-report-pdf-button').click(function() {
+            console.log('Clicked pdf');
+            $('#appointment-letter').print();
+            
+            return false;
+        });
+    });
+</script>
+<script src="{% static 'js/hr_app/appointment_letter/create.js' %} "></script>
+{% endblock JS %}

@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+  <title>Employee Attendance Delate</title>
+{% endblock title %}
+{% load widget_tweaks %}
+{% block Style %}
+<style>
+  .right{
+    text-align: right !important;
+  }
+  .table1 td {
+    line-height: 0.5 !important;
+    font-size: 12px !important;
+  }
+  .table1 th {
+    line-height: 0.5 !important;
+    font-size: 12px !important;
+  }
+  .job_card{
+    font-size: 12px !important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h3>Employee Wise Attendance  Log </h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% if request.user.is_superuser == True %}
+    {% include 'report_app/single_employee_monthly_report/super_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    {% include 'report_app/single_employee_monthly_report/mother_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% include 'attendance_app/employee_wise_log_delate/sister_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    {% include 'report_app/single_employee_monthly_report/branch_admin_forms.html' %}
+    {% endif %}
+</div>
+
+{% if atttendances_list %}
+<div class="table-area">
+
+  <!-- table-title -->
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4>Employee Wise Attendance Log </h4>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- table-title -->
+    <div class="table-header">
+    <div class="tables table-responsive" id="deptList">
+        <table class="table  table-striped table-hover">
+            <thead>
+              <tr>
+                <th class="text-center">SL No</th>
+                <th>Employee</th>
+                <th>In Time</th>
+                <th>Out Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for log in atttendances_list  %}
+                <tr>
+                  <td class="text-center">{{forloop.counter}}</td>
+                  <td>{{ log.employee }}</td>
+                  <td>{{ log.in_time.time}}</td>
+                  <td>{{ log.out_time.time }}</td>
+                  <td>
+                    <ul class="action">
+                        {% if 'department_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                        <li>
+                            <a onclick="SweetDelete(event,this.href)" href="{% url 'department-delete' log.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                  </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+  {% if atttendances_list.has_other_pages %}
+  <nav aria-label="Page navigation example">
+    <ul class="pagination justify-content-end">
+        {% if atttendances_list.has_previous %}
+          <li class="page-item" >
+                <a href="?page={{ atttendances_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+            </li>
+          {% if atttendances_list.number > 3 %}
+          <li class="page-item">
+            <a class="page-link" href="?page=1">1</a>
+          </li>
+            {% if atttendances_list.number > 4 %}
+
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+
+        {% for num in atttendances_list.paginator.page_range %}
+          {% if atttendances_list.number == num %}
+          <li class="page-item active">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% elif num > atttendances_list.number|add:'-3' and num < atttendances_list.number|add:'3' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if atttendances_list.has_next %}
+          {% if atttendances_list.number < atttendances_list.paginator.num_pages|add:'-3' %}
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            <li class="page-item">
+            <a class="page-link" href="?page={{ atttendances_list.paginator.num_pages }}">{{ atttendances_list.paginator.num_pages }}</a>
+            </li>
+          {% elif atttendances_list.number < atttendances_list.paginator.num_pages|add:'-2' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ atttendances_list.paginator.num_pages }}">{{ atttendances_list.paginator.num_pages }}</a>
+          </li>
+          {% endif %}
+          <li class="page-item">
+          <a href="?page={{ atttendances_list.next_page_number }}" class="page-link">Next</a>
+          </li>
+        {% endif %}
+    </ul>  
+  </nav> 
+{% endif %}  
+</div>
+{% endif %}
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}       
+{% endblock meassage %}
+{% block JS %}
+
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+  var load_employee_url = "{% url 'designation-wise-employee-load' %}"
+  var load_emp = "{% url 'employee-load' %}"
+  
+
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('single_employee_attendance_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('Daily_Attendance_report.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/include_employee.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+
+{% endblock JS%}
+

@@ -1,0 +1,36 @@
+{% extends "landing_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Permission Denied</title>
+{% endblock title %}
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+    @media(min-width:768px){
+        .right{
+            text-align:right
+        }
+    }
+     @media(max-width:768px){
+        .right{
+            text-align:center
+        }
+    }
+  </style>
+
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+<div class="permission-denied">
+
+    <img class="img-fluid" src="{% static 'img/permission_denied/permission.png' %}" alt="">
+    <h3>permission denied</h3>
+    
+</div>
+
+{% endblock MainContent %}

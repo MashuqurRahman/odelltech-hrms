@@ -1,0 +1,179 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% load humanizelib %}
+{% block title %}
+<title>Update Office Head</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+{% if request.user.is_superuser == True or user_obj.user_type == "dept_admin" %}
+<form id="Form" action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Update BTB Office Head
+          </h5>
+        </div>
+        <div class="card-body">
+        <div class="row">
+          <div class="col-md-12" >
+            <div class="row">
+                <div class="row">
+                <div class="col-md-4">
+                  {{form.file|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                  {{form.head|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                  {{form.supplier|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                  {{form.date|as_crispy_field}}
+                </div>
+                <div class="col-md-4">
+                  {{form.value_dollar|as_crispy_field}}
+                </div> 
+                <div class="col-md-4">
+                  {{form.conversion_rate|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+              <div class="col-md-4">
+                {{form.receivable_tk|as_crispy_field}}
+              </div> 
+              <div class="col-md-4">
+                {{form.remarks|as_crispy_field}}
+              </div> 
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12 text-center">
+            <button type="submit" class="cus-btn" id="saveButton" >Update</button>
+        </div>
+    </div>
+</div>
+</form>
+</div>
+
+</div>
+{% endif %} 
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+
+    $(document).ready(function() {
+        $("#id_file").select2()
+        $("#id_supplier").select2()
+    })
+    
+    $("#id_conversion_rate").change(function() {
+      console.log("dollar")
+      conversion_rate = $(this).val()
+      dollar = $('#id_value_dollar').val()
+      if (conversion_rate>0){
+          dollar_value = (dollar*conversion_rate).toFixed(3)
+          $("#id_receivable_tk").val(dollar_value)
+          console.log("dollar", receivable_taka)
+          console.log("dollar",conversion_rate)
+
+      }     
+    });
+
+    $("#id_value_dollar").change(function() {
+      console.log("dollar")
+      dollar = $(this).val()
+      conversion_rate = $('#id_conversion_rate').val()
+      if (conversion_rate>0){
+          dollar_value = (dollar*conversion_rate).toFixed(3)
+          $("#id_receivable_tk").val(dollar_value)
+          console.log("dollar", receivable_taka)
+          console.log("dollar",conversion_rate)
+
+      }     
+    });
+</script>
+<script src="{% static 'js/f_nd_b_app/file/create.js' %} "></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+      const lcValueInput = document.getElementById("id_value_dollar");
+      const form = document.getElementById("lc-form");
+
+      lcValueInput.addEventListener("input", function () {
+          const value = parseFloat(lcValueInput.value);
+          if (isNaN(value) || value <= 0) {
+              lcValueInput.setCustomValidity("Dollar Value must be greater than 0 and positive.");
+          } else {
+              lcValueInput.setCustomValidity(""); // Clear any previous errors
+          }
+      });
+
+      form.addEventListener("submit", function (e) {
+          const value = parseFloat(lcValueInput.value);
+          if (isNaN(value) || value <= 0) {
+              e.preventDefault(); // Stop form submission
+              alert("Please enter a valid LC Value greater than 0.");
+          }
+      });
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function(){
+    let clickCount = 0;
+    const saveButton = document.getElementById("saveButton")
+
+    saveButton.addEventListener("click", function(){
+      clickCount++;
+      if(clickCount == 2){
+        saveButton.disabled = true
+      }
+    })
+  })
+  document.addEventListener("DOMContentLoaded", function () {
+      const lcValueInput = document.getElementById("id_conversion_rate");
+      const form = document.getElementById("lc-form");
+
+      lcValueInput.addEventListener("input", function () {
+          const value = parseFloat(lcValueInput.value);
+          if (isNaN(value) || value <= 0) {
+              lcValueInput.setCustomValidity("Conversion Rate Value must be greater than 0 and positive.");
+          } else {
+              lcValueInput.setCustomValidity(""); // Clear any previous errors
+          }
+      });
+
+      form.addEventListener("submit", function (e) {
+          const value = parseFloat(lcValueInput.value);
+          if (isNaN(value) || value <= 0) {
+              e.preventDefault(); // Stop form submission
+              alert("Please enter a valid LC Value greater than 0.");
+          }
+      });
+  });
+</script>
+{% endblock JS %}

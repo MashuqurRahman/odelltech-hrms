@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Line Wise Log Delete</title>
+{% endblock title %}
+{% load widget_tweaks %}
+{% block Style %}
+
+{{form.media}}
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="table-area">
+  <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h3>Line Wise Log delete</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% if request.user.is_superuser == True %}
+    {% include 'attendance_app/attendance_log/line_wise/index/super_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    {% include 'attendance_app/attendance_log/line_wise/index/mother_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% include 'attendance_app/attendance_log/line_wise/index/sister_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    {% include 'attendance_app/attendance_log/line_wise/index/branch_admin_forms.html' %}
+    {% endif %}
+  </div>
+
+
+
+{% if log_list_query %}
+
+
+
+<div class="table-area">
+  <div class="table-title">
+  <form action="{% url 'log-delete' %}" method="POST">
+    {% csrf_token %}
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px; ">
+      <div class="col-md-12" style="text-align: right;">
+        <button type="submit" class="cus-btn" >Delete</button>
+
+      </div>
+    </div>
+ 
+  <div class="tables table-responsive" >
+    <h3>Line Wise Log delete
+    <small style = 'font-size: 15px; float: right'>{{date}}</small> </h3>
+    
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>  
+          <th class="text-center">SL No</th>
+          <th class="text-center">Code</th>
+          <th class="text-center">Name </th>
+          <th class="text-center">Date</th>
+          <th class="text-center">IN</th>
+          <th class="text-center">OUT</th>
+
+          <th class="text-center" colspan = "1">
+            <div class="checkbox">
+              <input style="height: 17px; width: 17px;" type="checkbox" class="check" id="checkAll"> Check All
+            </div>
+          </th>
+    
+        </tr>
+       
+      </thead>
+      <tbody>
+        {% for log in log_list_query %}
+          <tr>
+              <td class="">{{ forloop.counter }}</td>
+              <td class="">{%if log.employee.employee_code != None %}{{log.employee.employee_code}} {% else %} {{log.employee.auto_employee_code}} {% endif %}</td>
+              <td class="">{{log.employee.name_en}} </td>
+              <td class="">{{log.date}}  </td>
+              <td class="">{{log.in_time.time}}  </td>
+              <td class="">{{log.out_time.time}}  </td>
+
+              <td class="text-center">
+                <li >
+                  <input class="form-check-input" type="checkbox" name="delete_log" value="{{log.id}}" id="flexCheckDefault">
+                </li>
+              </td>
+  
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </form> 
+  </div>
+</div>
+
+</div>
+{% endif %} 
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}      
+{% endblock meassage %}
+{% block JS %}
+
+
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+  var load_work_place_url = "{% url 'work-place-load' %}"
+  $("#checkAll").click(function () {
+    $(".form-check-input").prop('checked', $(this).prop('checked'));
+  });
+  $(document).ready(function() {
+    $("#id_work_place").select2({
+     
+    });
+  });
+
+  $("#id_branch").change(function () {
+    var branchId = $(this).val();  
+    $.ajax({                       
+      url: load_work_place_url,
+      
+      data: {
+        'branch': branchId   
+      },
+      success: function (data) { 
+        $("#id_work_place").html(data);  
+        }
+    }); 
+  });
+</script>
+
+<script src="{% static 'js/payroll/global_dependency_search/global_dependency_search.js' %} "></script>
+
+{% endblock JS%}
+
+
+
+

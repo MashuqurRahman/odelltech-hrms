@@ -1,0 +1,101 @@
+{% load static %}
+
+<div class="tables mt-0 pt-0 table-responsive" id="supportList">
+    {% if support_list %}
+    <table class="table table-hover">
+        <thead>
+            <tr>
+            <th>SL</th>
+                <th>Branch</th>
+                <th>Subject</th>
+                <th>Contact </th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Ex Delivery Date</th>
+
+                <th>Action</th>
+          
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in support_list  %}
+            <tr>
+            <td>{{ forloop.counter }}</td>
+            <td> {{ item.branch.name_en }}</td>
+            <td> {{ item.subject }}</td>
+            <td> {{ item.contact_no }}</td>
+            {% if item.support_type == 'bug'%}
+            <td  style="background-color:#e02012;color:white">Bug</td>
+            {% elif item.support_type == 'query'%}
+                <td  style="background-color:#1294e0;color:white">Query</td>
+            {% elif item.support_type == 'new_change'%}
+                <td  style="background-color:#12e09f;color:white">New Change</td>
+            {% elif item.support_type == 'change_request'%}
+                <td  style="background-color:#12a6e0;color:white">Change Request</td>
+            {% endif %}
+
+            {% if item.status == 'pending'%}
+            <td style="background-color:#FFC20C;color:white" >{{ item.status }}</td>
+            {% elif item.status == 'acknowledged'%}
+                <td style="background-color:#12e098;color:white" >{{ item.status }}</td>
+            {% elif item.status == 'processing'%}
+                <td style="background-color:#12e0d9;color:white">{{ item.status }} </td>    
+            {% elif item.status == 'testing'%}
+            <td style="background-color:#1287e0;color:white">{{ item.status }}</td>    
+            {% elif item.status == 'completed'%}
+            <td style="background-color:#209653;color:white">{{ item.status }}</td>   
+            {% elif item.status == 'closed'%}
+            <td style="background-color:green;color:white">{{ item.status }}</td>   
+            {% endif %}
+            <td> {{ item.expected_delivery_date }}</td>
+            
+            <td>
+            
+                <ul class="action">
+                {% if request.user.is_superuser == True %}
+                <li >
+                    <a href="{% url 'support-details' item.id %}">
+                      <i class="fa fa-eye" aria-hidden="true"></i>
+                    </a>
+                </li>
+                {% endif %}
+                {% comment %} <li><a type="button" class="update-dept" href="{% url 'support-update' item.id %}"><i class="fa fa-pencil" aria-hidden="true"></i></a></li> {% endcomment %}
+                {% if item.status == 'pending' or request.user.is_superuser == True %}
+                <li><a onclick="SweetDelete(event,this.href)" href="{% url 'support-delete' item.id %}"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
+                </ul>
+                {% endif %}
+            </td>
+            
+        </tr>
+        
+
+    {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    </div>
+</div>
+        {% else %} 
+            <div class="tables table-responsive">
+                <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>SL</th>
+                        <th>Branch</th>
+                        <th>Subject</th>
+                        <th>Contact </th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Ex Delivery Date</th>
+                        <th>Action</th>
+                      
+                        </tr>
+                </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center;" colspan="9">No Data Found</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    {% endif%}

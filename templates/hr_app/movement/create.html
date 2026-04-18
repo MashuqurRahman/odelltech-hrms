@@ -1,0 +1,286 @@
+
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Movement Create</title>
+  
+{% endblock title %}
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+
+{%if messages%}
+  {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+{% endfor %}
+{% endif %}
+
+
+
+
+{% if request.user.is_superuser == True %}
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold">
+          
+            Movement Entry
+          
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-3">
+            {{form.mother_organization|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+          {{form.sister_organization|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+              {{form.branch|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.employee|as_crispy_field}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+              {{form.outtime|as_crispy_field}}
+          </div>
+          <div class="col-md-6">
+            {{form.intime|as_crispy_field}}
+          </div>
+        </div>
+      
+        <div class="row">
+          <div class="col-md-3">
+              {{form.destination|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+              {{form.reason|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.transport|as_crispy_field}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+    <div class="col-md-12 text-center">
+      <button type="submit" class="cus-btn" >Submit</button>
+    </div>
+  </div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin' %} 
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold">
+            Movement Entry
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-3">
+          {{form.sister_organization|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+              {{form.branch|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.employee|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.transport|as_crispy_field}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+              {{form.outtime|as_crispy_field}}
+          </div>
+          <div class="col-md-6">
+            {{form.intime|as_crispy_field}}
+          </div>
+        </div>
+      
+        <div class="row">
+          <div class="col-md-3">
+              {{form.destination|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+              {{form.reason|as_crispy_field}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+    <div class="col-md-12 text-center">
+      <button type="submit" class="cus-btn" >Submit</button>
+    </div>
+  </div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Sister_Organization_admin' %} 
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+  <div class="accordion-item">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0 fw-bold">
+            Movement Entry
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-3">
+              {{form.branch|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.employee|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.transport|as_crispy_field}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+              {{form.outtime|as_crispy_field}}
+          </div>
+          <div class="col-md-6">
+            {{form.intime|as_crispy_field}}
+          </div>
+        </div>
+      
+        <div class="row">
+          <div class="col-md-3">
+              {{form.destination|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+              {{form.reason|as_crispy_field}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+    <div class="col-md-12 text-center">
+      <button type="submit" class="cus-btn" >Submit</button>
+    </div>
+  </div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Branch'%}
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+<div class="accordion-item">
+  <div class="card">
+    <div class="card-header">
+      <h5 class="mb-0 fw-bold">
+          Movement Entry
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-3">
+          {{form.employee|as_crispy_field}}
+        </div>
+        <div class="col-md-3">
+          {{form.transport|as_crispy_field}}
+        </div>
+      <div class="col-md-3">
+          {{form.outtime|as_crispy_field}}
+      </div>
+      <div class="col-md-3">
+        {{form.intime|as_crispy_field}}
+      </div>
+    </div>
+      <div class="row">
+        <div class="col-md-6">
+            {{form.destination|as_crispy_field}}
+        </div>
+        <div class="col-md-6">
+            {{form.reason|as_crispy_field}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+  <div class="col-md-12 text-center">
+    <button type="submit" class="cus-btn" >Submit</button>
+  </div>
+</div>
+</form>
+{% elif request.user.user_type == 'Regular' %}
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+<div class="accordion-item">
+  <div class="card">
+    <div class="card-header">
+      <h5 class="mb-0 fw-bold">
+          Movement Entry
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-3">
+          {{form.transport|as_crispy_field}}
+        </div>
+      <div class="col-md-3">
+          {{form.outtime|as_crispy_field}}
+      </div>
+      <div class="col-md-3">
+        {{form.intime|as_crispy_field}}
+      </div>
+    </div>
+      <div class="row">
+        <div class="col-md-6">
+            {{form.destination|as_crispy_field}}
+        </div>
+        <div class="col-md-6">
+            {{form.reason|as_crispy_field}}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+  <div class="col-md-12 text-center">
+    <button type="submit" class="cus-btn" >Submit</button>
+  </div>
+</div>
+</form>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_emp = "{% url 'employee-load' %}"
+</script>
+<script src="{% static 'js/hr_app/movement/create.js' %} "></script>
+{% endblock JS %}

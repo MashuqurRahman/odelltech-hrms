@@ -1,0 +1,249 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Commercial Budget Update</title>
+{% endblock title %}
+{% block Style %}
+<style>
+
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+<div class="contents">
+
+<p class="text-center mb-3 mt-3 text-danger">Budget Name: {{ budget.name }}</p>
+
+{% comment %} {% if budget_object.mode_of_price == 'cm' or budget_object.mode_of_price == 'cmptw' %}
+  {% include 'merchant_app/budget/cmptw/menubar.html' %}
+
+{% else %}
+  {% include 'merchant_app/budget/consolidated/navbar.html' %}
+
+{% endif %} {% endcomment %}
+{% include 'merchant_app/budget/consolidated/navbar.html' %}
+
+<h1 class="text-center">Commercial and Other Budget Revise</h1>
+
+
+<div class="contents">
+
+
+
+        <div class="row">
+          <div class="col-md-12 ">
+            
+            <form method="post"> {% csrf_token %}
+               
+
+
+
+ 
+                    <div class="table-area mt-2">
+                        <div class="table-title">
+                        <div class="card mt-2">
+                            <div class="card-header bg-light fw-bold">
+                            {{form.instance.style}}
+                            </div>
+                            <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 ">
+                                <table class="table table-bordered">
+                                    <tbody>
+
+                                    <tr>
+
+                                        <td>
+                                        Commercial Cost <br>
+                                        <div class="input-group mb-3 mt-2">
+                                            
+                                            {% render_field form.commercial_cost|add_class:'form-control' %}
+                                          
+                                                <span class="input-group-text" id="basic-addon2">
+                                                <div class="form-check">
+                                                   
+                                                    {% render_field form.commercial_cost_is_percent|add_class:"form-check-input" %}
+                                                    <label class="form-check-label" for="defaultCheck1">
+                                                        Percent
+                                                    </label>
+                                                </div>                                                    
+
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        </td>
+
+
+                                    </tr>
+                                    <tr>
+
+                                          <td>
+                                        Profit Margin <br>
+                                        <div class="input-group mb-3 mt-2">
+                                            
+                                            {% render_field form.profit_margin|add_class:'form-control' %}
+                                          
+                                                <span class="input-group-text" id="basic-addon2">
+                                                <div class="form-check">
+                                                   
+                                                    {% render_field form.profit_margin_is_percent|add_class:"form-check-input" %}
+                                                    <label class="form-check-label" for="defaultCheck1">
+                                                        Percent
+                                                    </label>
+                                                </div>                                                    
+
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        </td>
+                                       
+                                    </tr>
+
+
+
+
+                                    <tr>
+                                        <td>
+                                        Agent Commission 1 <br>
+                                        <div class="input-group mb-3 mt-2">
+                                            
+                                            {% render_field form.agent_commision1|add_class:'form-control' %}
+                                          
+                                                <span class="input-group-text" id="basic-addon2">
+                                                <div class="form-check">
+                                                   
+                                                    {% render_field form.agent_commision1_is_percent|add_class:"form-check-input" %}
+                                                    <label class="form-check-label" for="defaultCheck1">
+                                                        Percent
+                                                    </label>
+                                                </div>                                                    
+
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                       <td>
+                                        Agent Commission 2 <br>
+                                        <div class="input-group mb-3 mt-2">
+                                            
+                                            {% render_field form.agent_commision2|add_class:'form-control' %}
+                                          
+                                                <span class="input-group-text" id="basic-addon2">
+                                                <div class="form-check">
+                                                   
+                                                    {% render_field form.agent_commision2_is_percent|add_class:"form-check-input" %}
+                                                    <label class="form-check-label" for="defaultCheck1">
+                                                        Percent
+                                                    </label>
+                                                </div>                                                    
+
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>  
+                                        <td>
+                                        Duty <br>
+                                        <div class="input-group mb-3 mt-2">
+                                            
+                                            {% render_field form.duty|add_class:'form-control' %}
+                                          
+                                                <span class="input-group-text" id="basic-addon2">
+                                                <div class="form-check">
+                                                   
+                                                    {% render_field form.duty_is_percent|add_class:"form-check-input" %}
+                                                    <label class="form-check-label" for="defaultCheck1">
+                                                        Percent
+                                                    </label>
+                                                </div>                                                    
+
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        </td>
+                                                            
+                                        
+                                    </tr>
+                                    <tr>
+                                        
+                                        <tr>
+                                       
+                                    </tr>                      
+                                    </tbody>
+                                </table>
+                                </div>
+                                <div class="col-md-6 ">
+                                <table class="table table-bordered">
+                                    <tbody>
+                                    <tr>
+                                        <td>
+                                            {{ form.freight|as_crispy_field }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            {{ form.insurance|as_crispy_field }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                       
+                                            {{ form.remarks|as_crispy_field }}
+                                         </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            {{ form.courier_cost|as_crispy_field }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                    <td>
+                                        {{ form.others|as_crispy_field }}
+                                    </td>
+                                    
+                                    </tr>
+                                    
+                                    
+                                  
+                                    </tbody>
+                                </table>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                  
+                
+                </tbody>
+              </table>
+              <div class="text-center"><button type="submit" class="cus-btn">Submit</button></div>              
+            </form>
+            </div>
+          </div>
+
+        </div>
+{% endblock MainContent %}
+
+{% block JS %}
+
+<script src="{% static 'js/merchant_app/budget/script.js' %}"></script>
+{% endblock JS %}

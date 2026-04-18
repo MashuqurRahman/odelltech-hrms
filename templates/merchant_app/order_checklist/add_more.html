@@ -1,0 +1,100 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Fabric Material Approval Create</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+<div class="contents">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="style-name">
+          <h5>Fabric Material Approval Create</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <form method="post" id="personForm" enctype="multipart/form-data" data-cities-url="" novalidate>
+    {% csrf_token %} 
+
+  <div class="tables table-responsive" id="">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Color</th>
+          <th>Development</th>
+          <th>Buyer Status</th>
+          <th>Buyer Feedback</th>
+          <th>Buyer Feedback Date</th>
+          <th>Tentative Feedback Date</th>
+        </tr>
+      </thead>
+        <tbody id="materialTable">
+          {{feed_back_form.management_form}}
+          {% for item in feed_back_form %}
+          <tr id="materialForm">
+            <td>{{item.color|add_class:"form-control"}}</td>
+            <td>{{item.development_status|add_class:"form-control"}}</td>
+            <td>{{item.buyer_status|add_class:"form-control"}}</td>
+            <td>{{item.buyer_feedback|add_class:"form-control"}}</td>
+            <td>{{item.buyer_feedback_date|add_class:"form-control"}}</td>
+            <td>{{item.tentative_feedback_date|add_class:"form-control"}}</td>
+          </tr>
+          {% endfor %}
+      </tbody>
+    </table>
+    <div class="col-md-12">
+      <div class="row">
+        <ul class="action col-md-4">
+          <li >
+            <button type="button" id ="addMaterialForm"  style="background-color: green; color: white" class="btn">ADD</button>
+          </li>
+          <li>
+            <button type="button" id ="removeMaterialForm" style="background-color: red; color: white" class="btn">Remove</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="add-btn text-center">
+        <button class="cus-btn" type="submit">
+            Submit
+        </button>
+    </div>
+
+</form>
+</div>
+
+
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+    <script src="{% static 'js/merchant_app/material_approval/script.js' %}"></script>
+{% endblock JS %}
+

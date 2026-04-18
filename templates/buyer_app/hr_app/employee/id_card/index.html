@@ -1,0 +1,340 @@
+{% extends "factory_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>ID Card Print</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+
+      @media(min-width:768px){
+        .right{
+            text-align:right
+        }
+    }
+     @media(max-width:768px){
+        .right{
+            text-align:center
+        }
+    }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+        <div class="table-area">
+                <div class="table-title">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="depertment-name">
+                                <h3>ID Card  Print</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% if request.user.is_superuser == True %}
+                    <form method="post" id="personForm" data-cities-url="" novalidate>
+                    {% csrf_token %}
+                        <div class="table-header">
+                            <div class="row">
+                                <div class="col-md-4 fw-bold">
+                                    {{input_form.mother_organization|as_crispy_field }}
+                                </div>
+                                <div class="col-md-4 fw-bold">
+                                    {{input_form.sister_organization|as_crispy_field }}
+                                </div>
+                                <div class="col-md-4 fw-bold">
+                                    {{input_form.branch|as_crispy_field }}
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 fw-bold">
+                                    {{input_form.department|as_crispy_field }}
+                                </div>
+                                <div class="col-md-4 fw-bold">
+                                    {{input_form.designation|as_crispy_field }}
+                                </div>
+                                <div class="col-md-4 fw-bold">
+                                    {{input_form.employee|as_crispy_field }}
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 fw-bold">
+                                    {{id_card_validity_form.id_card_validity|as_crispy_field }}
+                                </div>
+                                <div class="col-md-4" style="margin-top: 31px;">
+                                    <button type="submit" class="cus-btn">Show</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                {% elif request.user.user_type == 'Mother_Organization_admin'%}
+                    <form method="post" id="personForm" data-cities-url="" novalidate>
+                        {% csrf_token %}
+                            <div class="table-header">
+                                <div class="row">
+                                    <div class="col-md-4 fw-bold">
+                                        {{input_form.sister_organization|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4 fw-bold">
+                                        {{input_form.branch|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 fw-bold">
+                                        {{input_form.department|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4 fw-bold">
+                                        {{input_form.designation|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4 fw-bold">
+                                        {{input_form.employee|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 fw-bold">
+                                        {{id_card_validity_form.id_card_validity|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4" style="margin-top: 31px;">
+                                        <button type="submit" class="cus-btn">Show</button>
+                                    </div>
+                                </div>
+                            </div>
+                    </form>
+                {% elif request.user.user_type == 'Sister_Organization_admin'%}
+                    <form method="post" id="personForm" data-cities-url="" novalidate>
+                        {% csrf_token %}
+                            <div class="table-header">
+                                <div class="row">
+                                    <div class="col-md-4 fw-bold">
+                                        {{input_form.branch|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4 fw-bold">
+                                        {{input_form.department|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4 fw-bold">
+                                        {{input_form.designation|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 fw-bold">
+                                        {{input_form.employee|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4 fw-bold">
+                                        {{id_card_validity_form.id_card_validity|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4" style="margin-top: 31px;">
+                                        <button type="submit" class="cus-btn">Show</button>
+                                    </div>
+                                </div>
+                            </div>
+                    </form>
+                {% elif request.user.user_type == 'Branch'%}
+                    <form method="post" id="personForm" data-cities-url="" novalidate>
+                        {% csrf_token %}
+                            <div class="table-header">
+                                <div class="row">
+           
+                                    <div class="col-md-4 fw-bold">
+                                        {{input_form.department|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4 fw-bold">
+                                        {{input_form.designation|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4 fw-bold">
+                                            {{input_form.employee|as_crispy_field }}
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 fw-bold">
+                                        {{id_card_validity_form.id_card_validity|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-4" style="margin-top: 31px;">
+                                        <button type="submit" class="cus-btn">Show</button>
+                                    </div>
+                                </div>
+                            </div>
+                    </form>
+                {% endif %}
+        
+        </div>
+    {% if employee_info %} 
+    <div class="right">   
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="card-btn card1" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+    </div>
+    <!-- Breadcrumb -->
+    <!-- Breadcrumb -->
+
+    <!-- idcard-area -->
+    <div class="idcard-area" id="employee-attendance-general-report-table-pdf" id="tbl_absent_export">
+        <div class="row m-5" id="single-card1">
+
+            <!-- single-card -->
+            {% for employee in employee_info  %}
+            <!-- single-card -->
+            <div class="single-card mt-2" style="width: 204px; margin-right: 10px;position: relative;height: 324px;float: left;">
+
+                <div class="idcard idcardstyle3">
+
+                    <div class="header" style="padding: 0 15px;">
+                        <img class="img-fluid" src="{% static 'img/shape1.png' %}" alt="shape1" style="width: 100%;vertical-align: top;">
+                    </div>
+
+                    <div class="card-bodys">
+                        <h2 class="back" style="color: #29b3c5; font-size: 11px;line-height: 1.2;font-weight: 600;text-align: center;margin: 10px 0;">{{ employee.branch.name_bn }}</h2>
+                        {% if employee.image %}
+                        <img class="img-fluid paerson" src="{{employee.image.url}}"  alt="person" style="height: 60px;border-radius: 50%; display: block; margin: 15px auto;">
+                        {% else%}
+                        <img class="img-fluid paerson" src="{% static 'img/person.png' %}"  alt="person" style="height: 60px;border-radius: 50%; display: block; margin: 15px auto;">
+                        {% endif %}
+                        <div class="person-name" style="background: #11282d;text-align: center;margin-bottom: 2px; padding: 3px;">
+                            <h3 style="display: inline-block;color: #fff;font-size: 11px;line-height: 1.2;font-weight: 600;text-align: center;">{{ employee.name_bn }}</h3>
+
+                            <span class="bars" style="display: block; height: 1px;background: #fff;width: 90%; margin: 3px auto;"></span>
+                            <p style=" color: #fff; font-size: 9px;line-height: 1.2;text-align: center;margin-bottom: 0; padding-bottom: 3px; padding-top:5px;">{{ employee.designation.name_bn }}</p>
+                        </div>
+                        <table class="table" style="margin-bottom: 10px;">
+                            <tbody>
+                                <tr>
+                                    <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">আইডি নং</td>
+                                    <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">: {{ employee.employee_code }} </td>
+                                </tr>
+                                <tr>
+                                    <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">যোগদানের তারিখ</td>
+                                    <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">: {{ employee.joining_date}} </td>
+                                </tr>
+                                <tr>
+                                    <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">বিভাগ</td>
+                                    <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">: {{ employee.department.name_bn }}</td>
+                                </tr>
+                                <tr>
+                                    <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">রক্তের গ্রুপ</td>
+                                    <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">: {{ employee.blood_group }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+            
+                        <div class="signature">
+                            {% if employee.branch.branch_approver_signature %}
+                            <img class="img-fluid" src="{{employee.branch.branch_approver_signature.url}}" alt="odel-logo" style="height: 15px; width: 60px; display: flex; margin: 0px;text-align: right;margin-left: 60%;margin-top: -8%;background: #eef4f3;">
+                            {% endif %}
+                            <p class="dates" style=" text-align: left;font-size: 9px;margin-bottom: 5px;padding: 0 5px;">গ্রহনকারীর স্বাক্ষর <span style="display: block;text-align: right; float: right;">অনুমোদনকারীর স্বাক্ষর  </span></p>
+                        </div>
+                    </div>
+                    <div class="card-footers" style="background: #eef4f3;padding: 0 15px;">
+                        <img class="img-fluid" src="{% static 'img/shape2.png' %}" alt="shape2" style="vertical-align: bottom;">
+                    </div>
+                </div>
+
+            </div>
+            <div class="single-card mt-2" style="width: 204px; margin-right: 10px;position: relative;height: 324px;float: left; clear: both;">
+
+                    <div class="idcard idcardstyle2">
+                        <div class="header" style="padding: 0 15px;">
+                            <img class="img-fluid" src="{% static 'img/shape1.png' %}" alt="shape1" style="width: 100%;vertical-align: top;">
+                        </div>
+    
+                        <div class="card-bodys">
+                            {% if  employee.branch.branch_logo %}
+                            <img class="img-fluid" src="{{ employee.branch.branch_logo.url}}" alt="odel-logo" style="    height: 40px; display: block; margin: 5px auto;">
+                            {% else %}
+                            <img class="img-fluid" src="{% static 'img/odel-logo.png' %}" alt="odel-logo" style="    height: 40px; display: block; margin: 5px auto;">
+                            {% endif %}
+                            <h2 style="color: #29b3c5; font-size: 12px;line-height: 1.2;font-weight: 600;text-align: center; margin-bottom: 0;">{{ employee.branch.name_bn }}</h2>
+    
+                            <p style=" color: #231f20; font-size: 9px;line-height: 1.2;text-align: center;margin-bottom: 0;">{{ employee.branch.address_details }}</p>
+    
+                            <p style=" color: #231f20; font-size: 9px;line-height: 1.2;text-align: center;margin-bottom: 0;">টেলিফোন: +৮৮ ০০ ০০০০০০০০</p>
+    
+                            <div class="emergency" style=" display: block; text-align: center; margin-bottom: 5px;">
+                                <h3 style="display: inline-block;text-align: center;color: #231f20;font-size: 10px;line-height: 1.2;font-weight: 600;border: 2px solid #231f20;border-radius: 30px; padding: 0 15px;margin: 2px auto;">জরুরী প্রয়োজনে</h3>
+    
+                            </div>
+    
+                            <p style=" color: #231f20; font-size: 9px;line-height: 1.2;text-align: center;margin-bottom: 2px;">আইডি কার্ড ধারী ব্যক্তির</p>
+                            <table class="table" style="margin-bottom: 0px;">
+                                <tbody>
+                                    <tr>
+                                        <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">মোবাইল নং</td>
+                                        <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">: {{ employee.mobile }} </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">স্থায়ী ঠিকানা</td>
+                                        <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">:{{ employee.permanent_area_name }}, {{ employee.permanent_house_no }}, {{ employee.permanent_road_no }},{{ employee.permanent_section_no }}, {{ employee.permanent_district }}, {{ employee.permanent_thana }} </td>
+                                    </tr>
+                                    <tr>
+                                        <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">এনআইডি নং</td>
+                                        <td style="border: none; padding: 4px 5px; color: #231f20;font-size: 9px;line-height: 1.2;margin-bottom: 0;">: {{ employee.nid }} </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+    
+                            <p class="dates" style=" text-align: left;font-size: 9px;margin-bottom: 6px;padding:0  5px;">আইডি কার্ডের মেয়াদকাল: <span style="display: block;text-align: right; float: right;">{{ card_validity }}</span></p>
+                        </div>
+    
+                        <div class="card-footers" style="background: #03353d;padding: 0 15px;">
+                            <p style="padding-top: 10px;color: #fff;font-size: 9px;line-height: 1.2;text-align: center;margin-bottom: 0;">এই কার্ড {{ employee.branch.name_bn }} এর সম্পত্তি। কর্তৃপক্ষ যে কোন সময় ইহা বাতিল করিতে পারিবে।</p>
+    
+                            <img class="img-fluid" src="{% static 'img/shape2.png' %}" alt="shape2" style="vertical-align: bottom;">
+                        </div>
+                    </div>
+                </div>
+                <!-- single-card -->
+            {% endfor %}
+            <!-- single-card -->
+            
+
+            </div>
+            <!-- single-card -->
+        </div>
+        {% endif %}
+
+    <!-- idcard-area -->
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>  
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+    var load_designation_url = "{% url 'ajax-load-designation' %}"
+    var load_employee_url = "{% url 'designation-wise-employee-load' %}"
+    var load_emp = "{% url 'employee-load' %}"
+</script>
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<!-- <script src="{% static 'js/payroll/intime_outtime_missing/create.js' %} "></script> -->
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+<script src="{% static 'js/hr_app/employee/include_employee.js' %} "></script>
+<script>
+    $("#id_date").attr("type", "date");
+
+
+    function printDiv(divName) {
+        var originalContents = document.body.innerHTML
+        var printContents = document.getElementById(divName).innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+      }
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('tbl_absent_export');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('Absent_report.' + (type || 'xlsx')));
+        }
+</script>
+{% endblock JS %}

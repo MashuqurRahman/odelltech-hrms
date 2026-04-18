@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Final Settlement</title>
+{% endblock title %}
+{% load widget_tweaks %}
+{% block Style %}
+
+{{form.media}}
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="table-area">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h3>Final Settlement Create</h3>
+          </div>
+        </div>
+      </div>
+
+    {% if request.user.is_superuser == True %}
+    {% include 'payroll/salary_sheet/index/super_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    {% include 'payroll/salary_sheet/index/mother_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% include 'payroll/salary_sheet/index/sister_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    {% include 'payroll/final_settlement/branch_admin_forms.html' %}
+    {% endif %}
+  </div>
+
+
+{% if all_employee %}
+
+
+
+<div class="table-header">
+  <form action="{% url 'final-settlement-calculations' %}" method="POST">
+    {% csrf_token %}
+    <div class="row" style="margin-top: 10px;margin-bottom: 8px; ">
+      <div class="col-md-12" style="text-align: right;">
+        <button type="submit" class="cus-btn" >Calculation</button>
+      </div>
+    </div>
+ 
+  <div class="tables table-responsive" >
+    <h3>
+    <small style = 'font-size: 15px; float: right'>{% if department %} {{department}} {% endif %} {% if designation %}  &nbsp - &nbsp {{designation}}{% endif %}</small> </h4> <small style = 'font-size: 15px; float: right; padding-right: 0px;'>{{year}} &nbsp-&nbsp {{month}}</small></h3> 
+    
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>  
+          {% if 'salary_sheet_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+          <th colspan = "8" style="border:None;">
+            <div class="checkbox" style="text-align: right;">
+              <input style="height: 17px; width: 17px; align:center;" type="checkbox" class="check" id="checkAll"> Check All
+            </div>
+          </th>
+          {% endif %}
+        </tr>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th class="text-center"> Employee Code </th>
+          <th class="text-center">Name </th>
+          <th class="text-center">Joining Date</th>
+          <th class="text-center">Grade</th>
+          <th class="text-center">Designation</th>
+          <th class="text-center">Employee Type</th>
+          {% if 'salary_sheet_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+          <th class="text-center">Action</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for employee in all_employee %}
+          <tr>
+              <td class="">{{ forloop.counter }}</td>
+              <td class="">{%if employee.employee.employee_code != None %}{{employee.employee.employee_code}} {% else %} {{employee.employee.auto_employee_code}} {% endif %}</td>
+              <td class="">{{employee.employee.name_en}}</td>
+              <td class=""> {{employee.employee.joining_date}}</td>
+              <td class="">{{employee.employee.grade}}</td>
+              <td class="">{{employee.employee.designation.name_en}}</td>
+        
+              <td class="text-center">{{employee.get_employee_type_display}}</td>
+              {% if 'salary_sheet_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+              <td>
+                <li>
+                  <input class="form-check-input" type="checkbox" name="final_settlement" value="{{employee.employee.id}}" id="flexCheckDefault">
+                </li>
+              </td>
+              {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </form> 
+  </div>
+</div>
+
+
+{% endif %} 
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}      
+{% endblock meassage %}
+{% block JS %}
+
+
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+  var load_employee_url = "{% url 'designation-wise-employee-load' %}"
+
+
+  $("#checkAll").click(function () {
+    $(".form-check-input").prop('checked', $(this).prop('checked'));
+  });
+
+</script>
+
+<script src="{% static 'js/payroll/global_dependency_search/global_dependency_search.js' %} "></script>
+
+{% endblock JS%}
+
+
+
+

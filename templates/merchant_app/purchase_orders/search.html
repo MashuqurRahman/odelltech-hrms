@@ -1,0 +1,57 @@
+<table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th>Style Number</th>
+          <th>PO</th>
+          <th>Confirm Price/GMT</th>
+          <th>Lot Number</th>
+          <th>Shipment Date</th>
+          <th>Quantity</th>
+          <th>Value</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% if lot_number_list %}
+    {% regroup lot_number_list by purchase_number.style.style_number as grouped %}
+    {% for group in grouped %}
+    {% for obj in group.list %}
+    <tr>
+      {% ifchanged %}
+      <td class="text-center align-middle" rowspan="{{ group.list|length }}">{{forloop.parentloop.counter}}</td>
+      <td rowspan="{{ group.list|length }}" class="text-center align-middle">{{ obj.purchase_number.style.style_number }}</td>
+      {% endifchanged %}
+      <td>{{ obj.purchase_number }}</td>
+      <td>${{ obj.purchase_number.confirm_unit_price }}</td>
+      <td>{{ obj.lot_number }}</td>
+      <td>{{ obj.shipment_date }}</td>
+      <td>{{ obj.quantity }}</td>
+      <td>${{ obj.value|floatformat:3 }}</td>
+      <td>
+        <ul class="action">
+          <li >
+              <a href="{% url 'merchant_purchase_order_details' obj.purchase_number.id %}" target="_blank">
+                  <i class="fa fa-eye" aria-hidden="true"></i>
+              </a>
+          </li>
+          <li>
+              <a type="button" href="{% url 'merchant_purchase_order_update' obj.purchase_number.id obj.id %}">
+                  <i class="fa fa-pencil" aria-hidden="true"></i>
+              </a>
+          </li>
+          <li>
+              <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant_purchase_order_delete' obj.purchase_number.id obj.id %}">
+                  <i class="fa fa-trash" aria-hidden="true"></i>
+              </a>
+          </li>
+          </ul>
+      </td>
+    </tr>
+  {% endfor %}
+  {% endfor %}
+  {% else %}
+    <tr><td colspan="8" class="text-center">No data is found</td></tr>
+  {% endif %}
+</tbody>
+</table>

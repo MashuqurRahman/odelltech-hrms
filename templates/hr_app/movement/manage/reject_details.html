@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% for item in movement_Reject %}
+<div class="contents">
+<div class="table-area m-auto" style="width: 95%;">
+    <div class="table-title">
+     <div class="row mt-2">
+         <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Employee Name:  </span>{{item.employee.name_en}}</h5>
+            <h5 class="card-title"><span class="fw-bold me-2">Out Time:</span>{{item.outtime}}</h5>
+         </div>
+         <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">In time:</span>{{item.intime}}</h5>
+            <h5 class="card-title"><span class="fw-bold me-2">destination:</span>{{item.destination}}</h5>
+            <!-- <h5 class="card-title"><span class="fw-bold">Allocated Day:</span>{{item.allocated_day}}</h5> -->
+         </div>
+        
+     </div>
+     <div class="row">
+        <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Reason:  <br></span>{{item.reason}}</h5>
+        </div>
+        <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Status:  <br></span>{{item.status}}</h5>
+        </div>
+    </div>
+    </div>
+  </div>
+  </div>
+{% endfor %}
+
+{% endblock MainContent%}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+{% block JS %}
+
+{% endblock JS %} 

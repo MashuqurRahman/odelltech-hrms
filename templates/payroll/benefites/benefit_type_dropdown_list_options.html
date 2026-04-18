@@ -1,0 +1,4 @@
+<option value="">--SELECT--</option>
+{% for benefit in benefit_type %}
+<option value="{{ benefit.pk }}">{{ benefit.name }}</option>
+{% endfor %}

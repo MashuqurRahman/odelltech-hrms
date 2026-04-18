@@ -1,0 +1,275 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+ .right{
+    text-align: right !important;
+  }
+  .rowhight{
+    height:5px !important;
+  }
+  tr.red-row {
+        background-color: red;
+        color: white;
+  }
+
+  .checked-row {
+  background-color: red !important;
+  color: white !important;
+}
+.change-btn{
+  background: #ff5e00;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #272727;
+  padding: 5px 15px;
+  color: #fff;
+  border-radius: 3px;
+}
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+
+  {% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  {% endfor %}
+  {% endif %}
+{% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Bank Salary Retrieve
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+                {{form.mother_organization|as_crispy_field}}
+            </div>
+              <div class="col-md-3">
+                {{form.sister_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.branch|as_crispy_field}}
+            </div>
+
+            <div class="col-md-3">
+                {{date_form.disbursement_status|as_crispy_field}}
+            </div>
+            
+          </div>
+          <div class="row">
+
+            <div class="col-md-3">
+              {{date_form.month|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{date_form.year|as_crispy_field}}
+            </div>
+
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Bank Salary Retrieve
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+              <div class="col-md-3">
+                {{form.sister_organization|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{form.branch|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{form.disbursement_status|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+            {{date_form.month|as_crispy_field}}
+            </div> 
+          </div>
+          <div class="row">
+
+
+            <div class="col-md-3">
+              {{date_form.year|as_crispy_field}}
+            </div>
+  
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+
+
+
+
+{% if bank_salary_list %}
+  
+
+
+<div class="table-area mt-2">
+    
+    <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+
+        
+        <table class="table" id="tbl_absent_export">
+            <thead>
+              <tr>
+                <th class="text-center">SL No</th>
+                <th class="text-center">Code</th>
+                <th class="text-center">Name</th>
+
+
+
+                <th class="text-center">Bank A/C No</th>
+
+                <th class="text-center">Amount</th>
+                <th class="text-center">Action</th>
+                
+                {% comment %} <th>Attendance </th> {% endcomment %}
+              </tr>
+            </thead>
+            <tbody>
+
+
+            {% for employee in bank_salary_list  %}
+                <tr >
+                  <td class="text-center">{{forloop.counter}}</td>
+                  <td class="text-center">{{ employee.3.employee.employee_code }}</td>
+                  <td class="text-center">{{ employee.3.employee.name_en }}</td>
+
+                  <td class="text-center">{{ employee.8}}</td>
+
+                  <td class="text-center">{{ employee.2}}</td>
+                  <td class="text-center"> 
+
+                    <ul class="action">
+                        <li>
+                          <a  onclick="SweetDelete(event,this.href)" href="{% url 'salary-retrieve' employee.3.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                          </a>
+                        </li>
+                      </ul>
+                  </td>
+                  {% comment %} <td>{{ employee.9}}</td> {% endcomment %}
+                </tr>
+                {% endfor %}
+            <tr>
+                <td class="text-center" colspan="4">Grand Total </td>
+                <td class="text-center fw-bold"> {{grant_total}}</td>
+                <td class="text-center"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+  </div>
+
+  {% endif %}
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+    var load_designation_url = "{% url 'ajax-load-designation' %}"  
+
+</script>
+<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+
+<!-- <script src="{% static 'js/payroll/intime_outtime_missing/create.js' %} "></script> -->
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+<script>
+
+$( document ).ready(function() {    
+    $('select').select2();
+});
+    $("#id_date").attr("type", "date");
+
+    // Get all checkboxes
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const checkboxes = document.querySelectorAll('.row-checkbox');
+    
+      checkboxes.forEach(function(checkbox) {
+        checkbox.addEventListener('change', function() {
+          // Reset background color of all rows
+          const rows = document.querySelectorAll('#tbl_absent_export tr');
+          rows.forEach(function(row) {
+            row.style.backgroundColor = '';
+          });
+    
+          // Change background color of the row corresponding to the checked checkbox
+          if (this.checked) {
+            const row = this.closest('tr');
+            row.style.backgroundColor = 'red';
+            row.style.color = 'white';
+          }
+        });
+      });
+    });
+
+
+    function printDiv(divName) {
+        var originalContents = document.body.innerHTML
+        var printContents = document.getElementById(divName).innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+      }
+
+
+      
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('tbl_absent_export');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('final_bank_salary.' + (type || 'xlsx')));
+        }
+</script>
+{% endblock JS %}

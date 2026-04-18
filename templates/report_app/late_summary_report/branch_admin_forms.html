@@ -1,0 +1,29 @@
+{% load crispy_forms_tags %}
+
+<form method="post" id="personForm" data-cities-url="" novalidate>
+    {% csrf_token %}
+    <div class="table-header">
+      <div>
+        <div class="row">
+          <div class="col-md-2 fw-bold">
+            {{search_form.work_place|as_crispy_field }}
+          </div> 
+          <div class="col-md-2 fw-bold">
+            {{search_form.emplyment_status|as_crispy_field }}
+          </div> 
+          <div class="col-md-2 fw-bold">
+            {{search_form.deduction_process|as_crispy_field }}
+          </div> 
+          <div class="col-md-2 fw-bold">
+            {{date_wise_form.from_date|as_crispy_field }}
+          </div> 
+          <div class="col-md-2 fw-bold">
+            {{date_wise_form.to_date|as_crispy_field }}
+          </div> 
+          <div class="col-md-1" style="margin-top: 31px;">
+            <button type="submit" class="cus-btn">Show</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>

@@ -1,0 +1,43 @@
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr><th class="fw-bold">Total Quantity</th><td>{{grand_total_gmt_qty}} pcs</td></tr>
+                  <tr><th class="fw-bold">Fabrics</th><td>${{grand_fabric_budget_cost|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold">Accessories</th><td>${{total_accessory_cost|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold">Wash</th><td>${{total_wash_budget_cost|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold">Embroidery</th><td>${{total_embroidery_budget_cost|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold">Print</th><td>${{total_print_cost|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold">Test</th><td>${{grand_total_test_cost}}</td></tr>
+                  <tr><th class="fw-bold">CM</th><td>${{grand_total_cm|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold">Commercial</th><td>${{grand_total_commercial|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold">Courier</th><td>${{grand_total_courier|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold"> Profit Margin</th><td>${{grand_total_profit_margin|floatformat:3}}</td></tr>
+                  
+                </tbody>
+              </table>
+            </div>
+
+            <div class="col-md-6">
+              <table class="table table-bordered">
+                <tbody>
+                  <tr><th class="fw-bold">Agent Commission 1</th><td>${{grand_total_agent_commision1|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold">Agent Commission 2</th><td>${{grand_total_agent_commision2|floatformat:3}}</td></tr>
+                
+                  <tr><th class="fw-bold">Others</th><td>${{grand_total_other_cost}}</td></tr>
+                  <tr><th class="fw-bold">Freight</th><td>${{grand_total_freight_cost|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold">Insurance</th><td>${{grand_total_insurance_cost|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold"> Duty</th><td>${{grand_total_duty_cost|floatformat:3}}</td></tr>
+             
+                  <tr><th class="fw-bold"> Execution Value</th><td>${{execution_value|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold">CM Saving</th><td>${{grand_total_cm_saving|floatformat:3}}</td></tr>
+                  <tr><th class="fw-bold"> {{budget.get_mode_of_price_display}}</th><td>${{final_sc_value|floatformat:3}}</td></tr>
+                
+                  <tr><th class="fw-bold">Team</th><td>{% if budget_object.team %}{{budget_object.team}}{% else %}N/A{% endif %}</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>

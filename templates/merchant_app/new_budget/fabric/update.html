@@ -1,0 +1,155 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Update Fabric</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+<div class="contents">
+
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+    <h5 id ="style_id" class="d-none">{{style.id}}</h5>
+
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+                </div>
+                <div class="col-md-8">
+                   
+                </div>
+            </div>
+        </div>
+        <div class="table-area">
+        <div class="table-header bg-white">
+
+            <form method="post" id="personForm" data-cities-url="" novalidate>
+                {% csrf_token %}
+                        <div class="accordion-item">
+                            <div class="card">
+                              <div class="card-header">
+                                <h5 class="mb-0 fw-bold text-center"> 
+                                    Fabric Update
+                                </h5>
+                              </div>
+                              <div class="card-body">
+
+                                <div class="row">
+                                    <div class="col-md-3 form-label-color">
+                                        {{form.base_fabric|as_crispy_field}}
+                                    </div> 
+                                    <div class="col-md-3">
+                                        {{form.converted_unit|as_crispy_field}}
+                                    </div>
+                                    <div class="col-md-3">
+                                        {{form.booking_quantity|as_crispy_field}}
+                                    </div> 
+                                    <div class="col-md-3">
+                                        {{form.cost_per_unit|as_crispy_field}}
+                                    </div> 
+                                    <div class="col-md-3">
+                                        {{form.supplier|as_crispy_field}}
+                                    </div> 
+                                    <div class="col-md-3">
+                                        {{form.supplier_type|as_crispy_field}}
+                                    </div> 
+                                    <div class="col-md-3">
+                                     <label class="form-label">Total Cost</label>
+                                     <input type="text" id="id_fabrci_total_cost" class="form-control" readonly>
+                                    </div>
+                                </div>
+                              </div>
+                        </div>
+                            <div class="row">
+                                <div class="col-md-12 right" style="margin-top: 31px; float: right;">
+                                    <button type="submit"class="cus-btn right">Update</button>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </form>
+        </div>
+    </div>
+    
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+    <script src="{% static 'js/merchant_app/budget/script.js' %}"></script>
+
+<script>
+$(document).ready(function () {
+
+    // Calculate once when page loads
+    calculateTotalCost();
+
+    // Prevent negative values for cost_per_unit + recalc
+    $(document).on("input", "#id_cost_per_unit", function () {
+        let val = parseFloat($(this).val());
+        if (val < 0) {
+            $(this).val('');
+        }
+        calculateTotalCost();
+    });
+
+    // When converted_unit changes (AJAX updates booking_quantity)
+    $(document).on("change", "#id_converted_unit", function () {
+        // Let AJAX update the booking quantity first
+        setTimeout(calculateTotalCost, 300);
+    });
+
+    // MAIN calculation function
+    function calculateTotalCost() {
+        let qty = parseFloat($("#id_booking_quantity").val()) || 0;
+        let cpu = parseFloat($("#id_cost_per_unit").val()) || 0;
+
+        let total = qty * cpu;
+        $("#id_fabrci_total_cost").val(total.toFixed(2));
+    }
+
+});
+$(document).ready(function () {
+
+    $('#id_converted_unit').change(function () {
+
+        const converted_unit_id = $(this).val();
+        const base_fabric_id = $('#id_base_fabric').val();
+
+        if (!converted_unit_id || !base_fabric_id) return;
+
+        $.ajax({
+            url: "{% url 'get_fabric_unit' %}",
+            data: {
+                base_fabric_id: base_fabric_id,
+                converted_unit_id: converted_unit_id
+            },
+            success: function (data) {
+                console.log("Fabric AJAX data:", data);
+
+                // Update booking quantity
+                $('#id_booking_quantity').val(data.booking_quantity || '');
+
+                // Update unit text (if you have)
+               
+    
+            }
+        });
+    });
+
+});
+</script>
+{% endblock JS %}

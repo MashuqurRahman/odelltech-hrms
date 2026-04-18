@@ -1,0 +1,98 @@
+{% extends "factory_base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Appoinment Employee</title>
+  
+{% endblock title %}
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<style>
+    .b{
+        font-weight: bold
+    }
+    .input_style{
+    background-color:transparent;
+    border: 0px solid;
+    border-bottom: 1px dotted black;
+    height:30px;
+              
+    }
+    .input_style1{
+    background-color:transparent;
+    border: 0px solid;
+    height:30px;
+              
+    }
+    input:focus {
+    outline:none;
+    }
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+<!-- appointment-letter -->
+{% if employee_list %}
+<div class="right">
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+  </div>
+<div id="appointment-letter">
+    <div class="appointment-letter">
+        <div class="letter-header border-bottom">
+            <h2>{{employee_list.branch.name_bn}}</h2>
+            <p>{{employee_list.branch.address_details}}</p>
+
+        </div>
+
+        <div class="aggment">
+            <div class="title text-center">
+                <h4>ফরম-৩৫</h4>
+                <p>[ধারা ১০৯ এবং বিধি ১০৩ (১) দ্রষ্টব্য]</p>
+                <h4>মহিলাদের রাত্রিকালীন কাজ করিবার সম্মতিপত্র</h4>
+            </div>
+
+            <p>কারখানা/প্রতিষ্ঠানের নাম: <b class="b">{{employee_list.branch.name_bn}}</b> শ্রমিকের নাম: <b class="b">{{employee_list.name_bn}}</b></p>
+            <p></p>
+            <p>পদবি: <b class="b">{{employee_list.designation.name_bn}}</b> কার্ড/টোকেন {% if employee_list.employee_code %}<b class="b">{{employee_list.employee_code}}</b> {%else%}<b class="b">{{employee_list.auto_employee_code }}</b>{% endif %} </p>
+            <p>শাখা.<b class="b">{{employee_list.department.name_bn}}</b> </p>
+            <p>আমি এতদদ্বারা ঘোষণা করিতেছি যে, ব্যবস্থাপনা কর্তৃপক্ষ কর্তৃক কাজের সময় যথাযথ নিরাপত্তা নিশ্চিত করিবার শর্তে উক্ত প্রতিষ্ঠানের নৈশ পালায় রাত ১০ ঘটিকা হইতে ভোর ৬ ঘটিকা পর্যন্ত কাজ করিতে আমি সম্মত রহিয়াছি।</p>
+            <p>উক্ত সন্মতিপত্র আমার কর্তৃক বাতিল না কর হইলে উহা আগামী ১ বৎসর পর্যন্ত কার্যকর থাকিবে</p>
+
+            <div class="foroffice">
+                <div class="row">
+                    <div class="offset-md-6 col-md-6">
+                        <p class="text-end">স্বাক্ষর/টিপসহি</p>
+                        <p class="text-end">তারিখ<input style="width:100px" class="input_style" type="text" id="lname" name="lname"></p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+{% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    jQuery(document).ready(function(){
+        $('#employee-attendance-general-report-pdf-button').click(function() {
+            console.log('Clicked pdf');
+            $('#appointment-letter').print();
+            
+            return false;
+        });
+    });
+</script>
+<script src="{% static 'js/hr_app/appointment_letter/create.js' %} "></script>
+{% endblock JS %}

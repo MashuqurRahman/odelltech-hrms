@@ -1,0 +1,76 @@
+{% load static %}
+<div class="tables table-responsive" id="fileList">
+  <table class="table  table-striped table-hover">
+    <thead>
+      <tr>
+        <th class="text-center">SL</th>
+
+        <th class="text-center">File Name</th>
+        <th class="text-center">File Value</th>
+        <th class="text-center">Order No</th>
+        <th class="text-center">Sub Order</th>
+        <th class="text-center">Budget Name</th>
+        <th class="text-center">Replacement Date</th>
+        <th class="text-center">Contract Date</th>
+
+        <th class="text-center">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if file_list %}
+      {% regroup file_list by file.name as grouped %}
+      {% for group in grouped %}
+      {% for file in group.list  %}
+        <tr>
+            {% ifchanged %}
+            <td class="text-center align-middle" rowspan="{{ group.list|length }}">{{forloop.parentloop.counter}}</td>
+            <td rowspan="{{ group.list|length }}" class="text-center align-middle">{{ file.file.name }}</td>
+            <td rowspan="{{ group.list|length }}" class="text-center align-middle">${{ file.file.file_display_value }}</td>
+            {% comment %} <td rowspan="{{ group.list|length }}" class="text-center align-middle">{{ file.budget }}</td> {% endcomment %}
+            {% endifchanged %}
+          {% comment %} <td class="text-center">{{forloop.counter}}</td> {% endcomment %}
+          {% comment %} <td class="text-center">{{ file.file.name }}</td> {% endcomment %}
+          <td class="text-center">ORDER NO {{file.order_no}}</td>
+          <td class="text-center"> {{file.sub_order}}</td>
+          <td>{{ file.budget }}</td>
+          
+          <td>{{file.replacement_date|default:"N/A"}}</td>
+          <td>{{file.contract_date|default:"N/A"}}</td>
+
+          {% ifchanged %}
+
+          <td class="text-center" rowspan="{{ group.list }}">
+          <ul class="action">
+
+        <li >
+          <a type="button"  href="{% url 'file-budget-details' file.id %}">
+              <i class="fa fa-eye" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li>
+          <a type="button" href="{% url 'file_budgets_update' file.id %}">
+            <i class="fa fa-pencil" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+            <a onclick="SweetDelete(event,this.href)" href="{% url 'file-budget-delete' file.id %}">
+            <i class="fa fa-trash" aria-hidden="true"></i>
+            </a>
+        </li>
+        <li >
+          <a type="button" target="_blank" href="{% url 'consolidated_budget_approval_report' file.budget.id %}" >
+              <i class="fa fa-paperclip" aria-hidden="true" style="background:gray;"></i>
+            </a>
+        </li>
+    </ul> 
+          </td>
+          {% endifchanged %}
+        </tr>
+        {% endfor %}
+        {% endfor %}
+        {% else %}
+        <tr><td colspan="11" class="text-center">Data is not found</td></tr>
+        {% endif %}
+    </tbody>
+  </table>
+</div>

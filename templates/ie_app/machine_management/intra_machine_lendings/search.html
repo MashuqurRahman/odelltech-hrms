@@ -1,0 +1,66 @@
+<div class="tables table-responsive" id="objectList">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>SL</th>
+                <th>Machine</th>
+                {% if request.user.is_superuser or user_obj.user_type == 'central_user' or request.user.ie_support_user %}
+                <th>Lended From</th>
+                {% else %}
+                {% endif %}
+                <th>Lended To</th>
+                <th>Rent Per Day</th>
+                <th>Machine Type</th>
+                <th>Hand Over Date</th>
+                <th>Tentative Return Date</th>
+                <th>Actual Return Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% if obj_list %}
+        {% for item in obj_list  %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{ item.machine}}</td>
+                {% if request.user.is_superuser or user_obj.user_type == 'central_user' or request.user.ie_support_user %}
+                <td>{{ item.machine.production_unit}}</td>
+                {% else %}
+                {% endif %}
+                <td>{{ item.lended_to}}</td>
+                <td>{{ item.rent_per_day|default:"N/A"}}</td>
+                <td>{{ item.machine.type|default:"N/A"}}</td>
+                <td>{{ item.hand_over_date|default:"N/A"}}</td>
+                <td>{{ item.tentative_return_date|default:"N/A"}}</td>
+                <td>{{ item.actual_return_date|default:"N/A"}}</td>
+                <td>
+                <ul class="action">
+                    {% comment %} <li>
+                    <a type="button" class="update-dept" href="{% url 'machines_single_details' item.id %}">
+                        <i class="fa fa-eye" aria-hidden="true"></i>
+                        
+                    </a>
+                    </li> {% endcomment %}
+                    <li>
+                    <a type="button" class="update-dept" href="{% url 'intra_machine_lendings_update' item.id %}">
+                        <i class="fa fa-pencil" aria-hidden="true"></i>
+                        
+                    </a>
+                    </li>
+                    <li>
+                    <a  onclick="SweetDelete(event,this.href)" href="{% url 'intra_machine_lendings_delete' item.id %}">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                        
+                    </a>
+                    </li>
+            
+                </ul>
+            </td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr><td colspan='10' class='text-center'>Data not found</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>

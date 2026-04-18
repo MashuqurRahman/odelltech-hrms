@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block Style %}
+<style>
+    @media(min-width:768px){
+      .right{
+          text-align:right
+      }
+      
+  }
+   @media(max-width:768px){
+      .right{
+          text-align:center
+      }
+  }
+.select2-selection__rendered{
+    line-height: 39px !important;
+    margin-top: -4px !important;
+    width:100% !important;
+  }
+  .select2-container {
+    width:90% !important;
+  }
+  .select2-container .select2-selection--single {
+    height: 35px !important;
+  }
+  .select2-selection__arrow {
+    height: 34px !important;
+  }
+  </style>
+  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  {% if messages %}
+{% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+{% endfor %}
+{% endif %}
+<div class="table-area" style="width: 95%;">
+  <div class="table-title">
+  
+     <div class="row mt-2">
+      {% if aplicant_image.image%}
+       <div class="col-md-12" style="text-align: center;">
+        <img class=""style="width: 14%;border-radius: 100px;
+        margin-bottom: 3%;" src="{{aplicant_image.image.url}}" alt="logo">
+       </div>
+       {% else %}
+       <div class="col-md-12" style="text-align: center;">
+        <img class=""style="width: 14%;border-radius: 100px;border: #cac4c4 1px solid;
+        margin-bottom: 3%;" src="{% static 'img/demo_img.png' %}" alt="logo">
+       </div>
+       {% endif %}
+       {% for item in movement_approver %}
+         <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Employee Name:  </span>{{item.employee}}</h5>
+            <h5 class="card-title"><span class="fw-bold me-2">Out time:</span>{{item.outtime}}</h5>
+         </div>
+         <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Destination:</span>{{item.destination}}</h5>
+            <h5 class="card-title"><span class="fw-bold me-2">In Time:</span>{{item.intime}}</h5>
+
+            <!-- <h5 class="card-title"><span class="fw-bold">Allocated Day:</span>{{item.allocated_day}}</h5> -->
+         </div>
+        
+     </div>
+     <div class="row">
+        <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Reason: </span>{{item.reason}}</h5>
+            
+        </div>
+        <div class="col-md-6">
+          <h5 class="card-title"><span class="fw-bold me-2">Status:</span>{{item.status}}</h5>
+          
+      </div>
+    </div>
+    <form method="POST">
+      {% csrf_token %}
+     
+   <div class="row mt-2">
+         <div class="row">
+          <div class="col-md-1">
+            <label class="fw-bold">Remarks:</label>
+          </div>
+          <div class="col-md-11">
+            {{form.comment}}
+          </div>
+         </div>
+       <div class="col-md-12">
+         <div class="row">
+           <div class="col-md-1 mt-2">
+            <label class="fw-bold">Status:</label>
+           </div>
+           <div class="col-md-11 mt-2">
+            {{form.action}}
+           </div>
+         </div>
+       </div>
+       <div class="col-md-2 m-auto">
+        <button type="submit" class="cus-btn mt-2"><i class="fa fa-floppy-o"></i>Save</button>
+       </div>
+   </div>
+ 
+   
+  </form>
+    </div>
+  </div>
+  </div>
+{% endfor %}
+
+{% endblock MainContent%}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+{% block JS %}
+ <script>
+   $(document).ready(function() {
+     $("#id_action").select2({
+     });
+   });
+   
+   $("#id_comment").attr("class","textarea form-control");
+ </script>
+{% endblock JS %} 

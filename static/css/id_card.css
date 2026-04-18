@@ -1,0 +1,274 @@
+.id-card {
+    width: 350px;
+    height: 550px;
+    background: white;
+    margin: 40px auto;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    padding-top: 60px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+
+.top-left-shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 160px;
+    height: 104px;
+    background: #4fa3ff;
+    clip-path: ellipse(70% 60% at 0% 0%);
+}
+
+
+.top-right-shape {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 160px;
+    height: 104px;
+    background: #005bbb;
+    clip-path: ellipse(70% 60% at 100% 0%);
+}
+
+
+.top-section {
+    text-align: center;
+}
+
+.logo {
+    width: 210px;
+}
+
+.top-section h2 {
+    margin: 5px 0 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.tagline {
+    margin: 0;
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+
+/* .photo-wrapper {
+    width: 130px;
+    height: 130px;
+    margin: 20px auto 10px;
+    border-radius: 50%;
+    border: 6px solid #2a6dcf;
+    padding: 5px;
+
+} */
+
+.photo-wrapper {
+    width: 145px;
+    height: 145px;
+    margin: 20px auto 10px;
+    border-radius: 50%;
+    padding: 5px;
+    position: relative;
+    z-index: 1;
+}
+.photo-wrapper::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4fa3ff, #2a6dcf, #005bbb);
+    filter: blur(5px);
+    opacity: 0.9;
+    z-index: -1;
+}
+.photo-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    padding: 6px;
+    background: linear-gradient(135deg, #4fa3ff, #2a6dcf, #005bbb);
+    z-index: -1;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+
+}
+
+
+.info h3 {
+    margin: 28px 0 0;
+    font-size: 21px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.designation {
+    margin: 4px 0 0;
+    color: #165da8;
+    font-weight: 800;
+    text-align: center;
+    font-size: 14px;
+}
+.blood_group {
+    margin: 4px 0 0;
+    color: #000;
+    font-weight: 500;
+    text-align: center;
+    font-size: 12px;
+
+}
+
+
+.emergency {
+    background: #2a6dcf;
+    color: white;
+    padding: 10px;
+    margin: 30px 15px 0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+.bottom-wave-1 {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 90px;
+    background: #005bbb;
+    clip-path: ellipse(90% 60% at 50% 100%);
+}
+
+.bottom-wave-2 {
+    position: absolute;
+    bottom: -20px;
+    width: 100%;
+    height: 90px;
+    background: #005bbb;
+    clip-path: ellipse(100% 70% at 50% 100%);
+}
+
+
+
+
+
+
+/* back part */
+
+
+.cards {
+    width: 350px;
+    height: 550px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    overflow: hidden;
+    position: relative;
+}
+
+
+.wave-top {
+    height: 73px;
+    background: linear-gradient(135deg, #1d6fc5, #63c0ff);
+    border-bottom-left-radius: 50% 35%;
+    border-bottom-right-radius: 50% 35%;
+}
+
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: -40px;
+    padding: 0 20px;
+}
+
+.logo-circle {
+    width: 55px;
+    height: 55px;
+    background: #1d6fc5;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.logo-text h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.logo-text p {
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.website {
+    text-align: center;
+    margin: 12px 0;
+    font-weight: bold;
+    color: #165da8;
+}
+
+
+.instructions {
+    padding: 0 22px;
+    font-size: 13px;
+}
+
+
+.qr-area {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.qr {
+    width: 130px;
+    height: 130px;
+}
+
+
+.found-strip {
+    background: #2a6dcf;
+    color: white;
+    padding: 10px;
+    margin: 10px 15px 0;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 12px;
+    text-align: center;
+}
+
+
+.address {
+    text-align: center;
+    font-size: 12px;
+    padding: 12px 25px;
+}
+
+
+.wave-bottom {
+    height: 90px;
+    background: #74c4fa;
+    border-top-left-radius: 50% 35%;
+    border-top-right-radius: 50% 35%;
+}
+.logos {
+    width: 210px;
+    margin: 0 auto;
+    height: 49px;
+}

@@ -1,0 +1,183 @@
+{% extends "factory_base.html" %}
+{% load crispy_forms_tags %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block title %}
+<title>Appoinment Employee</title>
+  
+{% endblock title %}
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<style>
+    .b{
+        font-weight: bold
+    }
+    .input_style{
+    background-color:transparent;
+    border: 0px solid;
+    border-bottom: 1px dotted black;
+    height:30px;
+              
+    }
+    .input_style1{
+    background-color:transparent;
+    border: 0px solid;
+    height:30px;
+              
+    }
+    input:focus {
+    outline:none;
+    }
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+<!-- appointment-letter -->
+{% if employee_list %}
+<div class="right">
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+  </div>
+<div id="appointment-letter">
+ <div class="appointment-letter">
+        <div class="letter-header border-bottom">
+            <h2>{{employee_list.branch.name_bn}}</h2>
+            <p>{{employee_list.branch.address_details}}</p>
+        </div>
+
+        <div class="aggment">
+            <div class="title">
+                <h3>নমিনি ফরম</h3>
+                <h4>(ফরম ৪১)</h4>
+                <p>জমা ও বিভিন্নখাতে প্রাপ্য অর্থ পরশোধের ঘোষনা ও মনোনয়নের ফরম</p>
+            </div>
+            <p>১। কারখানা / প্রতিষ্ঠানের নাম :{{employee_list.branch.name_bn}}  &nbsp &nbsp২। কারখানা / প্রতিষ্ঠানের ঠিকানা : {{employee_list.branch.address_details}}</p>
+            <p>৩। শ্রমিকের নাম ও ঠিকানা : <input style="width:450px" class="input_style" type="text" id="lname" name="lname"></p>
+            <p> ৪। পিতা / মাতা / স্বামী/ স্ত্রীর নাম : <input style="width:250px" class="input_style" type="text" id="lname" name="lname"> লিঙ্গ <input style="width:90px" class="input_style" type="text" id="lname" name="lname"></p>
+            <p> ৫। জন্ম তারিখ : তারিখ<input style="width:90px" class="input_style" type="text" id="lname" name="lname"> মাস <input style="width:90px" class="input_style" type="text" id="lname" name="lname">বৎসর <input style="width:90px" class="input_style" type="text" id="lname" name="lname"> সনাক্তকরণ চিহ্ন (যদি থাকে)</p>
+            <p> ৬। স্থায়ী ঠিকানা : গ্রাম: <input style="width:90px" class="input_style" type="text" id="lname" name="lname">ডাকঘর:<input style="width:90px" class="input_style" type="text" id="lname" name="lname"> থানা:<input style="width:90px" class="input_style" type="text" id="lname" name="lname"> জেলা:<input style="width:90px" class="input_style" type="text" id="lname" name="lname"></p>
+            <p>৭। চাকরিতে নিযুক্তির তারিখ :<b class="b">{{employee_list.joining_date}}</b> পদের নাম <input style="width:90px" class="input_style" type="text" id="lname" name="lname"></p>
+            <p> আমি এতদ্বারা ঘোষণা করিতেছি যে, আমার মৃত্যু হইলে বা আমার অবর্তমানে, আমার অনুকূলে জমা ও বিভিন্ন খাতে প্রাপ্য টাকা গ্রহণের জন্য আমি নিম্নেবর্ণিত ব্যক্তিকে / ব্যক্তিগণকে মনোনয়ন দান করিতেছি এবং নিদের্শ দিচ্ছি যে, উক্ত টাকা নিম্নেবর্ণিত পদ্ধতিতে মনোনীত ব্যক্তিদের মধ্যে বণ্টন করিতে হইবে।</p>
+           
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th style="width:35%;"> মনোনীত ব্যক্তি বা ব্যক্তিদের নাম, ঠিকানা ও ছবি (নমিনির ছবি ও স্বাক্ষর শ্রমিক কর্তৃক সত্যায়িত) এন আই ডি নং।  </th>
+                        <th style="width:20%;">সদস্যদের সহিত মনোনীত ব্যক্তিদের সম্পর্ক</th>
+                        <th style="width:10%;">বয়স	</th>
+                        <th>প্রত্যেক মনোনীত ব্যক্তিকে দেয় অংশ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="text-center">(১)</td>
+                        <td class="text-center">(২)</td>
+                        <td class="text-center">(৩)</td>
+                        <td class="text-center">(৪)</td>
+                    </tr>
+                    <tr>
+                        <td style="height:15px"><input style="width:190px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td>
+                           জমাখাত:<input style="width:90px" class="input_style1" type="text" id="lname" name="lname">
+                        </td>
+                    </tr>
+                     <tr>
+                        <td><input style="width:190px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td>
+                           বকেয়া:<input style="width:90px" class="input_style1" type="text" id="lname" name="lname">	
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input style="width:190px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td>
+                           প্রভিডেন্ট ফান্ড:<input style="width:90px" class="input_style1" type="text" id="lname" name="lname">
+                        </td>
+                    </tr>
+                     <tr>
+                        <td><input style="width:190px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td>
+                           বীমা	:<input style="width:90px" class="input_style1" type="text" id="lname" name="lname">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input style="width:190px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td>
+                           দুর্ঘটনার ক্ষতিপূরণ:<input style="width:50px" class="input_style1" type="text" id="lname" name="lname">	
+                        </td>
+                    </tr>
+                     <tr>
+                        <td><input style="width:190px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td>
+                           লভ্যাংশ:<input style="width:90px" class="input_style1" type="text" id="lname" name="lname">	
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input style="width:190px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td><input style="width:90px" class="input_style1" type="text" id="lname" name="lname"></td>
+                        <td>
+                         অন্যান্য:<input style="width:90px" class="input_style1" type="text" id="lname" name="lname">	
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+            <p>প্রত্যায়ন করিতেছি মে, আমার উপস্থিতিতে জনাব<input style="width:190px" class="input_style1" type="text" id="lname" name="lname">: লিপিবদ্ধ বিবরণসমূহ পাঠ করিবার পর উচ্ত ঘোষনা স্থাক্ষর করিয়াছেন ।</p>
+
+            <div class="foroffice">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p>..........................</p>
+                        <p>তারিখ </p>
+                        <p>(শ্রমিক কর্তৃক সত্যায়িত ঢবি)</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="text-end">মনোন্যান প্রদানকারী শ্রমিকের স্বাক্ষর, টিপনহি ও</p>
+                        <p class="text-end">তারিখ.............................</p>
+                        <p class="text-end">মালিকের বা প্রাধিকারপ্রাপ্ত কর্মকর্তার স্বাক্ষর স্থাক্ষর
+                        </p>
+                        <p class="text-end">তারিখ.............................</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+{% endif %}
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}  
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    jQuery(document).ready(function(){
+        $('#employee-attendance-general-report-pdf-button').click(function() {
+            console.log('Clicked pdf');
+            $('#appointment-letter').print();
+            
+            return false;
+        });
+    });
+</script>
+<script src="{% static 'js/hr_app/appointment_letter/create.js' %} "></script>
+{% endblock JS %}

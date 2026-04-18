@@ -1,0 +1,106 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Merchant Team Add</title>
+{% endblock title %}
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+{% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+                TNA HEAD ADD
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+                {{form.item_type|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+              {{form.item_origin|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.material_production_req_days|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.material_production_warning_days|as_crispy_field}}
+        </div>
+          <div class="col-md-3">
+            {{form.material_production_deadline|as_crispy_field}}
+          </div>
+          <div class="col-md-3">
+            {{form.material_transit_req_days|as_crispy_field}}
+          </div>
+           <div class="col-md-3">
+            {{form.material_transit_warning_days|as_crispy_field}}
+          </div>
+           <div class="col-md-3">
+            {{form.material_transit_deadline|as_crispy_field}}
+          </div>
+           <div class="col-md-3">
+            {{form.inventory_req_days|as_crispy_field}}
+          </div>
+           <div class="col-md-3">
+            {{form.inventory_warning_days|as_crispy_field}}
+          </div>
+           <div class="col-md-3">
+            {{form.inventory_deadline|as_crispy_field}}
+          </div>
+           <div class="col-md-3">
+            {{form.production_start_day|as_crispy_field}}
+          </div>
+           <div class="col-md-3">
+            {{form.production_warning_day|as_crispy_field}}
+          </div>
+           <div class="col-md-3">
+            {{form.production_deadline|as_crispy_field}}
+          </div>
+
+
+
+          <div class="col-md-3">
+            {{form.material_approval_req_days|as_crispy_field}}
+          </div>
+           <div class="col-md-3">
+            {{form.material_approval_warning_days|as_crispy_field}}
+          </div>
+           <div class="col-md-3">
+            {{form.material_approval_deadline|as_crispy_field}}
+          </div>
+
+                         
+          </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="cus-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+<script src="{% static 'js/merchant_app/settings/teams/script.js' %}"></script>
+{% endblock JS %}

@@ -1,0 +1,51 @@
+
+  <table class="table table-hover" id="sizescale_search">
+    <thead>
+        <tr style="background-color: #3fcdbf;">
+            <th class="text-center">SL No</th>
+            <th>Inseam</th>
+            <th>Color</th>
+            <th>Size</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>SKU</th>
+            <th class="text-center">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% if obj_list %}
+        {% for obj in obj_list %}
+        <tr>
+            <td class="text-center">{{ forloop.counter }}</td>
+            <td>{% if obj.inseam %}Inseam-{{ obj.inseam }}{% else %}N/A{% endif %} </td>
+            <td>{{ obj.color }}</td>
+            <td>{{ obj.size }}</td>
+            <td>${{ obj.unit_price|default:"0" }}</td>
+            <td>{{ obj.quantity|default:"0" }} Pcs</td>
+            <td>{{ obj.sku_no|default:"N/A" }}</td>
+            <td class="text-center">
+                <ul class="action">     
+                    <li>
+                        <a href="{% url 'size_wise_quantity_update' obj.id %}" type="button">
+                            <i aria-hidden="true" class="fa fa-pencil"></i>
+                        </a>
+                    </li>    
+                    <li>
+                        <a href="{% url 'size_wise_quantity_delete' obj.id %}" onclick="SweetDelete(event,this.href)">
+                            <i aria-hidden="true" class="fa fa-trash"></i>
+                        </a>
+                    </li>
+                </ul> 
+            </td>
+
+        </tr>
+        {% endfor %}
+        {% else %}
+        <tr class="text-center"><td colspan="8">Data is not found</td></tr>
+        {% endif %}
+        
+    </tbody>
+  </table>
+
+
+

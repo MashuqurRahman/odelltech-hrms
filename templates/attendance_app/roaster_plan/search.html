@@ -1,0 +1,41 @@
+{% load static %}
+<div class="tables table-responsive" id="deptList">
+    <table class="table  table-striped table-hover">
+        <thead>
+          <tr>
+            <th class="text-center">SL No</th>
+            <th>Mother Organization</th>
+            <th>Sister Organization</th>
+            <th>Branch</th>
+            <th>Group</th>
+            <th>Shift</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for item in roaster_plan_list  %}
+            <tr>
+              <td class="text-center">{{forloop.counter}}</td>
+              <td>{{ item.mother_organization }}</td>
+              <td>{{ item.sister_organization }}</td>
+              <td>{{ item.branch.name_en }}</td>
+              <td>{{ item.group }}</td>
+              <td>{{ item.shift }}</td>
+              <td>{{ item.date|date:'Y-m-d' }}</td>
+          
+              <td>
+                <ul class="action">
+                    <li>
+                        <a onclick="SweetDelete(event,this.href)" href="{% url 'roaster-plan-delete' item.id %}">
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                        </a>
+                    </li>
+
+                </ul>
+              </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

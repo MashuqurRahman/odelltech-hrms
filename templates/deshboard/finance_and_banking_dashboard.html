@@ -1,0 +1,206 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<style>
+.bgc-lightgreen {
+  background-color: #90ee90;
+}
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+    <div class="new-boxs mt-3">
+                            <div class="row">
+                                <div class="col-sm-6 col-md-4 col-lg-3">
+                                    <a href="{% url 'backlog_pi_index' %}" class="newboxs {% if total_submitted_pi == 0 %} bgc-green {% else %}bg-warning {% endif %} card f_nd_b_dashboard_card " >
+                                        <div class="newbox2 d-flex align-items-center">
+                                            <div class="flex-shrink-0">
+                                                <i class="fa fa-folder-open green" aria-hidden="true"></i>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                
+                                                {% if total_submitted_pi == 0 %}
+                                                    <h2>0</h2>
+                                                {% else %}
+                                                    <h2>{{total_submitted_pi}}</h2>
+                                                {% endif %}
+                                               
+                                                <h3>MERCHANT</h3>
+                                                <p>BTB LC OPENING REQUESTS</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                <div class="col-sm-6 col-md-4 col-lg-3">
+                                    <a href="{% url 'payment-index' %}?next=doc-receiving" class="newboxs {% if new_payment_requests == 0 %} bg-white {% else %}bg-warning {% endif %}">
+                                        <div class="newbox2 d-flex align-items-center">
+                                            <div class="flex-shrink-0">
+                                                <i class="fa fa-money pase" aria-hidden="true"></i>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                {% if new_payment_requests == 0 %}
+                                                    <h2>0</h2>
+                                                {% else %}
+                                                    <h2>{{new_payment_requests}}</h2>
+                                                {% endif %}
+                                                <h3>MERCHANT</h3>
+                                                <p>NEW PAYMENT REQUESTS</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                                
+                                    <div class="col-sm-6 col-md-4 col-lg-3">
+                                        <a href="{% url 'budgets_views' %}" class="newboxs  {% if pending_budget_filing == 0 %} bgc-bringal {% else %}bg-warning {% endif %} card f_nd_b_dashboard_card">
+                                            <div class="newbox2 d-flex align-items-center">
+                                                <div class="flex-shrink-0">
+                                                    <i class="fa fa-file bringal" aria-hidden="true"></i>
+                                                </div>
+                                                <div class="flex-grow-1 ms-3">
+                                                    
+                                                    <h2>{{pending_budget_filing}}</h2>
+                                                    
+                                                    <h3>MERCHANT</h3>
+                                                    <p>PENDING BUDGET FILING</p>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                   
+
+                                
+                                
+                                <div class="col-sm-6 col-md-4 col-lg-3">
+                                    <a href="{% url 'file-index' %}" class="newboxs bgc-darkgreen card f_nd_b_dashboard_card">
+                                        <div class="newbox2 d-flex align-items-center">
+                                            <div class="flex-shrink-0">
+                                                <i class="fa fa-folder darkgreen" aria-hidden="true"></i>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                {% if total_files == 0 %}
+                                                    <h2>0</h2>
+                                                {% else %}
+                                                    <h2>{{total_files}}</h2>
+                                                {% endif %}
+                                                <h3>Finance and Banking</h3>
+                                                <p>TOTAL FILES</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-sm-6 col-md-4 col-lg-3">
+                                    <a href="{% url 'file-budget-revision' %}"  class="newboxs {% if total_budget_revision == 0 %} bgc-lightgreen {% else %}bg-warning {% endif %} card f_nd_b_dashboard_card ">
+                                        <div class="newbox2 d-flex align-items-center">
+                                            <div class="flex-shrink-0">
+                                                <i class="fa fa-file bringal" aria-hidden="true"></i>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                {% if total_budget_revision == 0 %}
+                                                    <h2>0</h2>
+                                                {% else %}
+                                                    <h2>{{total_budget_revision}}</h2>
+                                                {% endif %}
+                                                <h3>Budget Revision</h3>
+                                                <p>TOTAL REVISION</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-sm-6 col-md-4 col-lg-3">
+                                    <a href="{% url 'advance_adjustment_index_fnb' %}"  class="newboxs {% if total_advance_adjustment == 0 %} bgc-lightgreen {% else %}bg-warning {% endif %} card f_nd_b_dashboard_card ">
+                                        <div class="newbox2 d-flex align-items-center">
+                                            <div class="flex-shrink-0">
+                                                <i class="fa fa-file bringal" aria-hidden="true"></i>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                {% if total_advance_adjustment == 0 %}
+                                                    <h2>0</h2>
+                                                {% else %}
+                                                    <h2>{{total_advance_adjustment}}</h2>
+                                                {% endif %}
+                                                <h3>Advance Adjustment</h3>
+                                                <p>TOTAL Adjustment</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-sm-6 col-md-4 col-lg-3">
+                                    <a href="{% url 'actual_due_date_bill_realisation_index' %}"  class="newboxs {% if total_bills_pending_actual_due_date == 0 %} bgc-lightgreen {% else %}bg-warning {% endif %} card f_nd_b_dashboard_card ">
+                                        <div class="newbox2 d-flex align-items-center">
+                                            <div class="flex-shrink-0">
+                                                <i class="fa fa-file bringal" aria-hidden="true"></i>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                {% if total_bills_pending_actual_due_date == 0 %}
+                                                    <h2>0</h2>
+                                                {% else %}
+                                                    <h2>{{total_bills_pending_actual_due_date}}</h2>
+                                                {% endif %}
+                                                <h3>Actual Due Date Missing</h3>
+                                                <p>TOTAL Due Date Missing</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-sm-6 col-md-4 col-lg-3">
+                                    <a href="{% url 'bill_collection_index' %}"  class="newboxs {% if total_bills_realisation == 0 %} bgc-lightgreen {% else %}bg-warning {% endif %} card f_nd_b_dashboard_card ">
+                                        <div class="newbox2 d-flex align-items-center">
+                                            <div class="flex-shrink-0">
+                                                <i class="fa fa-file bringal" aria-hidden="true"></i>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                {% if total_bills_realisation == 0 %}
+                                                    <h2>0</h2>
+                                                {% else %}
+                                                    <h2>{{total_bills_realisation}}</h2>
+                                                {% endif %}
+                                                <h3>Bills To Be Realised</h3>
+                                                <p>TOTAL Bills Realised</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+
+
+                                {% comment %} <div class="col-sm-6 col-md-4 col-lg-3">
+                                    <a href="{% url 'dashboard_pi_upload_index' %}" class="newboxs {% if total_submitted_pi == 0 %} bg-white {% else %}bg-warning {% endif %} card f_nd_b_dashboard_card ">
+                                        <div class="newbox2 d-flex align-items-center">
+                                            <div class="flex-shrink-0">
+                                                <i class="fa fa-file bringal" aria-hidden="true"></i>
+                                            </div>
+                                            <div class="flex-grow-1 ms-3">
+                                                {% if total_submitted_pi == 0 %}
+                                                    <h2>0</h2>
+                                                {% else %}
+                                                    <h2>{{total_submitted_pi}}</h2>
+                                                {% endif %}
+                                                <h3>PENDING</h3>
+                                                <p>TOTAL PI</p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div> {% endcomment %}
+
+                            </div>
+                        </div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+
+{% block JS %}
+
+{% endblock JS %}
+
+
+

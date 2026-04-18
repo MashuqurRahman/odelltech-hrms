@@ -1,0 +1,246 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Budget Dashboard</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if request.user.is_superuser == True %}
+      {% include 'merchandising/costing/dashboard/super_admin_index_approval.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Mother_Organization_admin' %}
+      {% include 'merchandising/style/index/mother_admin_index.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Sister_Organization_admin' %}
+      {% include 'merchandising/style/index/sister_admin_index.html' %}
+  {% endif %}
+
+  {% if request.user and  request.user.user_type != 'Sister_Organization_admin'  and request.user.user_type != 'Mother_Organization_admin' and request.user.is_superuser != True %}
+      {% include 'merchandising/style/index/merchant_admin.html' %}
+  {% endif %}
+  
+  <div class="table-area">
+  <div class="table-title">
+   <div class="row">
+    <div class="col-md-8">
+      <div class="depertment-name">
+        <h4>Costing Approval</h4>
+      </div>
+    </div>
+    <div class="col-md-4">
+      {% comment %} <form action="" method="POST">
+        {% csrf_token %}
+        {{status_form.approval_is_cost_submit_status|as_crispy_field}}
+      </form> {% endcomment %}
+    </div> 
+   </div>
+  </div>
+
+  {% if style_costing_list %}
+
+  <!-- table-title -->
+  <div class="table-header">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="data-search">
+          <div class="input-group search">
+            <input type="search" class="form-control" id="search_style_costing" placeholder="Search...">
+            <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tables table-responsive" id="style_costing_list">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th>Branch</th>
+          <th>Style Number</th>
+          <th>Fabrics</th>
+          <th>Trims</th>
+          <th>Thread</th>
+          <th>Washing</th>
+          <th>CM</th>
+          <th>Commereical & Other</th>
+          <th>Created By</th>
+          <th>Status</th>
+          <th>Preview & Finalize</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for costing_style in style_costing_list  %}
+        <tr>
+          <td class="text-center">{{forloop.counter}}</td>
+          <td>{{ costing_style.style.branch.name_en }}</td>
+          <td style = "color:#337ab7; !important">{{ costing_style.style.style_number }}</td> 
+          <td>
+            {% if costing_style.fabric_status == 'complete' %}
+              <a href="{% url 'merchant-fabric-cost' costing_style.style.id %}" class="text-success">Complete</a>
+            {% else %}
+              <a href="{% url 'merchant-fabric-cost' costing_style.style.id %}" class="text-danger">Incomplete</a>
+            {% endif %}
+          </td> 
+          <td>
+            {% if costing_style.trim_status == 'complete' %}
+            <a href="{% url 'merchant-trim-cost' costing_style.style.id %}" class="text-success">Complete</a>
+            {% else %}
+            <a href="{% url 'merchant-trim-cost' costing_style.style.id %}" class="text-danger">Incomplete</a>
+            {% endif %}
+          </td>
+          <td>
+            {% if costing_style.thread_status == 'complete' %}
+            <a href="{% url 'merchant-thread-cost' costing_style.style.id %}" class="text-success">Complete</a>
+            {% else %}
+            <a href="{% url 'merchant-thread-cost' costing_style.style.id %}" class="text-danger">Incomplete</a>
+            {% endif %}
+          </td> 
+          <td>
+            {% if costing_style.washing_status == 'complete' %}
+            <a href="{% url 'merchant-washing-cost-create' costing_style.style.id %}" class="text-success">Complete</a>
+            {% else %}
+            <a href="{% url 'merchant-washing-cost-create' costing_style.style.id %}" class="text-danger">Incomplete</a>
+            {% endif %}
+          </td> 
+          <td>
+            {% if costing_style.cm_status == 'complete' %}
+            <a href="{% url 'merchant-cm-cost-create' costing_style.style.id %}" class="text-success">Complete</a>
+            {% else %}
+            <a href="{% url 'merchant-cm-cost-create' costing_style.style.id %}" class="text-danger">Incomplete</a>
+            {% endif %}
+          </td> 
+          <td>
+            {% if costing_style.commercial_and_other_status == 'complete' %}
+            <a href="{% url 'merchant-commercial-and-other-cost-create' costing_style.style.id %}" class="text-success">Complete</a>
+            {% else %}
+            <a href="{% url 'merchant-commercial-and-other-cost-create' costing_style.style.id %}" class="text-danger">Inomplete</a>
+            {% endif %}
+          </td> 
+          <td>Joy</td> 
+          {% if costing_style.style.is_cost_submit_status == "Approved" %}
+          <td style="background-color:green !important; color:white">{{ costing_style.style.is_cost_submit_status }}</td> 
+          {% elif costing_style.style.is_cost_submit_status == "Not Submit" %}
+          <td style="background-color:#cc3300 !important; color:white">{{ costing_style.style.is_cost_submit_status }}</td> 
+          {% else %}
+          <td style="background-color:red !important; color:white">{{ costing_style.style.is_cost_submit_status }}</td> 
+          {% endif %}
+          <td>
+            <ul class="action">
+              <li>
+                <a href="{% url 'merchant-approval-privew-cost-create' costing_style.style.id %}">
+                  <button type="button" class="cus-btn">Preview</button>
+                </a>
+              </li>
+            </ul>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if style_costing_list.has_other_pages %}
+    <nav aria-label="Page navigation example">
+      <ul class="pagination justify-content-end">
+        {% if style_costing_list.has_previous %}
+        <li class="page-item" >
+          <a href="?page={{ style_costing_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+        </li>
+        {% else %}
+        <li class="page-item disabled">
+          <a class="page-link" href="#" tabindex="-1">Previous</a>
+        </li>
+        {% endif %}
+        {% for i in style_costing_list.paginator.page_range %}
+          {% if style_costing_list.number == i %}
+            <li class="page-item active">             
+              <a class="page-link" href="#">{{i}}</a>
+            </li>
+          {% else %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ i }}">{{ i }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+        {% if style_costing_list.has_next %}
+        <li class="page-item">
+          <a href="?page={{ style_costing_list.next_page_number }}" class="page-link">Next</a>
+        </li>
+        {% else %}
+        <li class="disabled page-item">
+          <a href="#" class="page-link">Next</a>
+        </li>
+        {% endif %}
+      </ul>    
+    </nav>
+    {% endif %}
+  
+</div>
+
+{% else %}
+<div class="table-area">
+  <div class="table-title">
+    <div class="row">
+      <div class="">
+        <div class="team-name">
+          <h4 class="text-center">No Data Found</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+ // var redirect_url = "{% url 'style-index' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var ajax_search_url = "{% url 'style-search' %}"
+
+  
+  $(document).ready(function() {
+    $("#id_approval_is_cost_submit_status").select2({
+        
+    });
+  });
+
+</script>
+<script src="{% static 'js/merchandising/style/index.js' %} "></script>
+
+{% endblock JS %}
+
+

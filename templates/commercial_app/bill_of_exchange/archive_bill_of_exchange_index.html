@@ -1,0 +1,386 @@
+{% extends "commercial_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title> Bill Of Exchange Archive</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .disabled-link {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .search {
+    width: 94% !important;
+  }
+
+  .cus-btn {
+    background: #FC6736;
+  }
+
+  a.cus-btn.excel:hover {
+    color: white;
+  }
+
+  thead tr, th, td {
+    font-size: 13px !important;
+  }
+
+  tbody tr, th, td {
+    font-size: 13px !important;
+  }
+
+  .table-container {
+    position: relative;
+    overflow: auto;
+    height: 100vh;
+  }
+
+  .table.table-hover.fixed tr th {
+    color: black;
+  }
+
+  .table > :not(caption) > * > * {
+    padding: 7px 10px;
+    border: 1px solid dimgray;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  th, td {
+    white-space: nowrap;
+  }
+  table.table.fixed.dataTable.no-footer.dtfc-has-left.fixedHeader-floating {
+    margin: 0px !important;
+  }
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+
+<!-- fixed columns datatable css -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/fixedheader/3.4.0/css/fixedHeader.dataTables.min.css" />
+<link rel="stylesheet" href="https://cdn.datatables.net/fixedcolumns/4.3.0/css/fixedColumns.dataTables.min.css" />
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+
+<div class="contents">
+  <div class="table-area">
+    <!-- Table Header -->
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4 class='fw-bold' style='font-size: 17px; color: #1f7622;'>Bill Of Exchange Archive &nbsp;&nbsp; {{ invoicing_export_request_obj|length }} </h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+        <div class="add-btn">
+          {% comment %} <a href="{% url 'add_export_bill_collection' %}"> <button class="cus-btn"  type="button" name="button">
+              <i class="fa fa-plus-circle" aria-hidden="true"></i>
+              Add Bill Of Exchange
+          </button></a> {% endcomment %}
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <div class="tables table-responsive p-3" id="piList">
+<form method="post" action="{% url 'export_bulk_action' 'fnb' %}">
+  {% csrf_token %}
+
+  <!-- Submit button at the top -->
+  <div class="mb-2">
+        <table id="invoicing-exports-table" class="table fixed" style="width: 100%">
+            <thead>
+                {% comment %} <tr>
+                    <th style="background-color: #CCECFF;" colspan="6" class="text-center">A. Export L/C  Details</th>
+                    <th style="background-color: #EAF1DD;" colspan="12" class="text-center">B. Shipment Status</th>
+                    <th style="background-color: #93C47D;" colspan="14" class="text-center">C. Other Information</th>
+                    <th style="background-color: #FFFF00;" colspan="14" class="text-center">B. Bill Submission Status To Bank/AC Dept.</th>
+                    <th style="background-color: #CCFFFF;" colspan="7" class="text-center">C. Billing Issue</th>
+                </tr> {% endcomment %}
+                <tr {% if obj.is_bill_collected %}style="background-color: #FFE6E6 !important;"{% endif %}>
+                    <th style="background-color: #CCECFF; width: 1% !important;" class="text-center">SL</th>
+                    <th style="background-color: #E6B8AF; width: 3% !important;" class="text-center">Action</th>
+                    <th style="background-color: #C55A11; width: 5% !important;" class="text-center">File No</th>
+                    {% comment %} <th style="background-color: #C55A11; width: 3% !important;" class="text-center">Bank SL</th>
+                    <th style="background-color: #C55A11; width: 3% !important;" class="text-center">Bonder Name</th>
+                    <th style="background-color: #C55A11; width: 1% !important;" class="text-center">Name of Buyer/Agent</th>
+                    <th style="background-color: #C55A11;" class="text-center">MDR Name</th>
+                    <th style="background-color: #8A77E7;" class="text-center">Commercial</th> {% endcomment %}
+                    <th style="background-color: #7F7F7F;" class="text-center">SC/LC Number</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Total Order Qty/Pcs</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Invoice No.</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">TTL Order Value($)</th>
+                    {% comment %} <th style="background-color: #7F7F7F;" class="text-center">Delivery Terms</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Payment Terms</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">LC Ship Dt.</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">LC Exprty Dt.</th> {% endcomment %}
+                    {% comment %} <th style="background-color: #7F7F7F;" class="text-center">Booking Dt. fm MDR</th>
+                    <th style="background-color: #8A77E7;" class="text-center">Invoice No</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Shipped Qty/Pcs</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Actual Value($)</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Loan/Disc/Freight</th>
+                    <th style="background-color: #FFFF00;" class="text-center">Final Bill After Deduction</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Mode of Shipment</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Destination Country</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Cut of Date</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Ex-Fty Name</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Inspection Date</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Ex-Fty Date</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Cartons Qty</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">Weight</th>
+                    <th style="background-color: #7F7F7F;" class="text-center">CBM</th>
+                    <th style="background-color: #8A77E7;" class="text-center">O'Dell Truck</th>
+                    <th style="background-color: #8A77E7;" class="text-center">Out Truck</th>
+                    <th style="background-color: #8A77E7;" class="text-center">H/O Date to Forwarder</th>
+                    <th style="background-color: #8A77E7;" class="text-center">Forwarder Name</th>
+                    <th style="background-color: #8A77E7;" class="text-center">Deport Name</th>
+                    <th style="background-color: #8A77E7;" class="text-center">BL/AWB/LR No</th>
+                    <th style="background-color: #8A77E7;" class="text-center">BL Date</th>
+                    <th style="background-color: #8A77E7;" class="text-center">BL Collect Date</th>
+                    <th style="background-color: #8A77E7;" class="text-center">ETA</th>
+                    <th style="background-color: #8A77E7;" class="text-center">IC Apply Date</th>
+                    <th style="background-color: #8A77E7;" class="text-center">IC Collect Date</th> {% endcomment %}
+                    <th style="background-color: #ED7D31;" class="text-center">Shipping Bill sub. Dt.</th>
+                    <th style="background-color: #ED7D31;" class="text-center">Adv. Docs Value</th>
+                    <th style="background-color: #ED7D31;" class="text-center">Bill Submitted Value</th>
+                    <th style="background-color: #ED7D31;" class="text-center">Bill Not yet Submitted Value</th>
+                    <th style="background-color: #ED7D31;" class="text-center">Final Bills Sub. to Bank Dt.</th>
+                    <th style="background-color: #ED7D31;" class="text-center">Remarks</th>
+                    <th style="background-color: #ED7D31;" class="text-center">FDBC No.</th>
+                    <th style="background-color: #ED7D31;" class="text-center">Expected Due Date</th>
+                    <th style="background-color: #ED7D31;" class="text-center">Actual Due Date (By Bank)</th>
+                    <th style="background-color: #ED7D31;" class="text-center">Due Status</th>
+                    <th style="background-color: #ED7D31;" class="text-center">Days Passed/Days Remaining</th>
+                    {% comment %} <th style="background-color: #ED7D31;" class="text-center">Payment Rcvd Date</th>
+                    <th style="background-color: #ED7D31;" class="text-center">Received Value($)</th> {% endcomment %}
+                    <th style="background-color: #ED7D31;" class="text-center">Delay</th>
+                    <th style="background-color: #ED7D31;" class="text-center">Submit To Bill Realisation</th>
+                    {% comment %} <th style="background-color: #8A77E7;" class="text-center">Cnf Req./Bill No.</th>
+                    <th style="background-color: #8A77E7;" class="text-center">Cnf Cost</th>
+                    <th style="background-color: #8A77E7;" class="text-center">Transport Cost</th>
+                    <th style="background-color: #8A77E7;" class="text-center">Final Bill</th>
+                    <th style="background-color: #8A77E7;" class="text-center">Bill Check Dt.</th>
+                    <th style="background-color: #8A77E7;" class="text-center">Shipping Bill No.</th>
+                    <th style="background-color: #8A77E7;" class="text-center">S/B Date</th> {% endcomment %}
+                </tr>
+            </thead>
+            <tbody>
+                {% if invoicing_export_request_obj %}
+                {% for obj in invoicing_export_request_obj %}
+                <tr {% if obj.is_bill_collected %}style="background-color: #FFE6E6 !important;"{% endif %}>
+                <td class="text-center" {% if obj.is_bill_collected %}style="background-color: #FFE6E6 !important;"{% endif %}>{{forloop.counter}}</td>
+                <td class="text-center" {% if obj.is_bill_collected %}style="background-color: #FFE6E6 !important;"{% endif %}>
+                    <ul class="action">
+                          {% comment %} <li >
+                                <input type="checkbox" name="selected_ids" value="{{ obj.id }}">
+                          </li> {% endcomment %}
+                        <li >
+                          <a type="button" href="{% url 'export_bill_collection_details' obj.id %}" class="eye-click" > 
+                            <i class="fa fa-pencil" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                          <a type="button" href="{% url 'export_bill_collection_archive_details' obj.id %}" class="edit-click" >
+                              <i class="fa fa-eye" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a onclick="SweetDelete(event,this.href)" href="{% url 'bill_collection_delete' obj.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        
+                    </ul> 
+                </td>
+                <td class="text-center" {% if obj.is_bill_collected %}style="background-color: #FFE6E6 !important;"{% endif %}>{{obj.file_info.export_request.budget.file_name|default:"N/A"}}</td>
+                {% comment %} <td class="text-center" {% if obj.is_bill_collected %}style="background-color: #FFE6E6 !important;"{% endif %}>{{obj.export_request.budget.file_name.bank_sl_no}}</td>
+                <td class="text-center" {% if obj.is_bill_collected %}style="background-color: #FFE6E6 !important;"{% endif %}>{{obj.export_request.budget.file_name.beneficiary_company}}</td>
+                <td class="text-center">{{obj.export_request.budget.buyer_name}}</td>
+                <td class="text-center">{{obj.export_request.budget.created_by_employee|capfirst}}</td>
+                <td class="text-center">{{obj.created_by_user|default:"N/A"}}</td> {% endcomment %}
+                <td class="text-center">{{obj.file_info.export_request.budget.sc_lc_info|default:"N/A"}}</td>
+                <td class="text-center">{{obj.file_info.export_request.budget.total_qty_value.total_gmt_qty|default:"N/A"}}</td>
+                <td class="text-center">{% for item in obj.invoice_no_list %}{{item.invoice_number.invoice_number}}{% if not forloop.last %}, {% endif %} {% endfor %}</td>
+                <td class="text-center">${{obj.file_info.export_request.budget.total_qty_value.grand_total_value|floatformat:2|default:"0"}}</td>
+                {% comment %} <td class="text-center">{{obj.export_request.budget.sc_lc_info.get_delivery_terms_display|default:"N/A"}}</td>
+                <td class="text-center">{{obj.export_request.budget.sc_lc_info.payment_terms|default:"N/A"}}</td>
+                <td class="text-center">{{obj.export_request.budget.sc_lc_info.lc_ship_date|default:"N/A"}}</td>
+                <td class="text-center">{{obj.export_request.budget.sc_lc_info.lc_experty_date|default:"N/A"}}</td> {% endcomment %}
+                {% comment %} <td class="text-center">{{obj.export_request.booking_date_from_mdr|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.invoice_number|default:"N/A"}}</td>
+    
+                <td class="text-center">{{obj.com_request.shipped_qty|default:"0"}} Pcs</td>
+                <td class="text-center">${{obj.com_request.actual_value|default:"0"}}</td>
+                <td class="text-center">${{obj.com_request.disc_freight|default:"0"}}</td>
+                <td class="text-center">${{obj.com_request.shipped_value}}</td>
+                <td class="text-center">{{obj.com_request.get_mode_of_shipment_display|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.destination_country|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.cut_of_date|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.ex_factory|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.inspection_date|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.ex_factory_date|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.total_cartoon_qty|default:"0"}} Pcs</td>
+                <td class="text-center">{{obj.com_request.invoice_number.total_net_weight|default:"0"}} Kg</td>
+                <td class="text-center">{{obj.com_request.invoice_number.total_cbm|default:"0"}}</td>
+                <td class="text-center">{{obj.com_request.odell_truck|default:"0"}}</td>
+                <td class="text-center">{{obj.com_request.out_truck|default:"0"}}</td>
+                <td class="text-center">{{obj.com_request.ho_date_to_forworder|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.forworder_name|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.destination_port|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.bl_awb_lr_no|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.bl_date|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.bl_collect_date|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.eta|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.ic_apply_date|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.ic_collect_date|default:"N/A"}}</td> {% endcomment %}
+                <td class="text-center">{{obj.shipping_bill_sub_date|default:"N/A"}}</td>
+                <td class="text-center"></td>
+                <td class="text-center">${{obj.bill_submitted_value|default:"0"}}</td>
+                <td class="text-center">${{obj.bill_not_yet_submitted_value|floatformat:2|default:"0"}}</td>
+                <td class="text-center">{{obj.filanl_bills_sub_to_bank_date|default:"N/A"}}</td>
+                <td class="text-center">{{obj.remarks|default:"N/A"}}</td>
+                <td class="text-center">{{obj.fdbc_no|default:"N/A"}}</td>
+                <td class="text-center">{{obj.expected_due_date|default:"N/A"}}</td>
+                <td class="text-center">{{obj.actual_due_date|default:"N/A"}}</td>
+                <td class="text-center">{{obj.file_info.due_status|default:"N/A"}}</td>
+                <td class="text-center">{{obj.file_info.days_pass_remaining|default:"N/A"}}</td>
+                {% comment %} <td class="text-center">{{obj.payment_rcvd_date|default:"N/A"}}</td>
+                <td class="text-center">{{obj.rcvd_value|default:"0"}}</td> {% endcomment %}
+
+                <td class="text-center">{{obj.file_info.delay|default:"N/A"}}</td>
+                <td class="text-center">{{obj.get_submit_to_bill_realistion_display|default:"N/A"}}</td>
+                {% comment %} <td class="text-center">{{obj.com_request.cnf_req_bill_no|default:"N/A"}}</td>
+                <td class="text-center">${{obj.com_request.cnf_cost|default:"0"}}</td>
+                <td class="text-center">${{obj.com_request.transport_cost|default:"0"}}</td>
+                <td class="text-center">${{obj.com_request.final_bill|default:"0"}}</td>
+                <td class="text-center">{{obj.com_request.bill_check_date|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.shipping_bill_no|default:"N/A"}}</td>
+                <td class="text-center">{{obj.com_request.s_b_date|default:"N/A"}}</td> {% endcomment %}
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr><td colspan="65" class="text-center">Data is not found</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+        </form>
+    </div>
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+<!--Fixheader columns JS -->
+<script src="https://cdn.datatables.net/fixedheader/3.4.0/js/dataTables.fixedHeader.min.js"></script>
+<script src="https://cdn.datatables.net/fixedcolumns/4.3.0/js/dataTables.fixedColumns.min.js"></script>
+
+<script type=text/javascript>
+
+
+  var ajax_search_url = "{% url 'backlog_pi_search' %}"
+  var redirect_url = "{% url 'backlog_pi_index' %}"
+  $('select').select2();
+
+  function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+          
+        )
+        location.href = href
+    
+      }
+    })
+  }
+  
+  $("#searchFileSales").keypress(function (e) { 
+    console.log('worked')
+    if (e.keyCode == 13){
+    $("#search-btn").click();
+    }
+  });
+  $("#search-btn").click(function () { 
+    console.log('worked')
+    console.log($("#searchFileSales").val())
+    if($("#searchFileSales").val())
+      $.ajax({                       
+      url: ajax_search_url,                   
+      data: {
+        'file_name': $("#searchFileSales").val()     
+      },
+      success: function (data) {   
+        $("#piList").html(data);  
+      }
+    });
+    else
+    location.href = redirect_url
+  });
+</script>
+
+{% if invoicing_export_request_obj %}
+<script>
+  $(document).ready(function() {
+    $('#invoicing-exports-table').DataTable({
+      'scrollX': true,
+      'scrollCollapse': true,
+      'fixedHeader': {
+        'header': true,
+        'headerOffset': 0 
+      },
+      'fixedColumns': {
+        'leftColumns': 4
+      },   
+      "paging": false,
+      "searching": true,
+      "ordering": true,
+      "info": false,
+      "lengthMenu": [ [10, 25, 50, -1], [10, 25, 50, "All"] ],
+      "order": []
+    });
+  });
+</script>
+{% endif %}
+{% endblock JS %}
+

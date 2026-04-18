@@ -1,0 +1,199 @@
+{% extends "commercial_base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title>Add Bill Of Exchange</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+  .bg-light.card-header.fw-bold.row.px-1 {
+    background: rgb(115 83 184 / 35%) !important;
+  }
+  .right {
+    text-align: right !important;
+  }
+  .cus-btn:hover {
+    color: white;
+  }
+  .rowhight {
+    height: 5px !important;
+  }
+  .highlighted-row {
+    background-color: yellow !important;
+  }
+  .cus-btn {
+    background: #283593;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 7px;
+    font-weight: 400 !important;
+  }
+  .row-right-padding-zero {
+    --bs-gutter-x: 0rem !important;
+    flex-wrap: wrap;
+  }
+    .th-bg {
+    background-color: #F1F0E4 !important;
+}
+  .highlight {
+    background-color: #fff2a8 !important; 
+}
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    <form action="" id="submit_form" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold"> 
+              Add Bill Of Exchange
+            </h5>
+          </div>
+          <div class="card-body">
+              <div class="row">
+                  <div class="col-md-4">
+                    {{form.file|as_crispy_field}}
+                  </div> 
+                  <div class="col-md-4">
+                    {{form.order|as_crispy_field}}
+                  </div> 
+                  <div class="col-md-4">
+                    {{form.invoice_no|as_crispy_field}}
+                  </div>
+              </div>
+          </div>
+    
+
+
+          <div class="row m-1">
+            <div class="col-md-6">
+              <table class="table table-bordered">
+                <tbody>
+                  {% comment %} <tr><th class="fw-bold">File No</th><td>{{ export_obj.budget.file_budget.file }}({{export_obj.budget.file_budget.order_no}})</td></tr>
+                  <tr><th class="fw-bold"> Bank SL </th><td>{{ export_obj.budget.file_budget.file.bank_sl_no }}</td></tr>
+                  <tr><th class="fw-bold"> Bonder name </th><td>{{ export_obj.budget.file_budget.file.beneficiary_company}}</td></tr>
+                  <tr><th class="fw-bold"> Name of Buyer/Agent</th><td>{{ export_obj.budget.buyer_name }}</td></tr>
+                  <tr><th class="fw-bold"> MDR Name </th><td>{{ export_obj.budget.created_by_employee}}</td></tr> {% endcomment %}
+                  <tr><th class="fw-bold"> Shipping Bill Sub. Dt.  </th><td>{{ form.shipping_bill_sub_date }}</td></tr>
+                  <tr><th class="fw-bold"> Bill Submitted Value</th><td>{{ form.bill_submitted_value }}</td></tr>
+                  {% comment %} <tr><th class="fw-bold"> Bill Not yet Submitted Value </th><td>${{ bill_collection_export_obj.com_request.bill_not_yet_submitted_value }}</td></tr> {% endcomment %}
+                  <tr><th class="fw-bold"> Final Bills Sub. to Bank Date</th><td>{{ form.filanl_bills_sub_to_bank_date }}</td></tr>
+                  <tr><th class="fw-bold">Maturity Copy</th><td>{{ form.maturity_copy }}</td></tr>
+                  <tr><th class="fw-bold">Payment Rcvd Date </th><td>{{ form.payment_rcvd_date }}</td></tr>
+                  <tr><th class="fw-bold"> Remarks</th><td>{{ form.remarks }}</td></tr>
+               
+         
+                </tbody>
+              </table>
+            </div>
+
+            <div class="col-md-6">
+              <table class="table table-bordered">
+                <tbody>
+                    
+                    <tr><th class="fw-bold"> FDBC No. </th><td>{{ fdbc_form.fdbc}}</td></tr>
+                    {% comment %} <tr><th class="fw-bold">Exiting  FDBC No. </th><td>{{ form.fdbc_no}}</td></tr> {% endcomment %}
+                    <tr><th class="fw-bold">FDBC Date </th><td>{{ form.fdbc_date}}</td></tr>
+                    {% comment %} <tr><th class="fw-bold">Expected Due Date</th><td>{{ form.expected_due_date}}</td></tr> {% endcomment %}
+                    <tr><th class="fw-bold">Bank to Bank Doc Submission Date</th><td>{{ form.bank_to_bank_doc_submission_date }}</td></tr>
+                    <tr><th class="fw-bold">Actual Due Date (By Bank)</th><td>{{ form.actual_due_date }}</td></tr>
+                    {% comment %} <tr><th class="fw-bold">Received Value($)</th><td>{{ form.rcvd_value }}</td></tr> {% endcomment %}
+                    <tr><th class="fw-bold">Is Archive</th><td>{{ form.is_archive }}</td></tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card mt-4">
+            <div class="card-header fw-bold bg-light">
+              Courier Info
+            </div>
+            <div class="card-body">
+              <table class="table table-bordered mb-0">
+                <tbody>
+                  <tr><th class="fw-bold">Courier Name</th><td>{{ form.courier_name }}</td></tr>
+                  <tr><th class="fw-bold">Courier Date</th><td>{{ form.courier_date }}</td></tr>
+                  <tr><th class="fw-bold">Courier Details</th><td>{{ form.courier_details }}</td></tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+    
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+          <div class="col-md-12 text-center">
+              <button id="submit_btn" type="submit" class="cus-btn" >Submit</button>
+          </div>
+      </div>
+      </div>
+  </div>
+</form>
+
+    </div> <!-- .table-title -->
+  </div> <!-- .table-area --> 
+</div> <!-- .contents -->
+{% endblock MainContent %}
+
+{% block meassage %}
+{% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+  $(document).ready(function(){
+    $("#id_file").select2();
+    $("#id_order").select2();
+    $("#id_invoice_no").select2();
+  })
+</script>
+<script>
+  var order_no_url = '{% url "ajax_order_no_load_from_parent_file" %}';
+  var invoice_no_url = '{% url "ajax_load_invoice_no_from_order" %}';
+
+  $("#saveButton").click(function(){
+    $(this).prop("disabled", true);
+    $("#backlog_budget_costing_form").submit();
+  })
+
+  $("#id_file").change(function(){
+    var parent_file_id = $(this).val()
+    $.ajax({
+      url: order_no_url,
+      data: {
+        'parent_file_id': parent_file_id
+      },
+      success: function(data){
+        $("#id_order").html(data)
+      },
+    });
+  });
+  $("#id_order").change(function(){
+    var order_id = $(this).val()
+    $.ajax({
+      url: invoice_no_url,
+      data: {
+        'order_id': order_id
+      },
+      success: function(data){
+        $("#id_invoice_no").html(data)
+      },
+    });
+  });
+
+</script>
+{% endblock JS %}

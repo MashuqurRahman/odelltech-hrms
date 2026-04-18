@@ -1,0 +1,255 @@
+{% extends "odelltech_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Earnings</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+
+  .cus-btn {
+    background: #FC6736;
+  }
+  ol {
+  list-style: decimal inside;
+  margin: 0;
+  padding-left: 5px;
+}
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="contents">
+<div class="table-area">
+
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4 class='fw-bold'>Earnings Index</h4>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="add-btn">
+          <a href="{% url 'earning_create' %}"> <button class="cus-btn"  type="button" name="button">
+              <i class="fa fa-plus-circle" aria-hidden="true"></i>
+              Add New
+          </button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="table-header">
+    <div class="row">
+      <div class="col-md-3">
+          <div class="input-group search">
+            <input class="form-control" id="searchObject" placeholder="Search..." type="search">
+            <span class="input-group-text" id="searchBtn"><i aria-hidden="true" class="fa fa-search"></i></span>
+          </div>
+      </div>
+    </div>
+  </div>
+
+    <div class="tables table-responsive" id="objList">
+        <table class="table table-hover table-responsive">
+            <thead>
+              <tr style="background-color: #e8e8e8;">
+                <th>SL</th>
+                <th>Budget Name</th>
+                <th>Amount</th>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Client</th>
+                <th>Invoice No.</th>
+                <th>Description</th>
+                <th>Document</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if obj_list %}
+              {% for item in obj_list  %}
+                <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td>{{ item.budgets.name }}</td>
+                  <td>{{ item.amount }}</td>
+                  <td>{{ item.get_month_display }}</td>
+                  <td>{{ item.year }}</td>
+                  <td>{{ item.client }}</td>
+                  <td>{{ item.invoice_no }}</td>
+                  <td>{{ item.description }}</td>
+                  <td>
+                    {% if item.document %}
+                        <a href="{{item.document.url}}">Document</a>
+                    {% else %}
+                        N/A
+                    {% endif %}
+                  </td>
+                  <td>
+                    <ul class="action">
+                        {% if request.user.is_superuser or request.user.odelltech_user %}
+                        <li>
+                            <a type="button" href="{% url 'earning_update' item.id %}">
+                              <i class="fa fa-pencil" aria-hidden="true"></i>
+                            </a>
+                          </li>
+                        <li>
+                            <a onclick="SweetDelete(event,this.href)" href="{% url 'earning_delete' item.id %}">
+                            <i class="fa fa-trash" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul> 
+                  </td>
+                </tr>
+              {% endfor %}
+              {% else %}
+              <tr class="text-center"><td colspan="10">Data not found</td></tr>
+              {% endif %}
+            </tbody>
+        </table>
+    </div>
+  {% if obj_list.has_other_pages %}
+  <nav aria-label="Page navigation example">
+    <ul class="pagination justify-content-end">
+        {% if obj_list.has_previous %}
+          <li class="page-item" >
+                <a href="?page={{ obj_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+            </li>
+          {% if obj_list.number > 3 %}
+          <li class="page-item">
+            <a class="page-link" href="?page=1">1</a>
+          </li>
+            {% if obj_list.number > 4 %}
+
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+
+        {% for num in obj_list.paginator.page_range %}
+          {% if obj_list.number == num %}
+          <li class="page-item active">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% elif num > obj_list.number|add:'-3' and num < obj_list.number|add:'3' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if obj_list.has_next %}
+          {% if obj_list.number < obj_list.paginator.num_pages|add:'-3' %}
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            <li class="page-item">
+            <a class="page-link" href="?page={{ obj_list.paginator.num_pages }}">{{ obj_list.paginator.num_pages }}</a>
+            </li>
+          {% elif obj_list.number < obj_list.paginator.num_pages|add:'-2' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ obj_list.paginator.num_pages }}">{{ obj_list.paginator.num_pages }}</a>
+          </li>
+          {% endif %}
+          <li class="page-item">
+          <a href="?page={{ obj_list.next_page_number }}" class="page-link">Next</a>
+          </li>
+        {% endif %}
+    </ul>  
+  </nav> 
+{% endif %}  
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  var redirect_url = "{% url 'earning_index' %}"
+  var ajax_search_url = "{% url 'earning_search' %}"
+
+
+  function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+          
+        )
+        location.href = href
+    
+      }
+    })
+  }
+  
+
+
+  $("#searchObject").keypress(function (e) { 
+    if (e.keyCode == 13){
+      $("#searchBtn").click();
+    }
+  });
+  $("#searchBtn").click(function () { 
+    if($("#searchObject").val())
+      $.ajax({                       
+        url: ajax_search_url,                   
+        data: {
+          'search_id': $("#searchObject").val()     
+        },
+        success: function (data) {   
+          $("#objList").html(data);  
+        }
+      });
+    else
+    location.href = redirect_url
+  
+  
+  });
+</script>
+
+<script>
+  $(document).ready(function(){ 
+    $("#id_dev_code").select2();
+    $("#id_task_status").select2();
+  })
+</script>
+
+
+{% endblock JS %}
+

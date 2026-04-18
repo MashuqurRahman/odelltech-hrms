@@ -1,0 +1,143 @@
+
+<div class="table-area">
+  <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+    <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+              <th>Module Name</th>
+              <th>Permissions</th>
+              <th class="text-center">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+              <th rowspan="5">AttendanceDeviceLogs</th>
+              <td>Add</td>
+              {% if 'attendance_device_log_add' in current_permission %}
+              <td>
+                  <input class="form-check-input m-auto" type="checkbox" checked='checked' name="permission" value="attendance_device_log_add" id="flexCheckDefault">
+              </td>
+              {% else %}
+              <td>
+                <input class="form-check-input" type="checkbox" name="permission" value="attendance_device_log_add" id="flexCheckDefault">
+              </td>
+              {% endif %}
+            </tr>
+            <tr>
+              <td>Index</td>
+              {% if 'attendance_device_log_index' in current_permission %}
+              <td>
+                  <input class="form-check-input" type="checkbox" checked='checked' name="permission" value="attendance_device_log_index"  id="flexCheckDefault">
+              </td>
+              {% else %}
+              <td>
+                <input class="form-check-input" type="checkbox" name="permission" value="attendance_device_log_index"  id="flexCheckDefault">
+              </td>
+              {% endif %}
+            </tr>
+            <tr>
+              <td>View</td>
+              {% if 'attendance_device_log_view' in current_permission %}
+              <td>
+                  <input class="form-check-input" type="checkbox" checked='checked' name="permission" value="attendance_device_log_view" id="flexCheckDefault">
+              </td>
+              {% else %}
+              <td>
+                <input class="form-check-input" type="checkbox" name="permission" value="attendance_device_log_view" id="flexCheckDefault">
+              </td>
+              {% endif %}
+            </tr>
+            <tr>
+              <td>Update</td>
+              {% if 'attendance_device_log_update' in current_permission %}
+              <td>
+                  <input class="form-check-input" type="checkbox" checked='checked' name="permission" value="attendance_device_log_update" id="flexCheckDefault">
+              </td>
+              {% else %}
+              <td>
+                <input class="form-check-input" type="checkbox" name="permission" value="attendance_device_log_update" id="flexCheckDefault">
+              </td>
+              {% endif %}
+            </tr>
+            <tr>
+              <td>Delete</td>
+              {% if 'attendance_device_log_delete' in current_permission %}
+              <td>
+                  <input class="form-check-input" type="checkbox" checked='checked' name="permission" value="attendance_device_log_delete"   id="flexCheckDefault">
+              </td>
+              {% else %}
+              <td>
+                <input class="form-check-input" type="checkbox" name="permission" value="attendance_device_log_delete"   id="flexCheckDefault">
+              </td>
+              {% endif %}
+            </tr>
+            
+            <tr>
+              <th rowspan="5">AttendanceLogs</th>
+
+              <td>Add</td>
+              {% if 'attendance_log_add' in current_permission %}
+              <td>
+                  <input class="form-check-input" type="checkbox" checked='checked' name="permission" value="attendance_log_add" id="flexCheckDefault">
+              </td>
+              {% else %}
+              <td>
+                <input class="form-check-input" type="checkbox" name="permission" value="attendance_log_add" id="flexCheckDefault">
+              </td>
+              {% endif %}
+            </tr>
+            <tr>
+              <td>Index</td>
+              {% if 'attendance_log_index' in current_permission %}
+              <td>
+                  <input class="form-check-input" type="checkbox" checked='checked' name="permission" value="attendance_log_index"  id="flexCheckDefault">
+              </td>
+              {% else %}
+              <td>
+                <input class="form-check-input" type="checkbox" name="permission" value="attendance_log_index"  id="flexCheckDefault">
+              </td>
+              {% endif %}
+            </tr>
+            <tr>
+              <td>View</td>
+              {% if 'attendance_log_view' in current_permission %}
+              <td>
+                  <input class="form-check-input" type="checkbox" checked='checked' name="permission" value="attendance_log_view" id="flexCheckDefault">
+              </td>
+              {% else %}
+              <td>
+                <input class="form-check-input" type="checkbox" name="permission" value="attendance_log_view" id="flexCheckDefault">
+              </td>
+              {% endif %}
+            </tr>
+            <tr>
+              <td>Update</td>
+              {% if 'attendance_log_update' in current_permission %}
+              <td>
+                  <input class="form-check-input" type="checkbox" name="permission" checked='checked' value="attendance_log_update" id="flexCheckDefault">
+              </td>
+              {% else %}
+              <td>
+                <input class="form-check-input" type="checkbox" name="permission" value="attendance_log_update" id="flexCheckDefault">
+              </td>
+              {% endif %}
+            </tr>
+            <tr>
+              <td>Delete</td>
+              {% if 'attendance_log_delete' in current_permission %}
+              <td>
+                  <input class="form-check-input" type="checkbox" checked='checked' name="permission" value="attendance_log_delete"   id="flexCheckDefault">
+              </td>
+              {% else %}
+              <td>
+                <input class="form-check-input" type="checkbox" name="permission" value="attendance_log_delete"   id="flexCheckDefault">
+              </td>
+              {% endif %}
+            </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+    
+    

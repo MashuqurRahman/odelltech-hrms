@@ -1,0 +1,378 @@
+{% extends "factory_base.html" %}
+{% load static %}
+{% block title %}
+{% load crispy_forms_tags %}
+
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  {% if employee.image %}
+  <div class="row">
+      <div class=" offset-md-9 col-md-3 right">
+          <img src = "{{employee.image.url}}" class="img-fluid img-thumbnail" style="height:auto; max-width: 50%; float: right;" />
+      </div>
+  </div>
+  {% endif %}
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Employment Information
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Department</th>
+                <td>{{employee.department}}</td>
+              </tr>
+             <tr>
+                <th scope="row" class="fw-bold">Employement Status</th>
+                <td class="text-capitalize">{{employee.emplyment_status}}</td>
+             </tr>
+             <tr>
+                <th scope="row" class="fw-bold">Basic</th>
+                <td>{{employee.basic}}</td>
+             </tr>
+             <tr>
+                <th scope="row" class="fw-bold">Joining date</th>
+                <td>{{employee.joining_date}}</td>
+            </tr>
+             <tr>
+                <th scope="row" class="fw-bold">Bank Name</th>
+                <td>{{employee.bank_name}}</td>
+             </tr>
+             <tr>
+              <th scope="row" class="fw-bold">Mother Organization</th>
+              <td>{{employee.mother_organization}}</td>
+             </tr>
+            <tr>
+              <th scope="row" class="fw-bold">Branch</th>
+              <td>{{employee.branch}}</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                  <th scope="row" class="fw-bold">Designation</th>
+                  <td>{{employee.designation}}</td>
+               </tr>
+              <tr>
+                  <th scope="row" class="fw-bold">Grade</th>
+                  <td>{{employee.grade}}</td>
+              </tr>
+              <tr>
+                  <th scope="row" class="fw-bold">Gross</th>
+                  <td>{{employee.gross_salary}}</td>
+              </tr>
+              <tr>
+                  <th scope="row" class="fw-bold">Bank Account</th>
+                  <td>{{employee.bank_ac}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Blood Group</th>
+                <td>{{employee.blood_group}}</td>
+            </tr>
+              
+            <tr>
+              <th scope="row" class="fw-bold">Sister Organization</th>
+              <td>{{employee.sister_organization}}</td>
+            </tr>
+            <tr>
+              <th scope="row" class="fw-bold">Employee Code</th>
+              <td>{{employee.employee_code}}</td>
+            </tr>
+          </tbody>
+          </table>
+        <div class="col-md-12 ">
+        <form method="post" id="personForm" novalidate>
+        {% csrf_token %}
+            <div class="row">
+            <div class="col-md-4">
+                {{form.increment_amount|as_crispy_field }}
+            </div> 
+            <div class="col-md-1" style="margin-top: 32px;">
+                <button type="submit" class="cus-btn">Submit</button>
+            </div>
+            </div>
+        </form>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Basic Information
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Name(English)</th>
+                <td >{{employee.name_en}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Father Name(English)</th>
+                <td>{{employee.father_name_en}}</td>
+             </tr>
+             <tr>
+                <th scope="row" class="fw-bold">Mother Name(English)</th>
+                <td>{{employee.mother_name_en}}</td>
+             </tr>
+             <tr>
+                <th scope="row" class="fw-bold">Marital Status</th>
+                <td>{{employee.marital_status}}</td>
+             </tr>
+             <tr>
+                <th scope="row" class="fw-bold">Gender</th>
+                <td class="text-capitalize">{{employee.gender}}</td>
+             </tr>
+             <tr>
+                <th scope="row" class="fw-bold">Date of Birth</th>
+                <td>{{employee.birth_date}}</td>
+             </tr>
+             <tr>
+                <th scope="row" class="fw-bold">Mobile</th>
+                <td>{{employee.mobile}}</td>
+             </tr>
+             <tr>
+                <th scope="row" class="fw-bold">Emergency Contact</th>
+                <td>{{employee.emergency_contact_no}}</td>
+             </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Name(Bengali)</th>
+                <td>{{employee.name_bn}}</td>
+            </tr>
+            <tr>
+                <th scope="row" class="fw-bold">Father Name(Bengali)</th>
+                <td>{{employee.father_name_bn}}</td>
+            </tr>
+            <tr>
+                <th scope="row" class="fw-bold">Mother Name(Bengali)</th>
+                <td>{{employee.mother_name_bn}}</td>
+            </tr>
+            <tr>
+                <th scope="row" class="fw-bold">Spouse</th>
+                <td>{{employee.spouse_name}}</td>
+            </tr>
+            <tr>
+                <th scope="row" class="fw-bold">Nationality</th>
+                <td>{{employee.nationality}}</td>
+            </tr>
+            <tr>
+                <th scope="row" class="fw-bold">Age</th>
+                <td>{{employee.age}}</td>
+            </tr>
+            <tr>
+                <th scope="row" class="fw-bold">Email</th>
+                <td>{{employee.email}}</td>
+            </tr>
+            <tr>
+                <th scope="row" class="fw-bold">E Address</th>
+                <td>{{employee.emergency_contact_address}}</td>
+             </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Address
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <h5 class="p-2 fw-bold"  style="background-color:#37A000; color:#FFF">Present Address</h5>
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">House</th>
+                <td>{{employee.present_house_no}}</td>
+                <th scope="row" class="fw-bold">Road</th>
+                <td>{{employee.present_road_no}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Section</th>
+                <td>{{employee.present_section_no}}</td>
+                <th scope="row" class="fw-bold">Sector</th>
+                <td>{{employee.present_sector_no}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Area</th>
+                <td>{{employee.present_area_name}}</td>
+                <th scope="row" class="fw-bold">Post Office</th>
+                <td>{{employee.present_PostOffice}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Thana</th>
+                <td>{{employee.present_thana}}</td>
+                <th scope="row" class="fw-bold">District</th>
+                <td>{{employee.present_district}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Division</th>
+                <td>{{employee.present_division}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6">
+          <h5 class="p-2 fw-bold"  style="background-color:#37A000; color:#FFF">Permanent Address</h5>
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">House</th>
+                <td>{{employee.permanent_house_no}}</td>
+                <th scope="row" class="fw-bold">Road</th>
+                <td>{{employee.permanent_road_no}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Section</th>
+                <td>{{employee.permanent_section_no}}</td>
+                <th scope="row" class="fw-bold">Sector</th>
+                <td>{{employee.permanent_sector_no}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Area</th>
+                <td>{{employee.permanent_area_name}}</td>
+                <th scope="row" class="fw-bold">Post Office</th>
+                <td>{{employee.permanent_PostOffice}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Thana</th>
+                <td>{{employee.permanent_thana}}</td>
+                <th scope="row" class="fw-bold">District</th>
+                <td>{{employee.permanent_district}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Division</th>
+                <td>{{employee.permanent_division}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header bg-light fw-bold">
+      Experience
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12 table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th scope="col" >#</th>
+                <th scope="col" class="fw-bold">Position</th>
+                <th scope="col">organization</th>
+                <th scope="col">Employement Type</th>
+                <th scope="col">Responsibility</th>
+                <th scope="col">joining Date</th>
+                <th scope="col">Release Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for experience in experiences %}
+              <tr>
+                  <th scope="row">{{forloop.counter}}</th>
+                  <td>{{experience.position}}</td>
+                  <td>{{experience.organization}}</td>
+                  <td>{{experience.employment_type}}</td>
+                  <td>{{experience.responsibility}}</td>
+                  <td>{{experience.joining_date}}</td>
+                  <td>{{experience.release_date}}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header bg-light fw-bold">
+      Education
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12 table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Degree</th>
+                <th scope="col">Department</th>
+                <th scope="col">Passing Year</th>
+                <th scope="col">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for education in educations %}
+              <tr>
+                  <th scope="row">{{forloop.counter}}</th>
+                  <td>{{education.degree}}</td>
+                  <td>{{education.group_department}}</td>
+                  <td>{{education.passing_year}}</td>
+                  <td>{{education.grade_point}}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header bg-light fw-bold">
+      Attendence Device Info
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-12 col-sm-12">
+          <table class="table table-bordered table-hover">
+            <thead>
+              <tr>
+                <th scope="col" class="fw-bold">Device ID</th>   
+                <th scope="col" class="fw-bold">Biometric ID</th>                         
+              </tr>
+            </thead>
+            <tbody>
+              {% for biometric_id in biometric_ids %}
+              <tr>
+              <td>{{biometric_id.device }}</td>
+              <td>{{biometric_id.biometric_id}}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+

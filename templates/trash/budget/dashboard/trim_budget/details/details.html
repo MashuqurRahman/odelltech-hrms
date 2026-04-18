@@ -1,0 +1,118 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% block title %}
+<title>Trim Budget Details</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+      Trim Budget Details
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Mother Organization</th>
+                <td>{{trim_budget_list.trim.trim.mother_organization.name_en}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Sister Organization</th>
+                <td class="text-capitalize">{{trim_budget_list.trim.trim.sister_organization.name_en}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Branch</th>
+                <td>{{trim_budget_list.trim.trim.branch.name_en}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Name</th>
+                <td>{{trim_budget_list.item.name}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Description</th>
+                <td>{{trim_budget_list.item.description}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Supplier Name</th>
+                <td>{{trim_budget_list.supplier}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Supplier Type</th>
+                <td>{{trim_budget_list.trim.trim.supplier_type}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Supplier</th>
+                <td>{{trim_budget_list.supplier}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Unit Price</th>
+                <td>{{trim_budget_list.negotiated_price|floatformat:3}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+            
+              <tr>
+                <th scope="row" class="fw-bold">Supplier Origin</th>
+                <td>{{trim_budget_list.trim.trim.supplier_origin}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Reference</th>
+                <td>
+                  {% if trim_budget_list.item.reference %}
+                  {{trim_budget_list.item.reference}}
+                  {% else %}
+                  N/A
+                  {% endif %}
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Unit</th>
+                <td>{{trim_budget_list.trim.trim.unit}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Consumption</th>
+                <td>{{trim_budget_list.trim.trim.consumption|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Wastage(%)</th>
+                <td>{{trim_budget_list.trim.trim.wastage|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Cost Per Unit</th>
+                <td>{{trim_budget_list.negotiated_price|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Consumption</th>
+                <td>{{trim_budget_list.negotiated_consumption|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Wastage (%)</th>
+                <td>{{trim_budget_list.negotiated_wastage|floatformat:3}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">Negotiated Usage</th>
+                <td>{{trim_budget_list.negotiated_usage|floatformat:3}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+

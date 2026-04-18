@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>EL index</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+{% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular'%}
+<div class="contents">
+
+{% endif %} 
+
+<div class="table-area">
+
+  <!-- table-title -->
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4>EL index</h4>
+        </div>
+      </div>
+
+      <div class="col-md-8">
+        <div class="add-btn">
+          <a href="{% url 'el-manual-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+              <i class="fa fa-plus-circle" aria-hidden="true"></i>
+              EL Manual Entry
+          </button></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+{% if el_payment_list %}
+  <!-- table-title -->
+    <div class="table-header">
+      <div class="row">
+        <div class="col-md-3">
+      </div>
+    </div>
+    <div class="tables table-responsive" id="deptList">
+        <table class="table  table-striped table-hover">
+            <thead>
+              <tr>
+                <th>SL</th>
+                <th>Employee Code</th>
+                <th>Employee</th>
+                <th>Joining Date</th>
+                <th>Designation</th>
+                <th>Month</th>
+                <th>Year</th>
+                <th>Basic</th>
+                <th>HR</th>
+                <th>Other</th>
+                <th>Total Salary</th>
+                <th>1-Day Salary</th>
+                <th>Att</th>
+                <th>Use of EL</th>
+                <th>TTL Cur Yr EL</th>
+                <th>TTL Cur Yr Amt</th>
+                <th>Pre Yr EL</th>
+                <th>Pre Yr Amt</th>
+                <th>Toatl EL Amt</th>
+                <th>Payable EL Amt</th>
+                <th>TTL EL</th>
+                <th>Balance EL</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for item in el_payment_list  %}
+                <tr>
+                  <td class="text-center">{{forloop.counter}}</td>
+                  <td>{{ item.employee.employee_code }}</td>
+                  <td>{{ item.employee.name_en }}</td>
+                  <td>{{ item.employee.joining_date }}</td>
+                  <td>{{ item.designation }}</td>
+                  <td>{{ item.month}}</td>
+                  <td>{{ item.year }}</td>
+                  <td>{{ item.basic |floatformat:2}}</td>
+                  <td>{{ item.hr |floatformat:2}}</td>
+                  <td>{{ item.other |floatformat:0}}</td>
+                  <td>{{ item.gross_salary}}</td>
+                  <td>{{ item.one_day_salary}}</td>
+                  <td>{{ item.attendance_day}}</td>
+                  <td>{{ item.use_of_el}}</td>
+                  <td>{{ item.current_year_el |floatformat:2}}</td>
+                  <td>{{ item.current_year_amount |floatformat:2}}</td>
+                  <td>{{ item.pre_year_el |floatformat:2}}</td>
+                  <td>{{ item.pre_year_amount |floatformat:2}}</td>
+                  <td>{{ item.total_el_amount |floatformat:2}}</td>
+                  <td>{{ item.payable_amount |floatformat:2}}</td>
+                  <td>{{ item.total_el |floatformat:2}}</td>
+                  <td>{{ item.balance_el |floatformat:3}}</td>
+                  <td>
+                    <ul class="action">
+                      <li>
+                          <a onclick="SweetDelete(event,this.href)" href="{% url 'el-delete' item.id %}">
+                          <i class="fa fa-trash" aria-hidden="true"></i>
+                          </a>
+                      </li>
+                    </ul> 
+                  </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div> 
+</div>
+{% endif %}
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  var redirect_url = "{% url 'department-index' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var ajax_search_url = "{% url 'dept_search' %}"
+</script>
+<script src="{% static 'js/hr_app/department/index.js' %} "></script>
+
+{% endblock JS %}
+

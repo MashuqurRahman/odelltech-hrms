@@ -1,0 +1,4 @@
+<option value="">--SELECT--</option>
+{% for approver in leave_approver %}
+<option value="{{approver.id}}">{{approver.name_en}}</option>
+{% endfor %}

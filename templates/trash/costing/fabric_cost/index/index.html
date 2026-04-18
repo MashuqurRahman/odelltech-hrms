@@ -1,0 +1,34 @@
+
+{% if fabric_cost_list %}
+  {% for fabric_cost in fabric_cost_list %}
+<tr>
+  <td class="text-center">{{forloop.counter}}</td>
+  <td>{{ fabric_cost.fabric.fabric.fabric_type }}</td>
+  <td>{{ fabric_cost.fabric.fabric.fabric_name }}</td>
+  <td id = "total_uses">{{ fabric_cost.fabric.total_uses|floatformat:4}}</td>
+  <td>{{ fabric_cost.fabric.unit}}</td> 
+  <td>{{ fabric_cost.cost_per_unit|floatformat:4}}</td> 
+  <td>{{ fabric_cost.total_cost|floatformat:4}}</td> 
+  <td>
+    <ul class="action">
+      <li >
+        <a href="#">
+          <i class="fa fa-eye" aria-hidden="true"></i>
+        </a>
+      </li>
+      {% comment %} <li>
+        <a type="button" href="#">
+          <i class="fa fa-pencil" aria-hidden="true"></i>
+        </a>
+      </li> {% endcomment %}
+      <li>
+        <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant-fabric-cost-delete' fabric_cost.id %}">
+          <i class="fa fa-trash" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ul>
+  </td>
+</tr>
+
+   {% endfor %}
+{% endif %}

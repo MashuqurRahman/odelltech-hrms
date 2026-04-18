@@ -1,0 +1,85 @@
+
+{% load crispy_forms_tags %}
+{% csrf_token %}
+{{ formset.management_form }}
+
+{% if formset.forms %}
+  <style>
+      .export-table td,
+      .export-table th {
+          font-size: 13px !important;
+          padding: 4px !important;
+      }
+  </style>
+  <div class="table-responsive">
+      <table class="table table-bordered table-striped table-sm export-table" style="width:120%;">
+          <thead>
+              <tr>
+                  <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">Style</th>
+                  <th style="width:200px !important; background-color:#e9ecef !important; text-align:center; font-size:13px; padding:6px;">
+                      Fabrication
+                  </th>
+
+                  <th style="width:220px !important; background-color:#e9ecef !important; text-align:center; font-size:13px; padding:6px;">
+                      Lot Number
+                  </th>
+                  <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">Inseam</th>
+                  <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">Color</th>
+                  <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">Size</th>
+                  <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">Quantity</th>
+                  <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">Balance</th>
+                  <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">Unit Price</th>
+                  <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">Export Qty</th>
+                  <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">Export Value</th>
+                  <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">CTN</th>
+                  <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">SKU</th>
+                  <th style="background-color:#e9ecef; text-align:center; font-size:13px; padding:6px;">HS Code</th>
+              </tr>
+          </thead>
+          <tbody>
+              {% regroup formset.forms by instance.style_number as grouped_forms %}
+
+              {% if grouped_forms %}
+                {% for group in grouped_forms %}
+                
+                    {% for form in group.list %}
+                        <tr>
+                            {% for hidden in form.hidden_fields %}
+                                {{ hidden }}
+                            {% endfor %}
+                            {% if forloop.first %}
+                                <td style="padding:2px;" rowspan="{{ group.list|length }}">
+                                    {{ group.grouper }}
+                                </td>
+                                <td style="padding:2px;" rowspan="{{ group.list|length }}">
+                                    {{ form.instance.fabrication }}
+                                </td>
+                            {% endif %}
+
+                          <td style="width:20px !important;">{{ form.instance.lot_number }}</td>
+                          <td>{{ form.instance.inseam|default:"N/A" }}</td>
+                          <td>{{ form.color }}</td>
+
+                          <td>{{ form.size }}</td>
+                          <td>{{ form.quantity }}</td>
+                          <td style="background-color:#e9ecef !important;">{{form.instance.balance}}&nbsp;pcs</td>
+                          <td>{{ form.unit_price }}</td>
+                          <td>{{ form.export_qty }}</td>
+                          <td>{{ form.export_value }}</td>
+                          <td>{{ form.export_ctn}}</td>
+                          <td>{{ form.sku_no}}</td>
+                          <td>{{ form.export_hs_code}}</td>
+                        </tr>
+                    {% endfor %}
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="8" class="text-center">No data found.</td>
+                </tr>
+              {% endif %}
+          </tbody>
+      </table>
+  </div>
+{% else %}
+  <div class="alert alert-info text-center">No data found.</div>
+{% endif %}

@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+    @media(min-width:768px){
+      .right{
+          text-align:right
+      }
+  }
+   @media(max-width:768px){
+      .right{
+          text-align:center
+      }
+  }
+    .search {
+      width: 94%!important;
+    }
+  </style>
+
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+
+  {% if messages %}
+{% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+{% endfor %}
+{% endif %}
+<div class="table-area m-auto" style="width: 95%;">
+  <div class="table-title">
+     <div class="row mt-2">
+       
+       {% if aplicant_image.image %}
+       <div class="col-md-12" style="text-align: center;">
+        <img class=""style="width: 14%;border-radius: 100px;
+        margin-bottom: 3%;" src="{{aplicant_image.image.url}}" alt="logo">
+       </div>
+    
+       {% else %}
+       <div class="col-md-12" style="text-align: center;">
+        <img class=""style="width: 14%;border-radius: 100px;border: #cac4c4 1px solid;
+        margin-bottom: 3%;" src="{% static 'img/demo_img.png' %}" alt="employee-photo">
+       </div>
+       {% endif %}
+       {% for item in leave_approver %}
+         <div class="col-md-6">
+
+            <h5 class="card-title"><span class="fw-bold me-2">Employee Name:</span>{{item.employee}}</h5>
+            <h5 class="card-title"><span class="fw-bold me-2">From Date:</span>{{item.from_date}}</h5>
+         </div>
+         <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Levae Type:</span>{{item.leave_type}}</h5>
+            <h5 class="card-title"><span class="fw-bold me-2">To date:</span>{{item.to_date}}</h5>
+            <!-- <h5 class="card-title"><span class="fw-bold">Allocated Day:</span>{{item.allocated_day}}</h5> -->
+         </div>
+        
+     </div>
+     <div class="row">
+        <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Reason:  </span>{{item.reason}}</h5>
+            <h5 class="card-title"><span class="fw-bold me-2">Status:</span>{{item.status}}</h5>
+        </div>
+        <div class="col-md-6">
+          <h5 class="card-title"><span class="fw-bold me-2">Work Handover: </span>{{item.work_handover}}</h5>
+          <h5 class="card-title"><span class="fw-bold me-2">Application for(day): </span>{{item.allocated_day}}</h5>
+      </div>
+    </div>
+    <form method="POST">
+      {% csrf_token %}
+     
+   <div class="row mt-2">
+       <div class="col-md-12">
+         <div class="row">
+          <div class="col-md-1">
+            <label class="fw-bold">Remarks:</label>
+          </div>
+          <div class="col-md-11">
+            {{form.comment}}
+          </div>
+         </div>
+       </div>
+       <div class="col-md-12">
+         <div class="row">
+           <div class="col-md-1 mt-2">
+            <label class="fw-bold">Status:</label>
+           </div>
+           <div class="col-md-11 mt-2">
+            {{form.action}}
+           </div>
+         </div>
+       </div>
+       <div class="col-md-2 m-auto">
+        <button type="submit" class="cus-btn mt-2"><i class="fa fa-floppy-o"></i>Save</button>
+       </div>
+   </div>
+ 
+   
+  </form>
+    </div>
+  </div>
+{% endfor %}
+
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+    {% include 'notifications/notifications.html' %}                
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  </script>
+<script src="{% static 'js/hr_app/leave_application/index.js' %} "></script>
+ <script>
+   $(document).ready(function() {
+     $("#id_action").select2({
+     });
+   });
+   $('#id_action').change(function(){
+      $('#id_search').click();
+   })
+
+   $("#id_comment").attr("class","textarea form-control");
+   $("#id_action").attr("required", 'required');
+ </script>
+
+{% endblock JS %}

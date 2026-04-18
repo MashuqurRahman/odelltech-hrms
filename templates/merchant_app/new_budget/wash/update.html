@@ -1,0 +1,198 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title> Wash Update</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+
+<div class="contents">
+
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+    <h5 id ="style_id" class="d-none">{{style.id}}</h5>
+
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+                </div>
+                <div class="col-md-8">
+                   
+                </div>
+            </div>
+        </div>
+        <div class="table-area">
+        <div class="table-header bg-white">
+
+            <form method="post" id="personForm" data-cities-url="" novalidate>
+                {% csrf_token %}
+                        <div class="accordion-item">
+                            <div class="card">
+                              <div class="card-header">
+                                <h5 class="mb-0 fw-bold text-center"> 
+                                    Wash Update
+                                </h5>
+                              </div>
+                              <div class="card-body">
+
+                                <div class="row">
+                                  
+                                  <div class="col-md-4">
+                                      {{ form.consolidated_base_wash|as_crispy_field }}
+                                  </div>
+                                  <div class="col-md-4">
+                                      {{ form.process_details|as_crispy_field }}
+                                  </div>
+                                  <div class="col-md-4">
+                                      {{ form.plant|as_crispy_field }}
+                                  </div>
+                                  <div class="col-md-4">
+                                      {{ form.plant_type|as_crispy_field }}
+                                  </div>
+                                  <div class="col-md-4">
+                                      {{ form.process_cost|as_crispy_field }}
+                                  </div>
+                                  <div class="col-md-4">
+                                      {{ form.d_crinkle|as_crispy_field }}
+                                  </div>
+                                  <div class="col-md-4">
+                                      {{ form.whisker|as_crispy_field }}
+                                  </div>
+                                  <div class="col-md-4">
+                                      {{ form.tagging|as_crispy_field }}
+                                  </div>
+                                  <div class="col-md-4">
+                                      {{ form.destroy|as_crispy_field }}
+                                  </div>
+                                  <div class="col-md-4">
+                                      {{ form.over_dye|as_crispy_field }}
+                                  </div>
+                                  <div class="col-md-4">
+                                      {{ form.sand_blasting|as_crispy_field }}
+                                  </div>
+                                  <div class="col-md-4">
+                                      {{ form.pp_spray|as_crispy_field }}
+                                  </div>
+                                  <div class="col-md-4">
+                                      {{ form.other|as_crispy_field }}
+                                  </div>
+                                    <div class="col-md-4">
+                                            <label class="form-label">Total Cost</label>
+                                            <input type="text" id="id_wash_total_cost" class="form-control" readonly>
+                                    </div>
+                                </div>
+                              </div>
+                        </div>
+                            <div class="row">
+                                <div class="col-md-12 right" style="margin-top: 31px; float: right;">
+                                    <button type="submit"class="cus-btn right">Update</button>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </form>
+        </div>
+    </div>
+    
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+    <script src="{% static 'js/merchant_app/budget/script.js' %}"></script>
+
+    <script>
+$(document).ready(function () {
+
+    const base_wash_id = $("#id_consolidated_base_wash").val();
+    if (!base_wash_id) return;
+
+    // Run AJAX on page load
+    loadWashData(base_wash_id);
+
+    function loadWashData(base_wash_id) {
+        $.ajax({
+            url: "{% url 'get_wash_combined' %}",
+            data: { base_wash_id },
+            success: function(data) {
+
+                if (data.status === "success") {
+
+                    const totalGMT = parseFloat(data.total_gmt) || 0;
+
+                    const otherField = $("#id_other");
+                    const over_dyeField = $("#id_over_dye");
+                    const taggingField = $("#id_tagging");
+                    const pp_sprayField = $("#id_pp_spray");
+                    const sand_blastingField = $("#id_sand_blasting");
+                    const destroyField = $("#id_destroy");
+                    const whiskerField = $("#id_whisker");
+                    const d_crinkleField = $("#id_d_crinkle");
+                    const process_costField = $("#id_process_cost");
+                    const totalField = $("#id_wash_total_cost");
+
+                    // Remove old event handlers (safety)
+                    $([
+                        otherField,
+                        over_dyeField,
+                        taggingField,
+                        pp_sprayField,
+                        sand_blastingField,
+                        destroyField,
+                        whiskerField,
+                        d_crinkleField,
+                        process_costField
+                    ]).each(function () {
+                        $(this).off("input");
+                    });
+
+                    function calculateTotal() {
+                        const other = parseFloat(otherField.val()) || 0;
+                        const over_dye = parseFloat(over_dyeField.val()) || 0;
+                        const tagging = parseFloat(taggingField.val()) || 0;
+                        const pp_spray = parseFloat(pp_sprayField.val()) || 0;
+                        const sand_blasting = parseFloat(sand_blastingField.val()) || 0;
+                        const destroy = parseFloat(destroyField.val()) || 0;
+                        const whisker = parseFloat(whiskerField.val()) || 0;
+                        const d_crinkle = parseFloat(d_crinkleField.val()) || 0;
+                        const process_cost = parseFloat(process_costField.val()) || 0;
+
+                        const sum = other + over_dye + tagging + pp_spray + sand_blasting +
+                                    destroy + whisker + d_crinkle + process_cost;
+
+                        totalField.val((sum * totalGMT).toFixed(2));
+                    }
+
+                    // Attach event listeners
+                    otherField.on("input", calculateTotal);
+                    over_dyeField.on("input", calculateTotal);
+                    taggingField.on("input", calculateTotal);
+                    pp_sprayField.on("input", calculateTotal);
+                    sand_blastingField.on("input", calculateTotal);
+                    destroyField.on("input", calculateTotal);
+                    whiskerField.on("input", calculateTotal);
+                    d_crinkleField.on("input", calculateTotal);
+                    process_costField.on("input", calculateTotal);
+
+                    // 🔥 AUTO CALCULATE when page loads (important)
+                    calculateTotal();
+                }
+            }
+        });
+    }
+
+});
+</script>
+{% endblock JS %}

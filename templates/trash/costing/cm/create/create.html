@@ -1,0 +1,137 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>CM Costing</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+{% if not cm %}
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-4">
+                    <div>
+                        <h4>Style {{style.style_number}}</h4>
+                        <h5>CM Costing</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if not cm %}
+            {% if request.user.is_superuser == True or request.user.marchant_user_type == 'mother_admin' or request.user.marchant_user_type == 'sister_admin' or request.user.marchant_user_type == 'admin' or request.user.marchant_user_type == 'regular_user' %}
+                {% include 'marchant_app/costing/cm/create/super_admin_forms.html' %}
+            {% endif %}
+        {% endif %}
+    </div>
+    {%else%}
+    {% if cm %}
+    <div class="table-area">
+    <div class="table-title">
+    <div class="card mt-2">
+        <div class="card-header bg-light fw-bold">
+            CM Costing Details
+            {% if cm.style.is_cost_submit_status == "Not Submit"  %}
+            <div style="float: right; padding-right: 5px;">
+                <a href="{% url 'merchant-cm-cost-update' cm.id %}">
+                    <button type="submit" class="cus-btn">Update</button>
+                </a>
+                <a onclick="SweetDelete(event,this.href)" href="{% url 'merchant-cm-cost-delete' cm.id %}">
+                    <button type="submit" style="background-color:red !important; color:white;" class="cus-btn">Delete</button>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">SMV</th>
+                                <td>{{cm.smv|floatformat:4}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Efficiency</th>
+                                <td>{{cm.efficiency|floatformat:4}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Number of machine</th>
+                                <td>{{cm.number_of_machine|floatformat:4}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Man power</th>
+                                <td>{{cm.man_power}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Target production per minute</th>
+                                <td>{{cm.target_production_per_minute|floatformat:4}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Machine cost per minute</th>
+                                <td>${{cm.machine_cost_per_minute|floatformat:4}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Total cost per gmts</th>
+                                <td>${{cm.others|floatformat:3}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Total cost per gmts</th>
+                                <td>${{cm.total_cost_per_gmts|floatformat:4}}</td>
+                            </tr>
+                            
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+    {% endif %}
+    {% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+
+</script>
+
+<script src="{% static 'js/marchant_app/costing/commercial_and_other/create.js' %} "></script>
+<script>
+    // Get all info messages
+    var info_messages = document.getElementsByClassName('alert');
+
+    setTimeout(function(){
+        for (var i = 0; i < info_messages.length; i ++) {
+            // Set display attribute as !important, neccessary when using bootstrap
+            info_messages[i].setAttribute('style', 'display:none !important');
+        }
+    }, 5000);
+</script>
+{% endblock JS %}

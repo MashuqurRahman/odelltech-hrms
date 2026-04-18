@@ -1,0 +1,74 @@
+{% extends "marchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}<title>Add Sample Order</title>{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+    {% if request.user.is_superuser == True or request.user.marchant_user_type == 'admin' or request.user.marchant_user_type == 'regular_user'  %}
+        {% include 'marchant_app/sample_order/create/super_admin_forms.html' %}
+    {% endif %}
+
+    {% comment %} {% if request.user.user_type == 'Mother_Organization_admin' %}
+        {% include 'marchant_app/sample_section/create/mother_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Sister_Organization_admin' %}
+        {% include 'marchant_app/sample_section/create/sister_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user and  request.user.user_type != 'Sister_Organization_admin'  and request.user.user_type != 'Mother_Organization_admin' and request.user.is_superuser != True %}
+        {% include 'marchant_app/sample_section/create/merchant_admin.html' %}
+    {% endif %} {% endcomment %}
+
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  {% comment %} var load_style_url = "{% url 'merchandising-style-load' %}" {% endcomment %}
+  var load_sample_url = "{% url 'merchandising-sample-load' %}"
+  
+
+$(document).ready(function() {
+    $("#id_style").select2({
+        
+    });
+  });
+
+
+  $(document).ready(function() {
+    $("#id_selection_preference").select2({
+        
+    });
+  });
+
+  $(document).ready(function() {
+    $("#id_category").select2({
+        
+    });
+  });
+
+    $(document).ready(function() {
+    $("#id_sample_section").select2({
+        
+    });
+  });
+
+
+</script>
+
+<script src="{% static 'js/merchandising/sample_section/order/create.js' %} "></script>
+
+{% endblock JS %}

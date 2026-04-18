@@ -1,0 +1,1228 @@
+{% extends "sample_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load custom_filters %}
+{% block title %}
+<title>Sample Info</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+    .select2-dropdown {
+    
+        z-index: 99999999;
+    }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    
+    <div class="tabs-menus">
+        <ul>
+            <li><a href="{% url 'sample_app_sample_index' %}" class="">Home</a>
+            </li>
+            <li><a href="{% url 'sample_app_sample_details' sample.id  %}" class="{% if active_tab == 'budget_cmptw_consolidated' %}active{% endif %}">Sample Info</a>
+            </li>
+            
+            <li><a href="{% url 'sample_app_sample_planning' sample.id  %}"  class="{% if active_tab == 'cmptw-detail-budget-preview' %}active{% endif %}">Planning</a>
+                
+            </li>
+           
+                
+            </li>
+            <li><a href="{% url 'sample_app_material_receiving_create' sample.id  %}" class="{% if active_tab == 'consolidated_budget' or active_tab == 'commercial_budget'  or  active_tab == 'budget_dependancy_check' %}active{% endif %}">Material Receiving</a>
+            </li>
+
+            <li><a href="{% url 'sample_app_production_create' sample.id  %}" class="{% if active_tab == 'merchant_budget_details' %}active{% endif %}">Production </a>
+                <!-- sub -->
+   
+                <!-- sub -->
+            </li>
+
+
+             
+            <li><a href="{% url 'sample_app_sample_submission' sample.id  %}">Submission</a>
+            </li>
+        </ul>
+    </div>
+    <!-- tabs-menu -->
+</div>
+    <div class="contents">
+    <div class="table-area">
+        <div class="table-title">
+            <h4>Sample Info</h4>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Style Number</th>
+                                <td>{{sample.style.style_number}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Style Description</th>
+                                <td>{{sample.style.style_description}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Buyer</th>
+                                <td>{{sample.style.buyer}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Agent</th>
+                                <td>
+                                    {% if sample.style.agent %}
+                                        {{sample.style.agent}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Season</th>
+                                <td>{{sample.style.season}}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Team</th>
+                                <td>
+                                    {% if sample.style.team %}
+                                        {{sample.style.team}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Ex Factory</th>
+                                <td>
+                                    {% if sample.style.ex_factory %}
+                                        {{sample.style.ex_factory}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Vendor</th>
+                                <td>
+                                    {% if sample.style.vendor %}
+                                        {{sample.style.vendor}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Coo</th>
+                                <td>
+                                    {% if sample.style.coo %}
+                                        {{sample.style.coo}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-6 ">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th scope="row" class="fw-bold">Retail</th>
+                                <td>
+                                    {% if sample.style.retail %}
+                                        {{sample.style.retail}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>                            
+                            <tr>
+                                <th scope="row" class="fw-bold">Brand</th>
+                                <td>
+                                    {% if sample.style.brand %}
+                                        {{sample.style.brand}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Buyer Comment</th>
+                                <td>
+                                    {% if sample.buyer_comment %}
+                                    {{sample.buyer_comment}}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Consumption</th>
+                                {% if sample.style.consumption %}
+                                <td><a  href="{{sample.style.consumption.url}}" target="_blank"> Download </a></td>
+                                {% else %}
+                                <td>N/A</td>
+                                {% endif %}
+                                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Minimarker</th>
+                                {% if sample.style.minimarker %}
+                                <td><a  href="{{sample.style.minimarker.url}}" target="_blank"> Download </a></td>
+                                {% else %}
+                                <td>N/A</td>
+                                {% endif %}
+                                
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Techpack</th>
+                                {% if sample.style.techpack %}
+                                <td><a  href="{{sample.style.techpack.url}}" target="_blank"> Download </a></td>
+                                {% else %}
+                                <td>N/A</td>
+                                {% endif %}
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Spec Sheet</th>
+                                {% if sample.style.spec_sheet %}
+                                <td><a  href="{{sample.style.spec_sheet.url}}" target="_blank"> Download </a></td>
+                                {% else %}
+                                <td>N/A</td>
+                                {% endif %}
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold">Folding Method</th>
+                                <td>
+                                    {% if sample.style.folding_method %}
+                                        {{sample.style.folding_method}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold" target="_blank">Production Factory</th>
+                                <td>
+                                    {% if sample.style.production_factory %}
+                                        {{sample.style.production_factory}}
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row" class="fw-bold" target="_blank">Approximate Quantity</th>
+                                <td>
+                                    {% if sample.style.approx_quantity %}
+                                        {{sample.style.approx_quantity}} Gmts
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if buyer_feedback_form_condition == False %}
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-10">
+                    <div class="sample-name">
+                        <h4>Buyer Feedback Information</h4>
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <a href="{% url 'merchant_app_buyer_feedback_sample_update' sample.id %}">
+                        <div class="add-btn">
+                            <button class="cus-btn" {% if sample.sample_status_merchant_end == "Not Submitted" or sample.sample_status_merchant_end == "Rejected" %}{% else %}disabled{% endif %}>
+                                Update
+                            </button>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-1">
+                    <a href="{% url 'merchant_app_buyer_feedback_sample_delete' sample.id %}">
+                        <div class="add-btn">
+                            <button class="cus-btn" style="background:red;" {% if sample.sample_status_merchant_end == "Not Submitted" or sample.sample_status_merchant_end == "Rejected" %}{% else %}disabled{% endif %}>
+                                Delete
+                            </button>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th>Extention Date</th>
+                                <td>
+                                    {% if sample.extention_date %}
+                                        {{ sample.extention_date }}
+                                    {% else %}
+                                        Not Provided
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Courier Date</th>
+                                <td>
+                                    {% if sample.courier_date %}
+                                        {{ sample.courier_date }}
+                                    {% else %}
+                                        Not Provided
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Courier Details</th>
+                                <td>
+                                    {% if sample.courier_details %}
+                                        {{ sample.courier_details }}
+                                    {% else %}
+                                        Not Provided
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Buyer Status</th>
+                                <td>
+                                    {% if sample.buyer_status %}
+                                        {{ sample.buyer_status }}
+                                    {% else %}
+                                        Not Provided
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Buyer Comment</th>
+                                <td>
+                                    {% if sample.buyer_comment %}
+                                        {{ sample.buyer_comment }}
+                                    {% else %}
+                                        Not Provided
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Approved Quantity</th>
+                                <td>
+                                    {% if sample.buyer_approved_qty %}
+                                        {{ sample.buyer_approved_qty }}
+                                    {% else %}
+                                        Not Provided
+                                    {% endif %}
+                                </td>
+                            </tr>
+                             <tr>
+                                <th>Rejected Quantity</th>
+                                <td>
+                                    {% if sample.buyer_rejected_qty %}
+                                        {{ sample.buyer_rejected_qty }}
+                                    {% else %}
+                                        Not Provided
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="table-area">
+       <div class="table-title">
+        <div class="row">
+                <div class="col-md-4">
+                    <div class="style-name">
+                        <span id="sizeScaleScroll"><h4>Sample Size Scale Details</h4></span>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                </div>
+        </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>  
+                                <th>SL</th>
+                                <th>Color</th>
+                                <th>Size</th>
+                                <th>Quantity</th>
+                            
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if size_scales %}
+                                {% for item in size_scales %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ item.color }}</td>
+                                        <td>{{ item.size }}</td>
+                                        <td>{{ item.quantity|floatformat:3 }} Gmt(s)</td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td class="text-center" colspan="5">No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-area">
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>Fabric Information</h4>
+                    
+                </div>
+              
+            </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                     <tbody>
+                    
+                            
+         
+                       
+                     
+                            {% if fabric_info_list %}
+                                    <tr class="fw-bold">
+                                        <th>SL</th>
+                                        <th>Fabric Application</th>
+                                        <th>Fabric</th>
+                                        <th>Consumption</th>
+                                    
+                                        <th>Wastage</th>
+                                        <th>Required</th>
+                                        <th>Deliverable QTY</th>
+                                        <th>EDD</th>
+                                        <th>Material Quality</th>
+                                        <th>Receiving Status</th>
+                                    </tr>
+                                    {% for item in fabric_info_list %}
+                                    {% if item.chnage_log %}
+                                    <tr style="background:#F5F730;">
+                                    {% else %}
+                                        <tr>
+                                    {% endif %}
+                                            <td>{{ forloop.counter }}</td>
+                                            <td>{{ item.fabric_application }}</td>
+                                            <td>{{ item.fabric }}</td>
+                                            <td>{{ item.consumption }} {{ item.unit_merchant }}</td>
+                                            <td>{{ item.wastage }} % </td>
+                                            <td>{{ item.total_uses|floatformat:3 }} {{ item.unit_merchant }}</td>
+                                            <td>{{ item.deliverable_quantity_merchant }} {{ item.unit_merchant }}</td>
+                                            <td>{{ item.edd }}</td>
+                                            <td>{{ item.quality_used }} </td>
+                                            <td>{{ item.receiving_status }} </td>
+                                            
+                                            
+                                            
+                                            
+                                        </tr>
+                                    {% endfor %}
+                            {% elif fabric_package %}
+                                <tr >
+                                    <td colspan=4 class='fw-bold'>Fabric Package</td>
+                                </tr>
+                                <tr>
+                                    <td>Description :</td>
+                                    <td>{{fabric_package.0.description}}</td>
+                                    <td>EDD :</td>
+                                    <td>{{fabric_package.0.edd}}</td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td class='fw-bold'>Fabric Package</td>
+                                </tr>
+                                <tr>
+                                
+                                    <td>No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <div class="table-area">
+        <div class="table-title">
+            <div class='row'>
+                <div class="col-md-6">
+                    <h4>Accessory Information</h4>
+                </div>
+            </div>
+        </div>
+        
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                       <tbody>
+                       
+                         {% if accessory_info_list %}
+                            <tr class="fw-bold">
+                                <th>SL</th>
+                                <th>Accessory Item</th>
+                                <th>Description</th>
+                                <th>Consumption</th>
+                                <th>Wastage</th>
+                                <th>Required</th>
+                                <th>Deliverable QTY</th>
+                                <th>EDD</th>
+                                
+                                <th>Material Quality</th>
+                                <th>Receiving Status</th>
+                            </tr>
+                        
+                        
+                          
+                                {% for item in accessory_info_list %}
+                                    {% if item.chnage_log %}
+                                    <tr style="background:#F5F730;">
+                                    {% else %}
+                                        <tr>
+                                    {% endif %}
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ item.accessory  }}</td>
+                                        <td>{{ item.accessory_description  }}</td>
+                                        <td>{{ item.consumption }} {{item.accessory_unit_merchant}}</td>
+                                        <td>{{ item.wastage }} %</td>
+                                        <td>{{ item.total_uses|floatformat:3 }} {{item.accessory_unit_merchant}}</td>
+                                        <td>{{ item.accessory_deliverable_quantity_merchant }} {{item.accessory_unit_merchant}}</td>
+                                        <td>{{ item.edd }} </td>
+                                        <td>{{ item.accessory_quality_used  }} </td>
+                                        <td>{{ item.accessory_material_rcv_status  }} </td>          
+                                    </tr>
+                                {% endfor %}
+                            {% elif accessory_package %}
+                                <tr >
+                                    <td colspan="4" class='fw-bold'>Accessory Package</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">Description :</td>
+                                    <td>{{accessory_package.0.description}}</td>
+                                    <td class="fw-bold">EDD :</td>
+                                    <td>{{accessory_package.0.edd}}</td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td class='fw-bold'>Accessory Package</td>
+                                </tr>
+                                <tr>
+                                
+                                    <td>No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="table-area">
+        <div class="table-title">
+            <div class='row'>
+                <div class="col-md-6">
+                    <h4>Wash Details</h4>
+                </div>
+            </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Plant Name</th>
+                             
+                                <th>Process Details</th>
+                                <th>Supportive Documents</th>
+                             
+                                
+                               
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                           {% if wash_sample %}
+                           {% if wash_sample.chnage_log %}
+                           <tr style="background:#F5F730;">
+                           {% else %}
+                               <tr>
+                           {% endif %}
+                                        <td>1</td>
+                                
+                                <td>{{wash_sample.name}}</td>
+                                <td>{{wash_sample.process_details}}</td>
+                                
+                                {% if wash_sample.supportive_documents %}
+                                     <td><a href={{wash_sample.supportive_documents.url}} target="_blank">{{wash_sample.supportive_documents}}</a> </td>
+
+                                {% else %}
+                                    <td></td>
+                                {% endif %}
+                               
+                            </tr>
+                           {% else %}
+                           <tr>
+                                <td colspan=5 class="text-center">NO WASH IS NEEEDED</td>
+                           </tr>
+                           {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  
+    <div class="table-area">
+        <div class="table-title">
+            <div class='row'>
+                <div class="col-md-6">
+                    <h4>Print Details</h4>
+                </div>
+                
+
+                <div class="col-md-6">
+                        
+                 
+                    
+                </div>
+            </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Name</th>                 
+                                <th>Process Details</th>
+                                <th>Supportive Documents</th>
+                                
+                                
+                               
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if print_sample %}
+                                
+                            {% if print_sample.chnage_log %}
+                            <tr style="background:#F5F730;">
+                            {% else %}
+                                <tr>
+                            {% endif %}                              
+                                        <td>1</td>
+                                        <td>{{ print_sample.name }}</td>
+                                        <td>{{ print_sample.process_details }}</td>
+                                        {% if print_sample.supportive_documents %}
+                                        <td><a href={{print_sample.supportive_documents.url}} target="_blank">{{print_sample.supportive_documents}}</a> </td>
+                                      
+
+                                        {% else %}
+                                        <td></td>
+                                        {% endif %}
+                                        
+                                        
+                                        
+                                    </tr>
+                            
+                            {% else %}
+                                <tr>
+                                    <td class="text-center" colspan="5">No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="table-area">
+        <div class="table-title">
+            <div class='row'>
+                <div class="col-md-6">
+                    <h4>Embroidery Details</h4>
+                </div>
+            </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>SL</th>
+                                <th>Item</th>
+                                <th>Process Details</th>
+                                <th>Supportive Document</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if embroidery_sample %}
+                            {% if embroidery_sample.chnage_log %}
+                            <tr style="background:#F5F730;">
+                            {% else %}
+                                <tr>
+                            {% endif %} 
+                                            <td>1</td>
+                                            <td>{{ embroidery_sample.name }}</td>
+                                            <td>{{ embroidery_sample.process_details }}</td>
+                                            {% if embroidery_sample.supportive_documents %}
+                                            <td><a href={{embroidery_sample.supportive_documents.url}} target="_blank">{{embroidery_sample.supportive_documents}}</a> </td>
+                                            {% else %}
+                                            <td></td>
+                                            {% endif %}
+                                </tr>
+                                    
+                               
+                            {% else %}
+                                <tr>
+                                    <td class="text-center" colspan="5">No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-area" id='buyercomment'>
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4>Buyer Comment Information</h4>
+                    
+                </div>
+                <div class="col-md-6">
+                </div>
+            </div>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                     <tbody>
+                    
+                            
+         
+                       
+                     
+                            {% if sample_buyer_comment %}
+                                    <tr class="fw-bold">
+                                        <th>SL</th>
+                                        <th>Style</th>
+                                        <th>Sample Number</th>
+                                        <th>Extension Date</th>
+                                        <th>Courier Date</th>
+                                    
+                                        <th>Courier Details</th>
+                                        <th>Buyer Status</th>
+                                        <th>Buyer Comment</th>
+                                        <th>Approved Quantity</th>
+                                        <th>Rejected Quantity</th>
+                                        <th>Reprogram Reason</th>
+                                       
+                                   
+
+                                    </tr>
+                                    {% for item in sample_buyer_comment %}
+                                    {% if item.buyer_comment and item.reprogram_reason %}
+                                        <tr>
+                                            <td>{{ forloop.counter }}</td>
+                                            <td>{{ item.style }}</td>
+                                            <td>{{ item.sample_number }}</td>
+                                            <td>{{ item.extention_date }}</td>
+                                            <td>{{ item.courier_date }}</td>
+                                            <td>{{ item.courier_details }} </td>
+                                            <td>{{ item.buyer_status }}</td>
+                                            <td>{{ item.buyer_comment}}</td>
+                                            <td>{{ item.buyer_approved_qty }}  </td>
+                                            <td>{{ item.buyer_rejected_qty }}  </td>
+                                            
+                                            <td>{{ item.get_reprogram_reason_display  }} </td>
+                                         
+                                          
+                                            
+                                            
+                                        </tr>
+                                        {% endif %}
+                                    {% endfor %}
+                            {% else %}
+                   
+                                <tr>
+                                
+                                    <td colspan=5 >No Data Found</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+
+   
+
+    <div class="table-area">
+        <div class="table-title">
+            <h4>Special Comments</h4>
+        </div>
+        <div class="table-header">
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th>Smooth Production</th>
+                                <td>
+                                    {% if sample.smooth_production_remarks %}
+                                        {{ sample.smooth_production_remarks }}
+                                    {% else %}
+                                        Not Provided Yet
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Better Workmanship</th>
+                                <td>
+                                    {% if sample.better_workmanship_remarks %}
+                                        {{ sample.better_workmanship_remarks }}
+                                    {% else %}
+                                        Not Provided Yet
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Increasing Output</th>
+                                <td>
+                                    {% if sample.increasing_output_remarks %}
+                                        {{ sample.increasing_output_remarks }}
+                                    {% else %}
+                                        Not Provided Yet
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Iron Section</th>
+                                <td>
+                                    {% if sample.iron_section_remarks %}
+                                        {{ sample.iron_section_remarks }}
+                                    {% else %}
+                                        Not Provided Yet
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Finishing Section</th>
+                                <td>
+                                    {% if sample.finishing_section_remarks %}
+                                        {{ sample.finishing_section_remarks }}
+                                    {% else %}
+                                        Not Provided Yet
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>  
+   
+    
+   
+
+</div>
+
+
+
+
+
+
+
+
+{% comment %} modal section- SIZE SCALE MODAL {% endcomment %}
+
+
+
+    {% comment %} modal section {% endcomment %}
+
+
+
+
+
+{% comment %} modal section- Fabric Package SCALE MODAL {% endcomment %}
+
+
+
+
+{% comment %} modal section {% endcomment %}
+
+
+
+
+{% comment %} modal section- Fabric Item  MODAL {% endcomment %}
+
+
+
+{% comment %} modal section {% endcomment %}
+
+{% comment %} modal section- Accessory Package SCALE MODAL {% endcomment %}
+
+
+
+{% comment %} modal section {% endcomment %}
+
+
+{% comment %} modal section- Acceessory Item  MODAL {% endcomment %}
+
+
+
+{% comment %} modal section {% endcomment %}
+
+
+{% comment %} modal section- Wash MODAL {% endcomment %}
+
+
+
+{% comment %} modal section {% endcomment %}
+
+
+{% comment %} modal section- Print MODAL {% endcomment %}
+
+
+
+
+{% comment %} modal section {% endcomment %}
+
+
+{% comment %} modal section- Embroidery MODAL {% endcomment %}
+
+
+
+{% comment %} modal section {% endcomment %}
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+
+{% block JS %}
+    <script>
+        var unit_conversion_load_url = "{% url 'sample_ajax_accessory_unit_load' %}"
+
+    $(document).ready(function(){
+
+
+    // Function to get the CSRF token from the cookies
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+
+
+
+
+
+
+
+
+
+    $("#id_accessory").change(function () {
+        var accessoryID = $(this).val();
+        console.log("Data", accessoryID)
+     
+        
+        $.ajax({
+          url: unit_conversion_load_url,
+          data: {
+            accessoryID: accessoryID,
+          },
+          success: function (data) {
+            console.log("Type",data);
+            $("#id_accessory_unit_merchant").html(data);
+          },
+        });
+      });
+
+
+       
+      
+      
+       
+        $('#sizeScaleCreateForm').on('submit', function(event) {
+            event.preventDefault();
+            console.log("form is submittion size")
+            var formData = $(this).serialize();
+            $.ajax({
+                url: '{% url "merchant_app_sample_details" sample.id %}',
+                type: 'POST',
+                data: formData,
+                success: function(response) {
+                    if (response.success) {
+                     
+                       
+                        $('#sizscaleCreateModal').modal('hide');
+                   
+                    
+                    } else {
+                        var errors = JSON.parse(response.errors);
+                       
+                    }
+                    location.href= '{% url "merchant_app_sample_details" sample.id %}'
+                }
+            });
+        });
+
+
+    $('#fabricPackageCreateForm').on('submit', function(event) {
+        event.preventDefault();
+        console.log("form is submittion")
+        var formData = $(this).serialize();
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                 
+                   
+                    $('#fabricPackageCreateModal').modal('hide');
+               
+                
+                } else {
+                    var errors = JSON.parse(response.errors);
+                   
+                }
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+            }
+        });
+    });
+    
+    $('#washCreateForm').on('submit', function(event) {
+        event.preventDefault();
+       
+       var formData = new FormData(this);
+       const csrftoken = getCookie('csrftoken');
+        // Append CSRF token to the formData
+        formData.append('csrfmiddlewaretoken', csrftoken);
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            contentType: false, // Prevent jQuery from setting content type
+            processData: false, // Prevent jQuery from processing the data
+            success: function(response) {
+                if (response.success) {
+                 
+                   
+                    $('#fabricPackageCreateModal').modal('hide');
+               
+                
+                } else {
+                    var errors = JSON.parse(response.errors);
+                   
+                }
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+           
+           
+           
+            }
+        });
+    });
+
+    $('#printCreateForm').on('submit', function(event) {
+        event.preventDefault();
+       
+       var formData = new FormData(this);
+       const csrftoken = getCookie('csrftoken');
+        // Append CSRF token to the formData
+        formData.append('csrfmiddlewaretoken', csrftoken);
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            contentType: false, // Prevent jQuery from setting content type
+            processData: false, // Prevent jQuery from processing the data
+            success: function(response) {
+            
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+           
+           
+           
+            }
+        });
+    });
+
+    $('#embroideryCreateForm').on('submit', function(event) {
+        event.preventDefault();
+       
+       var formData = new FormData(this);
+       const csrftoken = getCookie('csrftoken');
+        // Append CSRF token to the formData
+        formData.append('csrfmiddlewaretoken', csrftoken);
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            contentType: false, // Prevent jQuery from setting content type
+            processData: false, // Prevent jQuery from processing the data
+            success: function(response) {
+            
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+           
+           
+           
+            }
+        });
+    });
+
+
+
+
+    $('#accessoryPackageCreateForm').on('submit', function(event) {
+        event.preventDefault();
+        console.log("form is submittion acc package")
+        var formData = $(this).serialize();
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                 
+                   
+                    $('#accessoryPackageCreateModal').modal('hide');
+               
+                
+                } 
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+            }
+        });
+    });
+
+
+
+    $('#fabricItemCreateForm').on('submit', function(event) {
+        event.preventDefault();
+        console.log("form is submittion")
+        var formData = $(this).serialize();
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                 
+                   
+                    $('#fabricItemCreateModal').modal('hide');
+               
+                
+                } else {
+                    var errors = JSON.parse(response.errors);
+                   
+                }
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+            }
+        });
+    });
+
+    
+
+    $('#accessoryItemCreateForm').on('submit', function(event) {
+        event.preventDefault();
+        console.log("form is submittion")
+        var formData = $(this).serialize();
+        $.ajax({
+            url: '{% url "merchant_app_sample_details" sample.id %}',
+            type: 'POST',
+            data: formData,
+            success: function(response) {
+                if (response.success) {
+                 
+                   
+                    $('#accessoryItemCreateModal').modal('hide');
+               
+                
+                } else {
+                    var errors = JSON.parse(response.errors);
+                   
+                }
+                location.href= '{% url "merchant_app_sample_details" sample.id %}'
+            }
+        });
+    });
+    $('select').select2()
+})
+    var scrollID="{{scrollID}}"
+        // console.log(scrollID)
+
+        // if(scrollID)
+        //        { 
+        //         $('html, body').animate({
+        //             scrollTop: $(scrollID).offset().top
+        //         }, 100); // Duration in milliseconds
+        //     }
+
+    </script>
+ 
+    <script src="{% static 'js/merchant_app/sample/script.js' %}"></script>
+{% endblock JS %}

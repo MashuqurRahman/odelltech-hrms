@@ -1,0 +1,1441 @@
+{% extends "merchant_base.html" %}
+
+{% load static %}
+{% load custom_filters %}
+{% debug %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}<title>Style details</title>{% endblock title %}
+{% block Style %}
+
+
+
+<style>
+
+.form-control:focus {
+  border-color: #dc3545;
+  outline: 0;
+  box-shadow: inherit;
+}
+
+.form-control {
+    display: block;
+    width: 100%;
+    padding: 0.53rem 0.2rem;
+    font-size: 13px;
+    font-weight: normal;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #000000;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ffffff;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border-radius: 0rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    text-decoration-skip-ink: none;
+}
+
+.row>* {
+    
+    max-width: 100%;
+    /* padding-right: calc(var(--bs-gutter-x)* .1);/
+    padding-left: calc(var(--bs-gutter-x)* .1); */
+    
+    margin-top: var(--bs-gutter-y);
+}
+.select2-container .select2-selection--single {
+    height: 100% !important;
+    border-radius: 0rem !important;
+    border-color: #ffffff !important;
+  
+
+
+}
+
+.select2-container .select2-selection--single .select2-selection__rendered {
+    display: block;
+    
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px !important;
+    border-radius: 0rem !important;
+    border-color: #ffffff !important;
+    
+}
+
+
+
+.select2-selection__arrow {
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0px !important;
+    background: #c2d696 !important;
+    border-top-right-radius: 0px !important;
+    border-bottom-right-radius: 0px !important;
+  }
+  .select2-container--open .select2-dropdown {
+    width: auto !important; /* Allow the dropdown to expand */
+    /*min-width: 100%;  Ensure it takes full width */
+    z-index: 99999999;
+  } 
+
+  .fixed-width-select {
+    width: 100%; /* Make the select fill the column */
+    overflow: hidden;
+    white-space: nowrap; /* Prevent text wrapping */
+    text-overflow: ellipsis; /* Add ellipsis for long text */
+  }
+
+
+  .fixed-width-select option {
+    display: block;
+    white-space: nowrap;
+  }
+  
+  .btnn{
+      text-align: right;
+  }
+  
+  
+  
+.right{
+text-align: right !important;
+}
+.rowhight{
+height:5px !important;
+}
+.highlighted-row {
+        background-color: yellow !important; /* Replace with your desired background color */
+        /* Add any other CSS properties you want to apply to the highlighted row */
+    }
+
+
+table, th, td {
+    border: 1px solid #d3ced2;
+    border-collapse: collapse;
+    
+    }
+
+.table-container {
+        width: 100%;
+        overflow-x: scroll; /* Always show horizontal scrollbar */
+        position: relative;
+        border: 1px solid #ccc;
+        padding-bottom: 20px; /* Space for scrollbar */
+        height: auto; /* Adjust height as needed */
+    }
+table{
+    width:100%;
+    table-layout: fixed;
+    overflow-x: auto;
+}
+/* Ensure scrollbar is always visible */
+.table-container::-webkit-scrollbar {
+    height: 20px; /* Adjust scrollbar height */
+    background-color: #f1f1f1;
+    width:10% !important;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background-color: #f1f1f1;;
+    border-radius: 6px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background-color: #6b99c3;
+}
+.td50{
+    width:50%;
+    margin-left: 2px !important;
+}
+
+
+
+.image-preview {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+#preview {
+    max-width: 97%;
+    max-height: 300px;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+}
+
+.::after {
+        content: " *";
+        color: red;
+   
+    }
+
+.bg-pink{
+    background-color: #fbd4b4 !important;
+}
+
+.table-title {
+    padding: 1px 1px !important;
+    border-bottom: 1px solid #ebedf2;
+    position: relative;
+}
+.table-header {
+    padding: 0px;
+}
+
+
+.fixed-width-column {
+    width: 200px; /* Fixed column width */
+    min-width: 200px;
+    max-width: 200px;
+  }
+
+
+.width-class{
+    height:300px !important;
+    width:300px !important;
+
+}
+
+   
+</style>
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents" style="font-size: 12px !important; font-family: Arial, Helvetica, sans-serif !important; font-weight: 200;">
+{% if messages %}
+{% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+{% endfor %}
+{% endif %}
+
+
+
+
+
+{% comment %} modal section- Accessory Update MODAL {% endcomment %}
+
+<div class="modal fade" id="accessoryUpdateModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="accessoryUpdateModalLabel" aria-hidden="true">
+ <form action=""  method="POST" enctype="multipart/form-data" autocomplete="off" id="accessoryUpdateForm">
+
+    {% csrf_token %}
+
+
+
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" ><i class="fa fa-university" aria-hidden="true"></i>Accessory </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                
+            </div>
+        </div>
+        </div>
+    </div>
+</form>
+
+
+{% comment %} End modal section {% endcomment %}
+
+<div class="right">
+    
+     <button type="button" id="costing-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+   </div>
+<div id="costing-pdf">
+<div class="card mt-2">
+    <div class="bg-light card-header fw-bold">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="d-flex justify-content-start">
+                    <span>Style Summary</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex justify-content-end align-items-center">
+                    <form method="GET" id="decimal-form" class="mr-2" style="border: 1px solid gray;">
+                        {% render_field decimal_form.decimal_places class="form-control" %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="table-header" style="background-color: antiquewhite">
+    <div class="row" >
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 ">Style Number</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style}}</p>  </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 ">Buyer</p></th>
+                    <td> <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.buyer_display.buyer}} </p></td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Fabric</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.total_fabric_cost|floatformat:decimal_places}} </p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Accessory</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.grand_total_accessory_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 ">Wash</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.total_washing_cost|floatformat:decimal_places}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 ">Embroidery</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.total_embroidary_cost|floatformat:decimal_places}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Print</p></th>
+                    <td>
+                    <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.grand_total_print_cost|floatformat:decimal_places}}</p>
+                    </td>
+                </tr>
+            </tbody>
+            </table>
+        </div>
+
+
+        <div class="col-md-4">
+            <table class="">
+            <tbody>
+                
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Test</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.total_test_cost|floatformat:decimal_places}} </p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">CM</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.cm|floatformat:decimal_places}}</p>
+                    </td>
+                    
+                </tr>
+
+                
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Commercial</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.commercial_cost|floatformat:decimal_places}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Agent Com1</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.agent_commission1|floatformat:decimal_places}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 ">Agent Com2</p></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.agent_commission2|floatformat:decimal_places}}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Freight</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.freight|floatformat:decimal_places}}</p>
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Insurance</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.insurance|floatformat:decimal_places}}</p>
+                    </td>
+
+                </tr>
+                
+
+                    
+                
+            </tbody>
+            </table>
+        
+
+        
+        </div>
+
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Profit Margin</p></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.profit_margin|floatformat:decimal_places}}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Duty</p></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.duty|floatformat:decimal_places}}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Courier Cost</p></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.courier_cost|floatformat:decimal_places}}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Others</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style_summary.others|floatformat:decimal_places}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 ">{{style.get_mode_of_price_display}}</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{total_cost|floatformat:decimal_places}}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Team</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.team}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th style="font-size: 12px !important; line-height:1.3" scope="row" class="fw-bold td50"><p style="font-size: 12px !important;" class="m-2">Total Quoted Value(MOQ)</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{total_quoted_value|floatformat:decimal_places}}</p>
+                    </td>
+
+                </tr>
+
+                {% if request.user.is_superuser %}
+
+                <tr>
+                    <th style="font-size: 12px !important; line-height:1.3" scope="row" class="fw-bold td50"><p style="font-size: 12px !important;" class="m-2">Approvals</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.is_cost_submit_status}}</p>
+                    </td>
+
+                </tr>
+                
+                {% endif %}
+
+
+                
+                
+            </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<div class="card mt-2">
+    <div class="bg-light card-header fw-bold">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="d-flex justify-content-start">
+                    <span>Style Details</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="table-header" style="background: #fff;">
+    <div class="row">
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 ">Inquiry Receive Date</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.inquiry_recevie_date}}</p>  </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 ">Buyer</p></th>
+                    <td> <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.buyer}}</p></td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Brand</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.brand|default:"N/A"}}</p>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Agent</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.agent|default:"N/A"}}</p>
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 ">Season</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.season|default:"N/A"}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 ">Style Number</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.style_number}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Style Description</p></th>
+                    <td style="font-size: 12px !important; line-height:1.3">
+                    <p style="font-size: 12px !important;" class="m-2">{{style.style_description}}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Approximate Quantity</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.approx_quantity|floatformat:decimal_places|default:"0.0000"}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">MOQ</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.moq|default:"N/A"}}</p>
+                    </td>
+                    
+                </tr>
+            </tbody>
+            </table>
+        </div>
+
+
+        <div class="col-md-4">
+            <table class="">
+            <tbody>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Org. Sample Rcv Status</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.get_original_sample_recevied_status_display|default:"N/A"}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Team</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.team}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Folding Method</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.folding_method|default:"N/A"}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><span class="m-2 ">Buyer Target Price($)</p></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{style.buyer_target_price|floatformat:decimal_places|default:"0.0000"}}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Mode of Price</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.mode_of_price}}</p>
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Mode of Order</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.get_mode_of_order_display|default:"N/A"}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Ex Factory</p></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.ex_factory|default:"N/A"}}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Destination</p></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.destination|default:"N/A"}}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="line-height:1.3" scope="row" class="fw-bold td50"><p style="font-size: 12px !important;"class="m-2">Production Factory(Own)</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.production_factory|default:"N/A"}}</p>
+                    </td>
+
+                </tr>
+            </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Beneficiary Factory</p></th>
+
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.factory|default:"N/A"}}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Sub Contract Factory</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.sub_contract_factroy|default:"N/A"}}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Remarks</p></th>
+                    <td>
+                        <p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{style.remarks|default:"N/A"}}</p>
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Techpack</p></th>
+                    <td>
+                        {% if style.techpack %}
+                            <a style="font-size: 12px;" href="{{ style.techpack.url }}" class="m-1" download>
+                                Download Techpack <i class="fa fa-download" aria-hidden="true"></i>
+                            </a>
+                        {% else %}
+                            <span class="m-2 text-muted">No file available</p>
+                        {% endif %}
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Consumption</p></th>
+                    <td>
+                        {% if style.consumption %}
+                            <a style="font-size: 12px;" href="{{ style.consumption.url }}" class="m-1" download>
+                                Download Consumption <i class="fa fa-download" aria-hidden="true"></i>
+                            </a>
+                        {% else %}
+                            <span class="m-2 text-muted">No file available</p>
+                        {% endif %}
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Minimarker</p></th>
+                    <td>
+                        {% if style.minimarker %}
+                            <a style="font-size: 12px;" href="{{ style.minimarker.url }}" class="m-1" download>
+                                Download Minimarker <i class="fa fa-download" aria-hidden="true"></i>
+                            </a>
+                        {% else %}
+                            <span class="m-2 text-muted">No file available</p>
+                        {% endif %}
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Spec Sheet</p></th>
+                    <td>
+                        {% if style.spec_sheet %}
+                            <a style="font-size: 12px;" href="{{ style.spec_sheet.url }}" class="m-1" download>
+                                Download Spec Sheet <i class="fa fa-download" aria-hidden="true"></i>
+                            </a>
+                        {% else %}
+                            <span class="m-2 text-muted">No file available</p>
+                        {% endif %}
+                    </td>
+
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold td50"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Sketch</p></th>
+                    <td>
+                        {% if style.sketch %}
+                            <a style="font-size: 12px;" href="{{ style.sketch.url }}" class="m-1" download>
+                                Download Sketch <i class="fa fa-download" aria-hidden="true"></i>
+                            </a>
+                        {% else %}
+                            <span class="m-2 text-muted">No file available</p>
+                        {% endif %}
+                    </td>
+
+                </tr>
+            </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% if fabric_costing %}
+<div class="card mt-2">
+    <div class="bg-light card-header fw-bold">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="d-flex justify-content-start">
+                    <span>Fabric Details</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="table-header table-container">
+    <table class="table-hover" id="accessory-table" style="width:150% !important;">
+        <thead style="background-color: rgb(204 231 236);">
+            <tr>
+                <th class="fw-bold" width="1.5%" style="font-size:12px !important;">SL</th>
+                <th width="7.1%" class="fw-bold text-center " style="font-size:12px !important;" >Fab Cat</th>
+                <th  width="7.3%"  class="fw-bold text-center" style="font-size:12px !important;">Reference</th>
+                <th  width="10.15%"  class="fw-bold text-center " style="font-size:12px !important;">Composition</th>
+                <th  width="7.1%"  class="fw-bold text-center " style="font-size:12px !important;">Type</th>
+                <th  width="7.1%"  class="fw-bold text-center " style="font-size:12px !important;">Application</th>
+                <th  width="7.1%"  class="fw-bold text-center" style="font-size:12px !important;">Mill</th>
+                <th  width="7.1%"  class="fw-bold text-center" style="font-size:12px !important;">Mill type</th>
+                <th  width="7.1%"  class="fw-bold text-center" style="font-size:12px !important;">Mill Origin</th>
+                <th  width="7.1%"  class="fw-bold text-center " style="font-size:12px !important;">Consump</th>
+                <th  width="5.1%"  class="fw-bold text-center " style="font-size:12px !important;">Wastage %</th>
+                <th  width="5.1%"  class="fw-bold text-center " style="font-size:12px !important;">Unit</th>
+                <th  width="7.1%"  class="fw-bold text-center" style="font-size:12px !important;">Usage</th>
+                <th  width="7.1%"  class="fw-bold text-center"style="font-size:12px !important;">Cost/unit</th>
+                <th  width="10%"  class="fw-bold text-center"style="font-size:12px !important;">Total Cost</th>
+            </tr>
+        </thead>
+        <tbody id="fabric_table_body">
+            {% if fabric_costing %}
+            {% for fabric in fabric_costing  %}
+            <tr style="background: #fff; line-height:1.3 !important;">
+                <td class="text-center">{{forloop.counter}}</td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{fabric.fabric.fabric_category}}</p></td>
+                <td style="font-size: 11px !important; line-height:1.3"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{fabric.fabric.reference}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{fabric.fabric.composition}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{fabric.fabric_type}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{fabric.fabric_application_model}}</p></td>
+                <td style="font-size: 12px !important; line-height:1.3"><p style="font-size: 12px !important;" class="m-2">{{fabric.mill_name}}</p></td>
+                <td style="font-size: 12px !important; line-height:1.3"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{fabric.mill_type}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{fabric.mill_origin}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{fabric.consumption|floatformat:decimal_places}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{fabric.wastage|floatformat:decimal_places}}</p> </td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{fabric.unit}}</p> </td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{fabric.total_uses|floatformat:decimal_places}}</p> </td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{fabric.cost_fabric.cost_per_unit|floatformat:decimal_places}}</p> </td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{fabric.cost_fabric.total_cost|floatformat:decimal_places}}</p> </td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr style="background: #fff;">
+                <td class="text-center" colspan=15>No Data Found</td>
+            
+            </tr>
+           
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% if accessory_costing %}
+<div class="card mt-2">
+    <div class="bg-light card-header fw-bold">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="d-flex justify-content-start">
+                    <span>Accessory Details</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="table-header table-container">
+    <table class="table-hover" id="accessory-table" style="width:150% !important;">
+        <thead style="background-color: rgb(204 231 236);">
+            <tr>
+                <th class="fw-bold text-center" width="3.5%" style="font-size:12px !important;">SL</th>
+                <th width="8.4%" class="fw-bold text-center " style="font-size:12px !important;" >Accessory</th>
+                <th  width="10.3%"  class="fw-bold text-center" style="font-size:12px !important;">Description</th>     
+                <th  width="12.1%"  class="fw-bold text-center" style="font-size:12px !important;">Supplier</th>
+                <th  width="7.1%"  class="fw-bold text-center " style="font-size:12px !important;">S. Type</th>
+                <th  width="7.1%"  class="fw-bold text-center " style="font-size:12px !important;">S. origin</th>
+                <th  width="7.1%"  class="fw-bold text-center " style="font-size:12px !important;">Consump</th>
+                <th  width="7.1%"  class="fw-bold text-center " style="font-size:12px !important;">Wastage %</th>
+                <th  width="7.1%"  class="fw-bold text-center " style="font-size:12px !important;">Unit</th>
+                <th  width="7.1%"  class="fw-bold text-center" style="font-size:12px !important;">Usage</th>
+                <th  width="7.1%"  class="fw-bold text-center"style="font-size:12px !important;">Cost/unit</th>
+                <th  width="10%"  class="fw-bold text-center"style="font-size:12px !important;">Total Cost</th>
+            </tr>
+        </thead>
+        <tbody id="accessory_table_body">
+            {% if accessory_costing %}
+            {% for accessory in accessory_costing  %}
+            <tr style="background: #fff;line-height:1.3 !important;">
+                <td class="text-center">{{forloop.counter}}</td>
+                
+                <td style="font-size: 12px !important; line-height:1.3"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{accessory}}</p></td>
+                <td><p style="font-size: 12px !important;" class="m-2">{{accessory.material_description}}</p></td>
+                <td style="font-size: 11px !important; line-height:1.3"><p style="font-size: 12px !important;" class="m-2">{{accessory.supplier}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{accessory.supplier_type}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{accessory.supplier_origin}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{accessory.consumption|floatformat:decimal_places}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{accessory.wastage|floatformat:decimal_places}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{accessory.unit}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{accessory.total_uses|floatformat:decimal_places}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{accessory.cost_accessory.cost_per_unit|floatformat:decimal_places}}</p></td>
+                <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">${{accessory.cost_accessory.total_cost|floatformat:decimal_places}}</p> </td>
+            </tr>
+            {% endfor %}
+            {% else %}
+            <tr style="background: #fff;">
+                <td class="text-center" colspan="12">No Data Found</td>
+                
+            </tr>
+            
+            
+            {% endif %}
+        </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">                
+        Wash /Print/Embroidery/Test/CM
+    </div>
+    <div class="row table-header">
+        <div class="col-md-4">
+            <table class="" >
+                <tbody>
+                    {% if wash_costing %}
+                    {% for wash in wash_costing %}
+                    <tr>
+                        <th scope="row" colspan="2" class="fw-bold text-center bg-pink">Wash</th>
+                        
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Plant name</p></th>
+                        <td style="font-size: 11px !important; line-height:1.3"><p style="font-size: 12px !important;" class="m-2">{{wash.name}}</p></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Plant Type</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{wash.plant_type|default:"N/A"}}</p></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Plant Origin</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{wash.plant_origin|default:"N/A"}}</p></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Process details</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{wash.process_details}}</p></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Wet process cost</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{wash.washing_coust_washing.process_cost|floatformat:decimal_places}}</p></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Sand Blasting</p></th>
+                        <td>
+                            
+                            {{wash.washing_coust_washing.sand_blasting|floatformat:decimal_places}}</p></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">3D crinkle</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{wash.washing_coust_washing.d_crinkle|floatformat:decimal_places}}</p></td>
+                    </tr>
+        
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Over dye</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{wash.washing_coust_washing.over_dye|floatformat:decimal_places}}</p></td>
+                    </tr>
+        
+        
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Pp spray</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{wash.washing_coust_washing.pp_spray|floatformat:decimal_places}}</p></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Destroy</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{wash.washing_coust_washing.destroy|floatformat:decimal_places}}</p></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Whisker</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{wash.washing_coust_washing.whisker|floatformat:decimal_places}}</p></td>
+                    </tr>
+        
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Tagging</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{wash.washing_coust_washing.tagging|floatformat:decimal_places}}</p></td> 
+                    </tr>
+                
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Other</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{wash.washing_coust_washing.other|floatformat:decimal_places}}</p></td>
+                    </tr>
+                    
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <th scope="row" colspan="2" class="fw-bold text-center bg-pink">Wash</th>
+                        
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Plant name</p></th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Plant Type</p></th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Plant Origin</p></th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Process details</p></th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Wet process cost</p></th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Sand Blasting</p></th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">3D crinkle</p></th>
+                        <td></td>
+                    </tr>
+        
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Over dye</p></th>
+                        <td></td>
+                    </tr>
+        
+        
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Pp spray</p></th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Destroy</p></th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Whisker</p></th>
+                        <td></td>
+                    </tr>
+        
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Tagging</p></th>
+                        <td></td>
+                    </tr>
+                
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Other</p></th>
+                        <td></td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                {% if embroidery_costing %}
+                {% for embroidery in embroidery_costing %}
+                <tr>
+                    <th scope="row" colspan="2" class="fw-bold text-center bg-pink">Embroidery</th>
+                    
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Embroidery Name</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{embroidery.name}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Process Details</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{embroidery.process_details}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Cost</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{embroidery.embroidery_cost_embroidery.embroidery_cost|floatformat:decimal_places|default:"0.0000"}}</p></td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <th scope="row" colspan="2" class="fw-bold text-center bg-pink">Embroidery</th>
+                    
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Embroidery Name</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Process Details</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Cost</p></th>
+                    <td></td>
+                </tr>
+                {% endif %}
+                {% if print_costing %}
+                {% for print in print_costing %}
+                <tr>
+                    <th scope="row" class="fw-bold bg-pink text-center" colspan=2>Print</th>
+                
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Print Name</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{print.name}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Process Details</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{print.process_details}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Cost</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{print.print_cost_print.print_cost|floatformat:decimal_places|default:"0.00000"}}</p></td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <th scope="row" class="fw-bold bg-pink text-center" colspan=2>Print</th>
+                
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Print Name</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Process Details</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Cost</p></th>
+                    <td></td>
+                </tr>
+                {% endif %}
+                {% if test_costing %}
+                {% for test in test_costing %}
+                <tr>
+                    <th scope="row" class="fw-bold text-center bg-pink" colspan=2><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Test Cost</th>
+                    
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Fabric Test Des.</p></th>
+                    <td><p style="font-size: 12px !important;" class="m-2">{{test.fabric_test_description}}</p></td>
+                </tr>
+    
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Fabric Test Cost</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{test.fabric_test_cost|floatformat:decimal_places}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Accessories Test</p></th>
+                    <td><p style="font-size: 12px !important;" class="m-2">{{test.trim_test_description}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Accessories Test Cost</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{test.trim_test_cost|floatformat:decimal_places}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Wash Test</p></th>
+                    <td><p style="font-size: 12px !important;" class="m-2">{{test.wash_test_description}}</p></td>   
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <th scope="row" class="fw-bold text-center bg-pink" colspan=2><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Test Cost</th>
+                    
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Fabric Test Des.</p></th>
+                    <td></td>
+                </tr>
+    
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Fabric Test Cost</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Accessories Test</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Accessories Test Cost</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Wash Test</p></th>
+                    <td></td>   
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Wash Test Cost</p></th>
+                    <td></td>
+                </tr>
+                {% endif %}
+
+            </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                {% if test_costing %}
+                {% for test in test_costing %}
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Wash Test Cost</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{test.wash_test_cost|floatformat:decimal_places}}</p></td>
+                </tr>
+                
+                
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Embroidery Test</p></th>
+                    <td><p style="font-size: 12px !important;" class="m-2">{{test.embroidery_test_description}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Embroidery Test Cost</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{test.embroidery_test_cost|floatformat:decimal_places}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Print Test</p></th>
+                    <td><p style="font-size: 12px !important;" class="m-2">{{test.print_test_description}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Print Test Cost</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{test.print_test_cost|floatformat:decimal_places}}</p></td>
+                </tr>
+    
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Garments Test Cost</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{test.garment_test_cost|floatformat:decimal_places}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Remarks</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{test.remarks|default:"N/A"}}</p></td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Embroidery Test</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Embroidery Test Cost</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Print Test</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Print Test Cost</p></th>
+                    <td></td>
+                </tr>
+    
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Garments Test Cost</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Remarks</p></th>
+                    <td></td>
+                </tr>
+                {% endif %}
+                {% if cm_cost %}
+                {% for cm in cm_cost %}
+                <tr>
+                    <th scope="row" colspan="2" class="fw-bold bg-pink text-center"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">CM</p></th>
+                    
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">SMV</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm.smv|default:"N/A"}}</p></td>
+                </tr>
+    
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Efficiency</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm.efficiency|default:"N/A"}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Number Of Machine</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm.number_of_machine|floatformat:decimal_places}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Man Power</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm.man_power|default:"N/A"}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Target Prod Per Minute</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm.target_production_per_minute|default:"N/A"}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Cost Per Min.</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm.machine_cost_per_minute|floatformat:decimal_places}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Others Cost</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm.others|floatformat:decimal_places|default:"N/A"}}</p></td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <th scope="row" colspan="2" class="fw-bold bg-pink text-center"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">CM</p></th>
+                    
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">SMV</p></th>
+                    <td></td>
+                </tr>
+    
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Efficiency</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Number Of Machine</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Man Power</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Target Prod Per Minute</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Cost Per Min.</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Others Cost</p></th>
+                    <td></td>
+                </tr>
+                {% endif %}
+            </tbody>
+            </table>
+        </div>
+    
+    </div>
+
+
+</div>
+<div class="card mt-2">
+    <div class="card-header bg-light fw-bold">                
+        Commercial and Others
+    </div>
+    <div class="row table-header">
+        <div class="col-md-4">
+            <table class="" >
+                <tbody>
+                    {% if commercial_and_other_costing %}
+                    {% for cm_others in commercial_and_other_costing %}
+                    <tr>
+                        <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Agent Comm 1</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm_others.agent_commision1|floatformat:decimal_places}}
+                            {% if cm_others.agent_commision1_is_percent %} %{% endif %}
+                        </p></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Profit Margin</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm_others.profit_margin|floatformat:decimal_places}}
+                            {% if cm_others.profit_margin_is_percent %} %{% endif %}
+                        </p></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Duty</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm_others.duty|floatformat:decimal_places}}
+                            {% if cm_others.duty_is_percent %} %{% endif %}
+                        </p></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Remarks</p></th>
+                        <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm_others.remarks|default:"N/A"}}</p></td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Agent Comm 1</p></th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Profit Margin</p></th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Duty</p></th>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Remarks</p></th>
+                        <td></td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                {% if commercial_and_other_costing %}
+                {% for cm_others in commercial_and_other_costing %}
+                <tr>
+                    <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Agent Comm 2</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm_others.agent_commision2|floatformat:decimal_places}}
+                        {% if cm_others.agent_commision2_is_percent %} %{% endif %}
+                    </p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">	Freight</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm_others.freight|floatformat:decimal_places}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Courier cost</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm_others.courier_cost|floatformat:decimal_places|default:"N/A"}}</p></td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Agent Comm 2</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold "><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">	Freight</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Courier cost</p></th>
+                    <td></td>
+                </tr>
+                {% endif %}
+            </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-4">
+            <table class="" >
+            <tbody>
+                {% if commercial_and_other_costing %}
+                {% for cm_others in commercial_and_other_costing %}
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Commercial Cost</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm_others.commercial_cost|floatformat:decimal_places}}
+                        {% if cm_others.commercial_cost_is_percent %} %{% endif %}
+                    </p></td>
+                </tr>
+                
+                
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Insurance</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm_others.insurance|floatformat:decimal_places}}</p></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Others</p></th>
+                    <td><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">{{cm_others.others|floatformat:decimal_places}}</p></td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Commercial Cost</p></th>
+                    <td></td>
+                </tr>
+                
+                
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Insurance</p></th>
+                    <td></td>
+                </tr>
+                <tr>
+                    <th scope="row" class="fw-bold"><p class="m-2 text-break" style="line-height: 1.3 !important; font-size: 13px;">Others</p></th>
+                    <td></td>
+                </tr>
+                {% endif %}
+            </tbody>
+            </table>
+        </div>
+    
+    </div>
+
+
+</div>
+
+
+
+
+</div>
+</div>
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script>
+    $(document).ready(function(){
+        document.getElementById('decimal-dropdown').addEventListener('change', function(){
+            document.getElementById('decimal-form').submit()
+        });
+    })
+
+    jQuery(document).ready(function(){
+        $('#costing-pdf-button').click(function() {
+            
+            $('#costing-pdf').print();
+            
+            return false;
+        });
+    });
+    function ExportToExcel(type, fn, dl) {
+        var elt = document.getElementById('costing-pdf');
+        var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+        return dl ?
+            XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+            XLSX.writeFile(wb, fn || ('Absent_report.' + (type || 'xlsx')));
+    }
+</script>
+{% endblock JS %}

@@ -1,0 +1,341 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Amendment Letter</title>
+{% endblock title %}
+{% block Style %}
+{% if get_obj.parent_file.beneficiary_company.logo %}
+<style>
+  .cus-btn {
+    background: #FC6736;
+  }
+
+  @page {
+    size: A4;
+    margin: 20mm;
+  }
+
+  .a4-page {
+    font-family: 'Times New Roman', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+  h5.fw-bold.btn {
+    background: green;
+    color: white;
+  }
+  h5.fw-bold.btn:hover {
+    background: black;
+  }
+
+.a4-page {
+    width: 210mm;
+    height: 297mm;
+    padding: 15mm 20mm 15mm 20mm;
+    margin: auto;
+    box-sizing: border-box;
+    background: white;
+    overflow: hidden; 
+}
+
+
+
+
+  /* HEADER STYLES */
+  header {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+
+
+  .logos img {
+      height: 60px;
+      width: 166px;
+      margin-top: 7px;
+  }
+  .company-name {
+      margin-left: 4rem;
+  }
+  .company-name h4 {
+    font-size: 31px;
+    font-weight: bold;
+  }
+  .company-address p {
+    font-size: 13px;
+  }
+
+  .head-office {
+    font-size: 12px;
+    text-align: right;
+  }
+
+  .letter-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 14px;
+  }
+  .header-info {
+    display: flex;
+    
+  }
+  .right {
+    text-align: right;
+  }
+
+  .to-section {
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .subject {
+    margin-bottom: 15px;
+    font-size: 14px;
+  }
+
+  .body {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  ol {
+    margin-left: 20px;
+    padding-left: 10px;
+  }
+  .table > :not(caption) > * > * {
+      padding: 7px 10px;
+      border: 0px solid #ddd;
+      font-size: 13px;
+      color: #374767;
+  }
+  footer {
+    position: absolute;
+    bottom: 20mm;
+    left: 20mm;
+    right: 20mm;
+    text-align: center;
+    border-top: 1px solid #ccc;
+    padding-top: 5px;
+  }
+
+  /* PRINT STYLES */
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+
+    .a4-page, .a4-page * {
+      visibility: visible !important;
+    }
+
+    .a4-page {
+      position: absolute;
+      top: 0;
+      left: 0;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      width: 100%;
+    }
+
+    .card {
+      box-shadow: none !important;
+      border: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+      footer {
+      bottom: 20mm;
+      left: 20mm;
+      right: 20mm;
+      text-align: center;
+      font-size: 12px;
+      border-top: 1px solid #ccc;
+      padding-top: 5px;
+    }
+  }
+
+.clean-date {
+    width: 85px;   /* smaller width */
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    padding: 0;
+}
+
+/* Hide any forced calendar icon */
+input::-webkit-calendar-picker-indicator {
+    display: none !important;
+}
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+@media print {
+    html, body {
+        width: 210mm;
+        height: 297mm;
+    }
+}
+</style>
+{% endif %}
+{% endblock Style %}
+
+{% block MainContent %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+<link href="https://fonts.cdnfonts.com/css/times-new-roman" rel="stylesheet">
+                
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="contents">
+    <div class="table-area pb-3">
+    <!-- table-title -->
+        <div class="table-title">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="fw-bold">Amendment Letter</h5>
+                </div>
+                <div class="col-md-6 text-end">
+                    <h5 class="fw-bold btn" id="printPage"><i class="fa fa-print mx-2" aria-hidden="true"></i>Print</h5>
+                </div>
+            </div>
+        </div>
+        <div class="card a4-page my-3">
+            <header>
+                <div class="header-info">
+                    <div class="logos">
+                      <img src="{{get_obj.parent_file.beneficiary_company.logo.url}}" alt="Company Logo" />
+                    </div>
+                    <div class="company-name">
+                        <h4>{{get_obj.parent_file.beneficiary_company}}</h4>
+                        <p class="text-center">{{address}}</p> 
+                    </div>
+                </div>
+            </header>
+
+            <div class="letter-info mb-0">
+                <div>Ref: {{get_obj.parent_file}}{% if get_obj.parent_file.bank_lien_date %}/{{amendment_obj.bank_apply_date.month}}-{{amendment_obj.bank_apply_date.day}}{% endif %}</div>
+                
+            </div>
+            <div class="letter-info mt-0">
+                <div class="left">Date: <span>{{amendment_obj.bank_apply_date}}</span></div>
+            </div>
+
+            <div class="to-section">
+                To<br>
+                Senior Executive Vice President (SEVP) & Manager,<br>
+                Exim Bank Ltd.<br>
+                Motijheel Branch,<br>
+                56-57 Motijheel C/A,<br>
+                Dhaka.
+            </div>
+
+            <div class="subject">
+                <strong>Sub: <b class='fw-bold'>Amendment of our L/C {{get_obj.lc_no}} date {{get_obj.opening_date|date:"d-m-Y"}} Value $ {{lc_value|floatformat:2}}</b></strong>
+            </div>
+            <div class="subject mt-0">
+                <strong> <b class='fw-bold'>Supplier: {{amendment_obj.btb_lc.supplier}}</b></strong>
+            </div>
+
+            <div class="body">
+                <p class='py-2'>Muhtaram</p>
+                <p class='py-2'>Assalamualaikum</p>
+                <p class="mb-4">
+                    Please amend their above mentioned LC as follows:
+                </p>
+                <p>
+                    1. L/C value increase by ${{amendment_obj.value|floatformat:2}} to make total L/C value $ {{total_lc_value|floatformat:2}}
+                </p>
+                <p>
+                    2. Please insert PI No-
+                    {% for pi_obj in amendment_pi_obj %}
+                        {{ pi_obj.old_request.pi_no }}
+                        Date:{{ pi_obj.old_request.pi_date|date:"d.m.Y" }}
+                        {% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                    in addition to existing
+                </p>
+                <p>
+                    3. Shipment and expiry date now to read 
+
+                    <input type="text" name="shipment_date" class="clean-date" >
+                    to
+                    <input type="text" name="expiry_date" class="clean-date">
+
+                    instead of existing.
+                </p>
+
+                <p class="mt-5">
+                    You will be highly appreciated for your good co-operation.
+                </p>
+                <p class='py-2 '>Ma Assalam</p>
+                <p class='py-2 '>Thanking You</p>
+                <p class='py-2'>Your Truly</p>
+                <br><br><br>
+                <p>_____________________</P>
+                <p class="fw-bold"><strong>Shah Mohammad Mohit</strong><br>Managing Director & CEO</p>
+            </div>
+
+            <footer>
+                <p style="font-size: 12px;">
+                  <img height="30" width="40" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQM6C5eb1yaMq_9S4XBotafRxUozWiHXzMbYg&s" alt=""> Head Office: House: 1161, Road No. 10, Avenue: 12, Mirpur DOHS, Dhaka -1216. (www.odellgroup.com)
+                </p>
+            </footer>
+        </div>
+
+  <!-- table-title -->
+    </div>
+    
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type='text/javaScript'>
+    // FOR PRINT
+  //  document.getElementById('printPage').addEventListener('click', function(){
+      //const printArea = document.querySelector('.a4-page');
+      //if(printArea){
+      //  window.print();
+     // }
+   // });
+    document.getElementById('printPage').addEventListener('click', function(){
+        window.print();
+    });
+
+    // window.addEventListener('', function () {
+    //     const printable = document.querySelector('.a4-page');
+    //     if (printable) {
+    //     setTimeout(function () {
+    //         //window.print();
+    //     }, 1000);
+    //     }
+    // });
+
+</script>
+
+{% endblock JS %}
+

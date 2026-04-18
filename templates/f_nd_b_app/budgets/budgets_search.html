@@ -1,0 +1,45 @@
+<div class="tables table-responsive" id="budget">
+  <table class="table  table-striped table-hover">
+    <thead>
+      <tr>
+        <th class="text-center">SL No</th>
+        <th>Budget Name</th>
+        <th>Team</th>
+        <th>Finance Company</th>
+        <th>Mode Of Price</th>
+        <th>File Name</th>
+        <th>Comment <br> Status</th>
+        <th>Management Approvals</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% if budgets %}
+      {% for budget in budgets  %}
+      <tr>
+        <td class="text-center">{{forloop.counter}}</td>
+        <td>{{ budget.name }}</td>          
+        <td>{{ budget.team }}</td>
+        <td>{{ budget.finance_company }}</td> 
+        <td>{{ budget.mode_of_price }}</td> 
+        <td>{{ budget.}}</td>
+        <td>{{ budget.comment }}</td>
+        <td>{{ budget.get_management_budget_submit_status_display }}</td>
+        <td>
+            <ul class="action">
+            <li>
+              <a href="#">
+                <i aria-hidden="true" class="fa fa-eye"></i>
+              </a>
+            </li>
+          </ul>
+        </td>
+      </tr>
+      {% endfor %}
+      {% else %}
+      <tr><td colspan="9" class="text-center">Data Not Found</td></tr>
+    {% endif %}
+    </tbody>
+  </table>
+
+</div>

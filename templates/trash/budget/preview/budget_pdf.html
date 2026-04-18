@@ -1,0 +1,430 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Budget</title>
+    <link rel="stylesheet" href="{% static 'css/pdf.css' %}" media="all" />
+    <style>
+        .clearfix:after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+  
+  a {
+    color: #5D6975;
+    text-decoration: underline;
+  }
+  
+  body {
+    position: relative;
+    width: 21cm;  
+    /* height: 29.7cm;  */
+    margin: 0 auto; 
+    color: #001028;
+    background: #FFFFFF; 
+    font-family: Arial, sans-serif; 
+    font-size: 12px; 
+    font-family: Arial;
+  }
+  
+  header {
+    padding: 10px 0;
+  }
+  
+  #logo {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
+  #logo img {
+    width: 90px;
+  }
+  
+  h1 {
+    border-top: 1px solid  #5D6975;
+    border-bottom: 1px solid  #5D6975;
+    color: #5D6975;
+    font-size: 2.4em;
+    line-height: 1.4em;
+    font-weight: normal;
+    text-align: center;
+    margin: 0 0 20px 0;
+  }
+  
+  #project {
+    float: left;
+  }
+  
+  #project span {
+    color: #5D6975;
+    text-align: right;
+    width: 52px;
+    margin-right: 10px;
+    display: inline-block;
+    font-size: 0.8em;
+  }
+  
+  #company {
+    float: right;
+    text-align: right;
+  }
+  
+  #project div,
+  #company div {
+    white-space: nowrap;        
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin-bottom: 20px;
+  }
+  
+  table tr:nth-child(2n-1) td {
+    background: #F5F5F5;
+  }
+  
+  table th,
+  table td {
+    text-align: center;
+  }
+  
+  table th {
+    padding: 5px 20px;
+    color: #5D6975;
+    border-bottom: 1px solid #C1CED9;
+    white-space: nowrap;        
+    font-weight: normal;
+  }
+  
+  table .service,
+  table .desc {
+    text-align: left;
+  }
+  
+  table td {
+    padding: 20px;
+    text-align: right;
+  }
+  
+  table td.service,
+  table td.desc {
+    vertical-align: top;
+  }
+  
+  table td.unit,
+  table td.qty,
+  table td.total {
+    font-size: 1.2em;
+  }
+  
+  table td.grand {
+    border-top: 1px solid #5D6975;;
+  }
+  
+  #notices .notice {
+    color: #5D6975;
+    font-size: 1.2em;
+  }
+  
+  footer {
+    color: #5D6975;
+    width: 100%;
+    height: 30px;
+    position: absolute;
+    bottom: 0;
+    border-top: 1px solid #C1CED9;
+    padding: 8px 0;
+    text-align: center;
+  }
+    </style>
+  </head>
+  <body>
+    <header class="clearfix">
+      <div id="logo">
+        <img src="{% static 'img/odell.jpg' %}">
+      </div>
+    </header>
+    <h4 onclick="window.print();"> Print </h4>
+    <main>
+      <h1>Style: {{style.style_number}}</h1>
+      <table>
+        <thead>
+          <tr>
+            <th class="service">Fabrics</th>
+            <td class="desc">$ {{fabirc_budget_total_cost|floatformat:3}}</td>
+            <th class="service">Profit Margin</th>
+            <td class="desc">$ {{profit_margin_budget_cost|floatformat:3}} + ( {{temp_profit_margin_budget_cost|floatformat:3}})</td>
+          </tr>
+          <tr>
+            <th class="service">Trims</th>
+            <td class="desc">$ {{trims_budget_total_cost|floatformat:3}}</td>
+            <th class="service">Current Profit Margin</th>
+            <td class="desc">$ {{new_profit_margin_budget_cost|floatformat:3}}</td>
+          </tr>
+          <tr>
+            <th class="service">Threads</th>
+            <td class="desc">$ {{thread_budget_total_cost|floatformat:3}}</td>
+            <th class="service">FOB</th>
+            <td class="desc">$ {{fob |floatformat:3}}</td>
+          </tr>
+          <tr>
+            <th class="service">Washing</th>
+            <td class="desc">$ {{washing_budget_total_cost|floatformat:3}}</td>
+            <th class="service">CIF</th>
+            <td class="desc">$ {{cif|floatformat:3}}</td>
+          </tr>
+          <tr>
+            <th class="service">Embroidery</th>
+            <td class="desc">$ {{embroidery_budget_total_cost|floatformat:3}}</td>
+            <th class="service">CNF</th>
+            <td class="desc">$ {{cnf|floatformat:3}}</td>
+          </tr>
+          <tr>
+            <th class="service">CM</th>
+            <td class="desc">$ {{cm_budget_total_cost|floatformat:3}}</td>
+            <th class="service">Landed Cost</th>
+            <td class="desc">$ {{landed_cost|floatformat:3}}</td>
+          </tr>
+          <tr>
+            <th class="service">Agent Commission 1</th>
+            <td class="desc">$ {{agent_commision1_budget_cost|floatformat:3}}</td>
+            <th class="service">Total Quantity</th>
+            <td class="desc">{{lot_number_quantity}}</td>
+          </tr>
+          <tr>
+            <th class="service">Agent Commission 2</th>
+            <td class="desc">$ {{agent_commision2_budget_cost|floatformat:3}}</td>
+            <th class="service">Team</th>
+            <td class="desc">
+                {% if style.team %}
+                    {{style.team}}
+                {% else %}
+                    N/A 
+                {% endif %}
+            </td>
+          </tr>
+          <tr>
+            <th class="service" colspan="2">Commercial Cost</th>
+            <td class="desc" colspan="2">$ {{commercial_budget_cost|floatformat:3}}</td>
+          </tr>
+        </thead>        
+      </table>
+      <h1>Fabrics Budget Details</h1>
+      <table>
+        <thead>
+          <tr>
+            <th class="service">#</th>
+            <th class="desc">Fabric Name</th>
+            <th>Composition</th>
+            <th>Supplier</th>
+            <th>Total Uses</th>
+            <th>Unit</th>
+            <th>Negotiated Price</th>
+            <th>Quantity</th>
+            <th>Total Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for fabric_budget in fabirc_budget_list %}
+          <tr>
+            <td class="service">{{forloop.counter}}</td>
+            <td class="desc">{{ fabric_budget.fabric.fabric.fabric.fabric_name }}</td>
+            <td class="desc">{{ fabric_budget.fabric.fabric.fabric.composition }}</td>
+            <td class="qty">{{ fabric_budget.supplier }}</td>
+            <td class="total">{{ fabric_budget.negotiated_usage|floatformat:3 }}</td>
+            <td class="total">{{ fabric_budget.fabric.fabric.unit}}</td>
+            <td class="total">{{ fabric_budget.neotiated_price|floatformat:3}}</td>
+            <td class="total">{{ lot_number_quantity }}</td>
+            <td class="total">{% widthratio fabric_budget.total_cost 1 lot_number_quantity %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <h1>Trims Budget Details</h1>
+      <table>
+        <thead>
+          <tr>
+            <th class="service">#</th>
+            <th class="desc">Item</th>
+            <th>Description</th>
+            <th>Supplier</th>
+            <th>Total Uses</th>
+            <th>Unit</th>
+            <th>Negotiated Price</th>
+            <th>Quantity</th>
+            <th>Total Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for trim_budget in trims_budget_list %}
+          <tr>
+            <td class="service">{{forloop.counter}}</td>
+            <td class="desc">{{ trim_budget.trim.trim.trim.name }}</td>
+            <td class="desc">{{ trim_budget.trim.trim.trim.description }}</td>
+            <td class="qty">{{ trim_budget.supplier }}</td>
+            <td class="total">{{ trim_budget.negotiated_usage|floatformat:3 }}</td>
+            <td class="total">{{ trim_budget.trim.trim.unit}}</td>
+            <td class="total">{{ trim_budget.negotiated_price|floatformat:3}}</td>
+            <td class="total">{{ lot_number_quantity }}</td>
+            <td class="total">{% widthratio trim_budget.total_cost 1 lot_number_quantity %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <h1>Thread Budget Details</h1>
+      <table>
+        <thead>
+          <tr>
+            <th class="service">#</th>
+            <th class="desc">Count</th>
+            <th>Description</th>
+            <th>Supplier</th>
+            <th>Total Uses</th>
+            <th>Unit</th>
+            <th>Negotiated Price</th>
+            <th>Quantity</th>
+            <th>Total Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for thread_budget in thread_budget_list %}
+          <tr>
+            <td class="service">{{forloop.counter}}</td>
+            <td class="desc">{{ thread_budget.thread.thread.thread.count }}</td>
+            <td class="desc">{{ thread_budget.thread.thread.thread.description }}</td>
+            <td class="qty">{{ thread_budget.supplier }}</td>
+            <td class="total">{{ thread_budget.negotiated_usage|floatformat:3	 }}</td>
+            <td class="total">{{ thread_budget.thread.thread.unit}}</td>
+            <td class="total">{{ thread_budget.negotiated_price|floatformat:3}}</td>
+            <td class="total">{{ lot_number_quantity }}</td>
+            <td class="total">{% widthratio thread_budget.total_cost 1 lot_number_quantity %}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <h1>Washing Budget Details</h1>
+      <table>
+        <thead>
+          <tr>
+            <th class="service">Process Cost</th>
+            <td class="desc">$ {{washing_budget_list.process_cost|floatformat:3}}</td>
+            <th class="service">PP Spray</th>
+            <td class="desc">$ {{washing_budget_list.pp_spray|floatformat:3}}</td>
+          </tr>
+          <tr>
+            <th class="service">3D Crinkle</th>
+            <td class="desc">$ {{washing_budget_list.d_crinkle|floatformat:3}}</td>
+            <th class="service">Tagging</th>
+            <td class="desc">$ {{washing_budget_list.tagging|floatformat:3}}</td>
+          </tr>
+          <tr>
+            <th class="service">Whisker</th>
+            <td class="desc">$ {{washing_budget_list.whisker|floatformat:3}}</td>
+            <th class="service">Other</th>
+            <td class="desc">$ {{washing_budget_list.other|floatformat:3}}</td>
+          </tr>
+          <tr>
+            <th class="service">Destroy</th>
+            <td class="desc">$ {{washing_budget_list.destroy|floatformat:3}}</td>
+            <th class="service">Over Dye</th>
+            <td class="desc">$ {{washing_budget_list.over_dye|floatformat:3}}</td>
+          </tr>
+          <tr>
+            <th class="service">Sand Blasting</th>
+            <td class="desc">$ {{washing_budget_list.sand_blasting|floatformat:3}}</td>
+            <th class="service">Total Washing Cost</th>
+            <td class="desc">$ {{washing_budget_list.total_cost|floatformat:3}}</td>
+          </tr>
+        </thead>        
+      </table>
+      <h1>Embroidery Budget Details</h1>
+      <table>
+        <thead>
+          <tr>
+            <th class="service">Embroidery Cost</th>
+            <td class="desc">$ {{embroidery_budget_list.embroidery_cost|floatformat:3}}</td>
+          </tr>
+        </thead>        
+      </table>
+      <h1>CM Budget Details</h1>
+      <table>
+        <thead>
+          <tr>
+            <th class="service">SMV</th>
+            <td class="desc">$ {{cm_costing_list.smv|floatformat:3}}</td>
+            <th class="service">Target Production Per Minute</th>
+            <td class="desc">{{cm_costing_list.target_production_per_minute|floatformat:3}}</td>
+          </tr>
+          <tr>
+            <th class="service">Efficiency</th>
+            <td class="desc">{{cm_costing_list.efficiency|floatformat:3}}</td>
+            <th class="service">Machine Cost Per Minute</th>
+            <td class="desc">$ {{cm_costing_list.machine_cost_per_minute|floatformat:3}}</td>
+          </tr>
+          <tr>
+            <th class="service">Number of Machine</th>
+            <td class="desc">{{cm_costing_list.number_of_machine|floatformat:3}}</td>
+            <th class="service">Others</th>
+            <td class="desc">$ {{cm_costing_list.others|floatformat:3}}</td>
+          </tr>
+          <tr>
+            <th class="service">Man Power</th>
+            <td class="desc">{{cm_costing_list.man_power|floatformat:3}}</td>
+            <th class="service">Cost per gmt Per GMTS</th>
+            <td class="desc">{{cm_costing_list.total_cost_per_gmts|floatformat:3}}</td>
+          </tr>
+        </thead>        
+      </table>
+      <h1>Commercial and Other Budget Details</h1>
+      <table>
+        <thead>
+          <tr>
+            <th class="service">Agent Commision 1</th>
+            <td class="desc">
+                {{commercial_budget_list.agent_commision1|floatformat:3 }} {% if commercial_budget_list.agent_commision1_is_percent == True %} % {% else %} &nbsp
+                    {% endif %}
+            </td>
+            <th class="service">Insurance</th>
+            <td class="desc">$ {{ commercial_budget_list.insurance|floatformat:3 }}</td>
+          </tr>
+          <tr>
+            <th class="service">Agent Commision 2</th>
+            <td class="desc">
+            $ {{ commercial_budget_list.agent_commision2 |floatformat:3 }}{% if commercial_budget_list.agent_commision2_is_percent == True %} % {% else %} &nbsp
+                    {% endif %}
+            </td>
+            <th class="service">Duty</th>
+            <td class="desc">$ {{ commercial_budget_list.duty|floatformat:3 }}{% if commercial_budget_list.duty_is_percent == True %} % {% else %} &nbsp
+                    {% endif %}</td>
+          </tr>
+          <tr>
+            <th class="service">Commercial cost</th>
+            <td class="desc">
+                $ {{ commercial_budget_list.commercial_cost|floatformat:3 }}{% if commercial_budget_list.commercial_cost_is_percent == True %} % {% else %} &nbsp
+                    {% endif %}
+            </td>
+            <th class="service">Others</th>
+            <td class="desc">$ {{ commercial_budget_list.others|floatformat:3 }}</td>
+          </tr>
+          <tr>
+            <th class="service">Profit Margin</th>
+            <td class="desc">
+            $ {{ commercial_budget_list.profit_margin|floatformat:3 }}{% if commercial_budget_list.profit_margin_is_percent == True %} % {% else %} &nbsp
+                    {% endif %}
+            </td>
+            <th class="service">Remarks</th>
+            <td class="desc">{{ commercial_budget_list.remarks}}</td>
+          </tr>
+          <tr>
+            <th class="service" colspan="2">Freight</th>
+            <td class="desc" colspan="2">$  {{ commercial_budget_list.freight|floatformat:3 }}</td>
+          </tr>
+        </thead>        
+      </table>
+    </main>
+  </body>
+</html>

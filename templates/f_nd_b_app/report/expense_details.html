@@ -1,0 +1,165 @@
+<!-- Print Button inside Modal -->
+
+{% load custom_filters %}
+<div class="d-flex justify-content-end mb-2">
+    <button onclick="printTable()" 
+        class="btn btn-sm text-white"
+        style="background:#FC6736; border:none;">
+        Print
+    </button>
+</div>
+
+<!-- Print Content Area -->
+<div id="printArea">
+<table class="table table-bordered" style="font-size:12px; border:1px solid black; border-collapse: collapse;">
+  <tbody>
+    <tr>
+      <td colspan=3 class="text-center fw-bold" style="background-color:#FDE49B"> {{order}}</td>
+    <tr>
+    <tr>
+      {% comment %} <td rowspan="3">1</td> {% endcomment %}
+      <td rowspan="3" style="background-color:#FFC599" class="fw-bold">Order Info</td>
+      <td>Buyer</td>
+      <td>{{ order.buyer_display.buyer }}</td>
+    </tr>
+    <tr>
+      <td>MDR</td>
+      <td>{{ order.mdr_display.mdr }}</td>
+    </tr>
+    <tr>
+      <td>Budget Value</td>
+      <td>${{total_sc_value|money}}</td>
+    </tr>
+    <tr>
+      {% comment %} <td rowspan="6">2</td> {% endcomment %}
+      <td rowspan="6" style="background-color:#FFC599" class="fw-bold">Budgeting</td>
+      <td>CM</td>
+      <td>${{total_cm|money}}</td>
+    </tr>
+    <tr>
+      <td>Commercial & others</td>
+      <td>${{total_commercial_other_cost|money}}</td>
+    </tr>
+    <tr>
+      <td>Material Budget</td>
+      <td>${{total_material|money}}</td>
+    </tr>
+    <tr>
+      <td>Profit Margin</td>
+      <td>${{total_profit|money}}</td>
+    </tr>
+    <tr>
+      <td>Fabrics</td>
+      <td>${{total_fabric|money}}</td>
+    </tr>
+    <tr>
+      <td>Accessories</td>
+      <td>${{total_accessories|money}}</td>
+    </tr>
+
+    <tr>
+      {% comment %} <td rowspan="5">3</td> {% endcomment %}
+      <td rowspan="5" style="background-color:#FFC599" class="fw-bold">Self Expenses</td>
+      <td>Fabric Expense</td>
+      <td>${{total_fabric_pi_value|money}}</td>
+    </tr>
+    <tr>
+      <td>Accessories Expense</td>
+      <td>${{total_accessories_pi_value|money}}</td>
+    </tr>
+    <tr>
+      <td>Commercial Expense</td>
+      <td>${{total_commercial_pi_value|money}}</td>
+    </tr>
+    <tr>
+      <td>Total Expense</td>
+      <td>${{total_expense|money}}</td>
+    </tr>
+    <tr>
+      <td>Balance</td>
+      <td>${{balance|money}}</td>
+    </tr>
+    <tr>
+      {% comment %} <td rowspan="5">4</td> {% endcomment %}
+      <td rowspan="5" style="background-color:#FFC599" class="fw-bold">Self Financing</td>
+      <td>Fabric Finance</td>
+      <td>${{financing_total_fabric_pi_value|money}}</td>
+    </tr>
+    <tr>
+      <td>Accessories Finance</td>
+      <td>${{financing_total_accessories_pi_value|money}}</td>
+    </tr>
+    <tr>
+      <td>Commercial Finance</td>
+      <td>${{financing_total_commercial_pi_value|money}}</td>
+    </tr>
+    <tr>
+      <td>Total Finance</td>
+      <td>${{financing_total|money}}</td>
+    </tr>
+    <tr>
+      <td>Balance</td>
+      <td>${{financing_balance|money}}</td>
+    </tr>
+    <tr>
+      {% comment %} <td rowspan="4">5</td> {% endcomment %}
+      <td rowspan="4" style="background-color:#FFC599" class="fw-bold">Over All Financed</td>
+      <td>Fabric</td>
+      <td>${{all_over_financing_total_fabric_pi_value|money}}</td>
+    </tr>
+    <tr>
+      <td>Accessories</td>
+      <td>${{all_over_financing_total_accessories_pi_value|money}}</td>
+    </tr>
+    <tr>
+      <td>Commercial</td>
+      <td>${{all_over_financing_total_commercial_pi_value|money}}</td>
+    </tr>
+    <tr>
+      <td>Total</td>
+      <td>${{total_all_over_financing_pi_value|money}}</td>
+    </tr>
+    <tr>
+      {% comment %} <td rowspan="4">6</td> {% endcomment %}
+      <td rowspan="4" style="background-color:#FFC599" class="fw-bold">Lending</td>
+      <td>To Other Odr (S.F)</td>
+      <td>${{to_other_order_same_file|money}}</td>
+    </tr>
+    <tr>
+      <td>From Other Odr (S.F)</td>
+      <td>${{from_other_order_some_file|money}}</td>
+    </tr>
+    <tr>
+      <td>To Other File</td>
+      <td>${{to_other_order_other_file|money}}</td>
+    </tr>
+    <tr>
+      <td>From Other File</td>
+      <td>${{from_other_order_other_file|money}}</td>
+    </tr>
+
+    <tr>
+      {% comment %} <td rowspan="1">6</td> {% endcomment %}
+      <td rowspan="1" style="background-color:#FFC599" class="fw-bold">Cash Payment</td>
+      <td>Cash Payment</td>
+      <td>${{total_cash_payment|money}}</td>
+    </tr>
+    <tr>
+      {% comment %} <td rowspan="1">6</td> {% endcomment %}
+      <td rowspan="1" style="background-color:#FFC599" class="fw-bold">BTB Payment</td>
+      <td>BTB Payment</td>
+      <td>${{total_btb_payment|money}}</td>
+    </tr>
+    <tr>
+      {% comment %} <td rowspan="1">6</td> {% endcomment %}
+      <td rowspan="1" style="background-color:#FFC599" class="fw-bold">Balance</td>
+      <td>Balance</td>
+      <td>${{total_balance|money}}</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+{% block JS %}
+
+{% endblock JS %}

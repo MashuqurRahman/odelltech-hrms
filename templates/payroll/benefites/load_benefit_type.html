@@ -1,0 +1,5 @@
+<option value="">--SELECT--</option>
+{% for benefites in benefit %}
+<option value="{{benefites.id}}">{% if benefites.how_much %}{{benefites.name}}{{benefites.how_much}}{% else %}{{benefites.name}}, {{benefites.amount}} {% endif %}</option> 
+
+{% endfor %}

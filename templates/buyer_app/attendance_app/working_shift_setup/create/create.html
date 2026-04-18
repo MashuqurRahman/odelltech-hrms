@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+{% block title %}
+<title>Add Shift Name</title>
+{% endblock title %}
+{% block Style %}
+
+{% endblock Style %}
+
+
+{% block MainContent %}
+<div class="contents">
+  {% if request.user.is_superuser == True %}
+  {% include 'attendance_app/working_shift_setup/create/super_admin_forms.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Mother_Organization_admin' %}
+  {% include 'attendance_app/working_shift_setup/create/mother_admin_forms.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Sister_Organization_admin' %}
+  {% include 'attendance_app/working_shift_setup/create/sister_admin_forms.html' %}
+  {% endif %}
+
+  {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+  {% include 'attendance_app/working_shift_setup/create/branch_admin_forms.html' %}
+  {% endif %}
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}           
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+  var load_branch_url = "{% url 'ajax_load_branchs' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+</script>
+
+<script src="{% static 'js/attendance_app/working_shift_setup/create.js' %} "></script>
+
+{% endblock JS %}

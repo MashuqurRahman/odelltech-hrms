@@ -1,0 +1,132 @@
+{% extends "sample_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load custom_filters %}
+{% block title %}
+<title>Update Planning</title>
+{% endblock title %}
+
+{% block Style %}
+<style>
+    .select2-dropdown {
+    
+        z-index: 99999999;
+    }
+</style>
+{% endblock Style %}
+
+{% block MainContent %}
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="contents">
+    
+    <div class="tabs-menus">
+
+        <ul>
+          <li><a href="{% url 'sample_app_sample_index' %}" class="">Home</a>
+          </li>
+            <li><a href="{% url 'sample_app_sample_details' sample.id  %}" class="{% if active_tab == 'budget_cmptw_consolidated' %}active{% endif %}">Sample Info</a>
+            </li>
+            
+            <li><a href="{% url 'sample_app_sample_planning' sample.id  %}"  class="{% if active_tab == 'cmptw-detail-budget-preview' %}active{% endif %}">Planning</a>
+                
+            </li>
+            <li><a href="{% url 'sample_app_material_receiving_create' sample.id  %}" class="{% if active_tab == 'consolidated_budget' or active_tab == 'commercial_budget'  or  active_tab == 'budget_dependancy_check' %}active{% endif %}">Material Receiving</a>
+            </li>
+
+            <li><a href="{% url 'sample_app_production_create' sample.id  %}" class="{% if active_tab == 'merchant_budget_details' %}active{% endif %}">Production </a>
+              <!-- sub -->
+ 
+              <!-- sub -->
+          </li>
+
+
+             
+          <li><a href="{% url 'sample_app_sample_submission' sample.id  %}">Submission</a>
+          </li>
+        </ul>
+    </div>
+    <!-- tabs-menu -->
+
+</div>
+
+<div class="contents">
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+    {% csrf_token %}
+    <div class="accordion-item">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0 fw-bold"> 
+              Update Planning
+            </h5>
+          </div>
+          <div class="card-body">
+              <div class="row">
+                  <div class="col-md-3">
+                  {{form.sample_section|as_crispy_field}}
+                  </div> 
+                  <div class="col-md-3">
+                    {{form.planned_submission_date|as_crispy_field}}
+                  </div> 
+                  <div class="col-md-3">
+                    {{form.planned_pattern_date|as_crispy_field}}
+                  </div> 
+                  <div class="col-md-3">
+                    {{form.planned_sewing_date|as_crispy_field}}
+                  </div> 
+      
+              </div>
+              <div class="row">
+                <div class="col-md-3">
+                    {{form.planned_wash_date|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                {{form.planned_print_date|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                {{form.planned_embroidery_date|as_crispy_field}}
+                </div> 
+               
+            </div>
+          </div>
+     
+        </div>
+    
+        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+          <div class="col-md-12 text-center">
+              <button type="submit" class="cus-btn" >Update</button>
+          </div>
+      </div>
+  </div>
+  </form>
+  </div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+
+{% block JS %}
+    <script>
+        $( document ).ready(function() {    
+            $('select').select2();
+          });
+          
+        $("#id_planned_submission_date").attr("type", "date");
+        $("#id_planned_pattern_date").attr("type", "date");
+        $("#id_planned_sewing_date").attr("type", "date");
+        $("#id_planned_wash_date").attr("type", "date");
+        $("#id_planned_print_date").attr("type", "date");
+        $("#id_planned_embroidery_date").attr("type", "date");
+    </script>
+ 
+    <script src="{% static 'js/merchant_app/sample/script.js' %}"></script>
+{% endblock JS %}

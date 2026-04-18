@@ -1,0 +1,60 @@
+{% extends "factory_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+    .search {
+      width: 94%!important;
+    }
+  </style>
+
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+{% for item in leave_approver_Reject %}
+<div class="table-area m-auto" style="width: 95%;">
+    <div class="table-title">
+     <div class="row mt-2">
+         <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Employee Name:  </span>{{item.employee.name_en}}</h5>
+            <h5 class="card-title"><span class="fw-bold me-2">From Date:</span>{{item.from_date}}</h5>
+         </div>
+         <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Levae Type:</span>{{item.leave_type}}</h5>
+            <h5 class="card-title"><span class="fw-bold me-2">To date:</span>{{item.to_date}}</h5>
+            <!-- <h5 class="card-title"><span class="fw-bold">Allocated Day:</span>{{item.allocated_day}}</h5> -->
+         </div>
+        
+     </div>
+     <div class="row">
+        <div class="col-md-6 right">
+            <h5 class="card-title"><span class="fw-bold me-2">Reason:  </span>{{item.reason}}</h5>
+        </div>
+        <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Status: </span>{{item.status}}</h5>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Work Handover:  </span>{{item.work_handover.name_en}}</h5>
+        </div>
+        <div class="col-md-6">
+            <h5 class="card-title"><span class="fw-bold me-2">Remarks:  </span>{{item.comment}}</h5>
+        </div>
+    </div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+ {% include 'notifications/notifications.html' %}                   
+{% endblock meassage %}
+{% block JS %}
+
+{% endblock JS %}

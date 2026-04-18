@@ -1,0 +1,241 @@
+{% extends "merchant_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>PO Index</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 100%!important;
+  }
+
+  .fa-plus {
+    background: #0077b7!important;
+    color: #fff;
+  
+  }
+  .fa {
+    display: inline-block;
+    font: normal normal normal 14px/1 FontAwesome;
+    font-size: inherit;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+<div class="contents">
+{% include 'merchant_app/budget/consolidated/navbar.html' %}
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+<div class="table-area mt-2">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="sample-name">
+          <h4>Purchase Orders</h4>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="add-btn">
+            <a href="{% url 'budget_pos_lot_division_url' budget.id %}"> 
+              <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                Lot Segregation
+              </button>
+            </a>
+            <a href="{% url 'budget_pos_create_url' budget.id %}"> 
+              <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+                <i class="fa fa-plus-circle" aria-hidden="true"></i>
+                Add PO
+              </button>
+            </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- table-title -->
+  <div class="table-header">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="data-search">
+          <div class="input-group search">
+            <input type="search" class="form-control" id="search_sample" placeholder="Search...">
+            <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="tables table-responsive" id="lot_number_list">
+    <table class="table  table-striped table-hover">
+      <thead>
+        <tr style="background-color: #5fc2f8ff">
+          <th class="text-center text-black">SL No</th>
+          <th class="text-black">Style Number</th>
+          <th class="text-black">PO</th>
+          <th class="text-black">Confirm Price/GMT</th>
+          <th class="text-black">Lot Number</th>
+          <th class="text-black">Shipment Date</th>
+          <th class="text-black">Quantity</th>
+          <th class="text-black">Value</th>
+          <th class="text-center text-black">Action</th>
+        </tr>
+      </thead>
+<tbody>
+  {% if lot_number_list %}
+    {% for style_group in lot_number_list %}
+      {% for po in style_group.purchase_orders %}
+        {% for lot in po.lots %}
+          <tr>
+            {% if forloop.first and forloop.parentloop.first %}
+              <td class="text-center align-middle" rowspan="{{ style_group.lot_count }}">{{ forloop.parentloop.parentloop.counter }}</td>
+              <td class="align-middle" rowspan="{{ style_group.lot_count }}">{{ style_group.style_number }}</td>
+            {% endif %}
+
+            {% if forloop.first %}
+              <td class="align-middle" rowspan="{{ po.po_rowspan }}">{{ po.po_number }}</td>
+              <td class="align-middle" rowspan="{{ po.po_rowspan }}">${{ po.unit_price }}</td>
+            {% endif %}
+
+            <td>{{ lot.lot_number }}</td>
+            <td>{{ lot.shipment_date }}</td>
+            <td>{{ lot.quantity }}</td>
+            <td>${{ lot.calculate_value|floatformat:3 }}</td>
+            <td class="text-center">
+              <ul class="action">
+                <li>
+                  <a href="{% url 'budget_pos_details_url' lot.purchase_number.id budget.id %}">
+                    <i class="fa fa-eye" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a href="{% url 'budget_pos_update_url' lot.purchase_number.id lot.id budget.id %}">
+                    <i class="fa fa-pencil" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li>
+                  <a onclick="SweetDelete(event,this.href)" href="{% url 'budget_pos_delete_url' lot.purchase_number.id lot.id budget.id %}">
+                    <i class="fa fa-trash" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+            </td>
+          </tr>
+        {% endfor %}
+      {% endfor %}
+    {% endfor %}
+  {% else %}
+    <tr><td colspan="9" class="text-center">Data is not found</td></tr>
+  {% endif %}
+</tbody>
+</table>
+{% if lot_number_list.has_other_pages %}
+<nav aria-label="Page navigation example">
+  <ul class="pagination justify-content-end">
+      {% if lot_number_list.has_previous %}
+        <li class="page-item" >
+              <a href="?page={{ lot_number_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+          </li>
+        {% if lot_number_list.number > 3 %}
+        <li class="page-item">
+          <a class="page-link" href="?page=1">1</a>
+        </li>
+          {% if lot_number_list.number > 4 %}
+
+          <li class="page-item">
+          <span class="page-link">...</span>
+          </li>
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% for num in lot_number_list.paginator.page_range %}
+        {% if lot_number_list.number == num %}
+        <li class="page-item active">
+          <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+        {% elif num > lot_number_list.number|add:'-3' and num < lot_number_list.number|add:'3' %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+        {% endif %}
+      {% endfor %}
+
+      {% if lot_number_list.has_next %}
+        {% if lot_number_list.number < lot_number_list.paginator.num_pages|add:'-3' %}
+          <li class="page-item">
+          <span class="page-link">...</span>
+          </li>
+          <li class="page-item">
+          <a class="page-link" href="?page={{ lot_number_list.paginator.num_pages }}">{{ lot_number_list.paginator.num_pages }}</a>
+          </li>
+        {% elif lot_number_list.number < lot_number_list.paginator.num_pages|add:'-2' %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ lot_number_list.paginator.num_pages }}">{{ lot_number_list.paginator.num_pages }}</a>
+        </li>
+        {% endif %}
+        <li class="page-item">
+        <a href="?page={{ lot_number_list.next_page_number }}" class="page-link">Next</a>
+        </li>
+      {% endif %}
+  </ul>  
+</nav> 
+{% endif %}  
+</div>
+
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+  <script type="text/javascript">
+    var ajax_purchase_order_search = "{% url 'budget_pos_search' budget.id %}";
+    var redirect_url = "{% url 'budget_pos_index_url' budget.id %}";
+
+    $("#search_sample").keypress(function (e) { 
+        if (e.keyCode == 13){
+          $("#search-btn").click();
+        }
+    });
+
+    $("#search-btn").click(function () { 
+        var searchVal = $("#search_sample").val();
+        if (searchVal) {
+            $.ajax({                       
+                url: ajax_purchase_order_search,                   
+                data: {
+                    'search_input': searchVal     
+                },
+                success: function (data) {   
+                    $("#lot_number_list").html(data); 
+                    console.log(data);
+                }
+            });
+        } else {
+            location.href = redirect_url;
+        }
+    });
+  </script>
+  <script src="{% static 'js/merchant_app/purchase_order/script.js' %}"></script>
+{% endblock JS %}
+

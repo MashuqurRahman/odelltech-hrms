@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+ <style>
+    @media(min-width:768px){
+        .right{
+            text-align:right
+        }
+    }
+     @media(max-width:768px){
+        .right{
+            text-align:center
+        }
+    }
+  </style>
+
+
+{% endblock Style %}
+
+{% block MainContent %}
+{% if request.user.is_superuser == True %}
+<div class="contents">
+    <div class="table-area">
+    <div class="table-title">
+        <div class="row">
+        <div class="col-md-4">
+            <div class="Leave-Allocation-name">
+            <h4>Holiday List</h4>
+            </div>
+        </div>
+
+        </div>
+    </div>
+    <div class="table-header bg-white">
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+    {% csrf_token %}
+    
+    <div class="row">
+        <div class="col-md-12">
+        <div class="row">
+        <div class="col-md-3">
+            {{form.mother_organization|as_crispy_field }}
+        </div> 
+        <div class="col-md-3">
+            {{form.sister_organization|as_crispy_field }}
+        </div> 
+        <div class="col-md-3">
+            {{form.branch|as_crispy_field }}
+        </div> 
+        <div class="col-md-1" style="margin-top: 31px;">
+        <button type="submit" class="cus-btn">Show</button>
+        </div>
+
+        </div>
+    </div>
+
+    </div>
+    </div>
+    </form>
+</div>
+</div>
+{% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+<div class="contents">
+    <div class="table-area">
+    <div class="table-title">
+        <div class="row">
+        <div class="col-md-4">
+            <div class="Leave-Allocation-name">
+            <h4>Holiday List</h4>
+            </div>
+        </div>
+
+        </div>
+    </div>
+<div class="table-header bg-white">
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+    {% csrf_token %}
+    
+    <div class="row">
+        <div class="col-md-12">
+        <div class="row">
+        <div class="col-md-3">
+            {{form.sister_organization|as_crispy_field }}
+        </div> 
+        <div class="col-md-3">
+            {{form.branch|as_crispy_field }}
+        </div> 
+        <div class="col-md-1" style="margin-top: 31px;">
+        <button type="submit" class="cus-btn">Show</button>
+        </div>
+
+        </div>
+    </div>
+
+    </div>
+    </div>
+    </form>
+</div>
+</div>
+{% endif %}
+{% if request.user.user_type  == 'Sister_Organization_admin' %}
+<div class="contents">
+    <div class="table-area">
+    <div class="table-title">
+        <div class="row">
+        <div class="col-md-4">
+            <div class="Leave-Allocation-name">
+            <h4>Holiday List</h4>
+            </div>
+        </div>
+
+        </div>
+    </div>
+<div class="table-header bg-white">
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+    {% csrf_token %}
+    
+    <div class="row">
+        <div class="col-md-12">
+        <div class="row">
+        <div class="col-md-3">
+            {{form.branch|as_crispy_field }}
+        </div> 
+        <div class="col-md-1" style="margin-top: 31px;">
+        <button type="submit" class="cus-btn">Show</button>
+        </div>
+
+        </div>
+    </div>
+
+    </div>
+    </div>
+    </form>
+</div>
+</div>
+{% endif %}
+{% if holiday %}     
+<div class="contents">
+    <div class="table-area">
+
+        <!-- table-title -->
+        <div class="table-title">
+            <div class="row">
+            <div class="col-md-4">
+                <div class="depertment-name">
+                <h4>Holidays</h4>
+                </div>
+            </div>
+            <div class="col-md-8">
+            </div>
+            </div>
+        </div>
+        <!-- table-title -->
+            <div class="table-header">
+            <div class="row">
+                
+            </div>
+            </div>
+            <div class="tables table-responsive">
+            <table class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>SL</th>
+                        {% if request.user.user_type == 'Regular' or request.user.user_type == 'Branch'%}
+                        <th>Mother organization</th>
+                        <th>Sister organization</th>
+                        <th>Branch</th>
+                            
+                        {% endif %}
+                            
+                        <th>Date </th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for item in holiday %}
+                    <tr>
+                        <td> {{ forloop.counter }}</td>
+                        {% if request.user.user_type == 'Regular' or request.user.user_type == 'Branch'%}
+                        <td>{{item.mother_organization}}</td>
+                        <td>{{item.sister_organization}}</td>
+                        <td>{{item.branch}}</td>
+                        {% endif %}
+                        <td>{{item.date}}</td>
+                        <td>{{item.description}}</td>
+                    </tr>
+                    {% endfor %}  
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </div>
+</div>
+              <!-- table-area  -->
+{% endif %}
+
+
+
+        
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
+
+{% block JS %}
+<script type=text/javascript>
+    var load_branch_url = "{% url 'ajax_load_branchs' %}"
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  </script>
+  <script src="{% static 'js/hr_app/holiday_setup/index.js' %} "></script>
+
+{% endblock JS %}      
+
+
+

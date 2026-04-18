@@ -1,0 +1,262 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+<title>Cash Payments</title>
+{% endblock title %}
+{% block Style %}
+<style>
+  .search {
+    width: 94%!important;
+  }
+  .cus-btn {
+    background: #FC6736;
+  }
+  .contents {
+    padding: 10px;
+  }
+  .table > :not(caption) > * > * {
+    padding: 7px 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #374767;
+}
+</style>
+
+{% endblock Style %}
+
+{% block MainContent %}
+
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+
+<div class="contents">
+<div class="table-area">
+  <!-- table-title -->
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4>Cash Payments</h4>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div class="add-btn">
+          {% comment %} <a href="{% url 'cash_payment_create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
+              <i class="fa fa-plus-circle" aria-hidden="true"></i>
+               ADD 
+          </button></a> {% endcomment %}
+          
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+
+
+  <!-- table-title -->
+    <div class="table-header">
+      <div class="row">
+         <div class="col-md-3">
+          <div class="data-search">
+            <div class="input-group search">
+              <input type="search" class="form-control" id="searchBtbLcspay" placeholder="Search...">
+              <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
+            </div>
+          </div>
+      </div> 
+    </div>
+    <div class="tables table-responsive" id="btbLcList">
+        <table class="table  table-striped table-hover" >
+            <thead>
+              <tr>
+                <th class="text-center">SL</th>
+
+                {% comment %} <th class="text-center">File</th>
+                <th class="text-center">Budget</th> {% endcomment %}
+               
+
+                <th class="text-center">Supplier</th>
+                <th class="text-center">Value($)</th>
+                <th class="text-center">Conv. Rate</th>
+                <th class="text-center">Value(TK)</th>
+                 <th class="text-center">Payment Mode</th>
+                <th class="text-center">Remarks</th>
+                <th class="text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if cash_payments %}
+                {% for item  in cash_payments  %}
+                    <tr>
+                        <td class="text-center align-middle">{{forloop.counter}}</td>
+                        {% comment %} <td class="text-center align-middle">{{ item.file }}</td>
+                        <td class="text-center align-middle">{{ item.budget }}</td> {% endcomment %}
+                        
+                        <td class="text-center align-middle">{{ item.supplier }}</td>
+                        <td class="text-center align-middle"> $ {{ item.value_dollar }}</td>
+                        <td class="text-center align-middle">{{ item.conversion_rate }}</td>
+                       
+                        <td class="text-center align-middle">Tk. {{ item.value_tk|floatformat:3 }}</td>
+                        <td class="text-center align-middle">{{ item.get_payment_mode_display }}</td>
+                        <td class="text-center align-middle">{{ item.remarks|default:"N/A" }}</td>
+                        <td>
+                          <ul class="action">
+                            
+                            <li>
+                              <a type="button" href="{% url 'cash_payment_update' item.id %}">
+                                <i class="fa fa-pencil" aria-hidden="true"></i>
+                              </a>
+                            </li>
+                            <li>
+                              <a type="button" href="{% url 'cash_payment_pi_add' item.id %}">
+                                <i class="fa fa-plus" style="background:blue;" aria-hidden="true"></i>
+                              </a>
+                            </li>
+                            {% comment %} <li>
+                              <a  onclick="SweetDelete(event,this.href)" href="{% url 'cash_payment_delete' item.id %}">
+                                <i class="fa fa-trash" aria-hidden="true"></i> 
+                              </a>
+                            </li> {% endcomment %}
+                            
+                        </ul>
+                      </td>
+                    </tr>
+                {% endfor %}
+              {% else %}
+              <tr><td colspan="10" class="text-center">Data is not found</td></tr>
+              {% endif %}
+            </tbody>
+        </table>
+    </div>
+  {% if file_list.has_other_pages %}
+  <nav aria-label="Page navigation example">
+    <ul class="pagination justify-content-end">
+        {% if file_list.has_previous %}
+          <li class="page-item" >
+                <a href="?page={{ file_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
+            </li>
+          {% if file_list.number > 3 %}
+          <li class="page-item">
+            <a class="page-link" href="?page=1">1</a>
+          </li>
+            {% if file_list.number > 4 %}
+
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+
+        {% for num in file_list.paginator.page_range %}
+          {% if file_list.number == num %}
+          <li class="page-item active">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% elif num > file_list.number|add:'-3' and num < file_list.number|add:'3' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+          </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if file_list.has_next %}
+          {% if file_list.number < file_list.paginator.num_pages|add:'-3' %}
+            <li class="page-item">
+            <span class="page-link">...</span>
+            </li>
+            <li class="page-item">
+            <a class="page-link" href="?page={{ file_list.paginator.num_pages }}">{{ file_list.paginator.num_pages }}</a>
+            </li>
+          {% elif file_list.number < file_list.paginator.num_pages|add:'-2' %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ file_list.paginator.num_pages }}">{{ file_list.paginator.num_pages }}</a>
+          </li>
+          {% endif %}
+          <li class="page-item">
+          <a href="?page={{ file_list.next_page_number }}" class="page-link">Next</a>
+          </li>
+        {% endif %}
+    </ul>  
+  </nav> 
+{% endif %}  
+</div>
+
+{% endblock MainContent %}
+{% block meassage %}
+
+{% include 'notifications/notifications.html' %}
+
+{% endblock meassage %}
+
+{% block JS %}
+
+<script type=text/javascript>
+  var redirect_url = "{% url 'cash_payment_index' %}"
+  var ajax_search_url = "{% url 'cash_payment_search' %}" 
+
+
+  function SweetDelete(e,href){
+    e.preventDefault()
+    var self = $(this)
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire(
+          'Deleted!',
+          'Your file has been deleted.',
+          'success',
+          
+        )
+        location.href = href
+    
+      }
+    })
+  }
+  
+
+
+  $("#searchBtbLcspay").keypress(function (e) { 
+    console.log('worked')
+    if (e.keyCode == 13){
+    $("#search-btn").click();
+    }
+  });
+  $("#search-btn").click(function () { 
+    console.log('worked')
+    console.log($("#searchBtbLcspay").val())
+    if($("#searchBtbLcspay").val())
+      $.ajax({                       
+      url: ajax_search_url,                   
+      data: {
+        'search_id': $("#searchBtbLcspay").val()     
+      },
+      success: function (data) {   
+        $("#btbLcList").html(data);  
+      }
+    });
+    else
+    location.href = redirect_url
+  });
+</script>
+
+
+{% endblock JS %}
+

@@ -1,0 +1,63 @@
+{% extends "finance_and_banking_base.html" %}
+{% load static %}
+{% block title %}
+<title>Team User Details</title>
+{% endblock title %}
+
+{% block Style %}
+
+{% endblock Style %}
+
+{% block MainContent %}
+<div class="contents">
+  <div class="table-area">
+    <div class="table-title">
+  <div class="card mt-2">
+    <div class="card-header bg-light fw-bold">
+     Team User Details
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6 ">
+          <table class="table table-bordered">
+            <tbody>
+              <tr>
+                <th scope="row" class="fw-bold">Team</th>
+                <td>{{get_team_user.team.name}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">User</th>
+                <td>{{get_team_user.user}}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="fw-bold">User Role</th>
+                <td>{{get_team_user.get_user_role_display}}</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6 ">
+            <table class="table table-bordered">
+              <tbody>
+                <tr>
+                    <th scope="row" class="fw-bold">Created By User</th>
+                    <td>{{get_team_user.create_by_user}}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" class="fw-bold">Branch</th>
+                    <td>{{get_team_user.team.branch}}</td>
+                  </tr>
+              </tbody>
+            </table>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}   
+{% endblock meassage %}
