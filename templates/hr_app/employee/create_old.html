@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}Add Employee{% endblock title %}
+{% block PageHeader %}Add Employee{% endblock PageHeader %}
+
+{% block Style %}
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+{% endblock Style %}
+
+{% block MainContent %}
+<form action="" method="POST" enctype="multipart/form-data"
+    data-cities-url="{% url 'hr-app-load-designation' %}" id="personForm" autocomplete="off">
+  {% csrf_token %}
+
+  <!-- Basic Information -->
+  <section class="form-section card-custom mb-4">
+    <h3 class="section-title">Basic Information</h3>
+    <div class="row g-3">
+      <div class="col-md-6">{{ form.name_en|as_crispy_field }}</div>
+      <div class="col-md-6">{{ form.name_bn|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.father_name_en|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.father_name_bn|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.mother_name_en|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.mother_name_bn|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.marital_status|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.spouse_name|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.gender|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.birth_date|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.nationality|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.nid|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.birth_certificate|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.mobile|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.email|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.blood_group|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.emergency_contact_no|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.emergency_contact_address|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.image|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.Religion|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.remarks|as_crispy_field }}</div>
+    </div>
+  </section>
+
+  <!-- Employment Information -->
+  <section class="form-section card-custom mb-4">
+    <h3 class="section-title">Employment Information</h3>
+    <div class="row g-3">
+      {% if request.user.is_superuser %}
+        <div class="col-md-3">{{ form.mother_organization|as_crispy_field }}</div>
+      {% endif %}
+      {% if request.user.is_superuser or request.user.user_type == 'Mother_Organization_admin' %}
+        <div class="col-md-3">{{ form.sister_organization|as_crispy_field }}</div>
+      {% endif %}
+      {% if not request.user.user_type == 'Branch' and not request.user.user_type == 'Regular' and not request.user.user_type == 'Sister_Organization_admin' %}
+        {# superuser and mother_user see branch here #}
+      {% endif %}
+      {% if request.user.is_superuser or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' %}
+        <div class="col-md-3">{{ form.branch|as_crispy_field }}</div>
+      {% endif %}
+      <div class="col-md-3">{{ form.department|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.designation|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.shift_name|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.employee_code|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.leave_approver|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.emplyment_status|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.grade|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.joining_date|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.committed_operation|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.comitted_production_per_hour|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.user|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.work_place|as_crispy_field }}</div>
+      {% if request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+        <div class="col-md-3">{{ form.working_place|as_crispy_field }}</div>
+      {% endif %}
+      {% if not request.user.user_type == 'Sister_Organization_admin' %}
+        <div class="col-md-3">{{ form.tax|as_crispy_field }}</div>
+      {% endif %}
+      <div class="col-md-3">{{ form.duty_mode|as_crispy_field }}</div>
+    </div>
+  </section>
+
+  <!-- Payroll Information -->
+  <section class="form-section card-custom mb-4">
+    <h3 class="section-title">Payroll Information</h3>
+    <div class="row g-3">
+      <div class="col-md-3">{{ form.gross_salary|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.bank_name|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.bank_ac|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.rocket_number|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.over_time|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.salary_mode|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.lunch_bill|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.ot_mode|as_crispy_field }}</div>
+      <div class="col-md-3">{{ form.fixed_ot_rate|as_crispy_field }}</div>
+    </div>
+  </section>
+
+  <!-- Address -->
+  <section class="form-section card-custom mb-4">
+    <h3 class="section-title">Address</h3>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="repeater-block">
+          <h5 class="sub-section-title">Present Address</h5>
+          <div class="row g-3">
+            <div class="col-md-6">{{ form.present_house_no|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.present_road_no|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.present_section_no|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.present_sector_no|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.present_division|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.present_district|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.present_thana|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.present_PostOffice|as_crispy_field }}</div>
+            <div class="col-md-12">{{ form.present_area_name|as_crispy_field }}</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="repeater-block">
+          <h5 class="sub-section-title">Permanent Address</h5>
+          <div class="row g-3">
+            <div class="col-md-6">{{ form.permanent_house_no|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.permanent_road_no|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.permanent_section_no|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.permanent_sector_no|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.permanent_division|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.permanent_district|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.permanent_thana|as_crispy_field }}</div>
+            <div class="col-md-6">{{ form.permanent_PostOffice|as_crispy_field }}</div>
+            <div class="col-md-12">{{ form.permanent_area_name|as_crispy_field }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="form-section card-custom mb-4">
+    <h3 class="section-title">Experience</h3>
+    <div class="table-responsive">
+      <table class="table table-bordered" id="form-container-experience">
+        <thead>
+          <tr>
+            <th>Position</th>
+            <th>Organization</th>
+            <th>Employment Type</th>
+            <th>Responsibility</th>
+            <th>Joining Date</th>
+            <th>Release Date</th>
+          </tr>
+        </thead>
+        <tbody id="experience_table">
+          {{ ExperienceFormFormset.management_form }}
+          {% for ExperienceForm in ExperienceFormFormset %}
+            <tr id="experience_form">
+              <td>{{ ExperienceForm.position|add_class:"form-control" }}</td>
+              <td>{{ ExperienceForm.organization|add_class:"form-control" }}</td>
+              <td>{{ ExperienceForm.employment_type|add_class:"form-control" }}</td>
+              <td>{{ ExperienceForm.responsibility|add_class:"form-control" }}</td>
+              <td>{% render_field ExperienceForm.joining_date class="form-control" placeholder='mm/dd/yyyy' %}</td>
+              <td>{% render_field ExperienceForm.release_date class="form-control" placeholder='mm/dd/yyyy' %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="text-end">
+      <button type="button" class="btn btn-add-more" id="add_experience">
+        <i class="bi bi-plus-circle-fill"></i> Add More
+      </button>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="form-section card-custom mb-4">
+    <h3 class="section-title">Education</h3>
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Degree</th>
+            <th>Group/Department</th>
+            <th>Grade Point</th>
+            <th>Passing Year</th>
+          </tr>
+        </thead>
+        <tbody id="education_table">
+          {{ EducationFormset.management_form }}
+          {% for EducationForm in EducationFormset %}
+            <tr id="education_form">
+              <td>{{ EducationForm.degree|add_class:"form-control" }}</td>
+              <td>{{ EducationForm.group_department|add_class:"form-control" }}</td>
+              <td>{{ EducationForm.grade_point|add_class:"form-control" }}</td>
+              <td>{{ EducationForm.passing_year|add_class:"form-control" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="text-end">
+      <button type="button" class="btn btn-add-more" id="add_education">
+        <i class="bi bi-plus-circle-fill"></i> Add More
+      </button>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="form-section card-custom mb-4">
+    <h3 class="section-title">Skills</h3>
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Skill</th>
+            <th>Process</th>
+            <th>Committed Production/Hour</th>
+            <th>Hired for This</th>
+            <th>Efficiency (%)</th>
+            <th>SMV</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody id="skills_table">
+          {{ Skills_formset.management_form }}
+          {% for skillForm in Skills_formset %}
+            <tr id="skills_form">
+              <td style="min-width:200px;">{{ skillForm.skills|add_class:"form-control skills" }}</td>
+              <td style="min-width:200px;">{{ skillForm.process|add_class:"form-control process" }}</td>
+              <td>{{ skillForm.comitted_production_per_hour|add_class:"form-control" }}</td>
+              <td>{{ skillForm.hired_for_this|add_class:"form-control hired_for_this" }}</td>
+              <td>{{ skillForm.efficiency|add_class:"form-control" }}</td>
+              <td>{{ skillForm.smv|add_class:"form-control" }}</td>
+              <td>{{ skillForm.remarks|add_class:"form-control" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="text-end">
+      <button type="button" class="btn btn-add-more" id="add_skills">
+        <i class="bi bi-plus-circle-fill"></i> Add More
+      </button>
+    </div>
+  </section>
+
+  <!-- Attendance Device -->
+  <section class="form-section card-custom mb-4">
+    <h3 class="section-title">Attendance Device Setup</h3>
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Device</th>
+            <th>Biometric ID</th>
+          </tr>
+        </thead>
+        <tbody id="biometric_table">
+          {{ biometric_formset.management_form }}
+          {% for BiometricForm in biometric_formset %}
+            {% for hidden in BiometricForm.hidden_fields %}{{ hidden }}{% endfor %}
+            <tr id="biometric_form">
+              <td>{{ BiometricForm.device|add_class:"form-control" }}</td>
+              <td>{{ BiometricForm.biometric_id|add_class:"form-control" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="text-end">
+      <button type="button" class="btn btn-add-more" id="add_biometric_id">
+        <i class="bi bi-plus-circle-fill"></i> Add More
+      </button>
+    </div>
+
+    <div class="row g-3 align-items-center mt-3">
+      <div class="col-md-3">
+        <label class="form-label-custom mb-0">All Attendance Device Setup</label>
+      </div>
+      <div class="col-md-3">
+        <input class="form-check-input" type="checkbox" name="all_attendance_device"
+               value="all_attendance_device" id="flexCheckDefault">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label-custom mb-0" for="biometric_ID_input">Biometric ID</label>
+      </div>
+      <div class="col-md-3">
+        <input type="text" id="biometric_ID_input" name="biometric_ID" class="form-control">
+      </div>
+    </div>
+  </section>
+
+  <div class="form-submit-area text-center my-4">
+    <button type="submit" class="btn btn-submit">Submit</button>
+  </div>
+</form>
+{% endblock MainContent %}
+
+{% block meassage %}
+{% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+
+{% block JS %}
+<script type="text/javascript">
+  var district_url = "{% url 'ajax_load_districts' %}"
+  var thana_url = "{% url 'ajax_load_thanas' %}"
+  var dept_url = "{% url 'hr-app-load-designation' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_attendance_device_url = "{% url 'branch-attendance-device-load' %}"
+  var load_shift_name_url = "{% url 'shift-name-load' %}"
+  var load_emp = "{% url 'employee-load' %}"
+  var branchId = "{{request.user.branch.id}}"
+  var load_skills = "{% url 'ajax-skills-load' %}"
+  var load_skill_process = "{% url 'ajax-skill-process-load' %}"
+  var load_work_place_url = "{% url 'work-place-load' %}"
+
+  $(document).ready(function () {
+    $("#id_lunch_bill").select2({});
+    $("#id_Religion").select2({});
+    $("#id_salary_mode").select2({});
+    $("#id_duty_mode").select2({});
+    $("#id_ot_mode").select2({});
+  });
+
+  $("#id_branch").change(function () {
+    var branchId = $(this).val();
+    $.ajax({
+      url: load_skills,
+      data: { 'branch': branchId },
+      success: function (data) {
+        $("#id_Skills").html(data);
+      }
+    });
+  });
+</script>
+<script src="{% static 'js/hr_app/employee/create.js' %}"></script>
+{% endblock JS %}

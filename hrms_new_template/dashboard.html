@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - HRMS</title>
+    <meta name="description" content="Create and manage departments in your organization. Efficient HRMS department management interface for HR professionals.">
+    <meta name="keywords" content="HRMS, HR management, department management, employee management, human resources, organizational structure">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+
+    <!--  CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">HR<span>MS</span> </h1>
+                <button class="menu-toggle-btn" id="closeSidebar">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="dashboard.html" class="nav-link">
+                            <i class="bi bi-grid nav-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-people-fill nav-icon"></i>
+                            <span>EMPLOYEES</span>
+
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <!-- Sub-menu -->
+                        <ul class="nav-submenu">
+                            <li><a href="user-profile.html">User</a></li>
+                            <li><a href="user-profile-employment.html">User Profile</a></li>
+                            <li><a href="add-dept.html">Create</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-calendar3 nav-icon"></i>
+                            <span>LEAVE</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-arrow-left-right nav-icon"></i>
+                            <span>MOVEMENT</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-cash-stack nav-icon"></i>
+                            <span>PAYROLL</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-graph-up-arrow nav-icon"></i>
+                            <span>PERFORMANCE</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-file-earmark-text nav-icon"></i>
+                            <span>REPORTS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-diagram-3 nav-icon"></i>
+                            <span>ORGANIZATION</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+
+                        <!-- Sub-menu -->
+                        <ul class="nav-submenu">
+                            <li><a href="#">Organization Structure</a></li>
+                            <li><a href="#">Organization Structure <i class="bi bi-chevron-down"></i></a>
+
+                                <ul>
+                                    <li><a href="branches.html">Branches</a></li>
+                                </ul>
+
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-shield-lock nav-icon"></i>
+                            <span>ACCESS CONTROL</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-gear nav-icon"></i>
+                            <span>SYSTEM SETTINGS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-folder2-open nav-icon"></i>
+                            <span>DOCUMENTS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-hdd-rack nav-icon"></i>
+                            <span>CENTRAL SYSTEM</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <button class="hamburger" id="openSidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="search-box">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search">
+                </div>
+
+                <div class="header-right">
+                    <button class="notif-btn">
+                        <i class="bi bi-bell"></i>
+                    </button>
+
+                    <div class="lang-selector">
+                        <img src="https://flagcdn.com/w40/gb.png" alt="English" class="flag">
+                        <select class="lang-select">
+                            <option>English</option>
+                        </select>
+                    </div>
+
+                    <div class="user-section dropdown">
+                        <button class="user-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="assets/img/usericon.png" alt="Moni Roy profile picture" class="user-avatar">
+                            <div class="user-info">
+                                <span class="user-name">Moni Roy</span>
+                                <span class="user-role">Lead HR</span>
+                            </div>
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i> Settings</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="page-content">
+                <h2 class="page-title mb-4">Dashboard</h2>
+
+                <!-- Alert Banners -->
+                <div class="alert-banner mb-3">
+                    <span>🎉 Birthday of <strong>Mr. X</strong> is in 2 days 🎂!! Extend him your best wishes. Your wishes can make a difference 😊</span>
+                    <button class="alert-close"><i class="bi bi-x"></i></button>
+                </div>
+
+                <div class="alert-banner mb-4">
+                    <span>📅 2 years work Anniversary of <strong>Mr. X</strong> is in 2 days 🎉 !! Extend him your best wishes and thank him for his utmost dedication to the company.</span>
+                    <button class="alert-close"><i class="bi bi-x"></i></button>
+                </div>
+
+                <!-- Stats Cards Row 1 -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <h6 class="stat-title">Over all</h6>
+                            <div class="graph">
+                                <canvas id="onTimeChart"></canvas>
+                            </div>
+                            <div class="text-center mt-3">
+                                <h3 class="stat-value mb-0">80%</h3>
+                                <p class="stat-description mb-0">On Time</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <h6 class="stat-title">Leave Applications</h6>
+                            <div class="graph">
+                                <canvas id="leaveChart"></canvas>
+                            </div>
+                            <div class="mt-3">
+                                <div class="d-flex justify-content-between mb-2 stat-description">
+                                    <span>✅ Approved</span>
+                                    <span>25</span>
+                                </div>
+                                <div class="d-flex justify-content-between stat-description">
+                                    <span>⏳ Pending</span>
+                                    <span>5</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <h6 class="stat-title">Increment Applications</h6>
+
+                            <div class="graph">
+                                <canvas id="incrementChart"></canvas>
+                            </div>
+                            <div class="mt-3">
+                                <div class="d-flex justify-content-between mb-2 stat-description">
+                                    <span>✅ Approved</span>
+                                    <span>22</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2 stat-description">
+                                    <span>⏳ Pending</span>
+                                    <span>5</span>
+                                </div>
+                                <div class="d-flex justify-content-between stat-description">
+                                    <span>❌ Declined</span>
+                                    <span>3</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="stat-card">
+                            <h6 class="stat-title">Monthly Costing</h6>
+                            <div class="graph">
+                                <canvas id="costingChart"></canvas>
+                            </div>
+                            <div class="mt-3">
+                                <div class="d-flex justify-content-between mb-2 stat-description">
+                                    <span>💰 Net Salary</span>
+                                    <span>3M</span>
+                                </div>
+                                <div class="d-flex justify-content-between stat-description">
+                                    <span>🏢 Office Cost</span>
+                                    <span>180k</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row 2 -->
+                <div class="row g-3 mb-4">
+                    <!-- Total Employee -->
+                    <div class="col-md-4">
+                        <div class="chart-card">
+                            <h6 class="chart-title mb-3">Total Employee</h6>
+                            <div class="text-center mb-3">
+                                <div class="graph">
+                                    <canvas id="totalEmployeeChart"></canvas>
+                                </div>
+                                <h2 class="mt-3 mb-0 stat-value">198</h2>
+                                <p class="text-muted mb-0">Total Employee</p>
+                            </div>
+                            <div>
+                                <div class="d-flex justify-content-between mb-2 stat-description">
+                                    <span>🟢 Total Present</span>
+                                    <span>150</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2 stat-description">
+                                    <span>🟡 Total Absent</span>
+                                    <span>30</span>
+                                </div>
+                                <div class="d-flex justify-content-between stat-description">
+                                    <span>🔵 On Leave</span>
+                                    <span>18</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Average Work Hour -->
+                    <div class="col-md-8">
+                        <div class="chart-card">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="chart-title mb-0">Average Work Hour</h6>
+                                <div class="d-flex align-items-center gap-3 stat-description">
+                                    <span>📅 21 April - 27 April 2026</span>
+                                    <select class="form-select form-select-sm" style="width: auto; border-radius: 6px;">
+                                        <option>Weekly</option>
+                                        <option>Monthly</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <p class="text-muted mb-3 stat-description">Employee Weekly Average Work Hour</p>
+                            <canvas id="workHourChart" height="310"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row -->
+                <div class="row g-3">
+                    <!-- Total Payroll -->
+                    <div class="col-md-4">
+                        <div class="chart-card">
+                            <h6 class="chart-title mb-3">Total Payroll</h6>
+                            <div class="text-center mb-3">
+                                <div class="graph">
+                                    <canvas id="payrollChart"></canvas>
+                                </div>
+                                <h2 class="mt-3 mb-0 stat-value">3.1B M</h2>
+                                <p class="text-muted mb-0">This Week</p>
+                            </div>
+                            <div>
+                                <div class="d-flex justify-content-between mb-2 stat-description">
+                                    <span>🔵 Net Salary 3M</span>
+                                </div>
+                                <div class="d-flex justify-content-between stat-description">
+                                    <span>🟠 Deduction 180k - Includes Taxes & Insurance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Overtime -->
+                    <div class="col-md-4">
+                        <div class="chart-card">
+                            <h6 class="chart-title mb-3">Total Overtime</h6>
+                            <div class="text-center mb-3">
+                                <div class="graph">
+                                    <canvas id="overtimeChart"></canvas>
+                                </div>
+                                <h2 class="mt-3 mb-0 stat-value">852 hr</h2>
+                                <p class="text-muted mb-0">This Month</p>
+                            </div>
+                            <div>
+                                <div class="d-flex justify-content-between mb-2 stat-description">
+                                    <span>🔵 Merchandising Department</span>
+                                </div>
+                                <div class="d-flex justify-content-between stat-description">
+                                    <span>🟠 Accounts Department</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Best Attendance -->
+                    <div class="col-md-4">
+                        <div class="chart-card">
+                            <h6 class="chart-title mb-4">Best Attendance</h6>
+                            <div class="attendance-list">
+                                <div class="attendance-item">
+                                    <img src="assets/img/user-profile-icon.png" alt="Employee" class="attendance-avatar">
+                                    <div class="flex-grow-1">
+                                        <p class="mb-0 fw-semibold">Mr. XXXXXXXX</p>
+                                        <small class="text-muted">Sr. Software Engineer</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <p class="mb-0 fw-bold">42 Hr</p>
+                                        <small class="text-muted">This Week</small>
+                                        <span class="badge bg-success ms-2">100%</span>
+                                    </div>
+                                </div>
+
+                                <div class="attendance-item">
+                                    <img src="assets/img/user-profile-icon.png" alt="Employee" class="attendance-avatar">
+                                    <div class="flex-grow-1">
+                                        <p class="mb-0 fw-semibold">Mr. YYYYYYYY</p>
+                                        <small class="text-muted">Software Engineer</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <p class="mb-0 fw-bold">41 Hr</p>
+                                        <small class="text-muted">This Week</small>
+                                        <span class="badge bg-success ms-2">95%</span>
+                                    </div>
+                                </div>
+
+                                <div class="attendance-item">
+                                    <img src="assets/img/user-profile-icon.png" alt="Employee" class="attendance-avatar">
+                                    <div class="flex-grow-1">
+                                        <p class="mb-0 fw-semibold">Mrs. ZZZZZZZ</p>
+                                        <small class="text-muted">Sr. AI/ML Engineer</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <p class="mb-0 fw-bold">40 Hr</p>
+                                        <small class="text-muted">This Week</small>
+                                        <span class="badge bg-success ms-2">90%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+
+    <script src="assets/js/code.jquery.com_jquery-3.7.0.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/chart.umd.min.js"></script>
+    <script src="assets/js/script.js"></script>
+
+    <script>
+        // On Time Chart
+        new Chart(document.getElementById('onTimeChart'), {
+            type: 'doughnut',
+            data: {
+                datasets: [{
+                    data: [80, 20],
+                    backgroundColor: ['#4A90E2', '#E8EEF2'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '75%',
+                plugins: {
+                    legend: {
+                        display: true
+                    }
+                }
+            }
+        });
+
+        // Leave Applications Chart
+        new Chart(document.getElementById('leaveChart'), {
+            type: 'doughnut',
+            data: {
+                datasets: [{
+                    data: [25, 5],
+                    backgroundColor: ['#5CB85C', '#F0AD4E'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Increment Applications Chart
+        new Chart(document.getElementById('incrementChart'), {
+            type: 'doughnut',
+            data: {
+                datasets: [{
+                    data: [22, 5, 3],
+                    backgroundColor: ['#5CB85C', '#F0AD4E', '#D9534F'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Monthly Costing Chart
+        new Chart(document.getElementById('costingChart'), {
+            type: 'doughnut',
+            data: {
+                datasets: [{
+                    data: [3000, 180],
+                    backgroundColor: ['#FF8C42', '#4A90E2'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Total Employee Chart
+        new Chart(document.getElementById('totalEmployeeChart'), {
+            type: 'doughnut',
+            data: {
+                datasets: [{
+                    data: [150, 30, 18],
+                    backgroundColor: ['#5CB85C', '#F0AD4E', '#4A90E2'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '65%',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Work Hour Chart
+        new Chart(document.getElementById('workHourChart'), {
+            type: 'bar',
+            data: {
+                labels: ['21 April', '22 April', '23 April', '24 April', '25 April', '26 April', '27 April'],
+                datasets: [{
+                    data: [7, 6, 8, 5, 7, 8.5, 7.5],
+                    backgroundColor: '#6B9FA3',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 10
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Payroll Chart
+        new Chart(document.getElementById('payrollChart'), {
+            type: 'doughnut',
+            data: {
+                datasets: [{
+                    data: [3000, 180],
+                    backgroundColor: ['#4A90E2', '#FF8C42'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Overtime Chart
+        new Chart(document.getElementById('overtimeChart'), {
+            type: 'doughnut',
+            data: {
+                datasets: [{
+                    data: [500, 352],
+                    backgroundColor: ['#4A90E2', '#FF8C42'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

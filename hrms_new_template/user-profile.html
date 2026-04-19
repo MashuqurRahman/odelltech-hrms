@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HRMS - Employee Dashboard | Human Resource Management System</title>
+
+    <meta name="description" content="HRMS Employee Management Dashboard - Manage employee profiles, attendance, payroll, performance, and documents efficiently.">
+    <meta name="keywords" content="HRMS, Human Resource Management, Employee Dashboard, Payroll, Attendance, Performance Tracking">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+
+    <!--  CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">HR<span>MS</span> </h1>
+                <button class="menu-toggle-btn" id="closeSidebar">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="dashboard.html" class="nav-link">
+                            <i class="bi bi-grid nav-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-people-fill nav-icon"></i>
+                            <span>EMPLOYEES</span>
+
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <!-- Sub-menu -->
+                        <ul class="nav-submenu">
+                            <li><a href="user-profile.html">User</a></li>
+                            <li><a href="user-profile-employment.html">User Profile</a></li>
+                            <li><a href="add-dept.html">Create</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-calendar3 nav-icon"></i>
+                            <span>LEAVE</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-arrow-left-right nav-icon"></i>
+                            <span>MOVEMENT</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-cash-stack nav-icon"></i>
+                            <span>PAYROLL</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-graph-up-arrow nav-icon"></i>
+                            <span>PERFORMANCE</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-file-earmark-text nav-icon"></i>
+                            <span>REPORTS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-diagram-3 nav-icon"></i>
+                            <span>ORGANIZATION</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+
+                        <!-- Sub-menu -->
+                        <ul class="nav-submenu">
+                            <li><a href="#">Organization Structure</a></li>
+                            <li><a href="#">Organization Structure <i class="bi bi-chevron-down"></i></a>
+
+                                <ul>
+                                    <li><a href="branches.html">Branches</a></li>
+                                </ul>
+
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-shield-lock nav-icon"></i>
+                            <span>ACCESS CONTROL</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-gear nav-icon"></i>
+                            <span>SYSTEM SETTINGS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-folder2-open nav-icon"></i>
+                            <span>DOCUMENTS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-hdd-rack nav-icon"></i>
+                            <span>CENTRAL SYSTEM</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+
+
+
+
+        <!-- ============ MAIN CONTENT ============ -->
+        <main class="main-content">
+
+
+            <!-- Top Header -->
+            <header class="top-header">
+                <button class="hamburger" id="openSidebar" aria-label="Open navigation menu">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="search-box">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search" aria-label="Search">
+                </div>
+
+                <div class="header-right">
+                    <button class="notif-btn" aria-label="Notifications">
+                        <i class="bi bi-bell"></i>
+                    </button>
+
+                    <div class="lang-selector">
+                        <img src="https://flagcdn.com/w40/gb.png" alt="English flag" class="flag">
+                        <select class="lang-select" aria-label="Select language">
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+
+
+                    <div class="user-section dropdown">
+                        <button class="user-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="assets/img/usericon.png" alt="Moni Roy profile picture" class="user-avatar">
+                            <div class="user-info">
+                                <span class="user-name">Moni Roy</span>
+                                <span class="user-role">Lead HR</span>
+                            </div>
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i> Settings</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            
+            <!-- PAGE CONTENT -->
+            <div class="page-content">
+                <!-- ============ TAB NAVIGATION ============ -->
+                <nav class="tab-navigation" aria-label="Employee Profile Tabs">
+                    <ul class="nav nav-tabs border-0" id="employeeTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview" type="button" role="tab" aria-controls="overview" aria-selected="true">Overview</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal" type="button" role="tab" aria-controls="personal" aria-selected="false">Personal</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="education-tab" data-bs-toggle="tab" data-bs-target="#education" type="button" role="tab" aria-controls="education" aria-selected="false">Education</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="employment-tab" data-bs-toggle="tab" data-bs-target="#employment" type="button" role="tab" aria-controls="employment" aria-selected="false">Employment</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="documents-tab" data-bs-toggle="tab" data-bs-target="#documents-pane" type="button" role="tab" aria-controls="documents-pane" aria-selected="false">Documents</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="tasks-tab" data-bs-toggle="tab" data-bs-target="#tasks" type="button" role="tab" aria-controls="tasks" aria-selected="false">Tasks</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="leaves-tab" data-bs-toggle="tab" data-bs-target="#leaves" type="button" role="tab" aria-controls="leaves" aria-selected="false">Leaves</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="performance-tab" data-bs-toggle="tab" data-bs-target="#performance-pane" type="button" role="tab" aria-controls="performance-pane" aria-selected="false">Performance</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="assets-tab" data-bs-toggle="tab" data-bs-target="#assets" type="button" role="tab" aria-controls="assets" aria-selected="false">Assets</button>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- ============ TAB CONTENT ============ -->
+                <div class="tab-content" id="employeeTabContent">
+                    <div class="tab-pane fade show active" id="overview" role="tabpanel" aria-labelledby="overview-tab">
+
+                        <!-- ============ MAIN GRID ============ -->
+                        <div class="content-grid">
+
+                            <!-- ===== LEFT + CENTER COLUMN ===== -->
+                            <div class="grid-left-center">
+
+                                <!-- ROW 1: Employee Card + Leave Stats + Performance -->
+                                <div class="row g-3 mb-3">
+
+                                    <!-- Employee Profile Card -->
+                                    <div class="col-lg-4">
+                                        <article class="card card-custom employee-card h-100" itemscope itemtype="https://schema.org/Person">
+                                            <div class="card-body">
+                                                <div class="text-center mb-3">
+                                                    <div class="employee-avatar-wrapper">
+                                                        <img src="assets/img/user.png" alt="Mr. XXXXX - Executive, Finance Department" class="employee-avatar" width="100" height="100" loading="lazy" itemprop="image">
+                                                    </div>
+                                                    <h2 class="employee-name mt-2" itemprop="name">Mr. XXXXX</h2>
+                                                    <div class="employee-tags">
+                                                        <span class="tag-role" itemprop="jobTitle">Executive</span>
+                                                        <span class="tag-department">Finance</span>
+                                                    </div>
+                                                    <div class="employee-id-status mt-2">
+                                                        <span class="emp-id">EMP-012</span>
+                                                        <span class="badge-active">Active</span>
+                                                    </div>
+                                                </div>
+                                                <div class="employee-info-list">
+                                                    <div class="info-row">
+                                                        <span class="info-label">Employment Type</span>
+                                                        <span class="info-value" itemprop="employmentType">Full Time</span>
+                                                    </div>
+                                                    <div class="info-row">
+                                                        <span class="info-label">Work Model</span>
+                                                        <span class="info-value">Hybrid</span>
+                                                    </div>
+                                                    <div class="info-row">
+                                                        <span class="info-label">Join Date</span>
+                                                        <span class="info-value">17 Feb 2001</span>
+                                                    </div>
+                                                    <div class="info-row">
+                                                        <span class="info-label">Social Media</span>
+                                                        <span class="info-value social-icons">
+                                                        <a href="#" aria-label="Facebook" class="social-icon facebook"><i class="bi bi-facebook"></i></a>
+                                                        <a href="#" aria-label="WhatsApp" class="social-icon whatsapp"><i class="bi bi-whatsapp"></i></a>
+                                                        <a href="#" aria-label="LinkedIn" class="social-icon linkedin"><i class="bi bi-linkedin"></i></a>
+                                                    </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    </div>
+
+                                    <!-- Leave Stats + Performance -->
+                                    <div class="col-lg-8">
+
+                                        <!-- Leave Stats -->
+                                        <section class="card card-custom mb-3" aria-label="Leave Statistics">
+                                            <div class="card-body">
+                                                <div class="row g-3">
+                                                    <div class="col-6 col-md-3">
+                                                        <div class="leave-stat-item">
+                                                            <div class="leave-circle all-leave" data-value="86.7" data-total="30" data-used="26">
+                                                                <svg viewBox="0 0 80 80" aria-hidden="true">
+                                                                <circle class="bg" cx="40" cy="40" r="35"/>
+                                                                <circle class="progress-ring" cx="40" cy="40" r="35"/>
+                                                            </svg>
+                                                                <span class="leave-count">26/30</span>
+                                                            </div>
+                                                            <p class="leave-label">All Leave</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-6 col-md-3">
+                                                        <div class="leave-stat-item">
+                                                            <div class="leave-circle annual-leave" data-value="66.7" data-total="12" data-used="8">
+                                                                <svg viewBox="0 0 80 80" aria-hidden="true">
+                                                                <circle class="bg" cx="40" cy="40" r="35"/>
+                                                                <circle class="progress-ring" cx="40" cy="40" r="35"/>
+                                                            </svg>
+                                                                <span class="leave-count">8/12</span>
+                                                            </div>
+                                                            <p class="leave-label">Annual Leave</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-6 col-md-3">
+                                                        <div class="leave-stat-item">
+                                                            <div class="leave-circle casual-leave" data-value="90" data-total="10" data-used="9">
+                                                                <svg viewBox="0 0 80 80" aria-hidden="true">
+                                                                <circle class="bg" cx="40" cy="40" r="35"/>
+                                                                <circle class="progress-ring" cx="40" cy="40" r="35"/>
+                                                            </svg>
+                                                                <span class="leave-count">9/10</span>
+                                                            </div>
+                                                            <p class="leave-label">Casual Leave</p>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-6 col-md-3">
+                                                        <div class="leave-stat-item">
+                                                            <div class="leave-circle sick-leave" data-value="87.5" data-total="8" data-used="7">
+                                                                <svg viewBox="0 0 80 80" aria-hidden="true">
+                                                                <circle class="bg" cx="40" cy="40" r="35"/>
+                                                                <circle class="progress-ring" cx="40" cy="40" r="35"/>
+                                                            </svg>
+                                                                <span class="leave-count">7/8</span>
+                                                            </div>
+                                                            <p class="leave-label">Sick Leave</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </section>
+
+                                        <!-- Performance Overview -->
+                                        <section class="card card-custom" aria-label="Performance Overview">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <div>
+                                                        <h3 class="card-title-custom">Performance Overview</h3>
+                                                        <p class="card-subtitle-custom">Personal growth from last year almost 23.2% Increase.</p>
+                                                    </div>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select Year">
+                                                        2024
+                                                    </button>
+                                                        <ul class="dropdown-menu dropdown-menu-end">
+                                                            <li><a class="dropdown-item" href="#">2024</a></li>
+                                                            <li><a class="dropdown-item" href="#">2023</a></li>
+                                                            <li><a class="dropdown-item" href="#">2022</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="performance-chart-wrapper">
+                                                    <div class="performance-score">83.2%</div>
+                                                    <canvas id="performanceChart" aria-label="Performance bar chart showing monthly data for 2024" role="img"></canvas>
+                                                </div>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+
+                                <!-- ROW 2: Personal Details + Hours Logged + Documents -->
+                                <div class="row g-3">
+
+                                    <!-- Personal Details -->
+                                    <div class="col-lg-4">
+                                        <section class="card card-custom h-100" aria-label="Personal Details">
+                                            <div class="card-body">
+                                                <h3 class="card-title-custom mb-3">Personal Details</h3>
+                                                <div class="personal-detail-list">
+                                                    <div class="detail-item">
+                                                        <div class="detail-icon">
+                                                            <i class="bi bi-gender-male"></i>
+                                                        </div>
+                                                        <div>
+                                                            <span class="detail-label">Gender</span>
+                                                            <span class="detail-value">Male</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <div class="detail-icon">
+                                                            <i class="bi bi-calendar3"></i>
+                                                        </div>
+                                                        <div>
+                                                            <span class="detail-label">Date of Birth</span>
+                                                            <span class="detail-value">17th February 1985</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <div class="detail-icon">
+                                                            <i class="bi bi-telephone"></i>
+                                                        </div>
+                                                        <div>
+                                                            <span class="detail-label">Phone Number</span>
+                                                            <span class="detail-value">+000 0000-000000</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <div class="detail-icon">
+                                                            <i class="bi bi-envelope"></i>
+                                                        </div>
+                                                        <div>
+                                                            <span class="detail-label">Email Address</span>
+                                                            <span class="detail-value">xyz123@gmail.com</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <div class="detail-icon">
+                                                            <i class="bi bi-geo-alt"></i>
+                                                        </div>
+                                                        <div>
+                                                            <span class="detail-label">Present Address</span>
+                                                            <span class="detail-value">House 123, X Road, Y Area, Z City, Country, 1111</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <div class="detail-icon">
+                                                            <i class="bi bi-geo-alt-fill"></i>
+                                                        </div>
+                                                        <div>
+                                                            <span class="detail-label">Permanent Address</span>
+                                                            <span class="detail-value">House 123, X Road, Y Area, Z City, Country, 1111</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </section>
+                                    </div>
+
+                                    <!-- Hours Logged + Internal Notes -->
+                                    <div class="col-lg-4">
+                                        <section class="card card-custom mb-3" aria-label="Hours Logged">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                                    <div>
+                                                        <h3 class="card-title-custom">Hours Logged</h3>
+                                                        <p class="hours-total">38.5 hr</p>
+                                                    </div>
+                                                    <div class="dropdown">
+                                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        This Week
+                                                    </button>
+                                                        <ul class="dropdown-menu dropdown-menu-end">
+                                                            <li><a class="dropdown-item" href="#">This Week</a></li>
+                                                            <li><a class="dropdown-item" href="#">Last Week</a></li>
+                                                            <li><a class="dropdown-item" href="#">This Month</a></li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="hours-chart-wrapper">
+                                                    <canvas id="hoursChart" aria-label="Weekly hours logged bar chart" role="img"></canvas>
+                                                </div>
+                                            </div>
+                                        </section>
+                                        <section class="card card-custom" aria-label="Internal Notes">
+                                            <div class="card-body">
+                                                <h3 class="card-title-custom mb-2">Internal Notes</h3>
+                                                <p class="notes-text">Personal growth from last year almost 23.2% Increase.</p>
+                                            </div>
+                                        </section>
+                                    </div>
+
+                                    <!-- Documents -->
+                                    <div class="col-lg-4">
+                                        <section class="card card-custom h-100" aria-label="Employee Documents">
+                                            <div class="card-body">
+                                                <h3 class="card-title-custom mb-3">Documents</h3>
+                                                <div class="documents-list">
+                                                    <div class="doc-item">
+                                                        <div class="doc-icon">
+                                                            <i class="bi bi-file-earmark-pdf"></i>
+                                                        </div>
+                                                        <div class="doc-info">
+                                                            <span class="doc-name">Appointment Letter</span>
+                                                            <span class="doc-meta">PDF File &nbsp; 3.2MB</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="doc-item">
+                                                        <div class="doc-icon">
+                                                            <i class="bi bi-file-earmark-pdf"></i>
+                                                        </div>
+                                                        <div class="doc-info">
+                                                            <span class="doc-name">Contract Agreement</span>
+                                                            <span class="doc-meta">PDF File &nbsp; 3.2MB</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="doc-item">
+                                                        <div class="doc-icon">
+                                                            <i class="bi bi-file-earmark-pdf"></i>
+                                                        </div>
+                                                        <div class="doc-info">
+                                                            <span class="doc-name">NID Card</span>
+                                                            <span class="doc-meta">PDF File &nbsp; 3.2MB</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="doc-item">
+                                                        <div class="doc-icon">
+                                                            <i class="bi bi-file-earmark-pdf"></i>
+                                                        </div>
+                                                        <div class="doc-info">
+                                                            <span class="doc-name">Curriculum Vitae</span>
+                                                            <span class="doc-meta">PDF File &nbsp; 3.2MB</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="doc-item">
+                                                        <div class="doc-icon">
+                                                            <i class="bi bi-file-earmark-pdf"></i>
+                                                        </div>
+                                                        <div class="doc-info">
+                                                            <span class="doc-name">Passport Copy</span>
+                                                            <span class="doc-meta">PDF File &nbsp; 3.2MB</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="doc-item">
+                                                        <div class="doc-icon">
+                                                            <i class="bi bi-file-earmark-pdf"></i>
+                                                        </div>
+                                                        <div class="doc-info">
+                                                            <span class="doc-name">Offer Letter</span>
+                                                            <span class="doc-meta">PDF File &nbsp; 3.2MB</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="doc-item">
+                                                        <div class="doc-icon">
+                                                            <i class="bi bi-file-earmark-pdf"></i>
+                                                        </div>
+                                                        <div class="doc-info">
+                                                            <span class="doc-name">Proof of Citizenship</span>
+                                                            <span class="doc-meta">PDF File &nbsp; 3.2MB</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </section>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- ===== RIGHT COLUMN ===== -->
+                            <div class="grid-right">
+
+                                <!-- Calendar -->
+                                <section class="card card-custom mb-3" aria-label="Attendance Calendar">
+                                    <div class="card-body">
+                                        <div class="calendar-header">
+                                            <h3 class="calendar-month">June 2025</h3>
+                                            <div class="calendar-nav">
+                                                <button class="btn btn-sm btn-calendar-nav" id="calPrev" aria-label="Previous Month"><i class="bi bi-chevron-left"></i></button>
+                                                <button class="btn btn-sm btn-calendar-nav" id="calNext" aria-label="Next Month"><i class="bi bi-chevron-right"></i></button>
+                                            </div>
+                                        </div>
+                                        <table class="calendar-table" role="grid" aria-label="June 2025 Calendar">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col" abbr="Saturday">S</th>
+                                                    <th scope="col" abbr="Sunday">S</th>
+                                                    <th scope="col" abbr="Monday">M</th>
+                                                    <th scope="col" abbr="Tuesday">T</th>
+                                                    <th scope="col" abbr="Wednesday">W</th>
+                                                    <th scope="col" abbr="Thursday">T</th>
+                                                    <th scope="col" abbr="Friday">F</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="calendarBody">
+                                                <!-- Calendar rows generated by JS -->
+                                            </tbody>
+                                        </table>
+                                        <div class="calendar-legend">
+                                            <div class="legend-item">
+                                                <span class="legend-dot on-leave"></span>
+                                                <span>On Leave</span>
+                                                <strong>1</strong>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-dot present"></span>
+                                                <span>Present</span>
+                                                <strong>18</strong>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-dot late"></span>
+                                                <span>Late</span>
+                                                <strong>3</strong>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-dot absent"></span>
+                                                <span>Absent</span>
+                                                <strong>1</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <!-- Salary Breakdown -->
+                                <section class="card card-custom" aria-label="Salary Breakdown">
+                                    <div class="card-body">
+                                        <h3 class="card-title-custom mb-3">Salary Breakdown</h3>
+                                        <table class="salary-table" aria-label="Employee Salary Details">
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col">Description</th>
+                                                    <th scope="col" class="text-end">Amount <small>USD$</small></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="section-header">
+                                                    <td colspan="2"><strong>Base Salary</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="ps-3">Basic Salary</td>
+                                                    <td class="text-end">3200$</td>
+                                                </tr>
+                                                <tr class="section-header">
+                                                    <td colspan="2"><strong>Allowance</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="ps-3">Travel</td>
+                                                    <td class="text-end">120$</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="ps-3">Phone</td>
+                                                    <td class="text-end">60$</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="ps-3">Rent</td>
+                                                    <td class="text-end">200$</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="ps-3">Meal</td>
+                                                    <td class="text-end">40$</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="ps-3">Others</td>
+                                                    <td class="text-end">50$</td>
+                                                </tr>
+                                                <tr class="total-row">
+                                                    <td class="ps-3"><strong>Total</strong></td>
+                                                    <td class="text-end"><strong>470$</strong></td>
+                                                </tr>
+                                                <tr class="section-header">
+                                                    <td colspan="2"><strong>Benefits</strong></td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="ps-3">Health Insurance</td>
+                                                    <td class="text-end">200$</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="ps-3">Life Insurance</td>
+                                                    <td class="text-end">100$</td>
+                                                </tr>
+                                                <tr class="total-row">
+                                                    <td class="ps-3"><strong>Total</strong></td>
+                                                    <td class="text-end"><strong>300$</strong></td>
+                                                </tr>
+                                                <tr class="grand-total-row">
+                                                    <td><strong>Grand Total</strong></td>
+                                                    <td class="text-end"><strong>3970$</strong></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </section>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Other Tab Panes (Placeholder) -->
+                    <div class="tab-pane fade" id="personal" role="tabpanel" aria-labelledby="personal-tab">
+                        <div class="p-4 text-center text-muted"><i class="bi bi-person-vcard fs-1 d-block mb-2"></i>Personal details content goes here.</div>
+                    </div>
+                    <div class="tab-pane fade" id="education" role="tabpanel" aria-labelledby="education-tab">
+                        <div class="p-4 text-center text-muted"><i class="bi bi-mortarboard fs-1 d-block mb-2"></i>Education details content goes here.</div>
+                    </div>
+                    <div class="tab-pane fade" id="employment" role="tabpanel" aria-labelledby="employment-tab">
+                        <div class="p-4 text-center text-muted"><i class="bi bi-briefcase fs-1 d-block mb-2"></i>Employment details content goes here.</div>
+                    </div>
+                    <div class="tab-pane fade" id="documents-pane" role="tabpanel" aria-labelledby="documents-tab">
+                        <div class="p-4 text-center text-muted"><i class="bi bi-folder2-open fs-1 d-block mb-2"></i>Documents content goes here.</div>
+                    </div>
+                    <div class="tab-pane fade" id="tasks" role="tabpanel" aria-labelledby="tasks-tab">
+                        <div class="p-4 text-center text-muted"><i class="bi bi-list-task fs-1 d-block mb-2"></i>Tasks content goes here.</div>
+                    </div>
+                    <div class="tab-pane fade" id="leaves" role="tabpanel" aria-labelledby="leaves-tab">
+                        <div class="p-4 text-center text-muted"><i class="bi bi-calendar2-week fs-1 d-block mb-2"></i>Leaves content goes here.</div>
+                    </div>
+                    <div class="tab-pane fade" id="performance-pane" role="tabpanel" aria-labelledby="performance-tab">
+                        <div class="p-4 text-center text-muted"><i class="bi bi-graph-up-arrow fs-1 d-block mb-2"></i>Performance content goes here.</div>
+                    </div>
+                    <div class="tab-pane fade" id="assets" role="tabpanel" aria-labelledby="assets-tab">
+                        <div class="p-4 text-center text-muted"><i class="bi bi-laptop fs-1 d-block mb-2"></i>Assets content goes here.</div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="assets/js/code.jquery.com_jquery-3.7.0.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/chart.umd.min.js"></script>
+    <script src="assets/js/script.js"></script>
+
+
+</body>
+
+</html>

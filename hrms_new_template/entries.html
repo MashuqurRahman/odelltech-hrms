@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entries - HRMS</title>
+    <meta name="description" content="Create and manage departments in your organization. Efficient HRMS department management interface for HR professionals.">
+    <meta name="keywords" content="HRMS, HR management, department management, employee management, human resources, organizational structure">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+
+    <!--  CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1 class="logo">HR<span>MS</span> </h1>
+                <button class="menu-toggle-btn" id="closeSidebar">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="dashboard.html" class="nav-link">
+                            <i class="bi bi-grid nav-icon"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-people-fill nav-icon"></i>
+                            <span>EMPLOYEES</span>
+
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+                        <!-- Sub-menu -->
+                        <ul class="nav-submenu">
+                            <li><a href="user-profile.html">User</a></li>
+                            <li><a href="user-profile-employment.html">User Profile</a></li>
+                            <li><a href="add-dept.html">Create</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-calendar3 nav-icon"></i>
+                            <span>LEAVE</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-arrow-left-right nav-icon"></i>
+                            <span>MOVEMENT</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-cash-stack nav-icon"></i>
+                            <span>PAYROLL</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-graph-up-arrow nav-icon"></i>
+                            <span>PERFORMANCE</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-file-earmark-text nav-icon"></i>
+                            <span>REPORTS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-diagram-3 nav-icon"></i>
+                            <span>ORGANIZATION</span>
+                            <span class="drop-icon"><i class="bi bi-chevron-down"></i></span>
+                        </a>
+
+                        <!-- Sub-menu -->
+                        <ul class="nav-submenu">
+                            <li><a href="#">Organization Structure</a></li>
+                            <li><a href="#">Organization Structure <i class="bi bi-chevron-down"></i></a>
+
+                                <ul>
+                                    <li><a href="branches.html">Branches</a></li>
+                                </ul>
+
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-shield-lock nav-icon"></i>
+                            <span>ACCESS CONTROL</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-gear nav-icon"></i>
+                            <span>SYSTEM SETTINGS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-folder2-open nav-icon"></i>
+                            <span>DOCUMENTS</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="bi bi-hdd-rack nav-icon"></i>
+                            <span>CENTRAL SYSTEM</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Overlay -->
+        <div class="overlay" id="overlay"></div>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <button class="hamburger" id="openSidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="search-box">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search">
+                </div>
+
+                <div class="header-right">
+                    <button class="notif-btn">
+                        <i class="bi bi-bell"></i>
+                    </button>
+
+                    <div class="lang-selector">
+                        <img src="https://flagcdn.com/w40/gb.png" alt="English" class="flag">
+                        <select class="lang-select">
+                            <option>English</option>
+                        </select>
+                    </div>
+
+                    <div class="user-section dropdown">
+                        <button class="user-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="assets/img/usericon.png" alt="Moni Roy profile picture" class="user-avatar">
+                            <div class="user-info">
+                                <span class="user-name">Moni Roy</span>
+                                <span class="user-role">Lead HR</span>
+                            </div>
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i> Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i> Settings</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <div class="page-header">
+                    <button class="back-btn" onclick="history.back()">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <h2 class="page-title">Entries</h2>
+                </div>
+
+                <!-- Data Table Card -->
+                <div class="table-card">
+                    <!-- Table Header Actions -->
+                    <div class="table-header">
+                        <div class="table-filters">
+                            <div class="sort-section">
+                                <label class="sort-label">Sort by</label>
+                                <select class="filter-select">
+                                    <option>All Department</option>
+                                    <option>ITE</option>
+                                    <option>CS</option>
+                                    <option>IT</option>
+                                </select>
+                            </div>
+
+                            <div class="search-section">
+                                <i class="bi bi-search search-icon"></i>
+                                <input type="text" class="filter-search" placeholder="Search for a students by name or email">
+                            </div>
+                        </div>
+
+                        <div class="table-actions">
+                            <button class="export-btn">Export CSV</button>
+                            <button class="add-btn">
+                                Add Teachers
+                                <i class="bi bi-chevron-down ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Data Table -->
+                    <div class="table-responsive-lg">
+                        <table class="table data-table">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Dep ID</th>
+                                    <th>Department Name</th>
+                                    <th>Periods</th>
+                                    <th>Dep Head</th>
+                                    <th>Created At</th>
+                                    <th>Operations</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>D001</td>
+                                    <td>ITE</td>
+                                    <td>4</td>
+                                    <td>Seng Sokkhim</td>
+                                    <td>01 Jan 2024</td>
+                                    <td><a href="#" class="action-link">Edit / Delete</a></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>D002</td>
+                                    <td>CS</td>
+                                    <td>5</td>
+                                    <td>Song Deil</td>
+                                    <td>01 Jan 2024</td>
+                                    <td><a href="#" class="action-link">Edit / Delete</a></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>D003</td>
+                                    <td>IT</td>
+                                    <td>3</td>
+                                    <td>Heang Chan</td>
+                                    <td>01 Jan 2024</td>
+                                    <td><a href="#" class="action-link">Edit / Delete</a></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>D004</td>
+                                    <td>SE</td>
+                                    <td>4</td>
+                                    <td>Visal Sokhun</td>
+                                    <td>01 Jan 2024</td>
+                                    <td><a href="#" class="action-link">Edit / Delete</a></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>D005</td>
+                                    <td>DS</td>
+                                    <td>5</td>
+                                    <td>Din Veha</td>
+                                    <td>01 Jan 2024</td>
+                                    <td><a href="#" class="action-link">Edit / Delete</a></td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>D005</td>
+                                    <td>SC</td>
+                                    <td>6</td>
+                                    <td>Sour Chitra</td>
+                                    <td>01 Jan 2024</td>
+                                    <td><a href="#" class="action-link">Edit / Delete</a></td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>D005</td>
+                                    <td>ENG</td>
+                                    <td>8</td>
+                                    <td>Serm Rachna</td>
+                                    <td>01 Jan 2024</td>
+                                    <td><a href="#" class="action-link">Edit / Delete</a></td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>D005</td>
+                                    <td>NE</td>
+                                    <td>3</td>
+                                    <td>Kem Vileab</td>
+                                    <td>01 Jan 2024</td>
+                                    <td><a href="#" class="action-link">Edit / Delete</a></td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td>D005</td>
+                                    <td>SC</td>
+                                    <td>5</td>
+                                    <td>Horng Sokheng</td>
+                                    <td>01 Jan 2024</td>
+                                    <td><a href="#" class="action-link">Edit / Delete</a></td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td>D005</td>
+                                    <td>CHE</td>
+                                    <td>4</td>
+                                    <td>Morn Limhour</td>
+                                    <td>01 Jan 2024</td>
+                                    <td><a href="#" class="action-link">Edit / Delete</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <script src="assets/js/code.jquery.com_jquery-3.7.0.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/chart.umd.min.js"></script>
+    <script src="assets/js/script.js"></script>
+
+</body>
+
+</html>
