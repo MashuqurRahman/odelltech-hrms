@@ -6,186 +6,449 @@
       data-cities-url="{% url 'hr-app-load-designation' %}" id="personForm" autocomplete="off">
   {% csrf_token %}
 
-  <!-- Basic Information -->
-  <section class="form-section card-custom mb-4">
-    <h3 class="section-title">Basic Information</h3>
-    <div class="row g-3">
-      <div class="col-md-6">{{ form.name_en|as_crispy_field }}</div>
-      <div class="col-md-6">{{ form.name_bn|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.father_name_en|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.father_name_bn|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.mother_name_en|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.mother_name_bn|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.marital_status|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.spouse_name|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.gender|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.birth_date|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.nationality|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.nid|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.birth_certificate|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.mobile|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.email|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.blood_group|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.emergency_contact_no|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.emergency_contact_address|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.image|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.Religion|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.remarks|as_crispy_field }}</div>
+  <!-- PHOTO UPLOAD -->
+  <section class="form-section" aria-label="Employee Photo">
+    <div class="photo-upload-area">
+      <div class="photo-preview" id="photoPreview">
+        {% if form.instance.image %}
+          <img src="{{ form.instance.image.url }}" alt="Employee photo" id="previewImg">
+        {% else %}
+          <img src="{% static 'assets/img/user.png' %}" alt="Employee photo preview" id="previewImg">
+        {% endif %}
+      </div>
+      <div class="photo-upload-btn">
+        <label for="{{ form.image.id_for_label }}" class="btn btn-upload">
+          <i class="bi bi-cloud-arrow-up"></i> Change Photo
+        </label>
+        {% render_field form.image class="d-none" accept="image/*" %}
+      </div>
     </div>
   </section>
 
-  <!-- Employment Information -->
-  <section class="form-section card-custom mb-4">
+  <!-- PERSONAL INFORMATION -->
+  <section class="form-section" aria-label="Personal Information">
+    <h3 class="section-title">Personal Information</h3>
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.name_en.id_for_label }}" class="form-label-custom">Name (English)</label>
+          {% render_field form.name_en class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.name_bn.id_for_label }}" class="form-label-custom">Name (Bangla)</label>
+          {% render_field form.name_bn class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.gender.id_for_label }}" class="form-label-custom">Gender</label>
+          {% render_field form.gender class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.mobile.id_for_label }}" class="form-label-custom">Phone No</label>
+          {% render_field form.mobile class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.father_name_en.id_for_label }}" class="form-label-custom">Father's Name</label>
+          {% render_field form.father_name_en class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.father_name_bn.id_for_label }}" class="form-label-custom">Father's Name (Bangla)</label>
+          {% render_field form.father_name_bn class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.blood_group.id_for_label }}" class="form-label-custom">Blood Group</label>
+          {% render_field form.blood_group class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.email.id_for_label }}" class="form-label-custom">Email</label>
+          {% render_field form.email class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.mother_name_en.id_for_label }}" class="form-label-custom">Mother's Name</label>
+          {% render_field form.mother_name_en class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.mother_name_bn.id_for_label }}" class="form-label-custom">Mother's Name (Bangla)</label>
+          {% render_field form.mother_name_bn class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.Religion.id_for_label }}" class="form-label-custom">Religion</label>
+          {% render_field form.Religion class="form-select form-input" id="id_Religion" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.emergency_contact_address.id_for_label }}" class="form-label-custom">Emergency Contact Person</label>
+          {% render_field form.emergency_contact_address class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.marital_status.id_for_label }}" class="form-label-custom">Marital Status</label>
+          {% render_field form.marital_status class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.spouse_name.id_for_label }}" class="form-label-custom">Spouse Name</label>
+          {% render_field form.spouse_name class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.emergency_contact_no.id_for_label }}" class="form-label-custom">Emergency Contact Number</label>
+          {% render_field form.emergency_contact_no class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.nationality.id_for_label }}" class="form-label-custom">Nationality</label>
+          {% render_field form.nationality class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.nid.id_for_label }}" class="form-label-custom">NID Number</label>
+          {% render_field form.nid class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.birth_date.id_for_label }}" class="form-label-custom">Date of Birth</label>
+          {% render_field form.birth_date class="form-control form-input" type="date" id="id_birth_date" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.birth_certificate.id_for_label }}" class="form-label-custom">Birth Certificate</label>
+          {% render_field form.birth_certificate class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.remarks.id_for_label }}" class="form-label-custom">Remarks</label>
+          {% render_field form.remarks class="form-control form-input" %}
+        </div>
+      </div>
+
+      <!-- Present Address -->
+      <div class="col-12">
+        <div class="form-group-custom">
+          <label class="form-label-custom">Present Address</label>
+          <div class="row g-2 mt-1">
+            <div class="col-md-4">{% render_field form.present_house_no class="form-control form-input" placeholder="House No" %}</div>
+            <div class="col-md-4">{% render_field form.present_road_no class="form-control form-input" placeholder="Road No" %}</div>
+            <div class="col-md-4">{% render_field form.present_section_no class="form-control form-input" placeholder="Section No" %}</div>
+            <div class="col-md-4">{% render_field form.present_sector_no class="form-control form-input" placeholder="Sector No" %}</div>
+            <div class="col-md-4">{% render_field form.present_division class="form-select form-input" %}</div>
+            <div class="col-md-4">{% render_field form.present_district class="form-select form-input" %}</div>
+            <div class="col-md-4">{% render_field form.present_thana class="form-select form-input" %}</div>
+            <div class="col-md-4">{% render_field form.present_PostOffice class="form-control form-input" placeholder="Post Office" %}</div>
+            <div class="col-md-8">{% render_field form.present_area_name class="form-control form-input" placeholder="Area / Village Name" %}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Permanent Address -->
+      <div class="col-12">
+        <div class="form-group-custom">
+          <label class="form-label-custom">Permanent Address</label>
+          <div class="row g-2 mt-1">
+            <div class="col-md-4">{% render_field form.permanent_house_no class="form-control form-input" placeholder="House No" %}</div>
+            <div class="col-md-4">{% render_field form.permanent_road_no class="form-control form-input" placeholder="Road No" %}</div>
+            <div class="col-md-4">{% render_field form.permanent_section_no class="form-control form-input" placeholder="Section No" %}</div>
+            <div class="col-md-4">{% render_field form.permanent_sector_no class="form-control form-input" placeholder="Sector No" %}</div>
+            <div class="col-md-4">{% render_field form.permanent_division class="form-select form-input" %}</div>
+            <div class="col-md-4">{% render_field form.permanent_district class="form-select form-input" %}</div>
+            <div class="col-md-4">{% render_field form.permanent_thana class="form-select form-input" %}</div>
+            <div class="col-md-4">{% render_field form.permanent_PostOffice class="form-control form-input" placeholder="Post Office" %}</div>
+            <div class="col-md-8">{% render_field form.permanent_area_name class="form-control form-input" placeholder="Area / Village Name" %}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPLOYMENT INFORMATION -->
+  <section class="form-section" aria-label="Employment Information">
     <h3 class="section-title">Employment Information</h3>
     <div class="row g-3">
-      <div class="col-md-3">{{ form.sister_organization|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.branch|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.department|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.designation|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.shift_name|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.employee_code|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.leave_approver|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.tax|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.grade|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.joining_date|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.committed_operation|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.comitted_production_per_hour|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.user|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.working_place|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.duty_mode|as_crispy_field }}</div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.sister_organization.id_for_label }}" class="form-label-custom">Sister Organization</label>
+          {% render_field form.sister_organization class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.branch.id_for_label }}" class="form-label-custom">Branch</label>
+          {% render_field form.branch class="form-select form-input" id="id_branch" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.employee_code.id_for_label }}" class="form-label-custom">Employee ID</label>
+          {% render_field form.employee_code class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.department.id_for_label }}" class="form-label-custom">Department</label>
+          {% render_field form.department class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.designation.id_for_label }}" class="form-label-custom">Designation</label>
+          {% render_field form.designation class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.shift_name.id_for_label }}" class="form-label-custom">Shift</label>
+          {% render_field form.shift_name class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.leave_approver.id_for_label }}" class="form-label-custom">Leave Approver</label>
+          {% render_field form.leave_approver class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.tax.id_for_label }}" class="form-label-custom">Tax</label>
+          {% render_field form.tax class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.grade.id_for_label }}" class="form-label-custom">Grade</label>
+          {% render_field form.grade class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.joining_date.id_for_label }}" class="form-label-custom">Joining Date</label>
+          {% render_field form.joining_date class="form-control form-input" type="date" id="id_joining_date" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.duty_mode.id_for_label }}" class="form-label-custom">Duty Mode</label>
+          {% render_field form.duty_mode class="form-select form-input" id="id_duty_mode" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.committed_operation.id_for_label }}" class="form-label-custom">Committed Operation</label>
+          {% render_field form.committed_operation class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.comitted_production_per_hour.id_for_label }}" class="form-label-custom">Committed Production/Hour</label>
+          {% render_field form.comitted_production_per_hour class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.user.id_for_label }}" class="form-label-custom">User</label>
+          {% render_field form.user class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.working_place.id_for_label }}" class="form-label-custom">Working Place</label>
+          {% render_field form.working_place class="form-select form-input" %}
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Payroll Information -->
-  <section class="form-section card-custom mb-4">
+  <!-- PAYROLL INFORMATION -->
+  <section class="form-section" aria-label="Payroll Information">
     <h3 class="section-title">Payroll Information</h3>
     <div class="row g-3">
-      <div class="col-md-3">{{ form.gross_salary|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.bank_name|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.bank_ac|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.rocket_number|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.over_time|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.salary_mode|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.lunch_bill|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.ot_mode|as_crispy_field }}</div>
-      <div class="col-md-3">{{ form.fixed_ot_rate|as_crispy_field }}</div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.gross_salary.id_for_label }}" class="form-label-custom">Gross Salary</label>
+          {% render_field form.gross_salary class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.bank_name.id_for_label }}" class="form-label-custom">Bank Name</label>
+          {% render_field form.bank_name class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.bank_ac.id_for_label }}" class="form-label-custom">Bank Account</label>
+          {% render_field form.bank_ac class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.rocket_number.id_for_label }}" class="form-label-custom">Rocket Number</label>
+          {% render_field form.rocket_number class="form-control form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.over_time.id_for_label }}" class="form-label-custom">Over Time</label>
+          {% render_field form.over_time class="form-select form-input" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.salary_mode.id_for_label }}" class="form-label-custom">Salary Mode</label>
+          {% render_field form.salary_mode class="form-select form-input" id="id_salary_mode" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.lunch_bill.id_for_label }}" class="form-label-custom">Lunch Bill</label>
+          {% render_field form.lunch_bill class="form-select form-input" id="id_lunch_bill" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.ot_mode.id_for_label }}" class="form-label-custom">OT Mode</label>
+          {% render_field form.ot_mode class="form-select form-input" id="id_ot_mode" %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="form-group-custom">
+          <label for="{{ form.fixed_ot_rate.id_for_label }}" class="form-label-custom">Fixed OT Rate</label>
+          {% render_field form.fixed_ot_rate class="form-control form-input" %}
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Address -->
-  <section class="form-section card-custom mb-4">
-    <h3 class="section-title">Address</h3>
-    <div class="row g-3">
-      <div class="col-md-6">
-        <div class="repeater-block">
-          <h5 class="sub-section-title">Present Address</h5>
+  <!-- EDUCATIONAL INFORMATION -->
+  <section class="form-section" aria-label="Educational Information">
+    <h3 class="section-title">Educational Information</h3>
+    <div id="educationContainer">
+      {{ EducationFormset.management_form }}
+      {% for EducationForm in EducationFormset %}
+        {% for hidden in EducationForm.hidden_fields %}{{ hidden }}{% endfor %}
+        <div class="repeater-block" id="education_form">
           <div class="row g-3">
-            <div class="col-md-6">{{ form.present_house_no|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.present_road_no|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.present_section_no|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.present_sector_no|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.present_division|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.present_district|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.present_thana|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.present_PostOffice|as_crispy_field }}</div>
-            <div class="col-md-12">{{ form.present_area_name|as_crispy_field }}</div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Degree</label>
+                {% render_field EducationForm.degree class="form-control form-input" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-5">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Group / Department</label>
+                {% render_field EducationForm.group_department class="form-control form-input" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Passing Year</label>
+                {% render_field EducationForm.passing_year class="form-control form-input" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Grade Point</label>
+                {% render_field EducationForm.grade_point class="form-control form-input" %}
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="col-md-6">
-        <div class="repeater-block">
-          <h5 class="sub-section-title">Permanent Address</h5>
-          <div class="row g-3">
-            <div class="col-md-6">{{ form.permanent_house_no|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.permanent_road_no|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.permanent_section_no|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.permanent_sector_no|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.permanent_division|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.permanent_district|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.permanent_thana|as_crispy_field }}</div>
-            <div class="col-md-6">{{ form.permanent_PostOffice|as_crispy_field }}</div>
-            <div class="col-md-12">{{ form.permanent_area_name|as_crispy_field }}</div>
-          </div>
-        </div>
-      </div>
+      {% endfor %}
     </div>
+    <button type="button" class="btn btn-add-more" id="add_education">
+      <i class="bi bi-plus-circle-fill"></i> Add More
+    </button>
   </section>
 
-  <!-- Experience -->
-  <section class="form-section card-custom mb-4">
+  <!-- EXPERIENCE -->
+  <section class="form-section" aria-label="Experience">
     <h3 class="section-title">Experience</h3>
-    <div class="table-responsive">
-      <table class="table table-bordered" id="form-container-experience">
-        <thead>
-          <tr>
-            <th>Position</th>
-            <th>Organization</th>
-            <th>Employment Type</th>
-            <th>Responsibility</th>
-            <th>Joining Date</th>
-            <th>Release Date</th>
-          </tr>
-        </thead>
-        <tbody id="experience_table">
-          {{ ExperienceFormFormset.management_form }}
-          {% for ExperienceForm in ExperienceFormFormset %}
-            {% for hidden in ExperienceForm.hidden_fields %}{{ hidden }}{% endfor %}
-            <tr id="experience_form">
-              <td>{{ ExperienceForm.position|add_class:"form-control" }}</td>
-              <td>{{ ExperienceForm.organization|add_class:"form-control" }}</td>
-              <td>{{ ExperienceForm.employment_type|add_class:"form-control" }}</td>
-              <td>{{ ExperienceForm.responsibility|add_class:"form-control" }}</td>
-              <td>{% render_field ExperienceForm.joining_date class="form-control" placeholder='mm/dd/yyyy' %}</td>
-              <td>{% render_field ExperienceForm.release_date class="form-control" placeholder='mm/dd/yyyy' %}</td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+    <div id="experienceContainer">
+      {{ ExperienceFormFormset.management_form }}
+      {% for ExperienceForm in ExperienceFormFormset %}
+        {% for hidden in ExperienceForm.hidden_fields %}{{ hidden }}{% endfor %}
+        <div class="repeater-block" id="experience_form">
+          <div class="row g-3">
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Role / Position</label>
+                {% render_field ExperienceForm.position class="form-control form-input" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Organization</label>
+                {% render_field ExperienceForm.organization class="form-control form-input" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Employment Type</label>
+                {% render_field ExperienceForm.employment_type class="form-select form-input" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Start Date</label>
+                {% render_field ExperienceForm.joining_date class="form-control form-input" type="date" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Responsibility</label>
+                {% render_field ExperienceForm.responsibility class="form-control form-input" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">End Date</label>
+                {% render_field ExperienceForm.release_date class="form-control form-input" type="date" %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
     </div>
-    <div class="text-end">
-      <button class="btn btn-add-more" id="add_experience">+ Add More</button>
-    </div>
+    <button type="button" class="btn btn-add-more" id="add_experience">
+      <i class="bi bi-plus-circle-fill"></i> Add More
+    </button>
   </section>
 
-  <!-- Education -->
-  <section class="form-section card-custom mb-4">
-    <h3 class="section-title">Education</h3>
-    <div class="table-responsive">
-      <table class="table table-bordered">
-        <thead>
-          <tr>
-            <th>Degree</th>
-            <th>Group/Department</th>
-            <th>Grade Point</th>
-            <th>Passing Year</th>
-          </tr>
-        </thead>
-        <tbody id="education_table">
-          {{ EducationFormset.management_form }}
-          {% for EducationForm in EducationFormset %}
-            {% for hidden in EducationForm.hidden_fields %}{{ hidden }}{% endfor %}
-            <tr id="education_form">
-              <td>{{ EducationForm.degree|add_class:"form-control" }}</td>
-              <td>{{ EducationForm.group_department|add_class:"form-control" }}</td>
-              <td>{{ EducationForm.grade_point|add_class:"form-control" }}</td>
-              <td>{{ EducationForm.passing_year|add_class:"form-control" }}</td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-    <div class="text-end">
-      <button class="btn btn-add-more" id="add_education">+ Add More</button>
-    </div>
-  </section>
-
-  <!-- Skills -->
-  <section class="form-section card-custom mb-4">
+  <!-- SKILLS -->
+  <section class="form-section" aria-label="Skills">
     <h3 class="section-title">Skills</h3>
 
     {% if all_employee_skill %}
     <div class="table-responsive mb-3">
-      <table class="table table-bordered">
+      <table class="table data-table">
         <thead>
           <tr>
             <th>Skill</th>
@@ -200,92 +463,116 @@
         </thead>
         <tbody>
           {% for skill in all_employee_skill %}
-            <tr>
-              <td>{{ skill.skills }}</td>
-              <td>{{ skill.process.name }}</td>
-              <td>{{ skill.comitted_production_per_hour }}</td>
-              <td>{{ skill.hired_for_this }}</td>
-              <td>{{ skill.efficiency }}</td>
-              <td>{{ skill.smv }}</td>
-              <td>{{ skill.remarks }}</td>
-              <td>
-                <a class="action-link text-danger me-2" onclick="SweetDelete(event,this.href)"
-                   href="{% url 'employee-skill-delete' skill.id %}" title="Delete">
-                  <i class="bi bi-trash"></i>
-                </a>
-                <a class="action-link text-primary"
-                   href="{% url 'update_employee_skill' skill.id skill.employee.id %}" title="Edit">
-                  <i class="bi bi-pencil"></i>
-                </a>
-              </td>
-            </tr>
+          <tr>
+            <td>{{ skill.skills }}</td>
+            <td>{{ skill.process.name }}</td>
+            <td>{{ skill.comitted_production_per_hour }}</td>
+            <td>{{ skill.hired_for_this }}</td>
+            <td>{{ skill.efficiency }}</td>
+            <td>{{ skill.smv }}</td>
+            <td>{{ skill.remarks }}</td>
+            <td>
+              <a class="action-link text-danger me-2" onclick="SweetDelete(event,this.href)"
+                 href="{% url 'employee-skill-delete' skill.id %}" title="Delete">
+                <i class="bi bi-trash"></i>
+              </a>
+              <a class="action-link text-primary"
+                 href="{% url 'update_employee_skill' skill.id skill.employee.id %}" title="Edit">
+                <i class="bi bi-pencil"></i>
+              </a>
+            </td>
+          </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
     {% endif %}
 
-    <div class="table-responsive">
-      <table class="table table-bordered">
-        <thead>
-          <tr>
-            <th>Skill</th>
-            <th>Process</th>
-            <th>Committed Production/Hour</th>
-            <th>Hired for This</th>
-            <th>Efficiency (%)</th>
-            <th>SMV</th>
-            <th>Remarks</th>
-          </tr>
-        </thead>
-        <tbody id="skills_table">
-          {{ skills_formset.management_form }}
-          {% for skillsForm in skills_formset %}
-            {% for hidden in skillsForm.hidden_fields %}{{ hidden }}{% endfor %}
-            <tr id="skills_form">
-              <td style="min-width:200px;">{{ skillsForm.skills|add_class:"form-control skills" }}</td>
-              <td style="min-width:200px;">{{ skillsForm.process|add_class:"form-control process" }}</td>
-              <td>{{ skillsForm.comitted_production_per_hour|add_class:"form-control" }}</td>
-              <td>{{ skillsForm.hired_for_this|add_class:"form-control hired_for_this" }}</td>
-              <td>{{ skillsForm.efficiency|add_class:"form-control" }}</td>
-              <td>{{ skillsForm.smv|add_class:"form-control" }}</td>
-              <td>{{ skillsForm.remarks|add_class:"form-control" }}</td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+    <div id="skillsContainer">
+      {{ skills_formset.management_form }}
+      {% for skillsForm in skills_formset %}
+        {% for hidden in skillsForm.hidden_fields %}{{ hidden }}{% endfor %}
+        <div class="repeater-block" id="skills_form">
+          <div class="row g-3">
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Skill</label>
+                {% render_field skillsForm.skills class="form-select form-input skills" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Process</label>
+                {% render_field skillsForm.process class="form-select form-input process" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Committed Production/Hour</label>
+                {% render_field skillsForm.comitted_production_per_hour class="form-control form-input" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Hired for This</label>
+                {% render_field skillsForm.hired_for_this class="form-select form-input hired_for_this" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Efficiency (%)</label>
+                {% render_field skillsForm.efficiency class="form-control form-input" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2">
+              <div class="form-group-custom">
+                <label class="form-label-custom">SMV</label>
+                {% render_field skillsForm.smv class="form-control form-input" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Remarks</label>
+                {% render_field skillsForm.remarks class="form-control form-input" %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
     </div>
-    <div class="text-end">
-      <button class="btn btn-add-more" id="add_skills">+ Add More</button>
-    </div>
+    <button type="button" class="btn btn-add-more" id="add_skills">
+      <i class="bi bi-plus-circle-fill"></i> Add More
+    </button>
   </section>
 
-  <!-- Attendance Device -->
-  <section class="form-section card-custom mb-4">
-    <h3 class="section-title">Attendance Device Setup</h3>
-    <div class="table-responsive">
-      <table class="table table-bordered">
-        <thead>
-          <tr>
-            <th>Device</th>
-            <th>Biometric ID</th>
-          </tr>
-        </thead>
-        <tbody id="biometric_table">
-          {{ biometric_formset.management_form }}
-          {% for BiometricForm in biometric_formset %}
-            {% for hidden in BiometricForm.hidden_fields %}{{ hidden }}{% endfor %}
-            <tr id="biometric_form">
-              <td>{{ BiometricForm.device|add_class:"form-control" }}</td>
-              <td>{{ BiometricForm.biometric_id|add_class:"form-control" }}</td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+  <!-- ATTENDANCE DEVICE -->
+  <section class="form-section" aria-label="Attendance Device">
+    <h3 class="section-title">Attendance Device</h3>
+    <div id="attendanceContainer">
+      {{ biometric_formset.management_form }}
+      {% for BiometricForm in biometric_formset %}
+        {% for hidden in BiometricForm.hidden_fields %}{{ hidden }}{% endfor %}
+        <div class="repeater-block" id="biometric_form">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Device</label>
+                {% render_field BiometricForm.device class="form-select form-input" %}
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Biometric ID</label>
+                {% render_field BiometricForm.biometric_id class="form-control form-input" %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
     </div>
-    <div class="text-end">
-      <button class="btn btn-add-more" id="add_biometric_id">+ Add More</button>
-    </div>
+    <button type="button" class="btn btn-add-more" id="add_biometric_id">
+      <i class="bi bi-plus-circle-fill"></i> Add More
+    </button>
 
     <div class="row g-3 align-items-center mt-3">
       <div class="col-md-3">
@@ -299,12 +586,14 @@
         <label class="form-label-custom mb-0" for="biometric_ID_input">Biometric ID</label>
       </div>
       <div class="col-md-3">
-        <input type="text" id="biometric_ID_input" name="biometric_ID" class="form-control">
+        <input type="text" id="biometric_ID_input" name="biometric_ID" class="form-control form-input">
       </div>
     </div>
   </section>
 
-  <div class="form-submit-area text-center my-4">
+  <!-- SUBMIT -->
+  <div class="form-submit-area">
     <button type="submit" class="btn btn-submit">Update</button>
   </div>
+
 </form>

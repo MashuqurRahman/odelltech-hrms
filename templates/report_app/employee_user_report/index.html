@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
 {% load widget_tweaks %}
@@ -106,7 +106,7 @@
 </script>
 
 <script src="{% static 'js/hr_app/department/create.js' %} "></script>
-<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+<script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
 
 <!-- <script src="{% static 'js/payroll/intime_outtime_missing/create.js' %} "></script> -->
 <script>

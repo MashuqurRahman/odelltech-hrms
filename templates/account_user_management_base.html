@@ -1,4 +1,4 @@
-
+﻿
 
 {% load static %}
 {% comment %} {% load compress %} {% endcomment %}
@@ -16,12 +16,10 @@
     <meta content="Responsive HTML Business Template" name="description">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <!-- Google Fonts -->
-    <link href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css' rel='stylesheet'>
     <link href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css" rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="{% static 'assets/js/code.jquery.com_jquery-3.7.0.min.js' %}"></script>
 
     <!-- CSS style  links-->
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet"/>
 
 
     <link href="{% static 'css/apexcharts.css' %}" rel="stylesheet">
@@ -189,9 +187,7 @@
     </div>
 </section>
 <!-- main-area -->
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.all.min.js"></script>
 <!-- Js script links-->
 
 <!-- Js script links-->
@@ -205,7 +201,8 @@
 <script src="{% static 'js/jQuery.print.min.js' %}"></script>
 
 {% block JS %}
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="{% static 'assets/js/code.jquery.com_jquery-3.7.0.min.js' %}"></script>
 {% endblock JS %}
 </body>
 </html>
+

@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
 {% block title %}
@@ -218,7 +218,7 @@
 {% endblock meassage %}
 {% block JS %}
 
-<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+<script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
 <script type=text/javascript>
   $( document ).ready(function() {    
     $('select').select2();
@@ -247,3 +247,4 @@
 <script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
 
 {% endblock JS%}
+

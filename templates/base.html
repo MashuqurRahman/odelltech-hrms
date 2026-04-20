@@ -16,18 +16,16 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{% static 'assets/img/usericon.png' %}">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+    <!-- Fonts (self-hosted) -->
+    <link rel="stylesheet" href="{% static 'assets/fonts/nunito-sans.css' %}">
 
     <!--  CSS -->
-    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}" >
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}">
     <link rel="stylesheet" href="{% static 'assets/css/bootstrap-icons.min.css' %}">
-    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}" >
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
     <link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
+    <link rel="stylesheet" href="{% static 'assets/plugins/select2/select2.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/plugins/sweetalert2/sweetalert2.min.css' %}">
      {% block Style %}
 
     {% endblock Style %}
@@ -639,7 +637,7 @@
                     </button>
 
                     <div class="lang-selector">
-                        <img src="https://flagcdn.com/w40/gb.png" alt="English" class="flag">
+                        <img src="{% static 'assets/img/flags/gb.png' %}" alt="English" class="flag">
                         <select class="lang-select">
                             <option>English</option>
                         </select>
@@ -670,6 +668,7 @@
             <!-- Page Content -->
             <section class="page-content">
                 <div class="page-header">
+                    {% block PageBackBtn %}{% endblock PageBackBtn %}
                     <h2 class="page-title">{% block PageHeader %}Dashboard{% endblock PageHeader %}</h2>
                 </div>
 
@@ -692,9 +691,9 @@
     <script src="{% static 'assets/js/code.jquery.com_jquery-3.7.0.min.js' %}"></script>
     <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
     <script src="{% static 'assets/js/chart.umd.min.js' %}"></script>
+    <script src="{% static 'assets/plugins/select2/select2.min.js' %}"></script>
+    <script src="{% static 'assets/plugins/sweetalert2/sweetalert2.all.min.js' %}"></script>
     <script src="{% static 'assets/js/script.js' %}"></script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.all.min.js"></script>
 
   {% block JS %}
   {% endblock JS %}

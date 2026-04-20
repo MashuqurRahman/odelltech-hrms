@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load widget_tweaks %}
+
+{% block title %}Update Employee{% endblock title %}
+{% block PageHeader %}Update Employee{% endblock PageHeader %}
+
+{% block Style %}
+{% endblock Style %}
+
+
+{% block MainContent %}
+{% if request.user.is_superuser == True %}
+  {% include 'hr_app/employee/user_wise_update/superuser_employee_update.html' %}
+{% elif request.user.user_type == 'Mother_Organization_admin' %}
+  {% include 'hr_app/employee/user_wise_update/mother_user_employee_update.html' %}
+{% elif request.user.user_type == 'Sister_Organization_admin' %}
+  {% include 'hr_app/employee/user_wise_update/sister_user_employee_update.html' %}
+{% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+  {% include 'hr_app/employee/user_wise_update/update.html' %}
+{% endif %}
+{% endblock MainContent %}
+
+
+{% block meassage %}
+{% include 'notifications/notifications.html' %}
+{% endblock meassage %}
+
+
+{% block JS %}
+<script type="text/javascript">
+  var district_url = "{% url 'ajax_load_districts' %}"
+  var thana_url = "{% url 'ajax_load_thanas' %}"
+  var dept_url = "{% url 'hr-app-load-designation' %}"
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_attendance_device_url = "{% url 'branch-attendance-device-load' %}"
+  var load_shift_name_url = "{% url 'shift-name-load' %}"
+  var load_emp = "{% url 'employee-load' %}"
+  var load_work_place_url = "{% url 'work-place-load' %}"
+  var branchId = "{{request.user.branch.id}}"
+  var load_skills = "{% url 'ajax-skills-load' %}"
+  var load_skill_process = "{% url 'ajax-skill-process-load' %}"
+
+  $('#id_birth_date').attr("value", '{{form.birth_date.value|date:'c'}}');
+  $('#id_joining_date').attr("value", '{{form.joining_date.value|date:'c'}}');
+  $("#id_birth_date").attr("type", "date");
+  $("#id_joining_date").attr("type", "date");
+
+  $(document).ready(function () {
+    $("#id_lunch_bill").select2({});
+    $("#id_Religion").select2({});
+    $("#id_duty_mode").select2({});
+    $("#id_ot_mode").select2({});
+    $("#id_salary_mode").select2({});
+  });
+
+  $("#id_branch").change(function () {
+    var branchId = $(this).val();
+    $.ajax({
+      url: load_skills,
+      data: { 'branch': branchId },
+      success: function (data) {
+        $("#id_Skills").html(data);
+      }
+    });
+  });
+
+  function SweetDelete(e, href) {
+    e.preventDefault();
+    Swal.fire({
+      title: 'Are you sure?',
+      text: "You won't be able to revert this!",
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire('Deleted!', 'Your file has been deleted.', 'success');
+        location.href = href;
+      }
+    });
+  }
+</script>
+<script src="{% static 'js/hr_app/employee/create.js' %}"></script>
+{% endblock JS %}

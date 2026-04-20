@@ -4,11 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <title>Add Employee - HRMS | Human Resource Management System</title>
-
-    <meta name="description" content="HRMS Add Employee - Register new employees with personal, educational, employment information and documents.">
-    <meta name="keywords" content="HRMS, Add Employee, Employee Registration, HR Management, Employee Onboarding">
+    <!-- SEO Meta Tags -->
+    <title>Add Departments - HRMS | Human Resource Management System</title>
+    <meta name="description" content="Create and manage departments in your organization. Efficient HRMS department management interface for HR professionals.">
+    <meta name="keywords" content="HRMS, HR management, department management, employee management, human resources, organizational structure">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/img/favicon.png">
@@ -28,7 +29,6 @@
 </head>
 
 <body>
-
     <div class="wrapper">
         <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
@@ -141,12 +141,9 @@
         <!-- Overlay -->
         <div class="overlay" id="overlay"></div>
 
-
-        <!-- ========== MAIN CONTENT ========== -->
+        <!-- Main Content Area -->
         <main class="main-content">
-
             <!-- Top Header -->
-             
             <header class="top-header">
                 <button class="hamburger" id="openSidebar" aria-label="Open navigation menu">
                     <i class="bi bi-list"></i>
@@ -190,584 +187,166 @@
                 </div>
             </header>
 
-            <!-- BREADCRUMB -->
-            <nav class="breadcrumb-bar" aria-label="Breadcrumb">
-                <ol class="breadcrumb mb-0" itemscope itemtype="https://schema.org/BreadcrumbList">
-                    <li class="breadcrumb-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                        <a href="#" itemprop="item"><span itemprop="name">Dashboard</span></a>
-                        <meta itemprop="position" content="1">
-                    </li>
-                    <li class="breadcrumb-item active" aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                        <span itemprop="name">Add Employee</span>
-                        <meta itemprop="position" content="2">
-                    </li>
-                </ol>
-            </nav>
-
-            <!-- PAGE CONTENT -->
-            <div class="page-content">
-                <h2 class="page-title">Add Employee</h2>
-
-                <form id="addEmployeeForm" novalidate>
-
-                    <!-- PHOTO UPLOAD -->
-                    <section class="form-section" aria-label="Employee Photo">
-                        <div class="photo-upload-area">
-                            <div class="photo-preview" id="photoPreview">
-                                <img src="assets/img/user.png" alt="Employee photo preview" id="previewImg">
-                            </div>
-                            <div class="photo-upload-btn">
-                                <label for="photoInput" class="btn btn-upload">
-                                <i class="bi bi-cloud-arrow-up"></i> Upload Image
-                            </label>
-                                <input type="file" id="photoInput" class="d-none" accept="image/*" aria-label="Upload employee photo">
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- ===== PERSONAL INFORMATION ===== -->
-                    <section class="form-section" aria-label="Personal Information">
-                        <h3 class="section-title">Personal Information</h3>
-                        <div class="row g-3">
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="empName" class="form-label-custom">Name</label>
-                                    <input type="text" class="form-control form-input" id="empName" placeholder="" required>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="empGender" class="form-label-custom">Gender</label>
-                                    <select class="form-select form-input" id="empGender">
-                                    <option value="" selected disabled></option>
-                                    <option value="male">Male</option>
-                                    <option value="female">Female</option>
-                                    <option value="other">Other</option>
-                                </select>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="empPhone" class="form-label-custom">Phone No</label>
-                                    <input type="tel" class="form-control form-input" id="empPhone" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="fatherName" class="form-label-custom">Father's Name</label>
-                                    <input type="text" class="form-control form-input" id="fatherName" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="bloodGroup" class="form-label-custom">Blood Group</label>
-                                    <select class="form-select form-input" id="bloodGroup">
-                                    <option value="" selected disabled></option>
-                                    <option>A+</option>
-                                    <option>A-</option>
-                                    <option>B+</option>
-                                    <option>B-</option>
-                                    <option>AB+</option>
-                                    <option>AB-</option>
-                                    <option>O+</option>
-                                    <option>O-</option>
-                                </select>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="emailNumber" class="form-label-custom">Email Number</label>
-                                    <input type="email" class="form-control form-input" id="emailNumber" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="motherName" class="form-label-custom">Mother's Name</label>
-                                    <input type="text" class="form-control form-input" id="motherName" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="religion" class="form-label-custom">Religion</label>
-                                    <select class="form-select form-input" id="religion">
-                                    <option value="" selected disabled></option>
-                                    <option>Islam</option>
-                                    <option>Christianity</option>
-                                    <option>Hinduism</option>
-                                    <option>Buddhism</option>
-                                    <option>Other</option>
-                                </select>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="emergencyPerson" class="form-label-custom">Emergency Contact Person</label>
-                                    <input type="text" class="form-control form-input" id="emergencyPerson" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="maritalStatus" class="form-label-custom">Marital Status</label>
-                                    <select class="form-select form-input" id="maritalStatus">
-                                    <option value="" selected disabled></option>
-                                    <option>Single</option>
-                                    <option>Married</option>
-                                    <option>Divorced</option>
-                                    <option>Widowed</option>
-                                </select>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="spouseName" class="form-label-custom">Spouse Name</label>
-                                    <input type="text" class="form-control form-input" id="spouseName" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="emergencyContact" class="form-label-custom">Emergency Contact Number</label>
-                                    <input type="tel" class="form-control form-input" id="emergencyContact" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="nationality" class="form-label-custom">Nationality</label>
-                                    <input type="text" class="form-control form-input" id="nationality" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="nidNumber" class="form-label-custom">NID Number</label>
-                                    <input type="text" class="form-control form-input" id="nidNumber" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="tinNumber" class="form-label-custom">TIN Number</label>
-                                    <input type="text" class="form-control form-input" id="tinNumber" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="dob" class="form-label-custom">Date of Birth</label>
-                                    <input type="date" class="form-control form-input" id="dob">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="birthCertificate" class="form-label-custom">Birth Certificate</label>
-                                    <input type="text" class="form-control form-input" id="birthCertificate" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="bankAccount" class="form-label-custom">Bank Account Details</label>
-                                    <input type="text" class="form-control form-input" id="bankAccount" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-group-custom">
-                                    <label for="presentAddress" class="form-label-custom">Present Address</label>
-                                    <input type="text" class="form-control form-input" id="presentAddress" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-group-custom">
-                                    <label for="permanentAddress" class="form-label-custom">Permanent Address</label>
-                                    <input type="text" class="form-control form-input" id="permanentAddress" placeholder="">
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- ===== EDUCATIONAL INFORMATION ===== -->
-                    <section class="form-section" aria-label="Educational Information">
-                        <h3 class="section-title">Educational Information</h3>
-                        <div id="educationContainer">
-                            <div class="repeater-block">
-                                <div class="row g-3">
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Degree</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-5">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Organization</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-3">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Passing Year</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Final Result</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-5">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Document</label>
-                                            <div class="file-display">
-                                                <div class="file-info">
-                                                    <i class="bi bi-file-earmark-pdf-fill file-pdf-icon"></i>
-                                                    <div>
-                                                        <span class="file-name">Certificate</span>
-                                                        <span class="file-meta">PDF File &nbsp; 3.2MB</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-3">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom d-block">&nbsp;</label>
-                                            <label class="btn btn-upload-cert">
-                                            <i class="bi bi-cloud-arrow-up"></i> Upload Certificate
-                                            <input type="file" class="d-none" accept=".pdf,.doc,.docx,.jpg,.png">
-                                        </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <button type="button" class="btn btn-add-more" id="addEducation">
-                        <i class="bi bi-plus-circle-fill"></i> Add More
+            <!-- Page Content -->
+            <section class="page-content">
+                <div class="page-header">
+                    <button class="back-btn" onclick="history.back()" aria-label="Go back">
+                        <i class="bi bi-chevron-left"></i>
                     </button>
-                    </section>
+                    <h2 class="page-title">Create</h2>
+                </div>
 
-                    <!-- ===== CERTIFICATIONS ===== -->
-                    <section class="form-section" aria-label="Certifications">
-                        <h3 class="section-title">Certifications</h3>
-                        <div id="certificationContainer">
-                            <div class="repeater-block">
-                                <div class="row g-3">
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Title</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Date</label>
-                                            <input type="date" class="form-control form-input">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Organization</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Validity</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Document</label>
-                                            <div class="file-display">
-                                                <div class="file-info">
-                                                    <i class="bi bi-file-earmark-pdf-fill file-pdf-icon"></i>
-                                                    <div>
-                                                        <span class="file-name">Certificate</span>
-                                                        <span class="file-meta">PDF File &nbsp; 3.2MB</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-3">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom d-block">&nbsp;</label>
-                                            <label class="btn btn-upload-cert">
-                                            <i class="bi bi-cloud-arrow-up"></i> Upload Certificate
-                                            <input type="file" class="d-none" accept=".pdf,.doc,.docx,.jpg,.png">
-                                        </label>
-                                        </div>
-                                    </div>
-                                </div>
+                <!-- Form Card -->
+                <article class="form-card">
+                    <h3 class="form-title">Create New Entry</h3>
+
+                    <form id="departmentForm" novalidate>
+                        <!-- Row 1 -->
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="deptName" class="field-label">Name</label>
+                                <input type="text" id="deptName" name="deptName" class="form-input" placeholder="Name">
+                            </div>
+                            <div class="form-field">
+                                <label for="position" class="field-label">Position</label>
+                                <select id="position" name="position" class="form-select">
+                                    <option value="">Position</option>
+                                    <option value="manager">Manager</option>
+                                    <option value="supervisor">Supervisor</option>
+                                    <option value="lead">Team Lead</option>
+                                    <option value="coordinator">Coordinator</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="createdAt" class="field-label">Created At</label>
+                                <select id="createdAt" name="createdAt" class="form-select">
+                                    <option value="">Created At</option>
+                                    <option value="today">Today</option>
+                                    <option value="yesterday">Yesterday</option>
+                                    <option value="this-week">This Week</option>
+                                    <option value="this-month">This Month</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="period1" class="field-label">Period</label>
+                                <select id="period1" name="period1" class="form-select">
+                                    <option value="">Period</option>
+                                    <option value="q1">Q1</option>
+                                    <option value="q2">Q2</option>
+                                    <option value="q3">Q3</option>
+                                    <option value="q4">Q4</option>
+                                    <option value="annual">Annual</option>
+                                </select>
                             </div>
                         </div>
-                        <button type="button" class="btn btn-add-more" id="addCertification">
-                        <i class="bi bi-plus-circle-fill"></i> Add More
-                    </button>
-                    </section>
 
-                    <!-- ===== EMPLOYMENT INFORMATION ===== -->
-                    <section class="form-section" aria-label="Employment Information">
-                        <h3 class="section-title">Employment Information</h3>
-                        <div class="row g-3">
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="motherOrg" class="form-label-custom">Mother Organization</label>
-                                    <input type="text" class="form-control form-input" id="motherOrg" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="employeeId" class="form-label-custom">Employee ID</label>
-                                    <input type="text" class="form-control form-input" id="employeeId" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="empStatus" class="form-label-custom">Employment Status</label>
-                                    <select class="form-select form-input" id="empStatus">
-                                    <option value="" selected disabled></option>
-                                    <option>Active</option>
-                                    <option>Inactive</option>
-                                    <option>Probation</option>
-                                    <option>Terminated</option>
+                        <!-- Row 2 -->
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="yearStart1" class="field-label">Year Start</label>
+                                <select id="yearStart1" name="yearStart1" class="form-select">
+                                    <option value="">Year Start</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
                                 </select>
-                                </div>
                             </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="sisterOrg" class="form-label-custom">Sister Organization</label>
-                                    <input type="text" class="form-control form-input" id="sisterOrg" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="department" class="form-label-custom">Department</label>
-                                    <select class="form-select form-input" id="department">
-                                    <option value="" selected disabled></option>
-                                    <option>Finance</option>
-                                    <option>HR</option>
-                                    <option>IT</option>
-                                    <option>Marketing</option>
-                                    <option>Operations</option>
+                            <div class="form-field">
+                                <label for="yearEnd1" class="field-label">Year End</label>
+                                <select id="yearEnd1" name="yearEnd1" class="form-select">
+                                    <option value="">Year End</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                    <option value="2028">2028</option>
                                 </select>
-                                </div>
                             </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="joiningDate" class="form-label-custom">Joining Date</label>
-                                    <input type="date" class="form-control form-input" id="joiningDate">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="branch" class="form-label-custom">Branch</label>
-                                    <input type="text" class="form-control form-input" id="branch" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="designation" class="form-label-custom">Designation</label>
-                                    <input type="text" class="form-control form-input" id="designation" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="leaveApprover1" class="form-label-custom">Leave Approver</label>
-                                    <select class="form-select form-input" id="leaveApprover1">
-                                    <option value="" selected disabled></option>
-                                    <option>Manager A</option>
-                                    <option>Manager B</option>
+                            <div class="form-field">
+                                <label for="yearEnd2" class="field-label">Year End</label>
+                                <select id="yearEnd2" name="yearEnd2" class="form-select">
+                                    <option value="">Year End</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                    <option value="2028">2028</option>
                                 </select>
-                                </div>
                             </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="grade" class="form-label-custom">Grade</label>
-                                    <input type="text" class="form-control form-input" id="grade" placeholder="">
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="shift" class="form-label-custom">Shift</label>
-                                    <select class="form-select form-input" id="shift">
-                                    <option value="" selected disabled></option>
-                                    <option>Morning</option>
-                                    <option>Evening</option>
-                                    <option>Night</option>
+                            <div class="form-field">
+                                <label for="period2" class="field-label">Period</label>
+                                <select id="period2" name="period2" class="form-select">
+                                    <option value="">Period</option>
+                                    <option value="q1">Q1</option>
+                                    <option value="q2">Q2</option>
+                                    <option value="q3">Q3</option>
+                                    <option value="q4">Q4</option>
+                                    <option value="annual">Annual</option>
                                 </select>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="leaveApprover2" class="form-label-custom">Leave Approver</label>
-                                    <select class="form-select form-input" id="leaveApprover2">
-                                    <option value="" selected disabled></option>
-                                    <option>Manager A</option>
-                                    <option>Manager B</option>
-                                </select>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label for="dutyMode" class="form-label-custom">Duty Mode</label>
-                                    <select class="form-select form-input" id="dutyMode">
-                                    <option value="" selected disabled></option>
-                                    <option>On-Site</option>
-                                    <option>Remote</option>
-                                    <option>Hybrid</option>
-                                </select>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div class="form-group-custom">
-                                    <label class="form-label-custom">Document</label>
-                                    <div class="file-display">
-                                        <div class="file-info">
-                                            <i class="bi bi-file-earmark-pdf-fill file-pdf-icon"></i>
-                                            <div>
-                                                <span class="file-name">Appointment Letter</span>
-                                                <span class="file-meta">PDF File &nbsp; 3.2MB</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-6 col-lg-3">
-                                <div class="form-group-custom">
-                                    <label class="form-label-custom d-block">&nbsp;</label>
-                                    <label class="btn btn-upload-doc">
-                                    <i class="bi bi-cloud-arrow-up"></i> Upload Documents
-                                    <input type="file" class="d-none" accept=".pdf,.doc,.docx">
-                                </label>
-                                </div>
                             </div>
                         </div>
-                    </section>
 
-                    <!-- ===== EXPERIENCE ===== -->
-                    <section class="form-section" aria-label="Experience">
-                        <h3 class="section-title">Experience</h3>
-                        <div id="experienceContainer">
-                            <div class="repeater-block">
-                                <div class="row g-3">
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Role</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Organization</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Employment Type</label>
-                                            <select class="form-select form-input">
-                                            <option value="" selected disabled></option>
-                                            <option>Full Time</option>
-                                            <option>Part Time</option>
-                                            <option>Contract</option>
-                                            <option>Internship</option>
-                                        </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Start Date</label>
-                                            <input type="date" class="form-control form-input">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Responsibility</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Cause of Leave</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">End Date</label>
-                                            <input type="date" class="form-control form-input">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Documents</label>
-                                            <div class="file-display">
-                                                <div class="file-info">
-                                                    <i class="bi bi-file-earmark-pdf-fill file-pdf-icon"></i>
-                                                    <div>
-                                                        <span class="file-name">Appointment Letter</span>
-                                                        <span class="file-meta">PDF File &nbsp; 3.2MB</span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6 col-lg-3">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom d-block">&nbsp;</label>
-                                            <label class="btn btn-upload-doc">
-                                            <i class="bi bi-cloud-arrow-up"></i> Upload Documents
-                                            <input type="file" class="d-none" accept=".pdf,.doc,.docx">
-                                        </label>
-                                        </div>
-                                    </div>
-                                </div>
+                        <!-- Row 3 -->
+                        <div class="form-grid">
+                            <div class="form-field">
+                                <label for="yearStart2" class="field-label">Year Start</label>
+                                <select id="yearStart2" name="yearStart2" class="form-select">
+                                    <option value="">Year Start</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="yearEnd3" class="field-label">Year End</label>
+                                <select id="yearEnd3" name="yearEnd3" class="form-select">
+                                    <option value="">Year End</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                    <option value="2028">2028</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="yearEnd4" class="field-label">Year End</label>
+                                <select id="yearEnd4" name="yearEnd4" class="form-select">
+                                    <option value="">Year End</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                    <option value="2028">2028</option>
+                                </select>
                             </div>
                         </div>
-                        <button type="button" class="btn btn-add-more" id="addExperience">
-                        <i class="bi bi-plus-circle-fill"></i> Add More
-                    </button>
-                    </section>
 
-                    <!-- ===== ATTENDANCE DEVICE ===== -->
-                    <section class="form-section" aria-label="Attendance Device">
-                        <h3 class="section-title">Attendance Device</h3>
-                        <div id="attendanceContainer">
-                            <div class="repeater-block">
-                                <div class="row g-3">
-                                    <div class="col-12 col-md-6">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Device</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                    <div class="col-12 col-md-6">
-                                        <div class="form-group-custom">
-                                            <label class="form-label-custom">Biometric ID</label>
-                                            <input type="text" class="form-control form-input" placeholder="">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                        <!-- Submit Button -->
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">
+                                <span class="btn-text">Submit</span>
+                                <span class="btn-spinner d-none">
+                                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                                    Submitting...
+                                </span>
+                            </button>
                         </div>
-                        <button type="button" class="btn btn-add-more" id="addAttendance">
-                        <i class="bi bi-plus-circle-fill"></i> Add More
-                    </button>
-                    </section>
-
-                    <!-- ===== SUBMIT ===== -->
-                    <div class="form-submit-area">
-                        <button type="submit" class="btn btn-submit" id="submitBtn"> Submit </button>
-                    </div>
-
-                </form>
-            </div>
+                    </form>
+                </article>
+            </section>
         </main>
     </div>
+
+
 
     <script src="assets/js/code.jquery.com_jquery-3.7.0.min.js"></script>
     <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/chart.umd.min.js"></script>
     <script src="assets/js/script.js"></script>
-
-
 </body>
 
 </html>

@@ -4,11 +4,78 @@
 {% load widget_tweaks %}
 
 {% block title %}Update Employee{% endblock title %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
 {% block PageHeader %}Update Employee{% endblock PageHeader %}
 
 {% block Style %}
-<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<style>
+  /* Form input styling for crispy fields on update page */
+  .card-custom .form-control,
+  .card-custom .form-select {
+    background-color: #CFE3E7 !important;
+    border-color: #CFE3E7 !important;
+    border-radius: 6px;
+  }
+  .card-custom .form-control:focus,
+  .card-custom .form-select:focus {
+    background-color: #fff !important;
+    border-color: #0f7b6c !important;
+    box-shadow: 0 0 0 0.2rem rgba(15,123,108,.15) !important;
+  }
+  /* Select2 overrides */
+  .card-custom .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border-color: #CFE3E7 !important;
+    height: calc(1.5em + .75rem + 2px);
+    border-radius: 6px;
+  }
+  .card-custom .select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: calc(1.5em + .75rem);
+    color: #022D36;
+  }
+  .card-custom .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: calc(1.5em + .75rem);
+  }
+  /* Add More button */
+  .btn-add-more {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    border-radius: 20px !important;
+    background: #0f7b6c !important;
+    color: #fff !important;
+    border: none !important;
+    padding: 8px 20px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: background .2s !important;
+  }
+  .btn-add-more:hover {
+    background: #375A64 !important;
+    color: #fff !important;
+  }
+  /* Section label styling */
+  .card-custom label {
+    color: #022D36;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  /* Current image preview */
+  .current-photo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .current-photo-wrap img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #CFE3E7;
+  }
+</style>
 {% endblock Style %}
 
 

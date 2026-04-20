@@ -9,6 +9,10 @@ class MotherOrganizationForm(BSModalModelForm):
         ('False', 'No')
     )
     has_sister_concern = forms.ChoiceField(choices=choicess, widget=(forms.RadioSelect(attrs={'class': 'inline'})))
+
+    def clean_has_sister_concern(self):
+        return self.cleaned_data['has_sister_concern'] == 'True'
+
     class Meta:
         model = mother_organization_models.MotherOrganizations
         fields = ('__all__')

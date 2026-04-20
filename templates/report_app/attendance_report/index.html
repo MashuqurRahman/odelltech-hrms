@@ -1,10 +1,9 @@
-{% extends "base.html" %}
+﻿{% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
 
 
 {% block Style %}
-<link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/sweetalert2@10.10.1/dist/sweetalert2.min.css'>
  <style>
 
     .right{
@@ -39,8 +38,6 @@
     }
   
   </style>
-  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
 
 {% endblock Style %}
@@ -159,7 +156,7 @@
 {% include 'notifications/notifications.html' %}     
 {% endblock meassage %}
 {% block JS %}
-<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+<script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
 <script type=text/javascript>
   
   var load_sister_organization_url = "{% url 'sister-organization-load' %}"
@@ -219,4 +216,5 @@ $('#id_department').attr("class","select2")
 $('#id_designations').attr("class","select2")
 </script>
 {% endblock JS%}
+
 

@@ -1,4 +1,4 @@
-{% extends "factory_base.html" %}
+﻿{% extends "factory_base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
 {% block title %}
@@ -185,7 +185,7 @@
 {% endblock meassage %}
 {% block JS %}
 
-<script type="text/javascript" src="https://unpkg.com/xlsx@0.15.1/dist/xlsx.full.min.js"></script>
+<script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
 
 <script type=text/javascript>
   
@@ -217,4 +217,5 @@
 <script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
 
 {% endblock JS%}
+
 
