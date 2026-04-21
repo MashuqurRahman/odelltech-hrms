@@ -123,111 +123,83 @@ def department_index_view(request):
 
         
         if request.user.user_type == 'Sister_Organization_admin':
-            if request.method == 'POST':
-                form = global_forms.SisterAdminSearchForms(request.POST)
-                notification=global_function.notifications(request)
-                if form.is_valid():
-                    branch_id = form.cleaned_data['branch']
-                    department_list = department_models.Departments.all_objects.filter(branch__id = branch_id.id)
-                    form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id = request.user.sister_organization_id).order_by('name_en')
-                    context = {
-                        'department_list':department_list,
-                        'form': form,
-                        'notification':notification,
-                    }
-                    return render(request,'hr_app/department/index.html',context)
+            notification = global_function.notifications(request)
+            form = global_forms.SisterAdminSearchForms(request.POST or None)
+            form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id=request.user.sister_organization_id).order_by('name_en')
+            if request.method == 'POST' and form.is_valid():
+                branch_id = form.cleaned_data['branch']
+                department_list = department_models.Departments.all_objects.filter(branch__id=branch_id.id)
             else:
-                form = global_forms.SisterAdminSearchForms()
-                notification=global_function.notifications(request)
-                form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id = request.user.sister_organization_id).order_by('name_en')
                 department_list = department_models.Departments.all_objects.filter(sister_organization=request.user.sister_organization)
-                page = request.GET.get('page', 1)
-                paginator = Paginator(department_list, 100)
-                try:
-                    departments = paginator.page(page)
-                except PageNotAnInteger:
-                    departments = paginator.page(1)
-                except EmptyPage:
-                    departments = paginator.page(paginator.num_pages)
+            page = request.GET.get('page', 1)
+            paginator = Paginator(department_list, 100)
+            try:
+                departments = paginator.page(page)
+            except PageNotAnInteger:
+                departments = paginator.page(1)
+            except EmptyPage:
+                departments = paginator.page(paginator.num_pages)
             context = {
                 'form': form,
-                'department_list':departments,
-                'notification':notification,
+                'department_list': departments,
+                'notification': notification,
             }
-            return render(request,'hr_app/department/index.html',context)
+            return render(request, 'hr_app/department/index.html', context)
 
         
         if request.user.user_type == 'Mother_Organization_admin':
-            if request.method == 'POST':
-                form = global_forms.MotherAdminSearchForms(request.POST)
-                notification=global_function.notifications(request)
-                if form.is_valid():
-                    sister_organization_id = form.cleaned_data['sister_organization']
-                    branch_id = form.cleaned_data['branch']
-                    department_list = department_models.Departments.all_objects.filter(sister_organization__id = sister_organization_id.id, branch__id = branch_id.id)
-                    form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id).order_by('name_en')
-                    context = {
-                        'department_list':department_list,
-                        'form': form,
-                        'notification':notification,
-                    }
-                    return render(request,'hr_app/department/mother_user_index.html',context)
+            notification = global_function.notifications(request)
+            form = global_forms.MotherAdminSearchForms(request.POST or None)
+            form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id=request.user.mother_organization_id).order_by('name_en')
+            if request.method == 'POST' and form.is_valid():
+                sister_organization_id = form.cleaned_data['sister_organization']
+                branch_id = form.cleaned_data['branch']
+                department_list = department_models.Departments.all_objects.filter(
+                    sister_organization__id=sister_organization_id.id, branch__id=branch_id.id)
             else:
-                form = global_forms.MotherAdminSearchForms()
-                notification=global_function.notifications(request)
-                form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id).order_by('name_en')
-                department_list = department_models.Departments.all_objects.filter(mother_organization__id = request.user.mother_organization_id)
-                page = request.GET.get('page', 1)
-                paginator = Paginator(department_list, 100)
-                try:
-                    departments = paginator.page(page)
-                except PageNotAnInteger:
-                    departments = paginator.page(1)
-                except EmptyPage:
-                    departments = paginator.page(paginator.num_pages)
+                department_list = department_models.Departments.all_objects.filter(mother_organization__id=request.user.mother_organization_id)
+            page = request.GET.get('page', 1)
+            paginator = Paginator(department_list, 100)
+            try:
+                departments = paginator.page(page)
+            except PageNotAnInteger:
+                departments = paginator.page(1)
+            except EmptyPage:
+                departments = paginator.page(paginator.num_pages)
             context = {
                 'form': form,
-                'department_list':departments,
-                'notification':notification,
+                'department_list': departments,
+                'notification': notification,
             }
-            return render(request,'hr_app/department/mother_user_index.html',context)
+            return render(request, 'hr_app/department/mother_user_index.html', context)
 
 
 
         if request.user.is_superuser == True:
-            if request.method == 'POST':
-                print('S')
-                form = global_forms.SuperUserSearchForms(request.POST)
-                if form.is_valid():
-                    mother_organization_id = form.cleaned_data['mother_organization']
-                    sister_organization_id = form.cleaned_data['sister_organization']
-                    branch_id = form.cleaned_data['branch']
-
-                    department_list = department_models.Departments.all_objects.filter(mother_organization__id = mother_organization_id.id,sister_organization__id = sister_organization_id.id, branch__id = branch_id.id)
-                    
-                    context = {
-                        'department_list':department_list,
-                        'form': form
-                    }
-                    return render(request,'hr_app/department/index.html',context)
+            form = global_forms.SuperUserSearchForms(request.POST or None)
+            if request.method == 'POST' and form.is_valid():
+                mother_organization_id = form.cleaned_data['mother_organization']
+                sister_organization_id = form.cleaned_data['sister_organization']
+                branch_id = form.cleaned_data['branch']
+                department_list = department_models.Departments.all_objects.filter(
+                    mother_organization__id=mother_organization_id.id,
+                    sister_organization__id=sister_organization_id.id,
+                    branch__id=branch_id.id)
             else:
-                form = global_forms.SuperUserSearchForms()
                 department_list = department_models.Departments.all_objects.all()
-                page = request.GET.get('page', 1)
-                paginator = Paginator(department_list, 100)
-                try:
-                    departments = paginator.page(page)
-                except PageNotAnInteger:
-                    departments = paginator.page(1)
-                except EmptyPage:
-                    departments = paginator.page(paginator.num_pages)
-                
+            page = request.GET.get('page', 1)
+            paginator = Paginator(department_list, 100)
+            try:
+                departments = paginator.page(page)
+            except PageNotAnInteger:
+                departments = paginator.page(1)
+            except EmptyPage:
+                departments = paginator.page(paginator.num_pages)
             context = {
                 'form': form,
-                'department_list':departments,
-                
+                'department_list': departments,
             }
-            return render(request,'hr_app/department/index.html',context)
+            return render(request, 'hr_app/department/index.html', context)
         
     else:
         return render(request, 'permission_app/permission_denied/index.html', {'user_permission_list': user_permission_list})

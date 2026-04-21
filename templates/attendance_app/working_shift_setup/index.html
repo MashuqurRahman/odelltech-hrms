@@ -1,21 +1,19 @@
 {% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
+{% load widget_tweaks %}
 
-{% block title %}
-<title>Work Shift</title>
-{% endblock title %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Work Shift{% endblock %}
+
 {% block Style %}
 <style>
-  .search {
-    width: 94%!important;
-  }
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; }
 </style>
-
 {% endblock Style %}
 
 {% block MainContent %}
-
 
 {% if messages %}
   {% for message in messages %}
@@ -25,324 +23,118 @@
   {% endfor %}
 {% endif %}
 
-
-{% if request.user.is_superuser == True %}
-<div class="contents">
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Work Shift</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          <div class="add-btn">
-           
-            <a href="{% url 'working-shift-setup-create' %}"> 
-              <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-                <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                Work Shift
-              </button>
-              
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  <div class="table-header bg-white">
-    <form method="post" id="personForm" data-cities-url="" novalidate>
+{% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' %}
+<div class="table-card mb-3">
+  <div class="table-header">
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
       {% csrf_token %}
-      
-      <div class="row">
-        <div class="col-md-12">
-          <div class="row">
-            <div class="col-md-3 fw-bold">
-              {{form.mother_organization|as_crispy_field }}
-            </div> 
-            <div class="col-md-3 fw-bold">
-              {{form.sister_organization|as_crispy_field }}
-            </div> 
-            <div class="col-md-2 fw-bold">
-              {{form.branch|as_crispy_field }}
-            </div> 
-            <div class="col-md-1" style="margin-top: 31px;">
-              <button type="submit" class="cus-btn">Show</button>
-            </div>
-          </div>
+      {% if request.user.is_superuser %}
+        <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
+          {% render_field form.mother_organization class="form-select form-input" %}
         </div>
-      </div>
-    </form>
-  </div>
-</div>
-
-{% endif %} 
-
-
-{% if request.user.user_type == 'Mother_Organization_admin' %}
-<div class="contents">
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Work Shift</h4>
-          </div>
+        <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+          {% render_field form.sister_organization class="form-select form-input" %}
         </div>
-        <div class="col-md-8">
-          <div class="add-btn">
-              <a href="{% url 'working-shift-setup-create' %}"> 
-                <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-                  <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                  Work Shift
-                </button>
-              </a>
-          </div>
+      {% elif request.user.user_type == 'Mother_Organization_admin' %}
+        <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+          {% render_field form.sister_organization class="form-select form-input" %}
         </div>
-      </div>
-    </div>
-    <div class="table-header bg-white">
-      <form method="post" id="personForm" data-cities-url="" novalidate>
-        {% csrf_token %}
-        
-        <div class="row">
-          <div class="col-md-12">
-            <div class="row">
-              <div class="col-md-3 fw-bold">
-                {{form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-2 fw-bold">
-                {{form.branch|as_crispy_field }}
-              </div> 
-              <div class="col-md-1" style="margin-top: 31px;">
-                <button type="submit" class="cus-btn">Show</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-{% endif %} 
-
-
-{% if request.user.user_type == 'Sister_Organization_admin' %}
-<div class="contents">
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Work Shift</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          <div class="add-btn">
-            <a href="{% url 'working-shift-setup-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-                <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                Work Shift
-            </button></a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="table-header bg-white">
-      <form method="post" id="personForm" data-cities-url="" novalidate>
-        {% csrf_token %}
-          <div class="row">
-            <div class="col-md-12">
-              <div class="row">
-                <div class="col-md-2 fw-bold">
-                  {{form.branch|as_crispy_field }}
-                </div> 
-                <div class="col-md-1" style="margin-top: 31px;">
-                  <button type="submit" class="cus-btn">Show</button>
-                </div>
-            </div>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-{% endif %} 
-
-
-{% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-<div class="contents">
-
-{% endif %} 
-
-
-
-
-{% if working_shift_list %}
-<div class="table-area">
-
-  <!-- table-title -->
-  <div class="table-title">
-    <div class="row">
-      <div class="col-md-4">
-        <div class="depertment-name">
-          <h4>Work Shift</h4>
-        </div>
-      </div>
-    
-    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-    {% if 'working_shift_setup_add' in user_permission_list %}
-    <div class="col-md-8">
-        <div class="add-btn">
-          <a href="{% url 'working-shift-setup-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-              <i class="fa fa-plus-circle" aria-hidden="true"></i>
-              Work Shift
-          </button></a>
-        </div>
+      {% endif %}
+      {% if request.user.is_superuser or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' %}
+      <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field form.branch class="form-select form-input" %}
       </div>
       {% endif %}
-    {% endif %} 
-  </div>
-  </div>
-
-
-  <!-- table-title -->
-    <div class="table-header">
-      <div class="row">
-        <div class="col-md-3">
-          <div class="data-search">
-            <div class="input-group search">
-              <input type="search" class="form-control" id="searchWorkingShift" placeholder="Search...">
-              <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
-            </div>
-          </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
       </div>
+    </form>
+    <div class="table-actions">
+      <a href="{% url 'working-shift-setup-create' %}" class="add-btn"><i class="bi bi-plus-lg me-1"></i> Add Work Shift</a>
     </div>
-    <div class="tables table-responsive" id="working-shift">
-        <table class="table  table-striped table-hover">
-            <thead>
-              <tr>
-                <th class="text-center">SL No</th>
-                <th>Mother Organization</th>
-                <th>Sister Organization</th>
-                <th>Branch</th>
-                <th>Work Shift</th>
-                <th> Start Time</th>
-                <th> End Time</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-            {% for working_shift in working_shift_list  %}
-                <tr>
-                  <td class="text-center">{{forloop.counter}}</td>
-                  <td>{{ working_shift.mother_organization }}</td>
-                  <td>{{ working_shift.sister_organization }}</td>
-                  <td>{{ working_shift.branch }}</td>
-                  <td>{{ working_shift.shift_name }}</td>
-                  <td>{{ working_shift.start_time }}</td>
-                  <td>{{ working_shift.end_time }}</td>
-              
-                  <td>
-                    <ul class="action">
-                      {% if 'working_shift_setup_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                        <li>
-                            <a type="button" href="{% url 'working-shift-setup-update' working_shift.id %}">
-                              <i class="fa fa-pencil" aria-hidden="true"></i>
-                              
-                            </a>
-                          </li>
-                        {% endif %}
-
-                        {% if 'working_shift_setup_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                        <li>
-                            <a  onclick="SweetDelete(event,this.href)" href="{% url 'working-shift-setup-delete' working_shift.id %}">
-                                <i class="fa fa-trash" aria-hidden="true"></i>
-                                
-                            </a>
-                        </li>
-                        {% endif %}
-                    </ul>
-                  </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
+  </div>
 </div>
-        
+{% endif %} 
 
-<div class="table-footer">
-    {% if working_shift_list.has_other_pages %}
-    <nav aria-label="Page navigation example">
-    <ul class="pagination justify-content-end">
-        {% if working_shift_list.has_previous %}
-          <li class="page-item" >
-                <a href="?page={{ working_shift_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
-            </li>
-          {% if working_shift_list.number > 3 %}
-          <li class="page-item">
-            <a class="page-link" href="?page=1">1</a>
-          </li>
-            {% if working_shift_list.number > 4 %}
 
-            <li class="page-item">
-            <span class="page-link">...</span>
-            </li>
+
+
+<div class="table-card">
+  <div class="table-responsive-lg" id="working-shift">
+    <table class="table data-table">
+      <thead>
+        <tr>
+          <th>SL No</th>
+          <th>Mother Organization</th>
+          <th>Sister Organization</th>
+          <th>Branch</th>
+          <th>Work Shift</th>
+          <th>Start Time</th>
+          <th>End Time</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% if not working_shift_list %}<tr><td colspan="8" class="text-center py-4 text-muted">No data found</td></tr>{% endif %}
+      {% for working_shift in working_shift_list %}
+        <tr>
+          <td>{{forloop.counter}}</td>
+          <td>{{ working_shift.mother_organization }}</td>
+          <td>{{ working_shift.sister_organization }}</td>
+          <td>{{ working_shift.branch }}</td>
+          <td>{{ working_shift.shift_name }}</td>
+          <td>{{ working_shift.start_time }}</td>
+          <td>{{ working_shift.end_time }}</td>
+          <td>
+            {% if 'working_shift_setup_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+              <a type="button" href="{% url 'working-shift-setup-update' working_shift.id %}" class="action-link text-warning me-2" title="Edit">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <a onclick="SweetDelete(event,this.href)" href="{% url 'working-shift-setup-delete' working_shift.id %}" class="action-link text-danger" title="Delete">
+                <i class="bi bi-trash"></i>
+              </a>
             {% endif %}
-          {% endif %}
-        {% endif %}
-
-        {% for num in working_shift_list.paginator.page_range %}
-          {% if working_shift_list.number == num %}
-          <li class="page-item active">
-            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
-          </li>
-          {% elif num > working_shift_list.number|add:'-3' and num < working_shift_list.number|add:'3' %}
-          <li class="page-item">
-            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
-          </li>
-          {% endif %}
-        {% endfor %}
-
-        {% if working_shift_list.has_next %}
-          {% if working_shift_list.number < working_shift_list.paginator.num_pages|add:'-3' %}
-            <li class="page-item">
-            <span class="page-link">...</span>
-            </li>
-            <li class="page-item">
-            <a class="page-link" href="?page={{ working_shift_list.paginator.num_pages }}">{{ working_shift_list.paginator.num_pages }}</a>
-            </li>
-          {% elif working_shift_list.number < working_shift_list.paginator.num_pages|add:'-2' %}
-          <li class="page-item">
-            <a class="page-link" href="?page={{ working_shift_list.paginator.num_pages }}">{{ working_shift_list.paginator.num_pages }}</a>
-          </li>
-          {% endif %}
-          <li class="page-item">
-          <a href="?page={{ working_shift_list.next_page_number }}" class="page-link">Next</a>
-          </li>
-        {% endif %}
-    </ul>  
-  </nav> 
-    {% endif %}  
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if working_shift_list.has_other_pages %}
+  <div class="px-3 pb-3">
+    <nav><ul class="pagination justify-content-end mb-0">
+      {% if working_shift_list.has_previous %}<li class="page-item"><a href="?page={{ working_shift_list.previous_page_number }}" class="page-link">Previous</a></li>{% endif %}
+      {% for num in working_shift_list.paginator.page_range %}
+        {% if working_shift_list.number == num %}<li class="page-item active"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>{% elif num > working_shift_list.number|add:'-3' and num < working_shift_list.number|add:'3' %}<li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>{% endif %}
+      {% endfor %}
+      {% if working_shift_list.has_next %}<li class="page-item"><a href="?page={{ working_shift_list.next_page_number }}" class="page-link">Next</a></li>{% endif %}
+    </ul></nav>
+  </div>
+  {% endif %}
 </div>
-</div>
-{% endif %}
 {% endblock MainContent %}
-{% block meassage %}
 
-{% include 'notifications/notifications.html' %}
-
-{% endblock meassage %}
+{% block meassage %}{% include 'notifications/notifications.html' %}{% endblock meassage %}
 
 {% block JS %}
-
-<script type=text/javascript>
-  var redirect_url = "{% url 'working-shift-setup-index' %}"
-  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
-  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
-  var ajax_search_url = "{% url 'search-working-shift-setup' %}"
+<script type="text/javascript">
+  var redirect_url = "{% url 'working-shift-setup-index' %}";
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}";
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}";
+  var ajax_search_url = "{% url 'search-working-shift-setup' %}";
 </script>
-<script src="{% static 'js/attendance_app/working_shift_setup/index.js' %} "></script>
-
+<script>
+function SweetDelete(e, href) {
+  e.preventDefault();
+  Swal.fire({title:'Are you sure?', text:"You won't be able to revert this!", icon:'warning', showCancelButton:true, confirmButtonColor:'#3085d6', cancelButtonColor:'#d33', confirmButtonText:'Yes, delete it!'}).then(result => {
+    if (result.isConfirmed) { Swal.fire('Deleted!', 'Your file has been deleted.', 'success'); location.href = href; }
+  });
+}
+</script>
+<script src="{% static 'js/attendance_app/working_shift_setup/index.js' %}"></script>
 {% endblock JS %}
 

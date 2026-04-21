@@ -1,17 +1,15 @@
 {% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
-{% block title %}
-<title>Admins</title>
-{% endblock title %}
+
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Users{% endblock %}
 
 {% block Style %}
- <style>
-    .search{
-        width: 227px;
-    }
- </style>
-
+<style>
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; }
+</style>
 {% endblock Style %}
 
 {% block MainContent %}
@@ -44,179 +42,98 @@
   {% endfor %}
 {% endif %}
 
-<div class="contents">
-    <div class="table-area">
-  
-      <!-- table-title -->
-      <div class="table-title">
-        <div class="row">
-          <div class="col-md-4">
-            <div class="mother-rganization-name">
-              <h4>User</h4>
-            </div>
-          </div>
-          <div class="col-md-8">
-            {% if 'user_add' in user_permission_list or  request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin'%}
-              <div class="add-btn">
-                <ul>
-                  <li>
-                    <button id="create-regular-user" class="cus-btn"  type="button" name="button">
-                      <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                      Regular User
-                  </button>
-                  </li>
-                </ul>
-              </div>
-            {% endif %}
-          </div>
-        </div>
-      </div>
-  
-      <!-- table-title -->
-        <div class="table-header">
-          <div class="row">
-  
-            <div class="col-md-3">
-            {% if users_list %}
-            <div class="data-search">
-                <div class="input-group search">
-                  <input type="search" class="form-control" id="searchInput" placeholder="Search...">
-                  <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
-                </div>
-              </div>
-            {% endif %}
-          </div>
-        </div>
-        <div class="tables table-responsive" id="mother-rganization">
-            <table class="table  table-striped table-hover">
-                <thead>
-                    <tr>
-                      
-                        <th>SL No</th>
-                        <th>Full Name  </th>
-                        <th>User Name </th>
-                        <th>Mother Organization</th>
-                        <th>Sister Organization</th>
-                        <th>Branch</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                {% for user in  users_list %}
-                    <tr>
-                        <td>{{forloop.counter}}</td>
-                        <td>{{ user.first_name }}</td>
-                        <td>{{ user.username }}</td>
-                        <td>{{ user.mother_organization }}</td>
-                        <td>{{ user.sister_organization }}</td>
-                        <td>{{ user.branch }}</td>
-                        <td>
-                          <ul class="action">
-                            <li>
-                              {% if request.user.is_superuser %}
-                                <a type="button" class="update-superuser-user" data-form-url="{% url 'super_admin_update' user.id %}" >
-                                  <i class="fa fa-pencil" aria-hidden="true"></i>
-                                </a>
-                              {% endif %}
-    
-                              {% if request.user.user_type == 'Mother_Organization_admin' %} 
-                                <a type="button" class="update-mother-organization-user" data-form-url="{% url 'mother-organization-admin-update' user.id %}" >
-                                  <i class="fa fa-pencil" aria-hidden="true"></i>
-                                </a>
-                              {% endif %}
-    
-                              {% if request.user.user_type == 'Sister_Organization_admin' %} 
-                                <a type="button" class="update-sister-organization-user" data-form-url="{% url 'sister-organization-admin-update' user.id %}" >
-                                  <i class="fa fa-pencil" aria-hidden="true"></i>
-                                </a>
-                              {% endif %}
-                              
-                              {% if request.user.user_type == 'Branch' %} 
-                                <a type="button" class="update-branch-user" data-form-url="{% url 'user_update' user.id %}" >
-                                  <i class="fa fa-pencil" aria-hidden="true"></i>
-                                </a>
-                              {% endif %}
-    
-                            </li>
-
-                            <li>
-                              <a  onclick="SweetDelete(event,this.href)" href="{% url 'delete-regular-user' user.id %}">
-                                <i class="fa fa-trash" aria-hidden="true"></i> 
-                              </a>
-                            </li>
-                        </ul>
-                      </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
-    </div>
-            
-  
-    <div class="table-footer">
-        {% if  users_list.has_other_pages %}
-        <nav aria-label="Page navigation example">
-            <ul class="pagination justify-content-end">
-                {% if  users_list.has_previous %}
-                <li class="page-item" >
-                  <a href="?page={{  users_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
-                </li>
-                {% else %}
-                <li class="page-item disabled">
-                  <a class="page-link" href="#" tabindex="-1">Previous</a>
-                </li>
-                {% endif %}
-                {% for i in  users_list.paginator.page_range %}
-                  {% if  users_list.number == i %}
-                    <li class="page-item active">             
-                      <a class="page-link" href="#">{{i}}</a>
-                    </li>
-                  {% else %}
-                    <li class="page-item">
-                      <a class="page-link" href="?page={{ i }}">{{ i }}</a>
-                    </li>
-                  {% endif %}
-                {% endfor %}
-                {% if  users_list.has_next %}
-                <li class="page-item">
-                  <a href="?page={{ users_list.next_page_number }}" class="page-link">Next</a>
-                </li>
-                {% else %}
-                <li class="disabled page-item">
-                  <a href="#" class="page-link">Next</a>
-                </li>
-                {% endif %}
-            </ul>    
-        </nav>
-        {% endif %}  
+<div class="table-card">
+  <div class="table-header">
+    <div class="table-actions">
+      {% if 'user_add' in user_permission_list or request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin'%}
+      <button id="create-regular-user" class="add-btn" type="button"><i class="bi bi-plus-lg me-1"></i>Add User</button>
+      {% endif %}
     </div>
   </div>
-
-<!-- table-area  -->
+  <div class="table-responsive-lg" id="mother-rganization">
+    <table class="table data-table">
+      <thead>
+        <tr>
+          <th>SL No</th>
+          <th>Full Name</th>
+          <th>User Name</th>
+          <th>Mother Organization</th>
+          <th>Sister Organization</th>
+          <th>Branch</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% if not users_list %}<tr><td colspan="7" class="text-center py-4 text-muted">No data found</td></tr>{% endif %}
+      {% for user in users_list %}
+        <tr>
+          <td>{{forloop.counter}}</td>
+          <td>{{ user.first_name }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ user.mother_organization }}</td>
+          <td>{{ user.sister_organization }}</td>
+          <td>{{ user.branch }}</td>
+          <td>
+            {% if request.user.is_superuser %}
+              <a type="button" class="update-superuser-user action-link text-warning me-2" data-form-url="{% url 'super_admin_update' user.id %}" title="Edit">
+                <i class="bi bi-pencil"></i>
+              </a>
+            {% elif request.user.user_type == 'Mother_Organization_admin' %}
+              <a type="button" class="update-mother-organization-user action-link text-warning me-2" data-form-url="{% url 'mother-organization-admin-update' user.id %}" title="Edit">
+                <i class="bi bi-pencil"></i>
+              </a>
+            {% elif request.user.user_type == 'Sister_Organization_admin' %}
+              <a type="button" class="update-sister-organization-user action-link text-warning me-2" data-form-url="{% url 'sister-organization-admin-update' user.id %}" title="Edit">
+                <i class="bi bi-pencil"></i>
+              </a>
+            {% elif request.user.user_type == 'Branch' %}
+              <a type="button" class="update-branch-user action-link text-warning me-2" data-form-url="{% url 'user_update' user.id %}" title="Edit">
+                <i class="bi bi-pencil"></i>
+              </a>
+            {% endif %}
+            <a onclick="SweetDelete(event,this.href)" href="{% url 'delete-regular-user' user.id %}" class="action-link text-danger" title="Delete">
+              <i class="bi bi-trash"></i>
+            </a>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if users_list.has_other_pages %}
+  <div class="px-3 pb-3">
+    <nav><ul class="pagination justify-content-end mb-0">
+      {% if users_list.has_previous %}<li class="page-item"><a href="?page={{ users_list.previous_page_number }}" class="page-link">Previous</a></li>{% endif %}
+      {% for num in users_list.paginator.page_range %}
+        {% if users_list.number == num %}<li class="page-item active"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>{% elif num > users_list.number|add:'-3' and num < users_list.number|add:'3' %}<li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>{% endif %}
+      {% endfor %}
+      {% if users_list.has_next %}<li class="page-item"><a href="?page={{ users_list.next_page_number }}" class="page-link">Next</a></li>{% endif %}
+    </ul></nav>
+  </div>
+  {% endif %}
+</div>
 
 {% endblock MainContent %}
-{% block meassage %}
-{% include 'notifications/notifications.html' %}
-{% endblock meassage %}
 
+{% block meassage %}{% include 'notifications/notifications.html' %}{% endblock meassage %}
 
 {% block JS %}
-
-<script type=text/javascript>
-  var create = "{% url 'user_create' %}"
-  var branch_organization_admin_url = "{% url 'branch_organization_admin_create' %}"
-  var redirect_url = "{% url 'user_index' %}"
-
-  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
-  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
-
-
-
+<script type="text/javascript">
+  var create = "{% url 'user_create' %}";
+  var branch_organization_admin_url = "{% url 'branch_organization_admin_create' %}";
+  var redirect_url = "{% url 'user_index' %}";
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}";
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}";
 </script>
-<script src="{% static 'js/registration_app/user/regular_user/index.js' %} "></script>
-
-
+<script>
+function SweetDelete(e, href) {
+  e.preventDefault();
+  Swal.fire({title:'Are you sure?', text:"You won't be able to revert this!", icon:'warning', showCancelButton:true, confirmButtonColor:'#3085d6', cancelButtonColor:'#d33', confirmButtonText:'Yes, delete it!'}).then(result => {
+    if (result.isConfirmed) { Swal.fire('Deleted!', 'Your file has been deleted.', 'success'); location.href = href; }
+  });
+}
+</script>
+<script src="{% static 'js/registration_app/user/regular_user/index.js' %}"></script>
 {% endblock JS %}
 
 

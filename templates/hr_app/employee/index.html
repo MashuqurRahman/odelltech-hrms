@@ -16,6 +16,7 @@
     background: #fff !important;
     box-shadow: none !important;
   }
+  .req-star { color: #dc3545; font-weight: 700; }
 </style>
 {% endblock Style %}
 
@@ -29,7 +30,7 @@
       {% csrf_token %}
       {% if request.user.is_superuser %}
         <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization *</label>
+          <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
           {% render_field form.mother_organization class="form-select form-input" %}
         </div>
         <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
@@ -57,49 +58,41 @@
       {% endif %}
       <div style="display:flex; gap:8px; align-items:center;">
         <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
-        <a href="{% url 'employee-index' %}" class="add-btn" style="height:38px; padding:0 16px; margin-top:0 !important;">
-          <i class="bi bi-x-lg me-1"></i> Reset
-        </a>
+
       </div>
+
     </form>
-    <div class="table-actions">
-      <a href="{% url 'employee-create' %}" class="add-btn">
-        <i class="bi bi-plus-lg me-1"></i> Add Employee
-      </a>
-    </div>
+
   </div>
-  {% if filter_labels %}
-  <div class="px-3 pb-2">
-    <small class="text-muted">
-      <i class="bi bi-funnel-fill me-1"></i>Filtered by:
-      {% for label in filter_labels %}<span class="badge bg-secondary me-1">{{ label }}</span>{% endfor %}
-      — <a href="{% url 'employee-index' %}" class="text-danger text-decoration-none">clear filter</a>
-    </small>
-  </div>
-  {% endif %}
+
 </div>
 {% endif %}
 
 <!-- Employee Table -->
 <div class="table-card">
   <div class="table-header">
-    {% comment %} <div class="table-filters">
+    <label style="font-size:15px; font-weight:500; color:#374151;">Sort By</label>
+    <div class="table-filters">
       <div class="search-section">
-        <i class="bi bi-search search-icon"></i>
-        <input type="text" class="filter-search" id="searchEmplyee" placeholder="Search employee by name...">
-        <button type="button" id="search-btn" style="display:none;"></button>
+        <select class="form-select form-input" id="sortEmployee" style="min-width:180px;">
+          <option value="">----</option>
+          <option value="name_asc">Name (A → Z)</option>
+          <option value="name_desc">Name (Z → A)</option>
+          <option value="code_asc">Employee Code (Asc)</option>
+          <option value="code_desc">Employee Code (Desc)</option>
+          <option value="dept">Department</option>
+          <option value="designation">Designation</option>
+        </select>
       </div>
-    </div> {% endcomment %}
+    </div>
     <div class="table-actions">
-      {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-        {% if 'employee_add' in user_permission_list %}
-        <a href="{% url 'employee-create' %}" class="add-btn">
-          <i class="bi bi-plus-lg me-1"></i> Add Employee
-        </a>
-        {% endif %}
-      {% endif %}
+      <a href="{% url 'employee-create' %}" class="add-btn">
+        <i class="bi bi-plus-lg me-1"></i> Add Employee
+      </a>
     </div>
   </div>
+
+
 
   <div class="table-responsive-lg" id="employeeList">
     <table class="table data-table">
@@ -203,36 +196,45 @@
 
 {% block JS %}
 <script type="text/javascript">
-  var search_url = "{% url 'ajax_search_employee' %}"
   var redirect_url = "{% url 'employee-index' %}"
   var load_sister_organization_url = "{% url 'sister-organization-load' %}"
   var load_branch_organization_url = "{% url 'load-branch-organization' %}"
 </script>
 <script src="{% static 'js/hr_app/employee/index.js' %}"></script>
 <script>
-  $("#searchEmplyee").keypress(function(e) {
-    if (e.keyCode == 13) {
-      $("#search-btn").click();
-    }
+  $(document).ready(function () {
+    $('select[required], input[required], textarea[required]').each(function () {
+      var $lbl = $(this).closest('div').children('label').first();
+      if ($lbl.length && !$lbl.find('.req-star').length) {
+        $lbl.append('<span class="req-star"> *</span>');
+      }
+    });
   });
-  $("#search-btn").click(function() {
-    var val = $("#searchEmplyee").val();
-    if (val) {
-      $.ajax({
-        url: search_url,
-        data: { 'search_employee': val },
-        success: function(data) {
-          $("#employeeList").html(data);
-        }
-      });
-    } else {
-      location.href = redirect_url;
-    }
-  });
-  $("#searchEmplyee").on("input", function() {
-    if (!$(this).val()) {
-      location.href = redirect_url;
-    }
+
+  $('#sortEmployee').on('change', function () {
+    const val = $(this).val();
+    const tbody = $('#employeeList table tbody');
+    if (!tbody.length || !val) return;
+
+    const rows = tbody.find('tr').toArray();
+
+    const colMap = {
+      name_asc: 1, name_desc: 1,
+      code_asc: 2, code_desc: 2,
+      dept: 3,
+      designation: 4
+    };
+    const col = colMap[val];
+    if (!col) return;
+
+    rows.sort(function (a, b) {
+      const aT = $(a).find('td').eq(col).text().trim();
+      const bT = $(b).find('td').eq(col).text().trim();
+      const dir = val.endsWith('desc') ? -1 : 1;
+      return aT.localeCompare(bT) * dir;
+    });
+
+    $.each(rows, function (_, row) { tbody.append(row); });
   });
 </script>
 {% endblock JS %}

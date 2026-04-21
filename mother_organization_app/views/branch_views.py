@@ -90,69 +90,51 @@ def branch_index(request):
 
 
     if request.user.user_type == 'Mother_Organization_admin':
-
-        if request.method == 'POST':
-            form = branch_forms.MotherOrganizationAdminSearchBranchForms(request.POST)
-            if form.is_valid():
-                sister_organization_id = form.cleaned_data['sister_organization']
-                branch_list = branch_models.Branches.objects.filter(sister_organization__id = sister_organization_id.id)
-                form.fields["sister_organization"].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id)
-                context={
-                    'branch_list': branch_list,
-                    'form': form
-                }
-                return render(request,'mother_organization/branch/mother_user_index.html',context)
+        form = branch_forms.MotherOrganizationAdminSearchBranchForms(request.POST or None)
+        form.fields["sister_organization"].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id=request.user.mother_organization_id)
+        if request.method == 'POST' and form.is_valid():
+            sister_organization_id = form.cleaned_data['sister_organization']
+            branch_list = branch_models.Branches.objects.filter(sister_organization__id=sister_organization_id.id)
         else:
-            form = branch_forms.MotherOrganizationAdminSearchBranchForms()
-            form.fields["sister_organization"].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id)
-            branch_list = branch_models.Branches.objects.filter(mother_organization__id = request.user.mother_organization_id)
-            page = request.GET.get('page', 1)
-            paginator = Paginator(branch_list, 100)
-            try:
-                branch_list= paginator.page(page)
-            except PageNotAnInteger:
-                branch_list = paginator.page(1)
-            except EmptyPage:
-                branch_list = paginator.page(paginator.num_pages)
-        context={
+            branch_list = branch_models.Branches.objects.filter(mother_organization__id=request.user.mother_organization_id)
+        page = request.GET.get('page', 1)
+        paginator = Paginator(branch_list, 100)
+        try:
+            branch_list = paginator.page(page)
+        except PageNotAnInteger:
+            branch_list = paginator.page(1)
+        except EmptyPage:
+            branch_list = paginator.page(paginator.num_pages)
+        context = {
             'form': form,
             'branch_list': branch_list,
         }
-        return render(request,'mother_organization/branch/mother_user_index.html',context)
+        return render(request, 'mother_organization/branch/mother_user_index.html', context)
 
 
     if request.user.is_superuser == True:
-        form = branch_forms.SuperUserAdminSearchBranchForms()
-        if request.method == 'POST':
-            form = branch_forms.SuperUserAdminSearchBranchForms(request.POST)
-            if form.is_valid():
-                mother_organization_id = form.cleaned_data['mother_organization']
-                sister_organization_id = form.cleaned_data['sister_organization']
-                branch_list = branch_models.Branches.objects.filter(mother_organization__id=mother_organization_id.id,sister_organization__id = sister_organization_id.id)
-                context={
-                'branch_list': branch_list,
-                'form': form
-                }
-                
-                return render(request,'mother_organization/branch/index.html',context)
+        form = branch_forms.SuperUserAdminSearchBranchForms(request.POST or None)
+        if request.method == 'POST' and form.is_valid():
+            mother_organization_id = form.cleaned_data['mother_organization']
+            sister_organization_id = form.cleaned_data['sister_organization']
+            branch_list = branch_models.Branches.objects.filter(
+                mother_organization__id=mother_organization_id.id,
+                sister_organization__id=sister_organization_id.id)
         else:
-            form = branch_forms.SuperUserAdminSearchBranchForms()
             branch_list = branch_models.Branches.objects.all()
-            page = request.GET.get('page', 1)
-            paginator = Paginator(branch_list, 100)
-            try:
-                branch_list= paginator.page(page)
-            except PageNotAnInteger:
-                branch_list = paginator.page(1)
-            except EmptyPage:
-                branch_list = paginator.page(paginator.num_pages)
-            
-        context={
+        page = request.GET.get('page', 1)
+        paginator = Paginator(branch_list, 100)
+        try:
+            branch_list = paginator.page(page)
+        except PageNotAnInteger:
+            branch_list = paginator.page(1)
+        except EmptyPage:
+            branch_list = paginator.page(paginator.num_pages)
+        context = {
             'form': form,
-             'branch_list': branch_list,
+            'branch_list': branch_list,
         }
-        
-        return render(request,'mother_organization/branch/index.html',context)
+        return render(request, 'mother_organization/branch/index.html', context)
     
     else:
         return render(request, 'permission_app/permission_denied/index.html')

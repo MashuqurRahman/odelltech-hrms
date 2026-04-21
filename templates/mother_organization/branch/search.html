@@ -1,40 +1,35 @@
 {% load static %}
-<table class="table table-striped table-hover" id="branchList">
-          <thead>
-              <tr>
-                  <th>SL</th>
-                  <th>Mother Organization</th>
-                  <th>Sister Organization </th>
-                  <th>Branch </th>
-                  <th>Action</th>
-              </tr>
-          </thead>
-          <tbody>
-            {% for branch in branch_list  %}
-              <tr>
-                  <td>{{forloop.counter}}</td>
-                  <td>{{ branch.mother_organization }}</td>
-                  <td>{{ branch.sister_organization }}</td>
-                  <td>{{ branch.name_en}}</td>
-                  <td>
-                    <ul class="action">
-                      
-                      <li>
-                        <a type="button" class="update-dept" href="{% url 'branch_update' branch.id %}">
-                          <i class="fa fa-pencil" aria-hidden="true"></i>
-                          
-                        </a>
-                      </li>
-                      <li>
-                        <a  onclick="SweetDelete(event,this.href)" href="{% url 'branch_delete' branch.id %}">
-                          <i class="fa fa-trash" aria-hidden="true"></i>
-                            
-                        </a>
-                      </li>
-              
-                  </ul>
-                </td>
-              </tr>
-              {% endfor %}
-          </tbody>
-      </table>
+<div class="table-responsive-lg">
+  <table class="table data-table">
+    <thead>
+      <tr>
+        <th>SL No</th>
+        <th>Mother Organization</th>
+        <th>Sister Organization</th>
+        <th>Branch</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if not branch_list %}
+      <tr><td colspan="5" class="text-center py-4 text-muted">No data found</td></tr>
+      {% endif %}
+      {% for branch in branch_list %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ branch.mother_organization }}</td>
+        <td>{{ branch.sister_organization }}</td>
+        <td>{{ branch.name_en }}</td>
+        <td>
+          <a href="{% url 'branch_update' branch.id %}" class="action-link text-warning me-2" title="Edit">
+            <i class="bi bi-pencil"></i>
+          </a>
+          <a onclick="SweetDelete(event,this.href)" href="{% url 'branch_delete' branch.id %}" class="action-link text-danger" title="Delete">
+            <i class="bi bi-trash"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

@@ -1,330 +1,124 @@
 {% extends "base.html" %}
 {% load static %}
-{% load crispy_forms_tags %}
+{% load widget_tweaks %}
 
-{% block title %}
-<title>Advance Salary</title>
-{% endblock title %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Advance Salary{% endblock %}
+
 {% block Style %}
 <style>
-  .search {
-    width: 94%!important;
-  }
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; }
 </style>
-
 {% endblock Style %}
 
 {% block MainContent %}
 
-
-{% if messages %}
-  {% for message in messages %}
-    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-  {% endfor %}
-{% endif %}
-
-
-{% if request.user.is_superuser == True %}
-<div class="contents">
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Advance Salary</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          <div class="add-btn">
-            <a href="{% url 'advance-salary-create' %}"> 
-              <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-                <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                Advance Salary
-              </button>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  <div class="table-header bg-white">
-    <form method="post" id="personForm" data-cities-url="" novalidate>
+{% if request.user.is_superuser or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' %}
+<div class="table-card mb-3">
+  <div class="table-header">
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
       {% csrf_token %}
-      
-      <div class="row">
-        <div class="col-md-12">
-          <div class="row">
-            <div class="col-md-3 fw-bold">
-              {{form.mother_organization|as_crispy_field }}
-            </div> 
-            <div class="col-md-3 fw-bold">
-              {{form.sister_organization|as_crispy_field }}
-            </div> 
-            <div class="col-md-2 fw-bold">
-              {{form.branch|as_crispy_field }}
-            </div> 
-            <div class="col-md-1" style="margin-top: 31px;">
-              <button type="submit" class="cus-btn">Show</button>
-            </div>
-          </div>
+      {% if request.user.is_superuser %}
+        <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
+          {% render_field form.mother_organization class="form-select form-input" %}
         </div>
+        <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+          {% render_field form.sister_organization class="form-select form-input" %}
+        </div>
+      {% elif request.user.user_type == 'Mother_Organization_admin' %}
+        <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+          {% render_field form.sister_organization class="form-select form-input" %}
+        </div>
+      {% endif %}
+      <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field form.branch class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
       </div>
     </form>
+    <div class="table-actions">
+      <a href="{% url 'advance-salary-create' %}" class="add-btn"><i class="bi bi-plus-lg me-1"></i> Add Advance Salary</a>
+    </div>
   </div>
 </div>
-
-{% endif %} 
-
-
-{% if request.user.user_type == 'Mother_Organization_admin' %}
-<div class="contents">
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Advance Salary</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          <div class="add-btn">
-              <a href="{% url 'advance-salary-create' %}"> 
-                <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-                  <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                  Advance Salary
-                </button>
-              </a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="table-header bg-white">
-      <form method="post" id="personForm" data-cities-url="" novalidate>
-        {% csrf_token %}
-        
-        <div class="row">
-          <div class="col-md-12">
-            <div class="row">
-              <div class="col-md-3 fw-bold">
-                {{form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-2 fw-bold">
-                {{form.branch|as_crispy_field }}
-              </div> 
-              <div class="col-md-1" style="margin-top: 31px;">
-                <button type="submit" class="cus-btn">Show</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-{% endif %} 
-
-
-{% if request.user.user_type == 'Sister_Organization_admin' %}
-<div class="contents">
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Advance Salary</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          <div class="add-btn">
-            <a href="{% url 'advance-salary-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-                <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                Advance Salary
-            </button></a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="table-header bg-white">
-      <form method="post" id="personForm" data-cities-url="" novalidate>
-        {% csrf_token %}
-          <div class="row">
-            <div class="col-md-12">
-              <div class="row">
-                <div class="col-md-2 fw-bold">
-                  {{form.branch|as_crispy_field }}
-                </div> 
-                <div class="col-md-1" style="margin-top: 31px;">
-                  <button type="submit" class="cus-btn">Show</button>
-                </div>
-            </div>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-{% endif %} 
-
-
-{% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular'%}
-<div class="contents">
-
-{% endif %} 
-
-<div class="table-area">
-
-  <!-- table-title -->
-  <div class="table-title">
-    <div class="row">
-      <div class="col-md-4">
-        <div class="depertment-name">
-          <h4>Advance Salary</h4>
-        </div>
-      </div>
-      {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular'%}
-      {% if 'department_add' in user_permission_list %}
-      <div class="col-md-8">
-        <div class="add-btn">
-          <a href="{% url 'advance-salary-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-              <i class="fa fa-plus-circle" aria-hidden="true"></i>
-              Advance Salary
-          </button></a>
-        </div>
-      </div>
-      {% endif %}
-      {% endif %} 
-    </div>
-  </div>
-
-{% if advance_salary_list %}
-  <!-- table-title -->
-    <div class="table-header">
-      <div class="row">
-        {% comment %} <div class="col-md-3">
-          <div class="data-search">
-            <div class="input-group search">
-              <input type="search" class="form-control" id="searchDepartment" placeholder="Search...">
-              <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
-            </div>
-          </div> {% endcomment %}
-      </div>
-    </div>
-    <div class="tables table-responsive" id="deptList">
-        <table class="table  table-striped table-hover">
-            <thead>
-              <tr>
-                <th class="text-center">SL No</th>
-                <th>Branch</th>
-                <th>Employee </th>
-                <th>Month</th>
-                <th>Year</th>
-                <th>Amount</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-            {% for advance_salary in advance_salary_list  %}
-                <tr>
-                  <td class="text-center">{{forloop.counter}}</td>
-                  <td>{{ advance_salary.branch.name_en }}</td>
-                  <td>{{advance_salary.employee}}</td>
-                  <td>{{ advance_salary.month}}</td>
-                  <td>{{ advance_salary.year}}</td>
-                  <td>{{ advance_salary.amount}}</td>
-              
-                  <td>
-                    <ul class="action">
-                      {% if 'department_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                        <li>
-                            <a type="button" href="{% url 'advance-salary-update' advance_salary.id %}">
-                              <i class="fa fa-pencil" aria-hidden="true"></i>
-                            </a>
-                          </li>
-                        {% endif %}
-                        {% if 'department_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                        <li>
-                            <a onclick="SweetDelete(event,this.href)" href="{% url 'advance-salary-delete' advance_salary.id %}">
-                            <i class="fa fa-trash" aria-hidden="true"></i>
-                            </a>
-                        </li>
-                        {% endif %}
-                    </ul>
-                  </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </div>
-  {% if advance_salary_list.has_other_pages %}
-  <nav aria-label="Page navigation example">
-    <ul class="pagination justify-content-end">
-        {% if advance_salary_list.has_previous %}
-          <li class="page-item" >
-                <a href="?page={{ advance_salary_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
-            </li>
-          {% if advance_salary_list.number > 3 %}
-          <li class="page-item">
-            <a class="page-link" href="?page=1">1</a>
-          </li>
-            {% if advance_salary_list.number > 4 %}
-
-            <li class="page-item">
-            <span class="page-link">...</span>
-            </li>
-            {% endif %}
-          {% endif %}
-        {% endif %}
-
-        {% for num in advance_salary_list.paginator.page_range %}
-          {% if advance_salary_list.number == num %}
-          <li class="page-item active">
-            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
-          </li>
-          {% elif num > advance_salary_list.number|add:'-3' and num < advance_salary_list.number|add:'3' %}
-          <li class="page-item">
-            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
-          </li>
-          {% endif %}
-        {% endfor %}
-
-        {% if advance_salary_list.has_next %}
-          {% if advance_salary_list.number < advance_salary_list.paginator.num_pages|add:'-3' %}
-            <li class="page-item">
-            <span class="page-link">...</span>
-            </li>
-            <li class="page-item">
-            <a class="page-link" href="?page={{ advance_salary_list.paginator.num_pages }}">{{ advance_salary_list.paginator.num_pages }}</a>
-            </li>
-          {% elif advance_salary_list.number < advance_salary_list.paginator.num_pages|add:'-2' %}
-          <li class="page-item">
-            <a class="page-link" href="?page={{ advance_salary_list.paginator.num_pages }}">{{ advance_salary_list.paginator.num_pages }}</a>
-          </li>
-          {% endif %}
-          <li class="page-item">
-          <a href="?page={{ advance_salary_list.next_page_number }}" class="page-link">Next</a>
-          </li>
-        {% endif %}
-    </ul>  
-  </nav> 
-{% endif %}  
-</div>
+{% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
 {% endif %}
+
+<div class="table-card">
+  <div class="table-responsive-lg" id="deptList">
+    <table class="table data-table">
+      <thead>
+        <tr>
+          <th>SL No</th>
+          <th>Mother Organization</th>
+          <th>Sister Organization</th>
+          <th>Branch</th>
+          <th>Employee</th>
+          <th>Year</th>
+          <th>Month</th>
+          <th>Amount</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if not advance_salary_list %}<tr><td colspan="9" class="text-center py-4 text-muted">No data found</td></tr>{% endif %}
+        {% for advance_salary in advance_salary_list %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ advance_salary.mother_organization }}</td>
+          <td>{{ advance_salary.sister_organization }}</td>
+          <td>{{ advance_salary.branch.name_en }}</td>
+          <td>{{ advance_salary.employee }}</td>
+          <td>{{ advance_salary.year }}</td>
+          <td>{{ advance_salary.month|month_name }}</td>
+          <td>{{ advance_salary.amount }}</td>
+          <td>
+            {% if 'department_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser %}
+            <a href="{% url 'advance-salary-update' advance_salary.id %}" class="action-link text-warning me-2" title="Edit"><i class="bi bi-pencil"></i></a>
+            {% endif %}
+            {% if 'department_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser %}
+            <a onclick="SweetDelete(event,this.href)" href="{% url 'advance-salary-delete' advance_salary.id %}" class="action-link text-danger" title="Delete"><i class="bi bi-trash"></i></a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if advance_salary_list.has_other_pages %}
+  <div class="px-3 pb-3">
+    <nav><ul class="pagination justify-content-end mb-0">
+      {% if advance_salary_list.has_previous %}<li class="page-item"><a href="?page={{ advance_salary_list.previous_page_number }}" class="page-link">Previous</a></li>{% endif %}
+      {% for num in advance_salary_list.paginator.page_range %}
+        {% if advance_salary_list.number == num %}<li class="page-item active"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>{% elif num > advance_salary_list.number|add:'-3' and num < advance_salary_list.number|add:'3' %}<li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>{% endif %}
+      {% endfor %}
+      {% if advance_salary_list.has_next %}<li class="page-item"><a href="?page={{ advance_salary_list.next_page_number }}" class="page-link">Next</a></li>{% endif %}
+    </ul></nav>
+  </div>
+  {% endif %}
+</div>
 {% endblock MainContent %}
-{% block meassage %}
 
-{% include 'notifications/notifications.html' %}
-
-{% endblock meassage %}
+{% block meassage %}{% include 'notifications/notifications.html' %}{% endblock meassage %}
 
 {% block JS %}
-
-<script type=text/javascript>
-  var redirect_url = "{% url 'department-index' %}"
-  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
-  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
-  var ajax_search_url = "{% url 'dept_search' %}"
+<script type="text/javascript">
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}";
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}";
 </script>
-<script src="{% static 'js/hr_app/department/index.js' %} "></script>
-
+<script src="{% static 'js/hr_app/department/index.js' %}"></script>
+<script>
+function SweetDelete(e, href) {
+  e.preventDefault();
+  Swal.fire({title:'Are you sure?', text:"You won't be able to revert this!", icon:'warning', showCancelButton:true, confirmButtonColor:'#3085d6', cancelButtonColor:'#d33', confirmButtonText:'Yes, delete it!'}).then(result => {
+    if (result.isConfirmed) { Swal.fire('Deleted!', 'Your file has been deleted.', 'success'); location.href = href; }
+  });
+}
+</script>
 {% endblock JS %}
-

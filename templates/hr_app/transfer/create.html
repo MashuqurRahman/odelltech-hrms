@@ -2,121 +2,69 @@
 {% load static %}
 {% load crispy_forms_tags %}
 {% load widget_tweaks %}
-{% block title %}
-<title>Add transfer</title>
-{% endblock title %}
-{% block Style %}
 
-{% endblock Style %}
-
-
+{% block title %}<title>Add Transfer</title>{% endblock %}
+{% block PageHeader %}Add Transfer{% endblock %}
 {% block MainContent %}
 <div class="contents">
-    <div class="accordion-item">
-        <div class="card">
-          <div class="card-header">
-            <h5 class="mb-0 fw-bold"> 
-              Transfer
-            </h5>
-          </div>
-          <div class="card-body">
-      {% if request.user.is_superuser == True or 'hr_employee_transfer' in request.user.hrm_permissions %}     
-        <form method="post" id="personForm" data-cities-url="" novalidate>
-          {% csrf_token %}
-          <div class="table-header">
-              <div class="row">
-              <div class="col-md-3 fw-bold">
-                {{form.mother_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-3 fw-bold">
-                {{form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-3 fw-bold">
-                  {{form.branch|as_crispy_field }}
-                </div> 
-              <div class="col-md-3 fw-bold">
-                  {{form.employee|as_crispy_field }}
-                </div> 
-            </div>
 
-            <div class="row">
-             <div class="col-md-1" style="margin-top: 31px;">
-                <button type="submit" class="cus-btn">Submit</button>
-              </div>
-            </div>
-          </div>
-        </form>
+  <article class="form-card">
+    <form method="POST" id="personForm" autocomplete="off">
+      {% csrf_token %}
 
-    {% elif request.user.user_type == 'Sister_Organization_admin' %}     
-        <form method="post" id="personForm" data-cities-url="" novalidate>
-          {% csrf_token %}
-          <div class="table-header">
-              <div class="row">
-              <div class="col-md-3 fw-bold">
-                  {{form.branch|as_crispy_field }}
-                </div> 
-              <div class="col-md-3 fw-bold">
-                  {{form.employee|as_crispy_field }}
-                </div> 
-            </div>
+      <h3 class="form-title">Provide Transfer Information</h3>
 
-            <div class="row">
-             <div class="col-md-1" style="margin-top: 31px;">
-                <button type="submit" class="cus-btn">Submit</button>
-              </div>
-            </div>
-          </div>
-        </form>
+      <div class="form-grid" style="grid-template-columns: repeat(2, 1fr);">
 
-    {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular'%}
-        <form method="post" id="personForm" data-cities-url="" novalidate>
-          {% csrf_token %}
-          <div class="table-header">
-            <div class="row">
-              <div class="col-md-3 fw-bold">
-                {{form.department|as_crispy_field }}
-              </div> 
-              <div class="col-md-3 fw-bold">
-                {{form.designation|as_crispy_field }}
-              </div> 
-              <div class="col-md-3 fw-bold">
-                  {{form.employee|as_crispy_field }}
-                </div> 
-              <div class="col-md-1" style="margin-top: 31px;">
-                <button type="submit" class="cus-btn">Submit</button>
-              </div>
-            </div>
-          </div>
-        </form>
-    {% endif %} 
-    </div>
+        {% if request.user.is_superuser or 'hr_employee_transfer' in request.user.hrm_permissions %}
+          <div class="form-field">{{ form.mother_organization|as_crispy_field }}</div>
+          <div class="form-field">{{ form.sister_organization|as_crispy_field }}</div>
+          <div class="form-field">{{ form.branch|as_crispy_field }}</div>
+          <div class="form-field">{{ form.employee|as_crispy_field }}</div>
+        {% elif request.user.user_type == 'Sister_Organization_admin' %}
+          <div class="form-field">{{ form.branch|as_crispy_field }}</div>
+          <div class="form-field">{{ form.employee|as_crispy_field }}</div>
+        {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+          <div class="form-field">{{ form.department|as_crispy_field }}</div>
+          <div class="form-field">{{ form.designation|as_crispy_field }}</div>
+          <div class="form-field">{{ form.employee|as_crispy_field }}</div>
+        {% endif %}
+
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="submit-btn">
+          <span class="btn-text">Submit</span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Submitting...
+          </span>
+        </button>
+      </div>
+
+    </form>
+  </article>
+
 </div>
-
-
-
 {% endblock MainContent %}
+
 {% block meassage %}
-{% include 'notifications/notifications.html' %}           
+{% include 'notifications/notifications.html' %}
 {% endblock meassage %}
 
 {% block JS %}
-<script type=text/javascript>
-    var load_branch_url = "{% url 'ajax_load_branchs' %}"
-    var load_emp = "{% url 'employee-load' %}"
-    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
-    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
-    var load_department_url = "{% url 'ajax-load-department' %}"
-    var dept_url="{% url 'hr-app-load-designation' %}" 
-    var load_shift_name_url = "{% url 'shift-name-load' %}"
-  </script>
-<script src="{% static 'js/payroll/promotion/create.js' %} "></script>
 <script>
-$(document).ready(function() {
-  $("#id_department").select2({
-      
+  var load_branch_url              = "{% url 'ajax_load_branchs' %}";
+  var load_emp                     = "{% url 'employee-load' %}";
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}";
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}";
+  var load_department_url          = "{% url 'ajax-load-department' %}";
+  var dept_url                     = "{% url 'hr-app-load-designation' %}";
+  var load_shift_name_url          = "{% url 'shift-name-load' %}";
+
+  $(document).ready(function () {
+    $("#id_department").select2();
   });
-});
-
-
 </script>
+<script src="{% static 'js/payroll/promotion/create.js' %}"></script>
 {% endblock JS %}

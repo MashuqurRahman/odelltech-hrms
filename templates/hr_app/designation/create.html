@@ -3,287 +3,76 @@
 {% load crispy_forms_tags %}
 {% load widget_tweaks %}
 
-{% block title %}
-<title>Add Designation</title>
-{% endblock title %}
-
-{% block Style %}
-
-{% endblock Style %}
-
+{% block title %}<title>Add Designation</title>{% endblock %}
+{% block PageHeader %}Add Designation{% endblock %}
 {% block MainContent %}
 <div class="contents">
 
-{% for field, errors in form.errors.items %}
+  {% for field, errors in form.errors.items %}
     {% for error in errors %}
-      <ul class="errorlist text-danger"><li><ul class="errorlist nonfield"><li> {{error}}</li></ul></li></ul>
-  {%endfor%}
-{%endfor%}
+      <ul class="errorlist text-danger"><li><ul class="errorlist nonfield"><li>{{ error }}</li></ul></li></ul>
+    {% endfor %}
+  {% endfor %}
 
+  <article class="form-card">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+      {% csrf_token %}
 
-  {% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Designation
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              {{form.name_en|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.name_bn|as_crispy_field}}
-            </div> 
-    
-            <div class="col-md-4">
-              {{form.code|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.priority|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.working_type|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.productivity|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.ot_type|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.employee_type|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.mother_organization|as_crispy_field}}
-            </div>
-      
-            <div class="col-md-4">
-              {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.branch|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.department|as_crispy_field}}
-            </div> 
-          </div>
-  
-        </div>
-   
+      <h3 class="form-title">Provide New Designation Information</h3>
+
+      <div class="form-grid">
+        <div class="form-field">{{ form.name_en|as_crispy_field }}</div>
+        <div class="form-field">{{ form.name_bn|as_crispy_field }}</div>
+        <div class="form-field">{{ form.code|as_crispy_field }}</div>
+        <div class="form-field">{{ form.priority|as_crispy_field }}</div>
+        <div class="form-field">{{ form.working_type|as_crispy_field }}</div>
+        <div class="form-field">{{ form.productivity|as_crispy_field }}</div>
+        <div class="form-field">{{ form.ot_type|as_crispy_field }}</div>
+        <div class="form-field">{{ form.employee_type|as_crispy_field }}</div>
+
+        {% if request.user.is_superuser %}
+          <div class="form-field">{{ form.mother_organization|as_crispy_field }}</div>
+          <div class="form-field">{{ form.sister_organization|as_crispy_field }}</div>
+        {% elif request.user.user_type == 'Mother_Organization_admin' %}
+          <div class="form-field">{{ form.sister_organization|as_crispy_field }}</div>
+        {% endif %}
+
+        {% if not request.user.user_type == 'Branch' and not request.user.user_type == 'Regular' %}
+          <div class="form-field">{{ form.branch|as_crispy_field }}</div>
+        {% endif %}
+
+        <div class="form-field">{{ form.department|as_crispy_field }}</div>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
 
-{% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %} 
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0 fw-bold"> 
-          Designation
-        </h5>
+      <div class="form-actions">
+        <button type="submit" class="submit-btn">
+          <span class="btn-text">Submit</span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Submitting...
+          </span>
+        </button>
       </div>
-      <div class="card-body">
-        <div class="row">
-          <div class="col-md-4">
-            {{form.name_en|as_crispy_field}}
-          </div>
-          <div class="col-md-4">
-            {{form.name_bn|as_crispy_field}}
-          </div> 
-          <div class="col-md-4">
-            {{form.code|as_crispy_field}}
-          </div>
- 
-          <div class="col-md-4">
-            {{form.department|as_crispy_field}}
-          </div> 
-          <div class="col-md-4">
-            {{form.priority|as_crispy_field}}
-          </div>
-            <div class="col-md-4">
-              {{form.working_type|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.productivity|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.ot_type|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.employee_type|as_crispy_field}}
-            </div>
-        </div>
 
-      </div>
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-    </div>
-</div>
-</form>
+    </form>
+  </article>
 
-{% elif request.user.user_type == 'Sister_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Designation
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              {{form.name_en|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.name_bn|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.priority|as_crispy_field}}
-            </div>
-     
-            <div class="col-md-4">
-              {{form.code|as_crispy_field}}
-            </div>
-                  <div class="col-md-4">
-              {{form.working_type|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.productivity|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.ot_type|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.employee_type|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.branch|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.department|as_crispy_field}}
-            </div> 
-          </div>
-  
-        </div>
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-
-
-{% elif request.user.user_type == 'Mother_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Designation
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              {{form.name_en|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.name_bn|as_crispy_field}}
-            </div> 
-        
-            <div class="col-md-4">
-              {{form.code|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.priority|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.working_type|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.productivity|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.ot_type|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.employee_type|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.sister_organization|as_crispy_field}}
-            </div> 
-          
-            <div class="col-md-4">
-              {{form.branch|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.department|as_crispy_field}}
-            </div> 
-          </div>
-  
-        </div>
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-
-{% endif %}
 </div>
 {% endblock MainContent %}
+
 {% block meassage %}
-{% include 'notifications/notifications.html' %}           
+{% include 'notifications/notifications.html' %}
 {% endblock meassage %}
 
-
-
 {% block JS %}
-<script type=text/javascript>
-  var load_department_url = "{% url 'ajax-load-department' %}"
-  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
-  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
-  $(document).ready(function(){
-    $("#id_working_type").select2()
-  })
-  $(document).ready(function(){
-    $("#id_productivity").select2()
-  })
-  $(document).ready(function(){
-    $("#id_ot_type").select2()
-  })
-  $(document).ready(function(){
-    $("#id_employee_type").select2()
-  })
+<script>
+  var load_department_url          = "{% url 'ajax-load-department' %}";
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}";
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}";
+
+  $(document).ready(function () {
+    $("#id_working_type, #id_productivity, #id_ot_type, #id_employee_type").select2();
+  });
 </script>
-
-<script src="{% static 'js/hr_app/designation/create.js' %} "></script>
-
+<script src="{% static 'js/hr_app/designation/create.js' %}"></script>
 {% endblock JS %}

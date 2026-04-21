@@ -17,14 +17,14 @@
             <td>{{ employee.department.name_en }}</td>
             <td>{{ employee.designation.name_en }}</td>
             <td>{{ employee.name_en }}</td>
-            
+
             {% if employee.employee_code  %}
             <td>{{ employee.employee_code}}</td>
             {% else %}
             <td>{{ employee.auto_employee_code }}</td>
             {% endif %}
-                
-            
+
+
             <td>
             <ul class="action">
                 <li >
@@ -35,17 +35,17 @@
                 <li>
                     <a type="button" href="{% url 'employee_update' employee.id %}">
                         <i class="fa fa-pencil" aria-hidden="true"></i>
-                        
+
                     </a>
                     </li>
-                
+
                 <li>
                     <a  onclick="SweetDelete(event,this.href)" href="{% url 'employee_delete' employee.id %}">
                         <i class="fa fa-trash" aria-hidden="true"></i>
-                        
+
                     </a>
                 </li>
-        
+
             </ul>
         </td>
         </tr>

@@ -106,132 +106,96 @@ def working_place_index_view(request):
     if 'work_place_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True:
 
         if request.user.user_type == 'Branch':
-            notification=global_function.notifications(request)
-            working_place_list = working_place_models.WorkingPlace.objects.filter(branch__id = request.user.branch.id)
+            notification = global_function.notifications(request)
+            working_place_list = working_place_models.WorkingPlace.objects.filter(branch__id=request.user.branch.id)
             page = request.GET.get('page', 1)
             paginator = Paginator(working_place_list, 100)
             try:
                 working_place_list = paginator.page(page)
             except PageNotAnInteger:
-                working_place_list= paginator.page(1)
+                working_place_list = paginator.page(1)
             except EmptyPage:
                 working_place_list = paginator.page(paginator.num_pages)
-            context = {
-                'working_place_list':working_place_list,
-                'notification':notification,
-                'user_permission_list':user_permission_list,
-            }
-            return render(request,'hr_app/working_place/index.html',context)
+            return render(request, 'hr_app/working_place/index.html', {
+                'working_place_list': working_place_list,
+                'notification': notification,
+                'user_permission_list': user_permission_list,
+            })
 
-        
         elif request.user.user_type == 'Sister_Organization_admin':
-            if request.method == 'POST':
-                form = global_forms.SisterAdminSearchForms(request.POST)
-                notification=global_function.notifications(request)
-                if form.is_valid():
-                    branch_id = form.cleaned_data['branch']
-                    working_place_list = working_place_models.WorkingPlace.objects.filter(branch__id = branch_id.id)
-                    form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id = request.user.sister_organization_id).order_by('name_en')
-                    context = {
-                        'working_place_list':working_place_list,
-                        'form': form,
-                        'notification':notification,
-                    }
-                    return render(request,'hr_app/working_place/index.html',context)
+            notification = global_function.notifications(request)
+            form = global_forms.SisterAdminSearchForms(request.POST or None)
+            form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id=request.user.sister_organization_id).order_by('name_en')
+            if request.method == 'POST' and form.is_valid():
+                branch_id = form.cleaned_data['branch']
+                working_place_list = working_place_models.WorkingPlace.objects.filter(branch__id=branch_id.id)
             else:
-                form = global_forms.SisterAdminSearchForms()
-                notification=global_function.notifications(request)
-                form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id = request.user.sister_organization_id).order_by('name_en')
                 working_place_list = working_place_models.WorkingPlace.objects.filter(sister_organization=request.user.sister_organization)
-                page = request.GET.get('page', 1)
-                paginator = Paginator(working_place_list, 100)
-                try:
-                    working_place_list = paginator.page(page)
-                except PageNotAnInteger:
-                    working_place_list = paginator.page(1)
-                except EmptyPage:
-                    working_place_list = paginator.page(paginator.num_pages)
-            context = {
+            page = request.GET.get('page', 1)
+            paginator = Paginator(working_place_list, 100)
+            try:
+                working_place_list = paginator.page(page)
+            except PageNotAnInteger:
+                working_place_list = paginator.page(1)
+            except EmptyPage:
+                working_place_list = paginator.page(paginator.num_pages)
+            return render(request, 'hr_app/working_place/index.html', {
                 'form': form,
-                'working_place_list':working_place_list,
-                'notification':notification,
-            }
-            return render(request,'hr_app/working_place/index.html',context)
+                'working_place_list': working_place_list,
+                'notification': notification,
+                'user_permission_list': user_permission_list,
+            })
 
-        
         elif request.user.user_type == 'Mother_Organization_admin':
-            if request.method == 'POST':
-                form = global_forms.MotherAdminSearchForms(request.POST)
-                notification=global_function.notifications(request)
-                if form.is_valid():
-                    sister_organization_id = form.cleaned_data['sister_organization']
-                    branch_id = form.cleaned_data['branch']
-                    working_place_list = working_place_models.WorkingPlace.objects.filter(sister_organization__id = sister_organization_id.id, branch__id = branch_id.id)
-                    form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id).order_by('name_en')
-                    context = {
-                        'working_place_list':working_place_list,
-                        'form': form,
-                        'notification':notification,
-                    }
-                    return render(request,'hr_app/working_place/index.html',context)
+            notification = global_function.notifications(request)
+            form = global_forms.MotherAdminSearchForms(request.POST or None)
+            form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id=request.user.mother_organization_id).order_by('name_en')
+            if request.method == 'POST' and form.is_valid():
+                sister_organization_id = form.cleaned_data['sister_organization']
+                branch_id = form.cleaned_data['branch']
+                working_place_list = working_place_models.WorkingPlace.objects.filter(sister_organization__id=sister_organization_id.id, branch__id=branch_id.id)
             else:
-                form = global_forms.MotherAdminSearchForms()
-                notification=global_function.notifications(request)
-                form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id).order_by('name_en')
-                working_place_list = working_place_models.WorkingPlace.objects.filter(mother_organization__id = request.user.mother_organization_id)
-                page = request.GET.get('page', 1)
-                paginator = Paginator(working_place_list, 100)
-                try:
-                    working_place_list = paginator.page(page)
-                except PageNotAnInteger:
-                    working_place_list = paginator.page(1)
-                except EmptyPage:
-                    working_place_list = paginator.page(paginator.num_pages)
-            context = {
+                working_place_list = working_place_models.WorkingPlace.objects.filter(mother_organization__id=request.user.mother_organization_id)
+            page = request.GET.get('page', 1)
+            paginator = Paginator(working_place_list, 100)
+            try:
+                working_place_list = paginator.page(page)
+            except PageNotAnInteger:
+                working_place_list = paginator.page(1)
+            except EmptyPage:
+                working_place_list = paginator.page(paginator.num_pages)
+            return render(request, 'hr_app/working_place/index.html', {
                 'form': form,
-                'working_place_list':working_place_list,
-                'notification':notification,
-            }
-            return render(request,'hr_app/working_place/index.html',context)
-
-
+                'working_place_list': working_place_list,
+                'notification': notification,
+                'user_permission_list': user_permission_list,
+            })
 
         elif request.user.is_superuser == True:
-            if request.method == 'POST':
-                print('S')
-                form = global_forms.SuperUserSearchForms(request.POST)
-                if form.is_valid():
-                    mother_organization_id = form.cleaned_data['mother_organization']
-                    sister_organization_id = form.cleaned_data['sister_organization']
-                    branch_id = form.cleaned_data['branch']
-
-                    working_place_list = working_place_models.WorkingPlace.objects.filter(mother_organization__id = mother_organization_id.id,sister_organization__id = sister_organization_id.id, branch__id = branch_id.id)
-                    
-                    context = {
-                        'working_place_list':working_place_list,
-                        'form': form
-                    }
-                    return render(request,'hr_app/working_place/index.html',context)
+            form = global_forms.SuperUserSearchForms(request.POST or None)
+            if request.method == 'POST' and form.is_valid():
+                mother_organization_id = form.cleaned_data['mother_organization']
+                sister_organization_id = form.cleaned_data['sister_organization']
+                branch_id = form.cleaned_data['branch']
+                working_place_list = working_place_models.WorkingPlace.objects.filter(
+                    mother_organization__id=mother_organization_id.id,
+                    sister_organization__id=sister_organization_id.id,
+                    branch__id=branch_id.id)
             else:
-                form = global_forms.SuperUserSearchForms()
                 working_place_list = working_place_models.WorkingPlace.objects.all()
-                page = request.GET.get('page', 1)
-                paginator = Paginator(working_place_list, 100)
-                try:
-                    working_place_list = paginator.page(page)
-                except PageNotAnInteger:
-                    working_place_list = paginator.page(1)
-                except EmptyPage:
-                    working_place_list= paginator.page(paginator.num_pages)
-                
-            context = {
+            page = request.GET.get('page', 1)
+            paginator = Paginator(working_place_list, 100)
+            try:
+                working_place_list = paginator.page(page)
+            except PageNotAnInteger:
+                working_place_list = paginator.page(1)
+            except EmptyPage:
+                working_place_list = paginator.page(paginator.num_pages)
+            return render(request, 'hr_app/working_place/index.html', {
                 'form': form,
-                'working_place_list':working_place_list,
-                
-            }
-            return render(request,'hr_app/working_place/index.html',context)
-        else:
-            return render(request, 'permission_app/permission_denied/index.html', {'user_permission_list': user_permission_list})
+                'working_place_list': working_place_list,
+                'user_permission_list': user_permission_list,
+            })
             
         
     else:

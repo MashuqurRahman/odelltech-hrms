@@ -2034,24 +2034,7 @@ def NewGradeEmployeeUpload(request):
             for item in employee_list:
                 print(item.employee)
                 employee_models.Employees.objects.filter(id=item.employee.id).update(gross_salary_18=item.gross_salary)
-            # dataframe=pd.read_excel(request.FILES['file'])
-            # # print('dataframe',dataframe)
-            # for i in range(len(dataframe)):
-            #     objects = dataframe.loc[i]
-            #     employee_code = int(objects['Card No'])
-            #     grade_18 = str(objects['Grade'])
-            #     grade = str(objects['New Grade-2023'])
-            #     print('grade',grade_18)
-            #     # if grade != 'None':
-            #     #     temp_grade=grade.split('-')
-            #     #     grade=temp_grade[1]
-            #     # else:
-            #     #     grade=None
-            #     gross_salary_18=int(objects['Gross'])
-            #     gross_salary=int(objects['New Salary-2023'])
-            #     # print('employee_code',employee_code, grade ,gross_salary)
-            #     employee_list=employee_models.Employees.objects.filter(branch__id=branch_id.id,employee_code=employee_code).update(grade_18=grade_18,gross_salary_18=gross_salary_18)
-                # print('old g',employee_list.grade_18, 'excel g',grade_18, 'old gross',employee_list.gross_salary_18, 'excel gross',gross_salary_18)
+            
             context={
             'form':form,
             'super_form':super_form,

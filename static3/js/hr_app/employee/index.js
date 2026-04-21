@@ -15,51 +15,51 @@ function SweetDelete(e,href){
           'Deleted!',
           'Your file has been deleted.',
           'success',
-          
+
         )
         location.href = href
-    
+
       }
     })
   }
-  
+
   $(document).ready(function() {
     $("#id_gender").select2({
-     
+
     });
   });
 $(document).ready(function() {
     $("#id_mother_organization").select2({
-        
+
     });
 });
 
 $(document).ready(function() {
     $("#id_sister_organization").select2({
-        
+
     });
 });
 
 
 $(document).ready(function() {
     $("#id_branch").select2({
-        
+
     });
 });
-    
-    
-    
-$("#id_mother_organization").change(function () { 
-    var mother_organizationId = $(this).val();  
-    $.ajax({                       
+
+
+
+$("#id_mother_organization").change(function () {
+    var mother_organizationId = $(this).val();
+    $.ajax({
     url: load_sister_organization_url,
-    
+
     data: {
-        'mother_organization': mother_organizationId   
+        'mother_organization': mother_organizationId
     },
-    success: function (data) { 
+    success: function (data) {
         console.log(data);
-        $("#id_sister_organization").html(data);  
+        $("#id_sister_organization").html(data);
         }
     });
 });
@@ -67,43 +67,43 @@ $("#id_mother_organization").change(function () {
 
 
 $("#id_sister_organization").change(function () {
-    var sister_organizationId = $(this).val();  
-    $.ajax({                       
+    var sister_organizationId = $(this).val();
+    $.ajax({
         url: load_branch_organization_url,
-        
+
         data: {
-        'sister_organization': sister_organizationId   
+        'sister_organization': sister_organizationId
         },
-        success: function (data) { 
+        success: function (data) {
         console.log(data);
-        $("#id_branch").html(data);  
+        $("#id_branch").html(data);
         }
-    }); 
+    });
 });
 
 
 
-$("#searchEmplyee").keypress(function (e) { 
+$("#searchEmplyee").keypress(function (e) {
     console.log('worked')
     if (e.keyCode == 13){
     $("#search-btn").click();
     }
   });
-  $("#search-btn").click(function () { 
-    
+  $("#search-btn").click(function () {
+
     console.log($("#searchEmplyee").val())
     if($("#searchEmplyee").val())
-      $.ajax({                       
-      url: search_url,                   
+      $.ajax({
+      url: search_url,
       data: {
-        'search_employee': $("#searchEmplyee").val()     
+        'search_employee': $("#searchEmplyee").val()
       },
-      success: function (data) {   
-        $("#employeeList").html(data);  
+      success: function (data) {
+        $("#employeeList").html(data);
       }
     });
     else
     location.href = redirect_url
-  
-  
+
+
   });

@@ -1,206 +1,94 @@
-﻿
-{% extends "base.html" %}
-{% load crispy_forms_tags %}
-{% block title %}
-<title>Add Branch</title>
-{% endblock title %}
+﻿{% extends "base.html" %}
 {% load static %}
-
+{% load crispy_forms_tags %}
 {% load widget_tweaks %}
 
-{% block Style %}
-{% endblock Style %}
-
-
+{% block title %}<title>Add Branch</title>{% endblock %}
+{% block PageHeader %}Create Branch{% endblock %}
 {% block MainContent %}
 <div class="contents">
-  {% if request.user.is_superuser == True %}
-  <form method="POST" enctype="multipart/form-data">
+
+  <article class="form-card">
+    <form method="POST" enctype="multipart/form-data">
       {% csrf_token %}
-      <div class="accordion-item">
-          <div class="card">
-            <div class="card-header">
-              <h5 class="mb-0 fw-bold">
-                Create New Branch
-              </h5>
-            </div>
-          </div>
-          <div>
-            <div class="card-body">
-              <div class="row">
-                <div class="col-md-6">
-                    {{form.name_en|as_crispy_field}}
-                </div>
-                <div class="col-md-6">
-                    {{form.name_bn|as_crispy_field}}
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-md-6">
-                  {{form.mother_organization|as_crispy_field}}
-                </div>
-                <div class="col-md-6">
-                    {{form.sister_organization|as_crispy_field}}
-                </div>
-              </div>
-            
-              <div class="row">
-                <div class="col-md-4">
-                    {{form.division|as_crispy_field}}
-                </div>
-                <div class="col-md-4">
-                    {{form.district|as_crispy_field}}
-                </div>
-                <div class="col-md-4">
-                  {{form.thana|as_crispy_field}}
-                </div>
-              </div>
-              <div class="row">
-                <div class="col-md-6">
-                  {{form.address_details|as_crispy_field}}
-                </div>
-                <div class="col-md-6 mt-4">
-                  {{form.is_central_management|as_crispy_field}}
-                </div>
-            </div>
-          </div>
-        </div>
+
+      <h3 class="form-title">Create New Branch</h3>
+
+      <div class="form-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="form-field">{{ form.name_en|as_crispy_field }}</div>
+        <div class="form-field">{{ form.name_bn|as_crispy_field }}</div>
+
+        {% if request.user.is_superuser %}
+          <div class="form-field">{{ form.mother_organization|as_crispy_field }}</div>
+          <div class="form-field">{{ form.sister_organization|as_crispy_field }}</div>
+        {% elif request.user.user_type == 'Mother_Organization_admin' %}
+          <div class="form-field">{{ form.sister_organization|as_crispy_field }}</div>
+        {% endif %}
+
+        <div class="form-field">{{ form.division|as_crispy_field }}</div>
+        <div class="form-field">{{ form.district|as_crispy_field }}</div>
+        <div class="form-field">{{ form.thana|as_crispy_field }}</div>
+        <div class="form-field">{{ form.address_details|as_crispy_field }}</div>
+        <div class="form-field">{{ form.is_central_management|as_crispy_field }}</div>
       </div>
 
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-          <div class="col-md-12 text-center">
-              <button type="submit" class="cus-btn" >Submit</button>
-          </div>
+      <div class="form-actions">
+        <button type="submit" class="submit-btn">
+          <span class="btn-text">Submit</span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Submitting...
+          </span>
+        </button>
       </div>
-  </form>
-  {% elif request.user.user_type == 'Mother_Organization_admin' %}
-  <form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
-    <div class="accordion-item">
-        <div class="card">
-          <div class="card-header">
-            <h5 class="mb-0 fw-bold">
-              Create New Branch
-            </h5>
-          </div>
-        </div>
-        <div>
-          <div class="card-body">
-            <div class="row">
-              <div class="col-md-6">
-                  {{form.name_en|as_crispy_field}}
-              </div>
-              <div class="col-md-6">
-                  {{form.name_bn|as_crispy_field}}
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                  {{form.sister_organization|as_crispy_field}}
-              </div>
-            </div>
-          
-            <div class="row">
-              <div class="col-md-4">
-                  {{form.division|as_crispy_field}}
-              </div>
-              <div class="col-md-4">
-                  {{form.district|as_crispy_field}}
-              </div>
-              <div class="col-md-4">
-                {{form.thana|as_crispy_field}}
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                {{form.address_details|as_crispy_field}}
-              </div>
-                <div class="col-md-6 mt-4">
-                  {{form.is_central_management|as_crispy_field}}
-                </div>
-          </div>
-        </div>
-      </div>
-      <div class="row" style="margin-top: 0px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center mt-0">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-      </div>
-    </div>
-  </form>
 
-  {% elif request.user.user_type == 'Sister_Organization_admin' %}
-  <form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
-    <div class="accordion-item">
-        <div class="card">
-          <div class="card-header">
-            <h5 class="mb-0 fw-bold">
-              Create New Branch
-            </h5>
-          </div>
-        </div>
-        <div>
-          <div class="card-body">
-            <div class="row">
-              <div class="col-md-6">
-                  {{form.name_en|as_crispy_field}}
-              </div>
-              <div class="col-md-6">
-                  {{form.name_bn|as_crispy_field}}
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-4">
-                  {{form.division|as_crispy_field}}
-              </div>
-              <div class="col-md-4">
-                  {{form.district|as_crispy_field}}
-              </div>
-              <div class="col-md-4">
-                {{form.thana|as_crispy_field}}
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                {{form.address_details|as_crispy_field}}
-              </div>
-                <div class="col-md-6 mt-4">
-                  {{form.is_central_management|as_crispy_field}}
-                </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </form>
+  </article>
 
-    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-  </form>
-
-  {% endif %}
-  </div>
 </div>
 {% endblock MainContent %}
+
 {% block meassage %}
-{% include 'notifications/notifications.html' %}  
+{% include 'notifications/notifications.html' %}
 {% endblock meassage %}
+
 {% block JS %}
+<script>
+  var district_url                 = "{% url 'ajax_load_districts' %}";
+  var thana_url                    = "{% url 'ajax_load_thanas' %}";
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}";
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}";
 
-<script type=text/javascript>
-    var district_url = "{% url 'ajax_load_districts' %}"
-    var thana_url = "{% url 'ajax_load_thanas' %}"
-    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
-    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
-        $(document).ready(function() {
-        $("#id_corresponding_headoffice_branch").select2({
-         
+  $(document).ready(function () {
+    $("#id_corresponding_headoffice_branch").select2();
+
+    // Division → load Districts
+    $('#id_division').on('change', function () {
+      var divisionId = $(this).val();
+      $('#id_district').html('<option value="">---------</option>');
+      $('#id_thana').html('<option value="">---------</option>');
+      if (divisionId) {
+        $.ajax({
+          url: district_url,
+          data: { division: divisionId },
+          success: function (data) { $('#id_district').html(data); }
         });
-      });
-    
-</script>
+      }
+    });
 
-<script src="{% static 'js/mother_organization/branch/create.js' %} "></script>
+    // District → load Thanas
+    $('#id_district').on('change', function () {
+      var districtId = $(this).val();
+      $('#id_thana').html('<option value="">---------</option>');
+      if (districtId) {
+        $.ajax({
+          url: thana_url,
+          data: { district: districtId },
+          success: function (data) { $('#id_thana').html(data); }
+        });
+      }
+    });
+  });
+</script>
+<script src="{% static 'js/mother_organization/branch/create.js' %}"></script>
 {% endblock JS %}

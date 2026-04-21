@@ -1,45 +1,47 @@
 {% load static %}
-<table class="table  table-striped table-hover" id="deptList">
-            <thead>
-              <tr>
-                <th class="text-center">SL No</th>
-                <th>Mother Organization</th>
-                <th>Sister Organization</th>
-                <th>Branch</th>
-                <th>Department</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-            {% for department in dept_list  %}
-                <tr>
-                  <td class="text-center">{{forloop.counter}}</td>
-                  <td>{{ department.mother_organization }}</td>
-                  <td>{{ department.sister_organization }}</td>
-                  <td>{{ department.branch.name_en }}</td>
-                  <td>{{ department.name_en }}</td>
-              
-                  <td>
-                    <ul class="action">
-                        
-                        <li>
-                            <a type="button" href="{% url 'department-update' department.id %}">
-                              <i class="fa fa-pencil" aria-hidden="true"></i>
-                              
-                            </a>
-                          </li>
-                        
-                        <li>
-                            <a  onclick="SweetDelete(event,this.href)" href="{% url 'department-delete' department.id %}">
-                                <i class="fa fa-trash" aria-hidden="true"></i>
-                                
-                            </a>
-                        </li>
-                
-                    </ul>
-                  </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-<script src="{% static 'js/hr_app/department/index.js' %} "></script> 
+<div class="table-responsive-lg">
+  <table class="table data-table">
+    <thead>
+      <tr>
+        <th>SL No</th>
+        <th>Mother Organization</th>
+        <th>Sister Organization</th>
+        <th>Branch</th>
+        <th>Department</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if not dept_list %}
+      <tr><td colspan="8" class="text-center py-4 text-muted">No data found</td></tr>
+      {% endif %}
+      {% for department in dept_list %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ department.mother_organization }}</td>
+        <td>{{ department.sister_organization }}</td>
+        <td>{{ department.branch.name_en }}</td>
+        <td>{{ department.name_en }}</td>
+        <td>
+          {% if department.is_active %}
+            <span class="badge bg-success">Active</span>
+          {% else %}
+            <span class="badge bg-secondary">Inactive</span>
+          {% endif %}
+        </td>
+        <td>{{ department.priority }}</td>
+        <td>
+          <a href="{% url 'department-update' department.id %}" class="action-link text-warning me-2" title="Edit">
+            <i class="bi bi-pencil"></i>
+          </a>
+          <a onclick="SweetDelete(event,this.href)" href="{% url 'department-delete' department.id %}" class="action-link text-danger" title="Delete">
+            <i class="bi bi-trash"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

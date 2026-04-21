@@ -1,84 +1,56 @@
 ﻿{% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
-
-
-{% block Style %}
- <style>
-
-</style>
-
-{% endblock Style %}
-
+{% block PageHeader %}Gazette Designation Upload{% endblock %}
 {% block MainContent %}
+<div class="contents">
 
-        {% if messages %}
-        {% for message in messages %}
-                <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-              </div>
-        {% endfor %}
-        {% endif %}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
 
-                <div class="contents">
-            <div class="table-area">
-                <div class="table-title">
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="benefit-type">
-                            <h4>New Gazette Designation Upload</h4>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="table-header bg-white">
-                    <form method="post" id="personForm" data-cities-url="" novalidate enctype="multipart/form-data">
-                        {% csrf_token %}
-                        <div class="row">
-                            <div class="col-md-12">
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        {{super_form.mother_organization|as_crispy_field }}
-                                      </div> 
-                                      <div class="col-md-3">
-                                        {{super_form.sister_organization|as_crispy_field }}
-                                      </div> 
-                                      <div class="col-md-2">
-                                        {{super_form.branch|as_crispy_field }}
-                                      </div> 
-                                    <div class="col-md-3">
-                                        {{form.file|as_crispy_field }}
-                                        </div>
-                                    <div class="col-md-1" style="margin-top: 31px;">
-                                    <button type="submit" class="cus-btn">Submit</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
+  <article class="form-card">
+    <form method="POST" id="personForm" enctype="multipart/form-data" autocomplete="off">
+      {% csrf_token %}
 
-            </div>
-        </div>
-       
-      
+      <h3 class="form-title">New Gazette Designation Upload</h3>
+
+      <div class="form-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="form-field">{{ super_form.mother_organization|as_crispy_field }}</div>
+        <div class="form-field">{{ super_form.sister_organization|as_crispy_field }}</div>
+        <div class="form-field">{{ super_form.branch|as_crispy_field }}</div>
+        <div class="form-field">{{ form.file|as_crispy_field }}</div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="submit-btn">
+          <span class="btn-text">Submit</span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Submitting...
+          </span>
+        </button>
+      </div>
+
+    </form>
+  </article>
+
 </div>
-
 {% endblock MainContent %}
+
 {% block meassage %}
-  {% include 'notifications/notifications.html' %}               
+{% include 'notifications/notifications.html' %}
 {% endblock meassage %}
+
 {% block JS %}
-<script type=text/javascript>
-    
-    var search_url = "{% url 'ajax_search_employee' %}"
-    var redirect_url = "{% url 'employee-index' %}"
-
-    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
-    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
-
+<script>
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}";
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}";
 </script>
-<script src="{% static 'js/hr_app/employee/index.js' %} "></script>
-
-
+<script src="{% static 'js/hr_app/employee/index.js' %}"></script>
 {% endblock JS %}

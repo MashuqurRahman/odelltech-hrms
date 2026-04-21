@@ -147,9 +147,10 @@ def designation_create_view(request):
 def designation_index_view(request):
     user_permission_list = permission_function.has_permissions(request)
     if 'designation_index' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True:
+
         if request.user.user_type == 'Branch' or request.user.user_type == 'Regular':
-            designation_list = designation_models.Designations.objects.filter(branch__id = request.user.branch.id).order_by('priority')
-            notification=global_function.notifications(request)
+            notification = global_function.notifications(request)
+            designation_list = designation_models.Designations.objects.filter(branch__id=request.user.branch.id).order_by('priority')
             page = request.GET.get('page', 1)
             paginator = Paginator(designation_list, 100)
             try:
@@ -158,120 +159,87 @@ def designation_index_view(request):
                 designations = paginator.page(1)
             except EmptyPage:
                 designations = paginator.page(paginator.num_pages)
-            return render(request,'hr_app/designation/index.html',{'designation_list':designations,'notification':notification, 'user_permission_list': user_permission_list,})
+            return render(request, 'hr_app/designation/index.html', {
+                'designation_list': designations,
+                'notification': notification,
+                'user_permission_list': user_permission_list,
+            })
 
         if request.user.user_type == 'Sister_Organization_admin':
-        
-            if request.method == 'POST':
-                form = global_forms.SisterAdminSearchForms(request.POST)
-                notification=global_function.notifications(request)
-                form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id = request.user.sister_organization_id).order_by('name_en')
-                if form.is_valid():
-                    branch_id = form.cleaned_data['branch']
-                    designation_list = designation_models.Designations.objects.filter(branch__id = branch_id.id).order_by('priority')
-                    
-                    context = {
-                        'designation_list':designations,
-                        'form': form,
-                        'notification':notification,
-                        'user_permission_list': user_permission_list,
-                        }
-                    return render(request,'hr_app/designation/index.html',context)
+            notification = global_function.notifications(request)
+            form = global_forms.SisterAdminSearchForms(request.POST or None)
+            form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id=request.user.sister_organization_id).order_by('name_en')
+            if request.method == 'POST' and form.is_valid():
+                branch_id = form.cleaned_data['branch']
+                designation_list = designation_models.Designations.objects.filter(branch__id=branch_id.id).order_by('priority')
             else:
-                form = global_forms.SisterAdminSearchForms()
-                notification=global_function.notifications(request)
-                form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id = request.user.sister_organization_id).order_by('name_en')
-                designation_list = designation_models.Designations.objects.filter(sister_organization__id = request.user.sister_organization_id).order_by('priority')
-                    
-                page = request.GET.get('page', 1)
-                paginator = Paginator(designation_list, 100)
-                try:
-                    designations = paginator.page(page)
-                except PageNotAnInteger:
-                    designations = paginator.page(1)
-                except EmptyPage:
-                    designations = paginator.page(paginator.num_pages)
-            context = {
+                designation_list = designation_models.Designations.objects.filter(sister_organization__id=request.user.sister_organization_id).order_by('priority')
+            page = request.GET.get('page', 1)
+            paginator = Paginator(designation_list, 100)
+            try:
+                designations = paginator.page(page)
+            except PageNotAnInteger:
+                designations = paginator.page(1)
+            except EmptyPage:
+                designations = paginator.page(paginator.num_pages)
+            return render(request, 'hr_app/designation/index.html', {
                 'form': form,
-                'designation_list':designations,
-                'notification':notification,
+                'designation_list': designations,
+                'notification': notification,
                 'user_permission_list': user_permission_list,
-                }
-            return render(request,'hr_app/designation/index.html',context)
+            })
 
         if request.user.user_type == 'Mother_Organization_admin':
-            if request.method == 'POST':
-                form = global_forms.MotherAdminSearchForms(request.POST)
-                notification=global_function.notifications(request)
-                if form.is_valid():
-                    sister_organization_id = form.cleaned_data['sister_organization']
-                    branch_id = form.cleaned_data['branch']
-                    designation_list = designation_models.Designations.objects.filter(sister_organization__id =sister_organization_id.id, branch__id = branch_id.id).order_by('priority')
-                    
-                    context = {
-                        'designation_list':designations,
-                        'form': form,
-                        'notification':notification,
-                        'user_permission_list': user_permission_list,
-                    }
-                    return render(request,'hr_app/designation/index.html',context)
+            notification = global_function.notifications(request)
+            form = global_forms.MotherAdminSearchForms(request.POST or None)
+            form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id=request.user.mother_organization_id).order_by('name_en')
+            if request.method == 'POST' and form.is_valid():
+                sister_organization_id = form.cleaned_data['sister_organization']
+                branch_id = form.cleaned_data['branch']
+                designation_list = designation_models.Designations.objects.filter(sister_organization__id=sister_organization_id.id, branch__id=branch_id.id).order_by('priority')
             else:
-                form = global_forms.MotherAdminSearchForms()
-                notification=global_function.notifications(request)
-                form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id).order_by('name_en')
-                designation_list = designation_models.Designations.objects.filter(mother_organization__id = request.user.mother_organization_id).order_by('priority')
-                    
-                page = request.GET.get('page', 1)
-                paginator = Paginator(designation_list, 100)
-                try:
-                    designations = paginator.page(page)
-                except PageNotAnInteger:
-                    designations = paginator.page(1)
-                except EmptyPage:
-                    designations = paginator.page(paginator.num_pages)
-            context = {
+                designation_list = designation_models.Designations.objects.filter(mother_organization__id=request.user.mother_organization_id).order_by('priority')
+            page = request.GET.get('page', 1)
+            paginator = Paginator(designation_list, 100)
+            try:
+                designations = paginator.page(page)
+            except PageNotAnInteger:
+                designations = paginator.page(1)
+            except EmptyPage:
+                designations = paginator.page(paginator.num_pages)
+            return render(request, 'hr_app/designation/index.html', {
                 'form': form,
-                'designation_list':designations,
-                'notification':notification,
+                'designation_list': designations,
+                'notification': notification,
                 'user_permission_list': user_permission_list,
-                }
-            return render(request,'hr_app/designation/index.html',context)
-
+            })
 
         if request.user.is_superuser == True:
-        
-            if request.method == 'POST':
-                form = global_forms.SuperUserSearchForms(request.POST)
-                if form.is_valid():
-                    mother_organization_id = form.cleaned_data['mother_organization'].id
-                    sister_organization_id = form.cleaned_data['sister_organization']
-                    branch_id = form.cleaned_data['branch']
-                    designation_list = designation_models.Designations.objects.filter(mother_organization_id__id = mother_organization_id,sister_organization__id = sister_organization_id.id, branch__id = branch_id.id)
-                    context = {
-                        'designation_list':designation_list,
-                        'form': form,
-                        'user_permission_list': user_permission_list,
-                    }
-                    return render(request,'hr_app/designation/index.html',context)
+            form = global_forms.SuperUserSearchForms(request.POST or None)
+            if request.method == 'POST' and form.is_valid():
+                mother_organization_id = form.cleaned_data['mother_organization'].id
+                sister_organization_id = form.cleaned_data['sister_organization']
+                branch_id = form.cleaned_data['branch']
+                designation_list = designation_models.Designations.objects.filter(
+                    mother_organization_id__id=mother_organization_id,
+                    sister_organization__id=sister_organization_id.id,
+                    branch__id=branch_id.id)
             else:
-                form = global_forms.SuperUserSearchForms()
                 designation_list = designation_models.Designations.objects.all()
-                page = request.GET.get('page', 1)
-                paginator = Paginator(designation_list, 100)
-                try:
-                    designation_list = paginator.page(page)
-                except PageNotAnInteger:
-                    designation_list = paginator.page(1)
-                except EmptyPage:
-                    designation_list = paginator.page(paginator.num_pages)
-                    
-                context = {
-                    'form': form,
-                    'designation_list':designation_list,
-                    'user_permission_list': user_permission_list,
-                    }
-                return render(request,'hr_app/designation/index.html',context)
-    
+            page = request.GET.get('page', 1)
+            paginator = Paginator(designation_list, 100)
+            try:
+                designations = paginator.page(page)
+            except PageNotAnInteger:
+                designations = paginator.page(1)
+            except EmptyPage:
+                designations = paginator.page(paginator.num_pages)
+            return render(request, 'hr_app/designation/index.html', {
+                'form': form,
+                'designation_list': designations,
+                'user_permission_list': user_permission_list,
+            })
+
     else:
         return render(request, 'permission_app/permission_denied/index.html', {'user_permission_list': user_permission_list})
 
