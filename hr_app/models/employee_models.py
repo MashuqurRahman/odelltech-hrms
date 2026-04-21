@@ -17,6 +17,9 @@ Numeric = RegexValidator(r'^[0-9]*$', 'Only number is  allowed.')
 def upload_empoyee_image_path(instance,filename):
     return "employee/{code}/{filename}".format(code=instance.auto_employee_code,filename=filename)
 
+def upload_employee_document_path(instance, filename):
+    return "employee/{code}/documents/{filename}".format(code=instance.employee.auto_employee_code, filename=filename)
+
 class Employees(models.Model):
     name_en = models.CharField(max_length=250,default=None)
     name_bn = models.CharField(max_length=250,default=None,blank=True,null=True)
@@ -200,6 +203,16 @@ class BiometricIDs(models.Model):
         return str(self.device) + str(self.biometric_id)
     
     
+
+class EmployeeDocument(models.Model):
+    employee = models.ForeignKey(Employees, on_delete=models.CASCADE, related_name='employee_documents')
+    document_name = models.CharField(max_length=200, blank=True, null=True)
+    document_file = models.FileField(upload_to=upload_employee_document_path)
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.employee} - {self.document_name or self.document_file.name}"
+
 
 class LefteeSheet(models.Model):
     employee=models.OneToOneField(Employees, on_delete=models.PROTECT, related_name='leftee_sheets_employee',default=None,)

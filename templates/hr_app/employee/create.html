@@ -44,6 +44,23 @@
     background: #375A64 !important;
     color: #fff !important;
   }
+  .form-section .select2-container--default .select2-selection--single,
+  .form-section .select2-container--default .select2-selection--multiple {
+    background: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+  }
+  .form-section .select2-container--default.select2-container--open .select2-selection--single,
+  .form-section .select2-container--default.select2-container--focus .select2-selection--single,
+  .form-section .select2-container--default.select2-container--open .select2-selection--multiple,
+  .form-section .select2-container--default.select2-container--focus .select2-selection--multiple {
+    background: #fff !important;
+    border-color: #0f7b6c !important;
+    box-shadow: 0 0 0 0.2rem rgba(15,123,108,.15) !important;
+  }
+  .req-star { color: #dc3545; font-weight: 700; }
+  .form-input.is-invalid { border-color: #dc3545 !important; background-color: #fff !important; }
+  .select2-invalid .select2-selection { border-color: #dc3545 !important; }
+  #form-error-summary { border-radius: 8px; margin-bottom: 20px; }
 </style>
 {% endblock Style %}
 
@@ -51,6 +68,26 @@
 <form action="" method="POST" enctype="multipart/form-data"
     data-cities-url="{% url 'hr-app-load-designation' %}" id="personForm" autocomplete="off">
   {% csrf_token %}
+
+  {% if form.errors %}
+  <div class="alert alert-danger" id="form-error-summary" role="alert">
+    <h6 class="mb-2"><i class="bi bi-exclamation-triangle-fill me-2"></i><strong>Please fix the following errors before submitting:</strong></h6>
+    <ul class="mb-0 ps-3">
+      {% if form.non_field_errors %}
+        {% for error in form.non_field_errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      {% endif %}
+      {% for field in form %}
+        {% if field.errors %}
+          {% for error in field.errors %}
+            <li><strong>{{ field.label }}</strong>: {{ error }}</li>
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
 
   <!-- PHOTO UPLOAD -->
   <section class="form-section" aria-label="Employee Photo">
@@ -197,15 +234,15 @@
         <div class="form-group-custom">
           <label class="form-label-custom">Present Address</label>
           <div class="row g-2 mt-1">
-            <div class="col-md-4">{% render_field form.present_house_no class="form-control form-input" placeholder="House No" %}</div>
-            <div class="col-md-4">{% render_field form.present_road_no class="form-control form-input" placeholder="Road No" %}</div>
-            <div class="col-md-4">{% render_field form.present_section_no class="form-control form-input" placeholder="Section No" %}</div>
-            <div class="col-md-4">{% render_field form.present_sector_no class="form-control form-input" placeholder="Sector No" %}</div>
-            <div class="col-md-4">{% render_field form.present_division class="form-select form-input" %}</div>
-            <div class="col-md-4">{% render_field form.present_district class="form-select form-input" %}</div>
-            <div class="col-md-4">{% render_field form.present_thana class="form-select form-input" %}</div>
-            <div class="col-md-4">{% render_field form.present_PostOffice class="form-control form-input" placeholder="Post Office" %}</div>
-            <div class="col-md-8">{% render_field form.present_area_name class="form-control form-input" placeholder="Area / Village Name" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">House No</label>{% render_field form.present_house_no class="form-control form-input" placeholder="House No" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">Road No</label>{% render_field form.present_road_no class="form-control form-input" placeholder="Road No" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">Section No</label>{% render_field form.present_section_no class="form-control form-input" placeholder="Section No" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">Sector No</label>{% render_field form.present_sector_no class="form-control form-input" placeholder="Sector No" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">Division</label>{% render_field form.present_division class="form-select form-input" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">District</label>{% render_field form.present_district class="form-select form-input" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">Thana / Upazila</label>{% render_field form.present_thana class="form-select form-input" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">Post Office</label>{% render_field form.present_PostOffice class="form-control form-input" placeholder="Post Office" %}</div>
+            <div class="col-md-8"><label class="form-label-custom" style="font-size:11px;">Area / Village Name</label>{% render_field form.present_area_name class="form-control form-input" placeholder="Area / Village Name" %}</div>
           </div>
         </div>
       </div>
@@ -215,15 +252,15 @@
         <div class="form-group-custom">
           <label class="form-label-custom">Permanent Address</label>
           <div class="row g-2 mt-1">
-            <div class="col-md-4">{% render_field form.permanent_house_no class="form-control form-input" placeholder="House No" %}</div>
-            <div class="col-md-4">{% render_field form.permanent_road_no class="form-control form-input" placeholder="Road No" %}</div>
-            <div class="col-md-4">{% render_field form.permanent_section_no class="form-control form-input" placeholder="Section No" %}</div>
-            <div class="col-md-4">{% render_field form.permanent_sector_no class="form-control form-input" placeholder="Sector No" %}</div>
-            <div class="col-md-4">{% render_field form.permanent_division class="form-select form-input" %}</div>
-            <div class="col-md-4">{% render_field form.permanent_district class="form-select form-input" %}</div>
-            <div class="col-md-4">{% render_field form.permanent_thana class="form-select form-input" %}</div>
-            <div class="col-md-4">{% render_field form.permanent_PostOffice class="form-control form-input" placeholder="Post Office" %}</div>
-            <div class="col-md-8">{% render_field form.permanent_area_name class="form-control form-input" placeholder="Area / Village Name" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">House No</label>{% render_field form.permanent_house_no class="form-control form-input" placeholder="House No" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">Road No</label>{% render_field form.permanent_road_no class="form-control form-input" placeholder="Road No" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">Section No</label>{% render_field form.permanent_section_no class="form-control form-input" placeholder="Section No" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">Sector No</label>{% render_field form.permanent_sector_no class="form-control form-input" placeholder="Sector No" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">Division</label>{% render_field form.permanent_division class="form-select form-input" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">District</label>{% render_field form.permanent_district class="form-select form-input" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">Thana / Upazila</label>{% render_field form.permanent_thana class="form-select form-input" %}</div>
+            <div class="col-md-4"><label class="form-label-custom" style="font-size:11px;">Post Office</label>{% render_field form.permanent_PostOffice class="form-control form-input" placeholder="Post Office" %}</div>
+            <div class="col-md-8"><label class="form-label-custom" style="font-size:11px;">Area / Village Name</label>{% render_field form.permanent_area_name class="form-control form-input" placeholder="Area / Village Name" %}</div>
           </div>
         </div>
       </div>
@@ -233,7 +270,7 @@
   <!-- EDUCATIONAL INFORMATION -->
   <section class="form-section" aria-label="Educational Information">
     <h3 class="section-title">Educational Information</h3>
-    <div id="educationContainer">
+    <div id="education_table">
       {{ EducationFormset.management_form }}
       {% for EducationForm in EducationFormset %}
         {% for hidden in EducationForm.hidden_fields %}{{ hidden }}{% endfor %}
@@ -266,14 +303,15 @@
             <div class="col-12 col-md-6 col-lg-5">
               <div class="form-group-custom">
                 <label class="form-label-custom">Document</label>
-                <div class="file-display">
+                <div class="file-display" style="display:none;">
                   <div class="file-info">
                     <i class="bi bi-file-earmark-pdf-fill file-pdf-icon"></i>
                     <div>
-                      <span class="file-name">Certificate</span>
-                      <span class="file-meta">PDF File &nbsp; 3.2MB</span>
+                      <span class="file-name"></span>
+                      <span class="file-meta"></span>
                     </div>
                   </div>
+                  <button type="button" class="file-remove-btn" title="Remove file"><i class="bi bi-x-circle-fill"></i></button>
                 </div>
               </div>
             </div>
@@ -282,7 +320,7 @@
                 <label class="form-label-custom d-block">&nbsp;</label>
                 <label class="btn btn-upload-cert">
                   <i class="bi bi-cloud-arrow-up"></i> Upload Certificate
-                  <input type="file" class="d-none" accept=".pdf,.doc,.docx,.jpg,.png">
+                  <input type="file" style="position:absolute;opacity:0;width:0;height:0;overflow:hidden;" accept=".pdf,.doc,.docx,.jpg,.png">
                 </label>
               </div>
             </div>
@@ -344,7 +382,7 @@
               <label class="form-label-custom d-block">&nbsp;</label>
               <label class="btn btn-upload-cert">
                 <i class="bi bi-cloud-arrow-up"></i> Upload Certificate
-                <input type="file" class="d-none" accept=".pdf,.doc,.docx,.jpg,.png">
+                <input type="file" style="position:absolute;opacity:0;width:0;height:0;overflow:hidden;" accept=".pdf,.doc,.docx,.jpg,.png">
               </label>
             </div>
           </div>
@@ -481,14 +519,15 @@
       <div class="col-12 col-md-6 col-lg-5">
         <div class="form-group-custom">
           <label class="form-label-custom">Document</label>
-          <div class="file-display">
+          <div class="file-display" style="display:none;">
             <div class="file-info">
               <i class="bi bi-file-earmark-pdf-fill file-pdf-icon"></i>
               <div>
-                <span class="file-name">Appointment Letter</span>
-                <span class="file-meta">PDF File &nbsp; 3.2MB</span>
+                <span class="file-name"></span>
+                <span class="file-meta"></span>
               </div>
             </div>
+            <button type="button" class="file-remove-btn" title="Remove file"><i class="bi bi-x-circle-fill"></i></button>
           </div>
         </div>
       </div>
@@ -497,7 +536,7 @@
           <label class="form-label-custom d-block">&nbsp;</label>
           <label class="btn btn-upload-doc">
             <i class="bi bi-cloud-arrow-up"></i> Upload Documents
-            <input type="file" class="d-none" accept=".pdf,.doc,.docx">
+            <input type="file" style="position:absolute;opacity:0;width:0;height:0;overflow:hidden;" accept=".pdf,.doc,.docx">
           </label>
         </div>
       </div>
@@ -568,7 +607,7 @@
   <!-- EXPERIENCE -->
   <section class="form-section" aria-label="Experience">
     <h3 class="section-title">Experience</h3>
-    <div id="experienceContainer">
+    <div id="experience_table">
       {{ ExperienceFormFormset.management_form }}
       {% for ExperienceForm in ExperienceFormFormset %}
         {% for hidden in ExperienceForm.hidden_fields %}{{ hidden }}{% endfor %}
@@ -629,7 +668,7 @@
                 <label class="form-label-custom d-block">&nbsp;</label>
                 <label class="btn btn-upload-doc">
                   <i class="bi bi-cloud-arrow-up"></i> Upload Documents
-                  <input type="file" class="d-none" accept=".pdf,.doc,.docx">
+                  <input type="file" style="position:absolute;opacity:0;width:0;height:0;overflow:hidden;" accept=".pdf,.doc,.docx">
                 </label>
               </div>
             </div>
@@ -645,7 +684,7 @@
   <!-- SKILLS -->
   <section class="form-section" aria-label="Skills">
     <h3 class="section-title">Skills</h3>
-    <div id="skillsContainer">
+    <div id="skills_table">
       {{ Skills_formset.management_form }}
       {% for skillsForm in Skills_formset %}
         {% for hidden in skillsForm.hidden_fields %}{{ hidden }}{% endfor %}
@@ -705,7 +744,7 @@
   <!-- ATTENDANCE DEVICE -->
   <section class="form-section" aria-label="Attendance Device">
     <h3 class="section-title">Attendance Device</h3>
-    <div id="attendanceContainer">
+    <div id="biometric_table">
       {{ biometric_formset.management_form }}
       {% for BiometricForm in biometric_formset %}
         {% for hidden in BiometricForm.hidden_fields %}{{ hidden }}{% endfor %}
@@ -781,6 +820,32 @@
       document.getElementById("previewImg").src = e.target.result;
     };
     reader.readAsDataURL(this.files[0]);
+  });
+
+  // Fields with server-side errors
+  var errorFieldIds = [{% for field in form %}{% if field.errors %}'{{ field.auto_id }}',{% endif %}{% endfor %}];
+
+  $(document).ready(function () {
+    // Add red * to all required field labels
+    $('input[required], select[required], textarea[required]').each(function () {
+      var $lbl = $('label[for="' + $(this).attr('id') + '"]');
+      if ($lbl.length && !$lbl.find('.req-star').length) {
+        $lbl.append('<span class="req-star"> *</span>');
+      }
+    });
+
+    // Highlight fields that have server-side errors
+    errorFieldIds.forEach(function (id) {
+      var $field = $('#' + id);
+      $field.addClass('is-invalid');
+      // Handle Select2 wrappers
+      $field.next('.select2-container').addClass('select2-invalid');
+    });
+
+    // Scroll to error summary if errors exist
+    if (errorFieldIds.length > 0 && $('#form-error-summary').length) {
+      $('html, body').animate({ scrollTop: $('#form-error-summary').offset().top - 80 }, 400);
+    }
   });
 </script>
 <script src="{% static 'js/hr_app/employee/create.js' %}"></script>

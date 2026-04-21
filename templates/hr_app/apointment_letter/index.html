@@ -1,9 +1,9 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load crispy_forms_tags %}
 {% load static %}
 
 {% load widget_tweaks %}
-
+{% block PageHeader %}Appoint Employee{% endblock %}
 {% block title %}
 <title>Appoinment Employee</title>
   
@@ -60,178 +60,50 @@
 
 {% block MainContent %}
 <div class="contents">
-{% if request.user.is_superuser == True %}
-<form method="POST" enctype="multipart/form-data">
+
+{% if request.user.is_superuser or request.user.user_type in 'Mother_Organization_admin,Sister_Organization_admin,Branch,Regular' %}
+<article class="form-card">
+  <form method="POST" enctype="multipart/form-data">
     {% csrf_token %}
-  <div class="accordion-item">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0 fw-bold">
-            Apointment Letter create
-        </h5>
-      </div>
-      <div class="card-body">
-        <div class="row">
-          <div class="col-md-3">
-            {{form.mother_organization|as_crispy_field}}
-          </div>
-          <div class="col-md-3">
-          {{form.sister_organization|as_crispy_field}}
-          </div>
-          <div class="col-md-3">
-              {{form.branch|as_crispy_field}}
-          </div>
-          <div class="col-md-3">
-            {{form.department|as_crispy_field}}
-          </div>
-        </div>
-        <div class="row">
 
-          <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-          </div>
-          <div class="col-md-3">
-                {{form.employee|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-                {{user_form.Appointment|as_crispy_field}}
-            </div>
-        </div>
-      </div>
+    <h3 class="form-title">Appointment Letter Create</h3>
+
+    <div class="form-grid">
+
+      {% if request.user.is_superuser %}
+        <div class="form-field">{{ form.mother_organization|as_crispy_field }}</div>
+      {% endif %}
+
+      {% if request.user.is_superuser or request.user.user_type == 'Mother_Organization_admin' %}
+        <div class="form-field">{{ form.sister_organization|as_crispy_field }}</div>
+      {% endif %}
+
+      {% if request.user.is_superuser or request.user.user_type in 'Mother_Organization_admin,Sister_Organization_admin' %}
+        <div class="form-field">{{ form.branch|as_crispy_field }}</div>
+      {% endif %}
+
+      <div class="form-field">{{ form.department|as_crispy_field }}</div>
+      <div class="form-field">{{ form.designation|as_crispy_field }}</div>
+      <div class="form-field">{{ form.employee|as_crispy_field }}</div>
+      <div class="form-field">{{ user_form.Appointment|as_crispy_field }}</div>
+
     </div>
-    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-            <div class="col-md-12 text-center">
-              <button type="submit" class="cus-btn" >Create</button>
-            </div>
-          </div>
-  </div>
 
-</form>
-{% endif %}
-{% if request.user.user_type == 'Mother_Organization_admin' %}
-<form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
-  <div class="accordion-item">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0 fw-bold">
-            Apointment Letter create
-        </h5>
-      </div>
-      <div class="card-body">
-        <div class="row">
-          <div class="col-md-3">
-          {{form.sister_organization|as_crispy_field}}
-          </div>
-          <div class="col-md-3">
-              {{form.branch|as_crispy_field}}
-          </div>
-          <div class="col-md-3">
-            {{form.department|as_crispy_field}}
-          </div>
-        </div>
-        <div class="row">
-
-          <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-          </div>
-          <div class="col-md-3">
-                {{form.employee|as_crispy_field}}
-          </div>
-          <div class="col-md-3">
-                {{user_form.Appointment|as_crispy_field}}
-            </div>
-        </div>
-      </div>
+    <div class="form-actions">
+      <button type="submit" class="submit-btn">
+        <span class="btn-text">Create</span>
+        <span class="btn-spinner d-none">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Creating...
+        </span>
+      </button>
     </div>
-    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-            <div class="col-md-12 text-center">
-              <button type="submit" class="cus-btn" >Create</button>
-            </div>
-          </div>
-  </div>
 
-</form>
+  </form>
+</article>
 {% endif %}
-{% if request.user.user_type == 'Sister_Organization_admin' %}
-<form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
-  <div class="accordion-item">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0 fw-bold">
-            Apointment Letter create
-        </h5>
-      </div>
-      <div class="card-body">
-        <div class="row">
-          <div class="col-md-3">
-              {{form.branch|as_crispy_field}}
-          </div>
-          <div class="col-md-3">
-            {{form.department|as_crispy_field}}
-          </div>
 
-          <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-          </div>
-          <div class="col-md-3">
-                {{form.employee|as_crispy_field}}
-              </div>
-        </div>
-        <div class="row">
-            <div class="col-md-3">
-                {{user_form.Appointment|as_crispy_field}}
-            </div>
-        </div>
-      </div>
-    </div>
-    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-            <div class="col-md-12 text-center">
-              <button type="submit" class="cus-btn" >Create</button>
-            </div>
-          </div>
-  </div>
-
-</form>
-{% endif %}
-{% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-<form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
-  <div class="accordion-item">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0 fw-bold">
-            Apointment Letter create
-        </h5>
-      </div>
-      <div class="card-body">
-        <div class="row">
-          <div class="col-md-3">
-            {{form.department|as_crispy_field}}
-          </div>
-
-          <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-          </div>
-          <div class="col-md-3">
-                {{form.employee|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-                {{user_form.Appointment|as_crispy_field}}
-            </div>
-        </div>
-      </div>
-    </div>
-    <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-            <div class="col-md-12 text-center">
-              <button type="submit" class="cus-btn" >Create</button>
-            </div>
-          </div>
-  </div>
-
-</form>
-{% endif %}
+</div>
 <!-- appointment-letter -->
 {% if employee_list %}
 <div class="right">

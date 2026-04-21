@@ -64,6 +64,8 @@ employee_patterns = [
     path('update/<int:pk>', employee_views.employee_update_view, name = 'employee_update'),
     
     path('delete/<int:pk>', employee_views.employee_delete_view, name = 'employee_delete'),
+    path('<int:pk>/document/add/', employee_views.employee_document_add, name='employee-document-add'),
+    path('document/<int:doc_id>/delete/', employee_views.employee_document_delete, name='employee-document-delete'),
     path('ajax-search', employee_views.search_employee_view, name = 'ajax_search_employee'),
     path('employee-user-profile', employee_views.single_employee_index_view , name = 'user_profile'),
     # path('ajax-thana', employee_views.load_thana , name = 'ajax_load_thanas'),

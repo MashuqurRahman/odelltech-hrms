@@ -1,0 +1,103 @@
+<!-- DOCUMENTS SECTION (outside main form — managed via AJAX) -->
+<section class="form-section mt-3" aria-label="Documents">
+  <h3 class="section-title">Documents</h3>
+
+  <div id="document-list" class="mb-3">
+    {% if employee_documents %}
+      {% for doc in employee_documents %}
+      <div class="doc-item d-flex align-items-center gap-3 p-2 mb-2 rounded" id="doc-item-{{ doc.id }}"
+           style="background:#f0f9f8; border:1px solid #cfe3e7;">
+        <i class="bi bi-file-earmark-fill text-secondary fs-5"></i>
+        <div class="flex-grow-1">
+          <div style="font-size:14px; font-weight:500;">{{ doc.document_name|default:"Unnamed Document" }}</div>
+          <div style="font-size:11px; color:#6c757d;">Uploaded {{ doc.uploaded_at|date:"d M Y" }}</div>
+        </div>
+        <a href="{{ doc.document_file.url }}" target="_blank" class="action-link text-primary me-1" title="View"><i class="bi bi-eye"></i></a>
+        <button type="button" class="action-link text-danger border-0 bg-transparent" title="Remove"
+                onclick="deleteDocument({{ doc.id }}, this)"><i class="bi bi-trash"></i></button>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted" id="no-docs-msg" style="font-size:13px;">No documents uploaded yet.</p>
+    {% endif %}
+  </div>
+
+  <div class="row g-3 align-items-end">
+    <div class="col-12 col-md-4">
+      <label class="form-label-custom">Document Name</label>
+      <input type="text" id="new-doc-name" class="form-control form-input" placeholder="e.g. Appointment Letter">
+    </div>
+    <div class="col-12 col-md-5">
+      <label class="form-label-custom">Select File</label>
+      <label class="btn btn-upload-doc w-100 justify-content-center" style="margin-bottom:0; position:relative;">
+        <i class="bi bi-cloud-arrow-up me-1"></i> <span id="upload-file-label">Choose File</span>
+        <input type="file" id="new-doc-file" style="position:absolute;opacity:0;width:0;height:0;overflow:hidden;"
+               accept=".pdf,.doc,.docx,.jpg,.png,.jpeg">
+      </label>
+    </div>
+    <div class="col-12 col-md-3">
+      <label class="form-label-custom d-block">&nbsp;</label>
+      <button type="button" class="add-btn w-100" id="upload-doc-btn" style="justify-content:center;">
+        <i class="bi bi-plus-lg me-1"></i> Add Document
+      </button>
+    </div>
+  </div>
+  <div id="doc-upload-error" class="text-danger mt-2" style="font-size:13px; display:none;"></div>
+</section>
+
+<script>
+var docAddUrl = "{% url 'employee-document-add' employee_pk %}";
+var docDeleteUrlBase = "{% url 'employee-document-delete' 0 %}".replace('/0/', '/');
+
+document.getElementById('new-doc-file').addEventListener('change', function() {
+  document.getElementById('upload-file-label').textContent = this.files[0] ? this.files[0].name : 'Choose File';
+});
+
+document.getElementById('upload-doc-btn').addEventListener('click', function() {
+  var file = document.getElementById('new-doc-file').files[0];
+  var name = document.getElementById('new-doc-name').value.trim();
+  var errEl = document.getElementById('doc-upload-error');
+  errEl.style.display = 'none';
+  if (!file) { errEl.textContent = 'Please select a file.'; errEl.style.display = ''; return; }
+  var fd = new FormData();
+  fd.append('document_file', file);
+  fd.append('document_name', name);
+  fd.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+  fetch(docAddUrl, { method: 'POST', body: fd })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data.error) { errEl.textContent = data.error; errEl.style.display = ''; return; }
+      var noMsg = document.getElementById('no-docs-msg');
+      if (noMsg) noMsg.style.display = 'none';
+      var html = '<div class="doc-item d-flex align-items-center gap-3 p-2 mb-2 rounded" id="doc-item-' + data.id + '" style="background:#f0f9f8;border:1px solid #cfe3e7;">'
+        + '<i class="bi bi-file-earmark-fill text-secondary fs-5"></i>'
+        + '<div class="flex-grow-1"><div style="font-size:14px;font-weight:500;">' + (data.name || 'Unnamed Document') + '</div>'
+        + '<div style="font-size:11px;color:#6c757d;">' + data.filename + '</div></div>'
+        + '<a href="' + data.url + '" target="_blank" class="action-link text-primary me-1" title="View"><i class="bi bi-eye"></i></a>'
+        + '<button type="button" class="action-link text-danger border-0 bg-transparent" title="Remove" onclick="deleteDocument(' + data.id + ', this)"><i class="bi bi-trash"></i></button>'
+        + '</div>';
+      document.getElementById('document-list').insertAdjacentHTML('beforeend', html);
+      document.getElementById('new-doc-name').value = '';
+      document.getElementById('new-doc-file').value = '';
+      document.getElementById('upload-file-label').textContent = 'Choose File';
+    })
+    .catch(function() { errEl.textContent = 'Upload failed. Please try again.'; errEl.style.display = ''; });
+});
+
+function deleteDocument(id, btn) {
+  if (!confirm('Remove this document?')) return;
+  var fd = new FormData();
+  fd.append('csrfmiddlewaretoken', '{{ csrf_token }}');
+  fetch(docDeleteUrlBase + id + '/delete/', { method: 'POST', body: fd })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data.success) {
+        var el = document.getElementById('doc-item-' + id);
+        if (el) el.remove();
+        if (!document.querySelector('#document-list .doc-item')) {
+          document.getElementById('document-list').innerHTML = '<p class="text-muted" style="font-size:13px;">No documents uploaded yet.</p>';
+        }
+      }
+    });
+}
+</script>

@@ -3,7 +3,7 @@ from ..models import employee_models, designation_models, attendance_device_mode
 from attendance_app.models import working_shift_setup_models,attendance_log_models
 from ..forms import employee_forms,global_forms
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.urls import reverse_lazy
 from django.db.models import Count
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
@@ -421,105 +421,146 @@ def employee_index_view(request):
             return render(request,'hr_app/employee/index.html',context)
         
         if request.user.user_type == 'Sister_Organization_admin':
-            form = employee_forms.SisterAdminSearchEmployeeForms()
-            form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id = request.user.sister_organization.id)
             if request.method == 'POST':
                 form = employee_forms.SisterAdminSearchEmployeeForms(request.POST)
+                form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id=request.user.sister_organization.id)
                 if form.is_valid():
                     branch_id = form.cleaned_data['branch']
-                    employee_list = employee_models.Employees.objects.filter(branch__id = branch_id.id,emplyment_status='running').order_by('-id')
-                    form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id = request.user.sister_organization.id)
-                    context = {
-                        'employee_list': employee_list,
-                        'form': form,
-                        'user_permission_list': user_permission_list,
-                    }
-                    return render(request,'hr_app/employee/index.html',context)
+                    request.session['emp_filter_branch'] = branch_id.id
+                    return HttpResponseRedirect(reverse('employee-index'))
+            # GET
+            branch_filter = request.session.pop('emp_filter_branch', None)
+            form = employee_forms.SisterAdminSearchEmployeeForms(initial={'branch': branch_filter} if branch_filter else {})
+            form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id=request.user.sister_organization.id)
+            filter_labels = []
+            if branch_filter:
+                employee_list = employee_models.Employees.objects.filter(branch__id=branch_filter, emplyment_status='running').order_by('-id')
+                branch_obj = branch_models.Branches.objects.filter(id=branch_filter).first()
+                if branch_obj:
+                    filter_labels.append('Branch: ' + str(branch_obj.name_en))
             else:
-                form = employee_forms.SisterAdminSearchEmployeeForms()
-                form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id = request.user.sister_organization.id)
-                employee_list = employee_models.Employees.objects.filter(sister_organization__id=request.user.sister_organization.id,emplyment_status='running').order_by('-id')
-                page = request.GET.get('page', 1)
-                paginator = Paginator(employee_list, 100)
-                try:
-                    employee_list = paginator.page(page)
-                except PageNotAnInteger:
-                    employee_list = paginator.page(1)
-                except EmptyPage:
-                    employee_list = paginator.page(paginator.num_pages) 
-            context = {
-                'form': form,
-                'user_permission_list': user_permission_list,
-            }
-            return render(request,'hr_app/employee/index.html',context)
-
-        if request.user.user_type == 'Mother_Organization_admin':
-            if request.method == 'POST':
-                form = form = employee_forms.MotherAdminSearchEmployeeForms(request.POST)
-                if form.is_valid():
-                    sister_organization_id = form.cleaned_data['sister_organization']
-                    branch_id = form.cleaned_data['branch']
-                    employee_list = employee_models.Employees.objects.filter(mother_organization__id = request.user.mother_organization.id,sister_organization__id = sister_organization_id.id, branch__id = branch_id.id,emplyment_status='running').order_by('-id')
-                    context = {
-                        'employee_list': employee_list,
-                        'form': form,
-                        'user_permission_list': user_permission_list,
-                    }
-                    return render(request,'hr_app/employee/index.html',context)
-            else:
-                form = employee_forms.MotherAdminSearchEmployeeForms()
-                form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization.id)
-                employee_list = employee_models.Employees.objects.filter(mother_organization__id = request.user.mother_organization.id,emplyment_status='running').order_by('-id')
-                page = request.GET.get('page', 1)
-                paginator = Paginator(employee_list, 100)
-                try:
-                    employee_list = paginator.page(page)
-                except PageNotAnInteger:
-                    employee_list = paginator.page(1)
-                except EmptyPage:
-                    employee_list = paginator.page(paginator.num_pages) 
-                
+                employee_list = employee_models.Employees.objects.filter(sister_organization__id=request.user.sister_organization.id, emplyment_status='running').order_by('-id')
+            page = request.GET.get('page', 1)
+            paginator = Paginator(employee_list, 100)
+            try:
+                employee_list = paginator.page(page)
+            except PageNotAnInteger:
+                employee_list = paginator.page(1)
+            except EmptyPage:
+                employee_list = paginator.page(paginator.num_pages)
             context = {
                 'form': form,
                 'employee_list': employee_list,
+                'filter_labels': filter_labels,
                 'user_permission_list': user_permission_list,
             }
-            return render(request,'hr_app/employee/index.html',context)
+            return render(request, 'hr_app/employee/index.html', context)
 
-        
-        if request.user.is_superuser == True:
-            
+        if request.user.user_type == 'Mother_Organization_admin':
             if request.method == 'POST':
-                form = form = employee_forms.SuperAdminSearchEmployeeForms(request.POST)
+                form = employee_forms.MotherAdminSearchEmployeeForms(request.POST)
+                if form.is_valid():
+                    sister_organization_id = form.cleaned_data['sister_organization']
+                    branch_id = form.cleaned_data['branch']
+                    request.session['emp_filter_sister'] = sister_organization_id.id
+                    request.session['emp_filter_branch'] = branch_id.id
+                    return HttpResponseRedirect(reverse('employee-index'))
+            # GET
+            sister_filter = request.session.pop('emp_filter_sister', None)
+            branch_filter = request.session.pop('emp_filter_branch', None)
+            initial = {}
+            if sister_filter:
+                initial['sister_organization'] = sister_filter
+            if branch_filter:
+                initial['branch'] = branch_filter
+            form = employee_forms.MotherAdminSearchEmployeeForms(initial=initial)
+            form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id=request.user.mother_organization.id)
+            if sister_filter:
+                form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id=sister_filter)
+            filter_labels = []
+            if sister_filter and branch_filter:
+                employee_list = employee_models.Employees.objects.filter(mother_organization__id=request.user.mother_organization.id, sister_organization__id=sister_filter, branch__id=branch_filter, emplyment_status='running').order_by('-id')
+                sister_obj = sister_organization_models.SisterOrganizations.objects.filter(id=sister_filter).first()
+                branch_obj = branch_models.Branches.objects.filter(id=branch_filter).first()
+                if sister_obj:
+                    filter_labels.append('Sister Org: ' + str(sister_obj.name_en))
+                if branch_obj:
+                    filter_labels.append('Branch: ' + str(branch_obj.name_en))
+            else:
+                employee_list = employee_models.Employees.objects.filter(mother_organization__id=request.user.mother_organization.id, emplyment_status='running').order_by('-id')
+            page = request.GET.get('page', 1)
+            paginator = Paginator(employee_list, 100)
+            try:
+                employee_list = paginator.page(page)
+            except PageNotAnInteger:
+                employee_list = paginator.page(1)
+            except EmptyPage:
+                employee_list = paginator.page(paginator.num_pages)
+            context = {
+                'form': form,
+                'employee_list': employee_list,
+                'filter_labels': filter_labels,
+                'user_permission_list': user_permission_list,
+            }
+            return render(request, 'hr_app/employee/index.html', context)
+
+        if request.user.is_superuser == True:
+            if request.method == 'POST':
+                form = employee_forms.SuperAdminSearchEmployeeForms(request.POST)
                 if form.is_valid():
                     mother_organization_id = form.cleaned_data['mother_organization']
                     sister_organization_id = form.cleaned_data['sister_organization']
                     branch_id = form.cleaned_data['branch']
-                    employee_list = employee_models.Employees.objects.filter(mother_organization__id =mother_organization_id.id, sister_organization__id = sister_organization_id.id, branch__id = branch_id.id,emplyment_status='running').order_by('-id')
-                    context = {
-                        'employee_list': employee_list,
-                        'form': form,
-                        'user_permission_list': user_permission_list,
-                    }
-                    return render(request,'hr_app/employee/index.html',context)
+                    request.session['emp_filter_mother'] = mother_organization_id.id
+                    request.session['emp_filter_sister'] = sister_organization_id.id
+                    request.session['emp_filter_branch'] = branch_id.id
+                    return HttpResponseRedirect(reverse('employee-index'))
+            # GET
+            mother_filter = request.session.pop('emp_filter_mother', None)
+            sister_filter = request.session.pop('emp_filter_sister', None)
+            branch_filter = request.session.pop('emp_filter_branch', None)
+            initial = {}
+            if mother_filter:
+                initial['mother_organization'] = mother_filter
+            if sister_filter:
+                initial['sister_organization'] = sister_filter
+            if branch_filter:
+                initial['branch'] = branch_filter
+            form = employee_forms.SuperAdminSearchEmployeeForms(initial=initial)
+            form.fields['mother_organization'].queryset = mother_organization_models.MotherOrganizations.objects.all()
+            if mother_filter:
+                form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id=mother_filter)
+            if sister_filter:
+                form.fields['branch'].queryset = branch_models.Branches.objects.filter(sister_organization__id=sister_filter)
+            filter_labels = []
+            if mother_filter and sister_filter and branch_filter:
+                employee_list = employee_models.Employees.objects.filter(mother_organization__id=mother_filter, sister_organization__id=sister_filter, branch__id=branch_filter, emplyment_status='running').order_by('-id')
+                mother_obj = mother_organization_models.MotherOrganizations.objects.filter(id=mother_filter).first()
+                sister_obj = sister_organization_models.SisterOrganizations.objects.filter(id=sister_filter).first()
+                branch_obj = branch_models.Branches.objects.filter(id=branch_filter).first()
+                if mother_obj:
+                    filter_labels.append('Mother Org: ' + str(mother_obj.name_en))
+                if sister_obj:
+                    filter_labels.append('Sister Org: ' + str(sister_obj.name_en))
+                if branch_obj:
+                    filter_labels.append('Branch: ' + str(branch_obj.name_en))
             else:
-                form = employee_forms.SuperAdminSearchEmployeeForms()
-                form.fields['mother_organization'].queryset = mother_organization_models.MotherOrganizations.objects.all()
                 employee_list = employee_models.Employees.objects.filter(emplyment_status='running').order_by('-id')
-                page = request.GET.get('page', 1)
-                paginator = Paginator(employee_list, 100)
-                try:
-                    employee_list= paginator.page(page)
-                except PageNotAnInteger:
-                    employee_list = paginator.page(1)
-                except EmptyPage:
-                    employee_list = paginator.page(paginator.num_pages)
+            page = request.GET.get('page', 1)
+            paginator = Paginator(employee_list, 100)
+            try:
+                employee_list = paginator.page(page)
+            except PageNotAnInteger:
+                employee_list = paginator.page(1)
+            except EmptyPage:
+                employee_list = paginator.page(paginator.num_pages)
             context = {
                 'form': form,
-                'employee_list':employee_list,
+                'employee_list': employee_list,
+                'filter_labels': filter_labels,
                 'user_permission_list': user_permission_list,
             }
-            return render(request,'hr_app/employee/index.html',context)
+            return render(request, 'hr_app/employee/index.html', context)
     else:
         return render(request, 'permission_app/permission_denied/index.html', {'user_permission_list': user_permission_list})
 
@@ -960,7 +1001,8 @@ def employee_update_view(request,pk):
                 all_employee_skill=employee_models.EmployeeSkills.objects.filter(employee__id=pk)
                 context={'form':basic_form,'ExperienceFormFormset':experience_formset,'EducationFormset':education_formset,'biometric_formset':biometric_formset,'user_permission_list': user_permission_list,'all_employee_skill':all_employee_skill} 
 
-            context={'form':basic_form,'ExperienceFormFormset':experience_formset,'EducationFormset':education_formset,'biometric_formset':biometric_formset,'user_permission_list': user_permission_list,'skills_formset':skills_formset,'all_employee_skill':all_employee_skill} 
+            employee_documents = employee_models.EmployeeDocument.objects.filter(employee__id=pk).order_by('-uploaded_at')
+            context={'form':basic_form,'ExperienceFormFormset':experience_formset,'EducationFormset':education_formset,'biometric_formset':biometric_formset,'user_permission_list': user_permission_list,'skills_formset':skills_formset,'all_employee_skill':all_employee_skill,'employee_documents':employee_documents,'employee_pk':pk}
             return render(request,'hr_app/employee/update.html',context)
     
     else:
@@ -2034,3 +2076,33 @@ def update_employee_skill(request, pk,id):
         form = employee_forms.EmployeeUpdateSkillsForm(instance=skill_instance)
     
     return render(request, 'hr_app/employee/skills_update.html', {'form': form})
+
+def employee_document_add(request, pk):
+    employee = get_object_or_404(employee_models.Employees, pk=pk)
+    if request.method == 'POST' and request.FILES.get('document_file'):
+        doc = employee_models.EmployeeDocument(
+            employee=employee,
+            document_name=request.POST.get('document_name', '').strip() or None,
+            document_file=request.FILES['document_file'],
+        )
+        doc.save()
+        filename = doc.document_file.name.split('/')[-1]
+        return JsonResponse({
+            'id': doc.id,
+            'name': doc.document_name or filename,
+            'url': doc.document_file.url,
+            'filename': filename,
+        })
+    return JsonResponse({'error': 'Invalid request'}, status=400)
+
+
+def employee_document_delete(request, doc_id):
+    doc = get_object_or_404(employee_models.EmployeeDocument, pk=doc_id)
+    if request.method == 'POST':
+        try:
+            doc.document_file.delete(save=False)
+        except Exception:
+            pass
+        doc.delete()
+        return JsonResponse({'success': True})
+    return JsonResponse({'error': 'POST required'}, status=400)

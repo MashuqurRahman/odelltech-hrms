@@ -9,71 +9,54 @@
 
 {% block Style %}
 <style>
-  /* Form input styling for crispy fields on update page */
-  .card-custom .form-control,
-  .card-custom .form-select {
-    background-color: #CFE3E7 !important;
+  .form-input {
+    background: #CFE3E7 !important;
     border-color: #CFE3E7 !important;
-    border-radius: 6px;
   }
-  .card-custom .form-control:focus,
-  .card-custom .form-select:focus {
+  .form-input:focus {
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%234a5568' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+  }
+  .form-select.form-input:focus {
     background-color: #fff !important;
-    border-color: #0f7b6c !important;
-    box-shadow: 0 0 0 0.2rem rgba(15,123,108,.15) !important;
   }
-  /* Select2 overrides */
-  .card-custom .select2-container--default .select2-selection--single {
-    background-color: #CFE3E7 !important;
-    border-color: #CFE3E7 !important;
-    height: calc(1.5em + .75rem + 2px);
-    border-radius: 6px;
-  }
-  .card-custom .select2-container--default .select2-selection--single .select2-selection__rendered {
-    line-height: calc(1.5em + .75rem);
-    color: #022D36;
-  }
-  .card-custom .select2-container--default .select2-selection--single .select2-selection__arrow {
-    height: calc(1.5em + .75rem);
-  }
-  /* Add More button */
   .btn-add-more {
     display: inline-flex !important;
     align-items: center !important;
     gap: 6px !important;
+    padding: 8px 18px !important;
     border-radius: 20px !important;
     background: #0f7b6c !important;
     color: #fff !important;
-    border: none !important;
-    padding: 8px 20px !important;
     font-size: 13px !important;
-    font-weight: 600 !important;
+    font-weight: 500 !important;
+    border: none !important;
     cursor: pointer !important;
-    transition: background .2s !important;
+    margin-top: 14px !important;
   }
   .btn-add-more:hover {
     background: #375A64 !important;
     color: #fff !important;
   }
-  /* Section label styling */
-  .card-custom label {
-    color: #022D36;
-    font-weight: 600;
-    font-size: 13px;
+  .form-section .select2-container--default .select2-selection--single,
+  .form-section .select2-container--default .select2-selection--multiple {
+    background: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
   }
-  /* Current image preview */
-  .current-photo-wrap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
-  }
-  .current-photo-wrap img {
-    width: 64px;
-    height: 64px;
-    object-fit: cover;
-    border-radius: 8px;
-    border: 2px solid #CFE3E7;
+  .form-section .select2-container--default.select2-container--open .select2-selection--single,
+  .form-section .select2-container--default.select2-container--focus .select2-selection--single,
+  .form-section .select2-container--default.select2-container--open .select2-selection--multiple,
+  .form-section .select2-container--default.select2-container--focus .select2-selection--multiple {
+    background: #fff !important;
+    border-color: #0f7b6c !important;
+    box-shadow: 0 0 0 0.2rem rgba(15,123,108,.15) !important;
   }
 </style>
 {% endblock Style %}

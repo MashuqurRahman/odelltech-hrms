@@ -1232,7 +1232,7 @@ canvas {
 .add-btn {
     padding: 10px 24px;
     border: none;
-    background: #E97575;
+    background: #0F7B6C;
     color: #FFFFFF;
     border-radius: 6px;
     font-size: 14px;
@@ -1247,10 +1247,12 @@ canvas {
     -webkit-box-align: center;
     -ms-flex-align: center;
     align-items: center;
+    text-decoration: none;
 }
 
 .add-btn:hover {
-    background: #D96565;
+    background: #375A64;
+    color: #FFFFFF !important;
 }
 
 
@@ -2874,8 +2876,8 @@ canvas {
     gap: 6px;
     padding: 9px 16px;
     border-radius: var(--radius-sm);
-    background: var(--teal);
-    color: #fff;
+    background: #0F7B6C;
+    color: #fff !important;
     font-size: 12px;
     font-weight: 500;
     cursor: pointer;
@@ -2889,8 +2891,23 @@ canvas {
 
 .btn-upload-cert:hover,
 .btn-upload-doc:hover {
-    background: var(--teal-dark);
-    color: #fff;
+    background: #375A64;
+    color: #fff !important;
+}
+
+.file-remove-btn {
+    background: none;
+    border: none;
+    color: #dc3545;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.file-remove-btn:hover {
+    color: #a71d2a;
 }
 
 
@@ -3201,6 +3218,7 @@ canvas {
     align-items: center;
     justify-content: flex-end;
     gap: 6px;
+    color: #FFFFFF !important;
 }
 
 /* --- Legacy ".cus-btn" style (primary actions) --- */
@@ -3210,7 +3228,7 @@ canvas {
     gap: 6px;
     padding: 9px 20px;
     border: none;
-    background: #2D5F5D;
+    background: #0F7B6C;
     color: #FFFFFF;
     border-radius: 6px;
     font-size: 14px;
@@ -3223,9 +3241,9 @@ canvas {
 
 .cus-btn:hover,
 .cus-btn:focus {
-    background: #234A48;
+    background: #375A64;
     color: #FFFFFF;
-    box-shadow: 0 4px 12px rgba(45, 95, 93, 0.25);
+    box-shadow: 0 4px 12px rgba(15, 123, 108, 0.25);
     text-decoration: none;
 }
 
