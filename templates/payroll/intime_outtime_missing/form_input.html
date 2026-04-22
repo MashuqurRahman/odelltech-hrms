@@ -1,182 +1,84 @@
 ﻿{% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
-
-
-{% block Style %}
- <style>
-
-</style>
-
-{% endblock Style %}
+{% block PageHeader %}In-Time Out-Time Missing Report{% endblock %}
 
 {% block MainContent %}
 <div class="contents">
-{% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Intime Outtime Missing List
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-                {{form.mother_organization|as_crispy_field}}
-            </div>
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
+  <!-- Report Filter Form Section -->
+  <article class="form-card" style="margin-bottom: 32px;">
+    <h3 class="form-title">Search Missing In/Out Time Records</h3>
 
-            <div class="col-md-3">
-              {{form.department|as_crispy_field}}
-            </div>
-            
-          </div>
-          <div class="row">
-            <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+    {% if request.user.is_superuser == True %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-field">{{ form.mother_organization|as_crispy_field }}</div>
+        <div class="form-field">{{ form.sister_organization|as_crispy_field }}</div>
+        <div class="form-field">{{ form.branch|as_crispy_field }}</div>
+        <div class="form-field">{{ form.department|as_crispy_field }}</div>
+        <div class="form-field">{{ form.designation|as_crispy_field }}</div>
+        <div class="form-field">{{ date_form.date|as_crispy_field }}</div>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: right;" >
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Mother_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Intime Outtime Missing List
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-
-            <div class="col-md-3">
-              {{form.department|as_crispy_field}}
-            </div>
-              <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-
-            <div class="col-md-3">
-              {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text"><i class="fa fa-search" style="margin-right: 6px;"></i> Generate Report</span>
+          <span class="btn-spinner d-none"><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Generating...</span>
+        </button>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: right;" >
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Sister_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Intime Outtime Missing List
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-
-            <div class="col-md-3">
-              {{form.department|as_crispy_field}}
-            </div>
-              <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+    </form>
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-field">{{ form.sister_organization|as_crispy_field }}</div>
+        <div class="form-field">{{ form.branch|as_crispy_field }}</div>
+        <div class="form-field">{{ form.department|as_crispy_field }}</div>
+        <div class="form-field">{{ form.designation|as_crispy_field }}</div>
+        <div class="form-field">{{ date_form.date|as_crispy_field }}</div>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: right;" >
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Branch' %}
-
-
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Intime Outtime Missing List
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-              {{form.department|as_crispy_field}}
-            </div>
-              <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text"><i class="fa fa-search" style="margin-right: 6px;"></i> Generate Report</span>
+          <span class="btn-spinner d-none"><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Generating...</span>
+        </button>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: right;" >
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
+    </form>
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-field">{{ form.branch|as_crispy_field }}</div>
+        <div class="form-field">{{ form.department|as_crispy_field }}</div>
+        <div class="form-field">{{ form.designation|as_crispy_field }}</div>
+        <div class="form-field">{{ date_form.date|as_crispy_field }}</div>
+      </div>
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text"><i class="fa fa-search" style="margin-right: 6px;"></i> Generate Report</span>
+          <span class="btn-spinner d-none"><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Generating...</span>
+        </button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Branch' %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-field">{{ form.department|as_crispy_field }}</div>
+        <div class="form-field">{{ form.designation|as_crispy_field }}</div>
+        <div class="form-field">{{ date_form.date|as_crispy_field }}</div>
+      </div>
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text"><i class="fa fa-search" style="margin-right: 6px;"></i> Generate Report</span>
+          <span class="btn-spinner d-none"><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Generating...</span>
+        </button>
+      </div>
+    </form>
+    {% endif %}
+  </article>
+
 </div>
-</form>
-{% endif %}
 
 {% endblock MainContent %}
 {% block JS %}

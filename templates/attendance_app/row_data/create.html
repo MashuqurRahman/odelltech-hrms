@@ -3,83 +3,50 @@
 {% load crispy_forms_tags %}
 {% load widget_tweaks %}
 {% block title %}
-
 <title>Download Row Data</title>
 {% endblock title %}
-{% block Style %}
-<style>
-    .round-button {
-        width: 100px;
-        height: 100px;
-        background-color: #4CAF50; /* Button color */
-        border: none; /* Remove borders */
-        color: white; /* Text color */
-        text-align: center; /* Center the text */
-        text-decoration: none;
-        display: inline-block;
-        font-size: 16px;
-        line-height: 100px; /* Center text vertically */
-        border-radius: 50%; /* Make the button round */
-        cursor: pointer; /* Pointer cursor on hover */
-        transition: background-color 0.3s ease; /* Smooth transition on hover */
-    }
-
-    .round-button:hover {
-        background-color: #45a049; /* Darker green on hover */
-    }
-</style>
-{% endblock Style %}
-
+{% block PageHeader %}Download Raw Data{% endblock %}
 
 {% block MainContent %}
 
 {% if messages %}
   {% for message in messages %}
-    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">
+      {{ message }}
       <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
   {% endfor %}
 {% endif %}
 
 <div class="contents">
+  <!-- Download Raw Data Form Section -->
+  <article class="form-card" style="margin-bottom: 32px;">
+    <h3 class="form-title">Download Attendance Raw Data</h3>
 
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
 
-    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-        {% csrf_token %}
-        <div class="accordion-item">
-            <div class="card">
-              <div class="card-header">
-                <h5 class="mb-0 fw-bold"> 
-                  Download Raw Data
-                </h5>
-              </div>
-              <div class="card-body">
-                <div class="row">
-                  <div class="col-md-3">
-                    {{form.employee|as_crispy_field}}
-                  </div> 
-                  <div class="col-md-2">
-                    {{form.device_code|as_crispy_field}}
-                  </div> 
-                  <div class="col-md-2">
-                    {{form.from_date|as_crispy_field}}
-                  </div> 
-                  <div class="col-md-2">
-                    {{form.to_date|as_crispy_field}}
-                  </div> 
-                  <div class="col-md-3 text-center">
-                        <button type="submit" class="round-button" ><i class="fa fa-download" aria-hidden="true"></i></button>
-                  </div>
-                  <div class="col-md-4">
-                   
-                  </div> 
-                </div> 
-              
-              </div>
-             
-            </div>
+      <div class="form-grid">
+        <div class="form-field">{{ form.employee|as_crispy_field }}</div>
+        <div class="form-field">{{ form.device_code|as_crispy_field }}</div>
+        <div class="form-field">{{ form.from_date|as_crispy_field }}</div>
+        <div class="form-field">{{ form.to_date|as_crispy_field }}</div>
       </div>
-      </form>
+
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-download" style="margin-right: 6px;"></i> Download Data
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Downloading...
+          </span>
+        </button>
+      </div>
+    </form>
+  </article>
+
 </div>
 
 {% endblock MainContent %}

@@ -1,38 +1,26 @@
 {% load crispy_forms_tags %}
 
-<div class="table-header bg-white">
-  <form method="post" id="personForm" data-cities-url="" novalidate>
-    {% csrf_token %}
-    <div class="row">
-      <div class="col-md-12">
-        <div class="row">
-          <div class="col-md-3 fw-bold">
-            {{search_form.sister_organization|as_crispy_field }}
-          </div> 
-          <div class="col-md-3 fw-bold">
-            {{search_form.branch|as_crispy_field }}
-          </div> 
-          <div class="col-md-3 fw-bold">
-            {{search_form.department|as_crispy_field }}
-          </div> 
-          <div class="col-md-3 fw-bold">
-            {{search_form.designation|as_crispy_field }}
-          </div> 
-        </div>
-      </div>
-      <div class="col-md-12">
-        <div class="row">  
-          <div class="col-md-3">
-            {{date_filter_form.from_date|as_crispy_field }}
-          </div>
-          <div class="col-md-3">
-            {{date_filter_form.to_date|as_crispy_field }}
-          </div>
-          <div class="col-md-1" style="margin-top: 31px;">
-            <button type="submit" class="cus-btn">Show</button>
-          </div>
-        </div>
-    </div>
-    </div>
-  </form>
-</div>
+<form method="post" id="motherAdminFilterForm" novalidate>
+  {% csrf_token %}
+
+  <div class="form-grid">
+    <div class="form-field">{{ search_form.sister_organization|as_crispy_field }}</div>
+    <div class="form-field">{{ search_form.branch|as_crispy_field }}</div>
+    <div class="form-field">{{ search_form.department|as_crispy_field }}</div>
+    <div class="form-field">{{ search_form.designation|as_crispy_field }}</div>
+    <div class="form-field">{{ date_filter_form.from_date|as_crispy_field }}</div>
+    <div class="form-field">{{ date_filter_form.to_date|as_crispy_field }}</div>
+  </div>
+
+  <div class="form-actions" style="margin-top: 16px;">
+    <button type="submit" class="submit-btn" style="min-width: 140px;">
+      <span class="btn-text">
+        <i class="fa fa-search" style="margin-right: 6px;"></i> Search Records
+      </span>
+      <span class="btn-spinner d-none">
+        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+        Searching...
+      </span>
+    </button>
+  </div>
+</form>

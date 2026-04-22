@@ -1,0 +1,71 @@
+3. Employee:
+	Create : 
+		http://127.0.0.1:8000/hr/projections/create/
+		http://127.0.0.1:8000/hr/projections/update/
+		http://127.0.0.1:8000/benefit/promotion/create/
+		http://127.0.0.1:8000/hr/skills/create/
+		http://127.0.0.1:8000/hr/skills/process/create/
+		http://127.0.0.1:8000/benefit/promotion/create/
+		http://127.0.0.1:8000/hr/employee/leftee-sheet/create/
+		http://127.0.0.1:8000/report/leftee-report/leftee-employee-report/letter/
+		http://127.0.0.1:8000/hr/employee/resing-update/18892
+
+
+	Index: 
+		http://127.0.0.1:8000/hr/employee/biomartic/index/
+
+
+4. Leave: 
+	Create: 
+		http://127.0.0.1:8000/hr/leave-application/application/applications_create/
+		http://127.0.0.1:8000/hr/leave-application/application/application_update/
+		http://127.0.0.1:8000/hr/leave-application/leave-manage-details-index/91419 -Update Page
+
+
+
+	Index:
+		http://127.0.0.1:8000/hr/leave-application/el-index/
+
+
+
+5. Movement:
+	Create:
+
+
+	Index:
+
+
+
+6. Payroll:
+	Create:
+
+
+	Index:
+
+
+7. Production:
+	Create:
+
+
+	Index:
+
+8. Reports:
+	Create:
+
+
+	Index:
+
+9. Organization:
+	Create:
+
+
+	Index:
+
+10. Access Control:
+	Create:
+
+
+	Index:
+
+
+

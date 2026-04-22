@@ -5,208 +5,66 @@
 {% block title %}
 <title>Add Shift Name</title>
 {% endblock title %}
+{% block PageHeader %}Add Working Shift{% endblock %}
 {% block Style %}
-
+<style>
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .form-grid > div {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 1200px) {
+    .form-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 768px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 {% endblock Style %}
 
 
 {% block MainContent %}
 <div class="contents">
-  {% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Add Shift
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              {{form.shift_name|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.start_time|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.end_time|as_crispy_field}}
-            </div>
+  <div style="background: #D3E5EA; border-radius: 12px; padding: 24px; margin-bottom: 32px;">
+    <h3 style="font-size: 16px; font-weight: 600; color: #022D36; margin-bottom: 20px;">Create Working Shift</h3>
+
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        {% for field in form %}
+          {% if field.name != 'csrfmiddlewaretoken' %}
+          <div>
+            {{ field|as_crispy_field }}
           </div>
-          <div class="row">
-            <div class="col-md-6">
-              {{form.full_day|as_crispy_field}}
-            </div>
-            <div class="col-md-6">
-                {{form.half_day|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-4">
-              {{form.mother_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.branch|as_crispy_field}}
-            </div>
-          </div>
-        </div> 
+          {% endif %}
+        {% endfor %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-
-
-{% elif request.user.user_type == 'Mother_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Add New Working Shift
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              {{form.shift_name|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.start_time|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-                {{form.end_time|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-6">
-              {{form.full_day|as_crispy_field}}
-            </div>
-            <div class="col-md-6">
-                {{form.half_day|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-4">
-              {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-                {{form.branch|as_crispy_field}}
-            </div>
-          </div>
-        </div>
+      <div style="margin-top: 24px; text-align: center;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-plus" style="margin-right: 6px;"></i> Create Shift
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Creating...
+          </span>
+        </button>
       </div>
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-
-{% elif request.user.user_type == 'Sister_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Add New Working Shift
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              {{form.shift_name|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.start_time|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.end_time|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-6">
-              {{form.full_day|as_crispy_field}}
-            </div>
-            <div class="col-md-6">
-                {{form.half_day|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-4">
-              {{form.branch|as_crispy_field}}
-            </div>
-          </div>
-        </div> 
-      </div>
-      </div>
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-
-{% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-          <div class="card-header">
-            <h5 class="mb-0 fw-bold"> 
-              Add New Working Shift
-            </h5>
-          </div>
-          <div class="card-body">
-            <div class="row">
-              <div class="col-md-4">
-                {{form.shift_name|as_crispy_field}}
-              </div>
-              <div class="col-md-4">
-                {{form.start_time|as_crispy_field}}
-              </div> 
-              <div class="col-md-4">
-                {{form.end_time|as_crispy_field}}
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                {{form.full_day|as_crispy_field}}
-              </div>
-              <div class="col-md-6">
-                  {{form.half_day|as_crispy_field}}
-              </div>
-            </div>
-          </div> 
-
-          <div class="row" style="margin-top: 0px;margin-bottom: 2px;">
-              <div class="col-md-12 text-center">
-                  <button type="submit" class="cus-btn" >Submit</button>
-              </div>
-          </div>
-        </div>
-      </div>
-</div>
-</form>
-
-{% endif %}
+    </form>
+  </div>
 </div>
 
 {% endblock MainContent %}
 {% block meassage %}
-{% include 'notifications/notifications.html' %}           
+{% include 'notifications/notifications.html' %}
 {% endblock meassage %}
 
 {% block JS %}

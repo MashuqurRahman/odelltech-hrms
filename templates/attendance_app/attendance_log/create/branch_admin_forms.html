@@ -1,63 +1,26 @@
 {% load crispy_forms_tags %}
 
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
   {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Add Attendance
-          </h5>
-        </div>
-        <div class="card-body">
-        <div class="row">
-          <div class="col-md-5">
-                  <div class="row">
-      
-                  {{form.employee|as_crispy_field}}                    
-                </div>
-                <div class="row">
-                 
-                      {{form.date|as_crispy_field}}         
-                  
-                </div>
-                <div class="row">
-                    {{form.in_time|as_crispy_field}}       
-                  </div>
-                <div class="row">
-                         
-                    {{form.out_time|as_crispy_field}}
-                        
-                  </div>
 
-                  <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-                    <div class="col-md-12 text-center">
-                        <button type="submit" class="cus-btn" >Submit</button>
-                  </div>
-                </div>
-            </div>
+  <div class="form-grid">
+    <div class="form-field">{{ form.employee|as_crispy_field }}</div>
+    <div class="form-field">{{ form.date|as_crispy_field }}</div>
+    <div class="form-field">{{ form.in_time|as_crispy_field }}</div>
+    <div class="form-field">{{ form.out_time|as_crispy_field }}</div>
+  </div>
 
-            <div class="col-md-5 offset-md-2">
-              <div id ='log-card'>
+  <div class="form-actions" style="margin-top: 16px;">
+    <button type="submit" class="submit-btn" style="min-width: 140px;">
+      <span class="btn-text">
+        <i class="fa fa-plus" style="margin-right: 6px;"></i> Create Record
+      </span>
+      <span class="btn-spinner d-none">
+        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+        Creating...
+      </span>
+    </button>
+  </div>
 
-              </div>
-              
-                
-              </div>
-
-            </div>
-          
-
-          </div>
-
-        </div>
-        
-         
-        
-        </div>
-   
-      
-  
-      
-</div>
+  <div id="log-card" style="margin-top: 24px;"></div>
 </form>

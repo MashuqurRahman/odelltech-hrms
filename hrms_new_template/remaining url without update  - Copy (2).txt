@@ -1,0 +1,104 @@
+3. Employee:
+	Create : 
+		http://127.0.0.1:8000/hr/projections/create/
+		http://127.0.0.1:8000/hr/projections/update/
+		http://127.0.0.1:8000/benefit/promotion/create/
+		http://127.0.0.1:8000/hr/skills/create/
+		http://127.0.0.1:8000/hr/skills/process/create/
+		http://127.0.0.1:8000/benefit/promotion/create/
+		http://127.0.0.1:8000/hr/employee/leftee-sheet/create/
+		http://127.0.0.1:8000/report/leftee-report/leftee-employee-report/letter/
+		http://127.0.0.1:8000/hr/employee/resing-update/18892
+
+
+	Index: 
+		http://127.0.0.1:8000/hr/employee/biomartic/index/
+
+
+4. Leave: 
+	Create: 
+		http://127.0.0.1:8000/hr/leave-application/application/applications_create/
+		http://127.0.0.1:8000/hr/leave-application/application/application_update/
+		http://127.0.0.1:8000/hr/leave-application/leave-manage-details-index/91419 -Update Page
+
+
+
+	Index:
+		http://127.0.0.1:8000/hr/leave-application/el-index/
+
+
+
+5. Movement:
+	Create:
+		http://127.0.0.1:8000/hr/movement/movement-cerate/
+		http://127.0.0.1:8000/hr/movement/movement-update/
+		
+
+
+	Index:
+		http://127.0.0.1:8000/hr/movement/movement-manage/
+		
+
+
+6. Payroll:
+	Create:
+
+
+	Index:
+
+
+7. Production:
+	Create:
+
+
+	Index:
+
+8. Reports:
+	Create:
+
+
+	Index:
+
+9. Organization:
+	Create:
+		http://127.0.0.1:8000/mother-organization/branch/update/
+		http://127.0.0.1:8000/hr/department/update/
+		http://127.0.0.1:8000/hr/designation/update/
+		http://127.0.0.1:8000/hr/working-place/update/
+
+
+
+	Index:
+
+10. Access Control:
+	Create:
+		http://127.0.0.1:8000/permission/designation-wise/create/
+		http://127.0.0.1:8000/permission/user-wise/create/
+	Index:
+		http://127.0.0.1:8000/registration/user/branch-admin-index/  Add branch admin will be at the right end 
+		http://127.0.0.1:8000/registration/user/mother-admin-index/
+		http://127.0.0.1:8000/registration/user/index/       		Add and Update Button does not work
+		http://127.0.0.1:8000/registration/user/sister-admin-index/
+		http://127.0.0.1:8000/registration/user/special-user-index/
+
+11. System Setting:
+	Create :
+		http://127.0.0.1:8000/hr/attendance-device/update/
+		http://127.0.0.1:8000/benefit/salary-rules/update/1/
+		
+	
+	Index:
+		http://127.0.0.1:8000/hr/holiday-setup/holiday-index/
+		
+		http://127.0.0.1:8000/hr/leave-allocation/index/          Action button is not showing 
+		http://127.0.0.1:8000/benefit/over-time-setup/index/
+
+12. Central System:
+	Create:
+
+
+	Index:
+
+
+
+

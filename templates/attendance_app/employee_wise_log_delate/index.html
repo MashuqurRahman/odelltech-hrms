@@ -2,129 +2,104 @@
 {% load static %}
 {% load crispy_forms_tags %}
 {% block title %}
-  <title>Employee Attendance Delate</title>
+  <title>Employee Attendance Log Delete</title>
 {% endblock title %}
+{% block PageHeader %}Employee Attendance Delete{% endblock %}
 {% load widget_tweaks %}
-{% block Style %}
-<style>
-  .right{
-    text-align: right !important;
-  }
-  .table1 td {
-    line-height: 0.5 !important;
-    font-size: 12px !important;
-  }
-  .table1 th {
-    line-height: 0.5 !important;
-    font-size: 12px !important;
-  }
-  .job_card{
-    font-size: 12px !important;
-  }
-</style>
-
-{% endblock Style %}
 
 {% block MainContent %}
 
 <div class="contents">
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h3>Employee Wise Attendance  Log </h3>
-          </div>
-        </div>
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
       </div>
-    </div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- Filter Section -->
+  <div style="background: #D3E5EA; border-radius: 12px; padding: 24px; margin-bottom: 32px;">
+    <h3 style="font-size: 16px; font-weight: 600; color: #022D36; margin-bottom: 20px;">Search Employee Attendance Records</h3>
+
     {% if request.user.is_superuser == True %}
-    {% include 'report_app/single_employee_monthly_report/super_admin_forms.html' %}
+      {% include 'report_app/single_employee_monthly_report/super_admin_forms.html' %}
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
+      {% include 'report_app/single_employee_monthly_report/mother_admin_forms.html' %}
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
+      {% include 'attendance_app/employee_wise_log_delate/sister_admin_forms.html' %}
+    {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+      {% include 'report_app/single_employee_monthly_report/branch_admin_forms.html' %}
     {% endif %}
-
-    {% if request.user.user_type == 'Mother_Organization_admin' %}
-    {% include 'report_app/single_employee_monthly_report/mother_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Sister_Organization_admin' %}
-    {% include 'attendance_app/employee_wise_log_delate/sister_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-    {% include 'report_app/single_employee_monthly_report/branch_admin_forms.html' %}
-    {% endif %}
-</div>
-
-{% if atttendances_list %}
-<div class="table-area">
-
-  <!-- table-title -->
-  <div class="table-title">
-    <div class="row">
-      <div class="col-md-4">
-        <div class="depertment-name">
-          <h4>Employee Wise Attendance Log </h4>
-        </div>
-      </div>
-    </div>
   </div>
-  <!-- table-title -->
-    <div class="table-header">
-    <div class="tables table-responsive" id="deptList">
-        <table class="table  table-striped table-hover">
-            <thead>
-              <tr>
-                <th class="text-center">SL No</th>
-                <th>Employee</th>
-                <th>In Time</th>
-                <th>Out Time</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-            {% for log in atttendances_list  %}
-                <tr>
-                  <td class="text-center">{{forloop.counter}}</td>
-                  <td>{{ log.employee }}</td>
-                  <td>{{ log.in_time.time}}</td>
-                  <td>{{ log.out_time.time }}</td>
-                  <td>
-                    <ul class="action">
-                        {% if 'department_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                        <li>
-                            <a onclick="SweetDelete(event,this.href)" href="{% url 'department-delete' log.id %}">
-                            <i class="fa fa-trash" aria-hidden="true"></i>
-                            </a>
-                        </li>
-                        {% endif %}
-                    </ul>
-                  </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+
+  <!-- Data Results Section -->
+  {% if atttendances_list %}
+  <div class="table-area" style="margin-bottom: 32px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+      <h3 style="font-size: 16px; font-weight: 600; color: #022D36; margin: 0;">
+        Employee Attendance Records <span style="color: #718096; font-weight: 400;">({{ atttendances_list|length }} records)</span>
+      </h3>
     </div>
-  {% if atttendances_list.has_other_pages %}
-  <nav aria-label="Page navigation example">
-    <ul class="pagination justify-content-end">
-        {% if atttendances_list.has_previous %}
-          <li class="page-item" >
-                <a href="?page={{ atttendances_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
-            </li>
+
+    <div class="tables table-responsive" id="deptList">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th style="font-weight: 600; color: #022D36;">SL</th>
+            <th style="font-weight: 600; color: #022D36;">Employee</th>
+            <th style="font-weight: 600; color: #022D36;">Check In</th>
+            <th style="font-weight: 600; color: #022D36;">Check Out</th>
+            <th style="font-weight: 600; color: #022D36; text-align: center;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for log in atttendances_list %}
+          <tr>
+            <td style="color: #718096;">{{ forloop.counter }}</td>
+            <td style="color: #022D36; font-weight: 500;">{{ log.employee }}</td>
+            <td style="color: #0f7b6c; font-weight: 500;">{{ log.in_time.time }}</td>
+            <td style="color: #e53e3e; font-weight: 500;">{{ log.out_time.time }}</td>
+            <td style="text-align: center;">
+              <div style="display: flex; gap: 8px; justify-content: center; align-items: center;">
+                {% if 'department_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                <a onclick="SweetDelete(event,this.href)" href="{% url 'department-delete' log.id %}" style="color: #e53e3e; padding: 6px 8px; border-radius: 4px; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center;" onmouseover="this.style.backgroundColor='#ffe6e6';" onmouseout="this.style.backgroundColor='transparent';" title="Delete">
+                  <i class="fa fa-trash" aria-hidden="true"></i>
+                </a>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    {% if atttendances_list.has_other_pages %}
+    <div class="table-footer" style="margin-top: 24px;">
+      <nav aria-label="Pagination Navigation">
+        <ul class="pagination justify-content-end" style="margin: 0;">
+          {% if atttendances_list.has_previous %}
+          <li class="page-item">
+            <a href="?page={{ atttendances_list.previous_page_number }}" class="page-link">
+              <i class="fa fa-chevron-left" aria-hidden="true"></i> Previous
+            </a>
+          </li>
           {% if atttendances_list.number > 3 %}
           <li class="page-item">
             <a class="page-link" href="?page=1">1</a>
           </li>
-            {% if atttendances_list.number > 4 %}
-
-            <li class="page-item">
+          {% if atttendances_list.number > 4 %}
+          <li class="page-item disabled">
             <span class="page-link">...</span>
-            </li>
-            {% endif %}
+          </li>
           {% endif %}
-        {% endif %}
+          {% endif %}
+          {% endif %}
 
-        {% for num in atttendances_list.paginator.page_range %}
+          {% for num in atttendances_list.paginator.page_range %}
           {% if atttendances_list.number == num %}
           <li class="page-item active">
             <a class="page-link" href="?page={{ num }}">{{ num }}</a>
@@ -134,30 +109,41 @@
             <a class="page-link" href="?page={{ num }}">{{ num }}</a>
           </li>
           {% endif %}
-        {% endfor %}
+          {% endfor %}
 
-        {% if atttendances_list.has_next %}
+          {% if atttendances_list.has_next %}
           {% if atttendances_list.number < atttendances_list.paginator.num_pages|add:'-3' %}
-            <li class="page-item">
+          <li class="page-item disabled">
             <span class="page-link">...</span>
-            </li>
-            <li class="page-item">
+          </li>
+          <li class="page-item">
             <a class="page-link" href="?page={{ atttendances_list.paginator.num_pages }}">{{ atttendances_list.paginator.num_pages }}</a>
-            </li>
+          </li>
           {% elif atttendances_list.number < atttendances_list.paginator.num_pages|add:'-2' %}
           <li class="page-item">
             <a class="page-link" href="?page={{ atttendances_list.paginator.num_pages }}">{{ atttendances_list.paginator.num_pages }}</a>
           </li>
           {% endif %}
           <li class="page-item">
-          <a href="?page={{ atttendances_list.next_page_number }}" class="page-link">Next</a>
+            <a href="?page={{ atttendances_list.next_page_number }}" class="page-link">
+              Next <i class="fa fa-chevron-right" aria-hidden="true"></i>
+            </a>
           </li>
-        {% endif %}
-    </ul>  
-  </nav> 
-{% endif %}  
-</div>
-{% endif %}
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+    {% endif %}
+  </div>
+  {% else %}
+  <div style="padding: 60px 40px; text-align: center; background: #ffffff; border-radius: 12px; border: 1px dashed #e8ecef;">
+    <div style="margin-bottom: 16px;">
+      <i class="fa fa-inbox" style="font-size: 48px; color: #a0aec0;"></i>
+    </div>
+    <h4 style="color: #718096; margin-bottom: 8px; font-weight: 600;">No Records Found</h4>
+    <p style="color: #a0aec0; margin: 0;">Please adjust your search filters and try again.</p>
+  </div>
+  {% endif %}
 
 {% endblock MainContent %}
 {% block meassage %}

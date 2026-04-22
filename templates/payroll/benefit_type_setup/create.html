@@ -5,247 +5,161 @@
 {% block title %}
 <title>Add Benefit Type</title>
 {% endblock title %}
+{% block PageHeader %}Add Benefit Type{% endblock %}
 {% block Style %}
-
+<style>
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .form-grid > div {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 1200px) {
+    .form-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 768px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 {% endblock Style %}
 
 
 {% block MainContent %}
 <div class="contents">
-  {% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Benefits Type
-          </h5>
-        </div>
-        <div class="card-body">
-            <div class="row">
-                <div class="col-md-3">
-                    {{form.mother_organization|as_crispy_field}}
-                </div>
-                 <div class="col-md-3">
-                    {{form.sister_organization|as_crispy_field}}
-                </div> 
-                <div class="col-md-3">
-                    {{form.branch|as_crispy_field}}
-                </div>
-                
-               <div class="col-md-3">
-                    {{form.name|as_crispy_field}}
-                </div>
-            </div>
-          <div class="row">
-            <div class="col-md-3">
-              {{form.benefit_types|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-              {{form.eligible_days|as_crispy_field}}
-            </div>
-            <div class="col-md-3 mt-4" id="click">
-                {{form.is_percent|as_crispy_field}}
-            </div>
+  <article class="form-card" style="margin-bottom: 32px;">
+    <h3 class="form-title">Add Benefit Type</h3>
 
-            <div class="col-md-3" id="amount">
-              {{form.amount|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-3" id="which_persent">
-              {{form.which_percent|as_crispy_field}}
-            </div>
-            <div class="col-md-3" id="how_much">
-              {{form.how_much|as_crispy_field}}
-           </div>
-           <div class="col-md-3" id="mode">
-            {{form.mode|as_crispy_field}}
-          </div>
-          </div>
-
-        </div> 
-   
+    {% if request.user.is_superuser == True %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div>{{ form.mother_organization|as_crispy_field }}</div>
+        <div>{{ form.sister_organization|as_crispy_field }}</div>
+        <div>{{ form.branch|as_crispy_field }}</div>
+        <div>{{ form.name|as_crispy_field }}</div>
+        <div>{{ form.benefit_types|as_crispy_field }}</div>
+        <div>{{ form.eligible_days|as_crispy_field }}</div>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% elif request.user.user_type == 'Mother_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Benefits Type
-          </h5>
-        </div>
-        <div class="card-body">
-            <div class="row">
-                 <div class="col-md-3">
-                    {{form.sister_organization|as_crispy_field}}
-                </div> 
-                <div class="col-md-3">
-                    {{form.branch|as_crispy_field}}
-                </div>
-                
-               <div class="col-md-3">
-                    {{form.name|as_crispy_field}}
-                </div>
-                <div class="col-md-3">
-                {{form.benefit_types|as_crispy_field}}
-                </div> 
-            </div>
-            
-          <div class="row">
-
-            <div class="col-md-3 mt-4" id="click">
-                {{form.is_percent|as_crispy_field}}
-            </div>
-            <div class="col-md-3" id="which_persent">
-                {{form.which_percent|as_crispy_field}}
-            </div>
-            <div class="col-md-3" id="amount">
-              {{form.amount|as_crispy_field}}
-            </div>
-            <div class="col-md-3" id="how_much">
-              {{form.how_much|as_crispy_field}}
-            </div>
-            <div class="col-md-3" id="mode">
-              {{form.mode|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-              <div class="col-md-3">
-                {{form.eligible_days|as_crispy_field}}
-              </div>
-
-          </div>
-
-        </div> 
-   
+      <h4 style="margin-top: 24px; margin-bottom: 16px; font-size: 14px; font-weight: 600; color: #022D36;">Benefit Amount Configuration</h4>
+      <div class="form-grid">
+        <div id="click">{{ form.is_percent|as_crispy_field }}</div>
+        <div id="amount">{{ form.amount|as_crispy_field }}</div>
+        <div id="which_persent">{{ form.which_percent|as_crispy_field }}</div>
+        <div id="how_much">{{ form.how_much|as_crispy_field }}</div>
+        <div id="mode">{{ form.mode|as_crispy_field }}</div>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% elif request.user.user_type == 'Sister_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Benefits Type
-          </h5>
-        </div>
-        <div class="card-body">
-            <div class="row">
-  
-                <div class="col-md-3">
-                    {{form.branch|as_crispy_field}}
-                </div>
-                
-               <div class="col-md-3">
-                    {{form.name|as_crispy_field}}
-                </div>
-                <div class="col-md-3">
-               {{form.benefit_types|as_crispy_field}}
-              </div> 
-              <div class="col-md-3">
-                {{form.eligible_days|as_crispy_field}}
-              </div>
-            </div>
-          <div class="row">
-            <div class="col-md-3 mt-4" id="click">
-              {{form.is_percent|as_crispy_field}}
-            </div>
-            <div class="col-md-3" id="amount">
-              {{form.amount|as_crispy_field}}
-            </div>
-            <div class="col-md-3" id="which_persent">
-                {{form.which_percent|as_crispy_field}}
-            </div>
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-plus" style="margin-right: 6px;"></i> Create Benefit
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Creating...
+          </span>
+        </button>
+      </div>
+    </form>
 
-            <div class="col-md-3" id="how_much">
-              {{form.how_much|as_crispy_field}}
-            </div>
-            <div class="col-md-3" id="mode">
-              {{form.mode|as_crispy_field}}
-            </div>
-          </div>
-        </div> 
-   
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div>{{ form.sister_organization|as_crispy_field }}</div>
+        <div>{{ form.branch|as_crispy_field }}</div>
+        <div>{{ form.name|as_crispy_field }}</div>
+        <div>{{ form.benefit_types|as_crispy_field }}</div>
+        <div>{{ form.eligible_days|as_crispy_field }}</div>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular'%}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Benefits Type
-          </h5>
-        </div>
-        <div class="card-body">
-            <div class="row">
-               <div class="col-md-3" id="item_name">
-                    {{form.name|as_crispy_field}}
-                </div>
-                <div class="col-md-3">
-               {{form.benefit_types|as_crispy_field}}
-              </div> 
-              <div class="col-md-3 mt-4" id="click">
-                {{form.is_percent|as_crispy_field}}
-            </div>
-            <div class="col-md-3" id="which_persent">
-              {{form.which_percent|as_crispy_field}}
-            </div>
-            </div>
-          <div class="row">
-            <div class="col-md-3" id="amount">
-              {{form.amount|as_crispy_field}}
-            </div>
-            <div class="col-md-3" id="how_much">
-              {{form.how_much|as_crispy_field}}
-            </div>
-            <div class="col-md-3" id="mode">
-              {{form.mode|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{form.eligible_days|as_crispy_field}}
-            </div>
-          </div>
-        </div> 
-   
+      <h4 style="margin-top: 24px; margin-bottom: 16px; font-size: 14px; font-weight: 600; color: #022D36;">Benefit Amount Configuration</h4>
+      <div class="form-grid">
+        <div id="click">{{ form.is_percent|as_crispy_field }}</div>
+        <div id="amount">{{ form.amount|as_crispy_field }}</div>
+        <div id="which_persent">{{ form.which_percent|as_crispy_field }}</div>
+        <div id="how_much">{{ form.how_much|as_crispy_field }}</div>
+        <div id="mode">{{ form.mode|as_crispy_field }}</div>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-plus" style="margin-right: 6px;"></i> Create Benefit
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Creating...
+          </span>
+        </button>
+      </div>
+    </form>
+
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div>{{ form.branch|as_crispy_field }}</div>
+        <div>{{ form.name|as_crispy_field }}</div>
+        <div>{{ form.benefit_types|as_crispy_field }}</div>
+        <div>{{ form.eligible_days|as_crispy_field }}</div>
+      </div>
+      <h4 style="margin-top: 24px; margin-bottom: 16px; font-size: 14px; font-weight: 600; color: #022D36;">Benefit Amount Configuration</h4>
+      <div class="form-grid">
+        <div id="click">{{ form.is_percent|as_crispy_field }}</div>
+        <div id="amount">{{ form.amount|as_crispy_field }}</div>
+        <div id="which_persent">{{ form.which_percent|as_crispy_field }}</div>
+        <div id="how_much">{{ form.how_much|as_crispy_field }}</div>
+        <div id="mode">{{ form.mode|as_crispy_field }}</div>
+      </div>
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-plus" style="margin-right: 6px;"></i> Create Benefit
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Creating...
+          </span>
+        </button>
+      </div>
+    </form>
+
+    {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div id="item_name">{{ form.name|as_crispy_field }}</div>
+        <div>{{ form.benefit_types|as_crispy_field }}</div>
+        <div>{{ form.eligible_days|as_crispy_field }}</div>
+      </div>
+      <h4 style="margin-top: 24px; margin-bottom: 16px; font-size: 14px; font-weight: 600; color: #022D36;">Benefit Amount Configuration</h4>
+      <div class="form-grid">
+        <div id="click">{{ form.is_percent|as_crispy_field }}</div>
+        <div id="amount">{{ form.amount|as_crispy_field }}</div>
+        <div id="which_persent">{{ form.which_percent|as_crispy_field }}</div>
+        <div id="how_much">{{ form.how_much|as_crispy_field }}</div>
+        <div id="mode">{{ form.mode|as_crispy_field }}</div>
+      </div>
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-plus" style="margin-right: 6px;"></i> Create Benefit
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Creating...
+          </span>
+        </button>
+      </div>
+    </form>
+
+    {% endif %}
+  </article>
 </div>
 {% endblock MainContent %}
 {% block meassage %}

@@ -14,15 +14,10 @@
 
 {% block MainContent %}
 
-<div class="table-card mb-3">
-  <div class="table-header">
-    <div class="table-actions">
-      <a href="{% url 'salary_rules_create' %}" class="add-btn"><i class="bi bi-plus-lg me-1"></i> Add Salary Rule</a>
-    </div>
-  </div>
-</div>
-
 <div class="table-card">
+  <div class="table-header" style="justify-content: flex-end;">
+    <a href="{% url 'salary_rules_create' %}" class="add-btn"><i class="bi bi-plus-lg me-1"></i> Add Salary Rule</a>
+  </div>
   <div class="table-responsive-lg" id="lineId">
     <table class="table data-table">
       <thead>

@@ -1,44 +1,25 @@
 {% load crispy_forms_tags %}
 
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
   {% csrf_token %}
-  <div class="accordion-item">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0 fw-bold"> 
-        Import File
-        </h5>
-      </div>
-      <div class="card-body">
-          <div class="row">
-            <div class="col-md-12">
-              <div class="row">
-                    <div class="col-md-4 fw-bold">
-                    {{form.mother_organization|as_crispy_field }}
-                    </div> 
-                    <div class="col-md-4 fw-bold">
-                    {{form.sister_organization|as_crispy_field }}
-                    </div> 
-                    <div class="col-md-4 fw-bold">
-                    {{form.branch|as_crispy_field }}
-                    </div> 
-                    <div class="col-md-4 fw-bold">
-                      {{form.device|as_crispy_field }}
-                      </div> 
-                </div>
-            </div>
-            <div class="col-md-6">
-              <div class="row">
-                <div class="col-md-4">
-                  {{form.file|as_crispy_field}}
-                </div>
-              </div>
-          </div>
-      </div> 
-    </div>
-    <div class="row" style="margin-top: 10px;margin-bottom: 8px; ">
-      <div class="col-md-12" style="text-align: right;">
-          <button type="submit" class="cus-btn" >Submit</button>
-      </div>
+
+  <div class="form-grid">
+    <div class="form-field">{{ form.mother_organization|as_crispy_field }}</div>
+    <div class="form-field">{{ form.sister_organization|as_crispy_field }}</div>
+    <div class="form-field">{{ form.branch|as_crispy_field }}</div>
+    <div class="form-field">{{ form.device|as_crispy_field }}</div>
+    <div class="form-field">{{ form.file|as_crispy_field }}</div>
+  </div>
+
+  <div class="form-actions" style="margin-top: 16px;">
+    <button type="submit" class="submit-btn" style="min-width: 140px;">
+      <span class="btn-text">
+        <i class="fa fa-upload" style="margin-right: 6px;"></i> Upload File
+      </span>
+      <span class="btn-spinner d-none">
+        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+        Uploading...
+      </span>
+    </button>
   </div>
 </form>

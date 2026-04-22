@@ -2,6 +2,7 @@
 {% load static %}
 {% load crispy_forms_tags %}
 {% load mathfilters %}
+{% block PageHeader %}Working Hour Control{% endblock %}
 
 {% block Style %}
  <style>
@@ -67,37 +68,28 @@
   {% endfor %}
 {% endif %}
 <div class="contents">
-<div class="table-area">
-<div class="table-title">
-  <div class="row">
-    <div class="col-md-4">
-      <div class="depertment-name">
-        <h4>Working Hour Control</h4>
-      </div>
-    </div>
-    <div class="col-md-8">
-      
-    </div>
+  <!-- Filter Section -->
+  <div style="background: #D3E5EA; border-radius: 12px; padding: 24px; margin-bottom: 32px;">
+    <h3 style="font-size: 16px; font-weight: 600; color: #022D36; margin-bottom: 20px;">Search Working Hour Records</h3>
+
+    {% if request.user.is_superuser == True %}
+    {% include 'report_app/daily_attendance_report/super_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    {% include 'report_app/daily_attendance_report/mother_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% include 'report_app/daily_attendance_report/sister_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    {% include 'report_app/daily_attendance_report/branch_admin_forms.html' %}
+    {% endif %}
   </div>
-</div>
 
-
-{% if request.user.is_superuser == True %}
-{% include 'report_app/daily_attendance_report/super_admin_forms.html' %}
-{% endif %}
-
-{% if request.user.user_type == 'Mother_Organization_admin' %}
-{% include 'report_app/daily_attendance_report/mother_admin_forms.html' %}
-{% endif %}
-
-{% if request.user.user_type == 'Sister_Organization_admin' %}
-{% include 'report_app/daily_attendance_report/sister_admin_forms.html' %}
-{% endif %}
-
-{% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-{% include 'report_app/daily_attendance_report/branch_admin_forms.html' %}
-{% endif %}
-<!-- table-area  -->
+<div class="table-area">
 
 
 

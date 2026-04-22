@@ -3,209 +3,167 @@
 {% load crispy_forms_tags %}
 {% load widget_tweaks %}
 {% block title %}
-<title>Add Benefit Type</title>
+<title>Create Over Time Setup</title>
 {% endblock title %}
+{% block PageHeader %}Create Over Time Setup{% endblock %}
 {% block Style %}
-
+<style>
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .form-grid > div {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 1200px) {
+    .form-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 768px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 {% endblock Style %}
 
 
 {% block MainContent %}
 <div class="contents">
 {% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Over Time Setup
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-                {{form.mother_organization|as_crispy_field}}
-            </div>
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-
-            <div class="col-md-3">
-              {{form.is_active|as_crispy_field}}
-            </div>
-            
-          </div>
-          <div class="row">
-            <div class="col-md-3">
-              {{form.which_amount|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{form.working_hours|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.working_days|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{form.multification_time|as_crispy_field}}
-            </div>
-          </div>
-        </div> 
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
+<article class="form-card" style="margin-bottom: 32px;">
+  <h3 class="form-title">Create Over Time Setup</h3>
+  <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+    {% csrf_token %}
+    <h4 style="margin-bottom: 16px; font-size: 14px; font-weight: 600; color: #022D36;">Organization Structure</h4>
+    <div class="form-grid">
+      <div>{{ form.mother_organization|as_crispy_field }}</div>
+      <div>{{ form.sister_organization|as_crispy_field }}</div>
+      <div>{{ form.branch|as_crispy_field }}</div>
     </div>
-</div>
-</form>
+
+    <h4 style="margin-top: 24px; margin-bottom: 16px; font-size: 14px; font-weight: 600; color: #022D36;">Over Time Settings</h4>
+    <div class="form-grid">
+      <div>{{ form.is_active|as_crispy_field }}</div>
+      <div>{{ form.which_amount|as_crispy_field }}</div>
+      <div>{{ form.working_hours|as_crispy_field }}</div>
+      <div>{{ form.working_days|as_crispy_field }}</div>
+      <div>{{ form.multification_time|as_crispy_field }}</div>
+    </div>
+
+    <div class="form-actions" style="margin-top: 16px;">
+      <button type="submit" class="submit-btn" style="min-width: 140px;">
+        <span class="btn-text">
+          <i class="fa fa-plus" style="margin-right: 6px;"></i> Create
+        </span>
+        <span class="btn-spinner d-none">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Creating...
+        </span>
+      </button>
+    </div>
+  </form>
+</article>
 {% endif %}
 
 {% if request.user.user_type == 'Mother_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Over Time Setup
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-
-            <div class="col-md-3">
-              {{form.is_active|as_crispy_field}}
-            </div>
-            
-            <div class="col-md-3">
-              {{form.which_amount|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-3">
-              {{form.working_hours|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.working_days|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{form.multification_time|as_crispy_field}}
-            </div>
-          </div>
-        </div> 
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
+<article class="form-card" style="margin-bottom: 32px;">
+  <h3 class="form-title">Create Over Time Setup</h3>
+  <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+    {% csrf_token %}
+    <h4 style="margin-bottom: 16px; font-size: 14px; font-weight: 600; color: #022D36;">Organization Structure</h4>
+    <div class="form-grid">
+      <div>{{ form.sister_organization|as_crispy_field }}</div>
+      <div>{{ form.branch|as_crispy_field }}</div>
     </div>
-</div>
-</form>
+
+    <h4 style="margin-top: 24px; margin-bottom: 16px; font-size: 14px; font-weight: 600; color: #022D36;">Over Time Settings</h4>
+    <div class="form-grid">
+      <div>{{ form.is_active|as_crispy_field }}</div>
+      <div>{{ form.which_amount|as_crispy_field }}</div>
+      <div>{{ form.working_hours|as_crispy_field }}</div>
+      <div>{{ form.working_days|as_crispy_field }}</div>
+      <div>{{ form.multification_time|as_crispy_field }}</div>
+    </div>
+
+    <div class="form-actions" style="margin-top: 16px;">
+      <button type="submit" class="submit-btn" style="min-width: 140px;">
+        <span class="btn-text">
+          <i class="fa fa-plus" style="margin-right: 6px;"></i> Create
+        </span>
+        <span class="btn-spinner d-none">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Creating...
+        </span>
+      </button>
+    </div>
+  </form>
+</article>
 {% endif %}
 
 {% if request.user.user_type == 'Sister_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Over Time Setup
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-
-            <div class="col-md-3 mt-4">
-              {{form.is_active|as_crispy_field}}
-            </div>
-            
-            <div class="col-md-3">
-              {{form.which_amount|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-3">
-              {{form.working_hours|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.working_days|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{form.multification_time|as_crispy_field}}
-            </div>
-          </div>
-        </div> 
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
+<article class="form-card" style="margin-bottom: 32px;">
+  <h3 class="form-title">Create Over Time Setup</h3>
+  <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+    {% csrf_token %}
+    <h4 style="margin-bottom: 16px; font-size: 14px; font-weight: 600; color: #022D36;">Organization Structure</h4>
+    <div class="form-grid">
+      <div>{{ form.branch|as_crispy_field }}</div>
     </div>
-</div>
-</form>
+
+    <h4 style="margin-top: 24px; margin-bottom: 16px; font-size: 14px; font-weight: 600; color: #022D36;">Over Time Settings</h4>
+    <div class="form-grid">
+      <div>{{ form.is_active|as_crispy_field }}</div>
+      <div>{{ form.which_amount|as_crispy_field }}</div>
+      <div>{{ form.working_hours|as_crispy_field }}</div>
+      <div>{{ form.working_days|as_crispy_field }}</div>
+      <div>{{ form.multification_time|as_crispy_field }}</div>
+    </div>
+
+    <div class="form-actions" style="margin-top: 16px;">
+      <button type="submit" class="submit-btn" style="min-width: 140px;">
+        <span class="btn-text">
+          <i class="fa fa-plus" style="margin-right: 6px;"></i> Create
+        </span>
+        <span class="btn-spinner d-none">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Creating...
+        </span>
+      </button>
+    </div>
+  </form>
+</article>
 {% endif %}
 {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Over Time Setup
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3 mt-4">
-              {{form.is_active|as_crispy_field}}
-            </div>
-            
-            <div class="col-md-3">
-              {{form.which_amount|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{form.working_hours|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-              {{form.working_days|as_crispy_field}}
-          </div>
-          </div>
-          <div class="row">
-            <div class="col-md-3">
-              {{form.multification_time|as_crispy_field}}
-            </div>
-          </div>
-        </div> 
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
+<article class="form-card" style="margin-bottom: 32px;">
+  <h3 class="form-title">Create Over Time Setup</h3>
+  <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+    {% csrf_token %}
+    <h4 style="margin-bottom: 16px; font-size: 14px; font-weight: 600; color: #022D36;">Over Time Settings</h4>
+    <div class="form-grid">
+      <div>{{ form.is_active|as_crispy_field }}</div>
+      <div>{{ form.which_amount|as_crispy_field }}</div>
+      <div>{{ form.working_hours|as_crispy_field }}</div>
+      <div>{{ form.working_days|as_crispy_field }}</div>
+      <div>{{ form.multification_time|as_crispy_field }}</div>
     </div>
-</div>
-</form>
+
+    <div class="form-actions" style="margin-top: 16px;">
+      <button type="submit" class="submit-btn" style="min-width: 140px;">
+        <span class="btn-text">
+          <i class="fa fa-plus" style="margin-right: 6px;"></i> Create
+        </span>
+        <span class="btn-spinner d-none">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Creating...
+        </span>
+      </button>
+    </div>
+  </form>
+</article>
 {% endif %}
 </div>
 

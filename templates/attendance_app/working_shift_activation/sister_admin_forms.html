@@ -1,31 +1,25 @@
-
 {% load crispy_forms_tags %}
 
 <form method="post" id="personForm" data-cities-url="" novalidate>
   {% csrf_token %}
-  <div class="table-header">
-      <div class="row">
-        <div class="col-md-4 fw-bold">
-          {{search_form.branch|as_crispy_field }}
-        </div> 
-          <div class="col-md-4 fw-bold">
-          {{search_form.department|as_crispy_field }}
-        </div>
-          <div class="col-md-4 fw-bold">
-          {{search_form.designation|as_crispy_field }}
-        </div> 
-      </div>
-      <div class="row">
-        <div class="col-md-3 fw-bold">
-            {{search_form.employee|as_crispy_field }}
-          </div> 
-          <div class="col-md-3 fw-bold">
-              {{search_form.shift_name|as_crispy_field }}
-          </div> 
-          <div class="col-md-1" style="margin-top: 31px;">
-            <button type="submit" class="cus-btn">Submit</button>
-          </div>
-      </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-bottom: 16px;">
+    <div style="flex: 0 1 calc(25% - 12px); min-width: 200px;">
+      {{search_form.branch|as_crispy_field }}
     </div>
+    <div style="flex: 0 1 calc(25% - 12px); min-width: 200px;">
+      {{search_form.department|as_crispy_field }}
+    </div>
+    <div style="flex: 0 1 calc(25% - 12px); min-width: 200px;">
+      {{search_form.designation|as_crispy_field }}
+    </div>
+    <div style="flex: 0 1 calc(25% - 12px); min-width: 200px;">
+      {{search_form.employee|as_crispy_field }}
+    </div>
+    <div style="flex: 0 1 calc(25% - 12px); min-width: 200px;">
+      {{search_form.shift_name|as_crispy_field }}
+    </div>
+  </div>
+  <div style="text-align: center;">
+    <button type="submit" class="cus-btn" style="height: 38px; padding: 0 20px; margin: 0;">Submit</button>
   </div>
 </form>

@@ -4,118 +4,113 @@
 {% block title %}
 <title>Line Wise Log Delete</title>
 {% endblock title %}
+{% block PageHeader %}Line Wise Log Delete{% endblock %}
 {% load widget_tweaks %}
 {% block Style %}
-
-{{form.media}}
-
+{{ form.media }}
 {% endblock Style %}
 
 {% block MainContent %}
 
 <div class="contents">
-
-{% if messages %}
-  {% for message in messages %}
-    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-  {% endfor %}
-{% endif %}
-
-<div class="table-area">
-  <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h3>Line Wise Log delete</h3>
-          </div>
-        </div>
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
       </div>
-    </div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- Filter Section -->
+  <div style="background: #D3E5EA; border-radius: 12px; padding: 24px; margin-bottom: 32px;">
+    <h3 style="font-size: 16px; font-weight: 600; color: #022D36; margin-bottom: 20px;">Search Attendance Records for Deletion</h3>
+
     {% if request.user.is_superuser == True %}
-    {% include 'attendance_app/attendance_log/line_wise/index/super_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Mother_Organization_admin' %}
-    {% include 'attendance_app/attendance_log/line_wise/index/mother_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Sister_Organization_admin' %}
-    {% include 'attendance_app/attendance_log/line_wise/index/sister_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-    {% include 'attendance_app/attendance_log/line_wise/index/branch_admin_forms.html' %}
+      {% include 'attendance_app/attendance_log/line_wise/index/super_admin_forms.html' %}
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
+      {% include 'attendance_app/attendance_log/line_wise/index/mother_admin_forms.html' %}
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
+      {% include 'attendance_app/attendance_log/line_wise/index/sister_admin_forms.html' %}
+    {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+      {% include 'attendance_app/attendance_log/line_wise/index/branch_admin_forms.html' %}
     {% endif %}
   </div>
 
-
-
-{% if log_list_query %}
-
-
-
-<div class="table-area">
-  <div class="table-title">
-  <form action="{% url 'log-delete' %}" method="POST">
-    {% csrf_token %}
-    <div class="row" style="margin-top: 10px;margin-bottom: 8px; ">
-      <div class="col-md-12" style="text-align: right;">
-        <button type="submit" class="cus-btn" >Delete</button>
-
-      </div>
+  <!-- Data Results Section -->
+  {% if log_list_query %}
+  <div class="table-area" style="margin-bottom: 32px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+      <h3 style="font-size: 16px; font-weight: 600; color: #022D36; margin: 0;">
+        Records for Deletion <span style="color: #718096; font-weight: 400;">({{ log_list_query|length }} records)</span>
+        <span style="font-size: 13px; color: #a0aec0; font-weight: 400; display: block; margin-top: 4px;">Date: {{ date }}</span>
+      </h3>
     </div>
- 
-  <div class="tables table-responsive" >
-    <h3>Line Wise Log delete
-    <small style = 'font-size: 15px; float: right'>{{date}}</small> </h3>
-    
-    <table class="table table-striped table-hover">
-      <thead>
-        <tr>  
-          <th class="text-center">SL No</th>
-          <th class="text-center">Code</th>
-          <th class="text-center">Name </th>
-          <th class="text-center">Date</th>
-          <th class="text-center">IN</th>
-          <th class="text-center">OUT</th>
 
-          <th class="text-center" colspan = "1">
-            <div class="checkbox">
-              <input style="height: 17px; width: 17px;" type="checkbox" class="check" id="checkAll"> Check All
-            </div>
-          </th>
-    
-        </tr>
-       
-      </thead>
-      <tbody>
-        {% for log in log_list_query %}
-          <tr>
-              <td class="">{{ forloop.counter }}</td>
-              <td class="">{%if log.employee.employee_code != None %}{{log.employee.employee_code}} {% else %} {{log.employee.auto_employee_code}} {% endif %}</td>
-              <td class="">{{log.employee.name_en}} </td>
-              <td class="">{{log.date}}  </td>
-              <td class="">{{log.in_time.time}}  </td>
-              <td class="">{{log.out_time.time}}  </td>
+    <form action="{% url 'log-delete' %}" method="POST">
+      {% csrf_token %}
 
-              <td class="text-center">
-                <li >
-                  <input class="form-check-input" type="checkbox" name="delete_log" value="{{log.id}}" id="flexCheckDefault">
-                </li>
+      <div class="tables table-responsive">
+        <table class="table table-striped table-hover">
+          <thead>
+            <tr>
+              <th style="font-weight: 600; color: #022D36; width: 50px;">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="checkAll" style="height: 18px; width: 18px; cursor: pointer;">
+                </div>
+              </th>
+              <th style="font-weight: 600; color: #022D36;">SL</th>
+              <th style="font-weight: 600; color: #022D36;">Code</th>
+              <th style="font-weight: 600; color: #022D36;">Name</th>
+              <th style="font-weight: 600; color: #022D36;">Date</th>
+              <th style="font-weight: 600; color: #022D36;">Check In</th>
+              <th style="font-weight: 600; color: #022D36;">Check Out</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for log in log_list_query %}
+            <tr>
+              <td style="vertical-align: middle;">
+                <div class="form-check">
+                  <input class="form-check-input delete-checkbox" type="checkbox" name="delete_log" value="{{ log.id }}" style="height: 18px; width: 18px; cursor: pointer;">
+                </div>
               </td>
-  
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </form> 
-  </div>
-</div>
+              <td style="color: #718096;">{{ forloop.counter }}</td>
+              <td style="color: #718096;">{% if log.employee.employee_code %}{{ log.employee.employee_code }}{% else %}{{ log.employee.auto_employee_code }}{% endif %}</td>
+              <td style="color: #022D36; font-weight: 500;">{{ log.employee.name_en }}</td>
+              <td style="color: #718096;">{{ log.date }}</td>
+              <td style="color: #0f7b6c; font-weight: 500;">{{ log.in_time.time }}</td>
+              <td style="color: #e53e3e; font-weight: 500;">{{ log.out_time.time }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
 
-</div>
-{% endif %} 
+      <!-- Action Button -->
+      <div class="form-actions" style="margin-top: 24px;">
+        <button type="submit" class="submit-btn" style="min-width: 160px; background: #e53e3e;">
+          <span class="btn-text">
+            <i class="fa fa-trash" style="margin-right: 6px;"></i> Delete Selected
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Deleting...
+          </span>
+        </button>
+      </div>
+    </form>
+  </div>
+  {% else %}
+  <div style="padding: 60px 40px; text-align: center; background: #ffffff; border-radius: 12px; border: 1px dashed #e8ecef;">
+    <div style="margin-bottom: 16px;">
+      <i class="fa fa-inbox" style="font-size: 48px; color: #a0aec0;"></i>
+    </div>
+    <h4 style="color: #718096; margin-bottom: 8px; font-weight: 600;">No Records Found</h4>
+    <p style="color: #a0aec0; margin: 0;">Please adjust your search filters and try again.</p>
+  </div>
+  {% endif %}
+
 </div>
 {% endblock MainContent %}
 {% block meassage %}

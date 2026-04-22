@@ -1,257 +1,131 @@
 ﻿{% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
-
-{% block Style %}
- <style>
-    @media(min-width:768px){
-        .right{
-            text-align:right
-        }
-    }
-     @media(max-width:768px){
-        .right{
-            text-align:center
-        }
-    }
-    table, td, th {
-      border: 1px solid black;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    @page { size: landscape; }
-  .select2-selection__rendered{
-      line-height: 39px !important;
-      margin-top: -4px !important;
-      width:100% !important;
-    }
-    .select2-container {
-      width:100% !important;
-  }
-    .select2-container .select2-selection--single {
-      height: 35px !important;
-    }
-    .select2-selection__arrow {
-      height: 34px !important;
-      
-    }
-    .select2-selection__arrow b{
-      border-color:#FFF transparent transparent transparent !important;
-    }
-  
-  </style>
-{% endblock Style %}
+{% block PageHeader %}Movement Attendance{% endblock %}
 
 {% block MainContent %}
 <div class="contents">
-
-
   {%if messages%}
   {% for message in messages %}
-        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-{% endfor %}
-{% endif %}
-
-
-
-{% if request.user.is_superuser == True %}
-
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0 fw-bold"> 
-            Movement Attendance
-        </h5>
-      </div>
-      <div class="card-body">
-          <div class="row">
-              <div class="col-md-4">
-                {{user_form.mother_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-4">
-                {{user_form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-4">
-                {{user_form.branch|as_crispy_field }}
-              </div> 
-            </div>
-              <div class="row">
-              <div class="col-md-3">
-                  {{form.month|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                  {{form.year|as_crispy_field }}
-              </div> 
-      </div> 
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
-    <div class="row" style="margin-top: 0px;margin-bottom: 1px; ">
-      <div class="col-md-12" style="text-align: right;">
-          <button type="submit" class="cus-btn" >Submit</button>
-      </div>
-  </div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Mother_Organization_admin' %}
+  {% endfor %}
+  {% endif %}
 
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0 fw-bold"> 
-            Movement Attendance
-        </h5>
+  <!-- Movement Attendance Form Section -->
+  <article class="form-card" style="margin-bottom: 32px;">
+    <h3 class="form-title">Search Movement Attendance</h3>
+
+    {% if request.user.is_superuser == True %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-field">{{ user_form.mother_organization|as_crispy_field }}</div>
+        <div class="form-field">{{ user_form.sister_organization|as_crispy_field }}</div>
+        <div class="form-field">{{ user_form.branch|as_crispy_field }}</div>
+        <div class="form-field">{{ form.month|as_crispy_field }}</div>
+        <div class="form-field">{{ form.year|as_crispy_field }}</div>
       </div>
-      <div class="card-body">
-          <div class="row">
-              <div class="col-md-4">
-                {{user_form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-4">
-                {{user_form.branch|as_crispy_field }}
-              </div> 
-            </div>
-              <div class="row">
-              <div class="col-md-3">
-                  {{form.month|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                  {{form.year|as_crispy_field }}
-              </div> 
-      </div> 
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text"><i class="fa fa-search" style="margin-right: 6px;"></i> Search</span>
+          <span class="btn-spinner d-none"><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Searching...</span>
+        </button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-field">{{ user_form.sister_organization|as_crispy_field }}</div>
+        <div class="form-field">{{ user_form.branch|as_crispy_field }}</div>
+        <div class="form-field">{{ form.month|as_crispy_field }}</div>
+        <div class="form-field">{{ form.year|as_crispy_field }}</div>
+      </div>
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text"><i class="fa fa-search" style="margin-right: 6px;"></i> Search</span>
+          <span class="btn-spinner d-none"><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Searching...</span>
+        </button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-field">{{ user_form.branch|as_crispy_field }}</div>
+        <div class="form-field">{{ form.month|as_crispy_field }}</div>
+        <div class="form-field">{{ form.year|as_crispy_field }}</div>
+      </div>
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text"><i class="fa fa-search" style="margin-right: 6px;"></i> Search</span>
+          <span class="btn-spinner d-none"><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Searching...</span>
+        </button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-field">{{ form.month|as_crispy_field }}</div>
+        <div class="form-field">{{ form.year|as_crispy_field }}</div>
+      </div>
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text"><i class="fa fa-search" style="margin-right: 6px;"></i> Search</span>
+          <span class="btn-spinner d-none"><span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Searching...</span>
+        </button>
+      </div>
+    </form>
+    {% endif %}
+  </article>
+  {% if movement %}
+  <div class="table-area" style="margin-bottom: 32px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+      <h3 style="font-size: 16px; font-weight: 600; color: #022D36; margin: 0;">
+        Movement Records <span style="color: #718096; font-weight: 400;">({{ movement|length }} records)</span>
+      </h3>
     </div>
-    <div class="row" style="margin-top: 0px;margin-bottom: 1px; ">
-      <div class="col-md-12" style="text-align: right;">
-          <button type="submit" class="cus-btn" >Submit</button>
-      </div>
-  </div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Sister_Organization_admin' %}
 
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0 fw-bold"> 
-            Movement Attendance
-        </h5>
-      </div>
-      <div class="card-body">
-          <div class="row">
-              <div class="col-md-4">
-                {{user_form.branch|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                  {{form.month|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                  {{form.year|as_crispy_field }}
-              </div> 
-      </div> 
-    </div>
-    <div class="row" style="margin-top: 0px;margin-bottom: 1px; ">
-      <div class="col-md-12" style="text-align: right;">
-          <button type="submit" class="cus-btn" >Submit</button>
-      </div>
-  </div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-    <div class="card">
-      <div class="card-header">
-        <h5 class="mb-0 fw-bold"> 
-            Movement Attendance
-        </h5>
-      </div>
-      <div class="card-body">
-          <div class="row">
-              <div class="col-md-3">
-                  {{form.month|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                  {{form.year|as_crispy_field }}
-              </div> 
-      </div> 
-    </div>
-    <div class="row" style="margin-top: 0px;margin-bottom: 1px; ">
-      <div class="col-md-12" style="text-align: right;">
-          <button type="submit" class="cus-btn" >Submit</button>
-      </div>
-  </div>
-</form>
-{% endif %}
-{% if movement %}
-
-  <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
-    <table class="table table-striped table-hover">
+    <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+      <table class="table table-striped table-hover">
         <thead>
-          
-            <tr>
-              <th>
-                  SL
-              </th>
-              <th>
-                Employee Name
-              </th>
-              <th>
-                  Department
-              </th>
-              <th>
-                Designation
-              </th>
-              <th>
-                Out Time
-              </th>
-              <th>
-                In time
-              </th>
-              
-              <th>
-                Action
-              </th>
+          <tr>
+            <th style="font-weight: 600; color: #022D36;">SL</th>
+            <th style="font-weight: 600; color: #022D36;">Employee Name</th>
+            <th style="font-weight: 600; color: #022D36;">Department</th>
+            <th style="font-weight: 600; color: #022D36;">Designation</th>
+            <th style="font-weight: 600; color: #022D36;">Out Time</th>
+            <th style="font-weight: 600; color: #022D36;">In Time</th>
+            <th style="font-weight: 600; color: #022D36; text-align: center;">Select</th>
           </tr>
-      </thead>
+        </thead>
         <tbody>
-            
-            {% for item in movement  %}
-            <tr>
-                <td>{{ forloop.counter }}</td>
-                <td>{{item.employee.name_en}}</td>
-                <td>{{item.employee.department}}</td>
-                <td>{{item.employee.designation}}</td>
-                <td>{{item.outtime}} </td>
-                <td >{{item.intime}}</td>
-                
-
-                <td>
-                  <ul class="action">
-                    {% comment %} <input type="hidden" name="movement_out" value="{{item.outtime}}">
-                    <input type="hidden" name="movement" value="{{item.intime}}">
-                    <input type="hidden" name="movement_id_number" value="{{item.id}}"> {% endcomment %}
-                    <input class="form-check-input" type="checkbox" name="movement_id" value="{{item.id}}" id="flexCheckDefault">
-                  </ul>
-                </td>
-            </tr>
-            {% endfor %}
+          {% for item in movement %}
+          <tr>
+            <td style="color: #718096;">{{ forloop.counter }}</td>
+            <td style="color: #022D36; font-weight: 500;">{{ item.employee.name_en }}</td>
+            <td style="color: #022D36; font-weight: 500;">{{ item.employee.department }}</td>
+            <td style="color: #718096;">{{ item.employee.designation }}</td>
+            <td style="color: #0f7b6c; font-weight: 500;">{{ item.outtime }}</td>
+            <td style="color: #0f7b6c; font-weight: 500;">{{ item.intime }}</td>
+            <td style="text-align: center;">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="movement_id" value="{{ item.id }}" style="height: 18px; width: 18px; cursor: pointer;">
+              </div>
+            </td>
           </tr>
-        </tbody> 
-    </table>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
+  {% endif %}
+
 </div>
-{% endif %}
 
 {% endblock MainContent %}
 {% block meassage %}

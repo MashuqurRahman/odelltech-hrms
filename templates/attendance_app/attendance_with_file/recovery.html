@@ -5,79 +5,53 @@
 {% block title %}
 <title>Recovery Import File</title>
 {% endblock title %}
-{% block Style %}
-
-{% endblock Style %}
-
+{% block PageHeader %}Recovery Import File{% endblock %}
 
 {% block MainContent %}
 <div class="contents">
-
-{% if messages %}
-  {% for message in messages %}
-    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-  {% endfor %}
-{% endif %}
-
-
-  {% if request.user.is_superuser == True %}
-  <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-    {% csrf_token %}
-    <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          Recovery Import File
-          </h5>
-        </div>
-        <div class="card-body">
-            <div class="row">
-              <div class="col-md-12">
-                <div class="row">
-                      <div class="col-md-4 fw-bold">
-                      {{form.mother_organization|as_crispy_field }}
-                      </div> 
-                      <div class="col-md-4 fw-bold">
-                      {{form.sister_organization|as_crispy_field }}
-                      </div> 
-                      <div class="col-md-4 fw-bold">
-                      {{form.branch|as_crispy_field }}
-                      </div> 
-            
-                  </div>
-              </div>
-              <div class="col-md-6">
-                <div class="row">
-                  <div class="col-md-4">
-                    {{form.file|as_crispy_field}}
-                  </div>
-                </div>
-            </div>
-        </div> 
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
       </div>
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px; ">
-        <div class="col-md-12" style="text-align: right;">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-  </form>
+    {% endfor %}
   {% endif %}
 
-  {% if request.user.user_type == 'Mother_Organization_admin' %}
-  {% include 'attendance_app/attendance_with_file/mother_admin_forms.html' %}
-  {% endif %}
+  <!-- Recovery Import Form Section -->
+  <article class="form-card" style="margin-bottom: 32px;">
+    <h3 class="form-title">Recovery Import - Upload Attendance Data</h3>
 
-  {% if request.user.user_type == 'Sister_Organization_admin' %}
-  {% include 'attendance_app/attendance_with_file/sister_admin_forms.html' %}
-  {% endif %}
+    {% if request.user.is_superuser == True %}
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-field">{{ form.mother_organization|as_crispy_field }}</div>
+        <div class="form-field">{{ form.sister_organization|as_crispy_field }}</div>
+        <div class="form-field">{{ form.branch|as_crispy_field }}</div>
+        <div class="form-field">{{ form.file|as_crispy_field }}</div>
+      </div>
 
-  {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-  {% include 'attendance_app/attendance_with_file/branch_admin_forms.html' %}
-  {% endif %}
-
-  
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-upload" style="margin-right: 6px;"></i> Upload File
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Uploading...
+          </span>
+        </button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
+      {% include 'attendance_app/attendance_with_file/mother_admin_forms.html' %}
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
+      {% include 'attendance_app/attendance_with_file/sister_admin_forms.html' %}
+    {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+      {% include 'attendance_app/attendance_with_file/branch_admin_forms.html' %}
+    {% endif %}
+  </article>
 
 </div>
 

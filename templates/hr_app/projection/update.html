@@ -3,182 +3,138 @@
 {% load crispy_forms_tags %}
 {% load widget_tweaks %}
 {% block title %}
-<title>Update  Employee Projections</title>
+<title>Update Employee Projections</title>
 {% endblock title %}
+{% block PageHeader %}Update Employee Projections{% endblock %}
 {% block Style %}
-
+<style>
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .form-grid > div {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 1200px) {
+    .form-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 768px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 {% endblock Style %}
-
 
 {% block MainContent %}
 <div class="contents">
   {% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Update Employee Projections
-          </h5>
-        </div>
-        <div class="card-body">
-           <div class="row">
-                <div class="col-md-4">
-                    {{form.mother_organization|as_crispy_field}}
-                </div> 
-                <div class="col-md-4">
-                    {{form.sister_organization|as_crispy_field}}
-                </div> 
-                <div class="col-md-4">
-                    {{form.branch|as_crispy_field}}
-                </div>
-            </div>
-           <div class="row">
-            
-                <div class="col-md-4">
-                    {{form.department|as_crispy_field}}
-                </div>
-                <div class="col-md-4">
-                  {{form.designation|as_crispy_field}}
-              </div>
-                <div class="col-md-4">
-                    {{form.manpower|as_crispy_field}}
-                </div>
-           </div>
-          
-        </div>
-   
+  <article class="form-card" style="margin-bottom: 32px;">
+    <h3 class="form-title">Update Employee Projections</h3>
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div>{{form.mother_organization|as_crispy_field}}</div>
+        <div>{{form.sister_organization|as_crispy_field}}</div>
+        <div>{{form.branch|as_crispy_field}}</div>
+        <div>{{form.department|as_crispy_field}}</div>
+        <div>{{form.designation|as_crispy_field}}</div>
+        <div>{{form.manpower|as_crispy_field}}</div>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-
-
-{% elif request.user.user_type == 'Mother_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-    {% csrf_token %}
-    <div class="accordion-item">
-        <div class="card">
-          <div class="card-header">
-            <h5 class="mb-0 fw-bold"> 
-              Update Employee Projections
-            </h5>
-          </div>
-          <div class="card-body">
-             <div class="row">
-                
-                  <div class="col-md-4">
-                      {{form.sister_organization|as_crispy_field}}
-                  </div> 
-                  <div class="col-md-4">
-                      {{form.branch|as_crispy_field}}
-                  </div>
-                  <div class="col-md-4">
-                    {{form.department|as_crispy_field}}
-                </div>
-              </div>
-             <div class="row">
-              <div class="col-md-4">
-                {{form.designation|as_crispy_field}}
-              </div>
-         
-                  <div class="col-md-4">
-                      {{form.manpower|as_crispy_field}}
-                  </div>
-             </div>
-            
-          </div>
-     
-        </div>
-    
-        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-          <div class="col-md-12 text-center">
-              <button type="submit" class="cus-btn" >Submit</button>
-          </div>
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-check" style="margin-right: 6px;"></i> Update
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Updating...
+          </span>
+        </button>
       </div>
-  </div>
-  </form>
+    </form>
+  </article>
 
-{% elif request.user.user_type == 'Sister_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-    {% csrf_token %}
-    <div class="accordion-item">
-        <div class="card">
-          <div class="card-header">
-            <h5 class="mb-0 fw-bold"> 
-              Update Employee Projections
-            </h5>
-          </div>
-          <div class="card-body">
-             <div class="row">
-            
-                  <div class="col-md-4">
-                      {{form.branch|as_crispy_field}}
-                  </div>
-                  <div class="col-md-4">
-                    {{form.department|as_crispy_field}}
-                  </div>
-                  <div class="col-md-4">
-                    {{form.designation|as_crispy_field}}
-                  </div>
-                  <div class="col-md-4">
-                      {{form.manpower|as_crispy_field}}
-                  </div>
-             </div>
-            
-          </div>
-     
-        </div>
-    
-        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-          <div class="col-md-12 text-center">
-              <button type="submit" class="cus-btn" >Submit</button>
-          </div>
+  {% elif request.user.user_type == 'Mother_Organization_admin' %}
+  <article class="form-card" style="margin-bottom: 32px;">
+    <h3 class="form-title">Update Employee Projections</h3>
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div>{{form.sister_organization|as_crispy_field}}</div>
+        <div>{{form.branch|as_crispy_field}}</div>
+        <div>{{form.department|as_crispy_field}}</div>
+        <div>{{form.designation|as_crispy_field}}</div>
+        <div>{{form.manpower|as_crispy_field}}</div>
       </div>
-  </div>
-  </form>
-{% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-    {% csrf_token %}
-    <div class="accordion-item">
-        <div class="card">
-          <div class="card-header">
-            <h5 class="mb-0 fw-bold"> 
-              Add Employee Projections
-            </h5>
-          </div>
-          <div class="card-body">
-             <div class="row">
-                  <div class="col-md-4">
-                    {{form.department|as_crispy_field}}
-                </div>
-                <div class="col-md-4">
-                  {{form.designation|as_crispy_field}}
-              </div>
-                  <div class="col-md-4">
-                      {{form.manpower|as_crispy_field}}
-                  </div>
-             </div>
-            
-          </div>
-     
-        </div>
-    
-        <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-          <div class="col-md-12 text-center">
-              <button type="submit" class="cus-btn" >Submit</button>
-          </div>
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-check" style="margin-right: 6px;"></i> Update
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Updating...
+          </span>
+        </button>
       </div>
-  </div>
-  </form>
+    </form>
+  </article>
 
-{% endif %}
+  {% elif request.user.user_type == 'Sister_Organization_admin' %}
+  <article class="form-card" style="margin-bottom: 32px;">
+    <h3 class="form-title">Update Employee Projections</h3>
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div>{{form.branch|as_crispy_field}}</div>
+        <div>{{form.department|as_crispy_field}}</div>
+        <div>{{form.designation|as_crispy_field}}</div>
+        <div>{{form.manpower|as_crispy_field}}</div>
+      </div>
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-check" style="margin-right: 6px;"></i> Update
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Updating...
+          </span>
+        </button>
+      </div>
+    </form>
+  </article>
+
+  {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+  <article class="form-card" style="margin-bottom: 32px;">
+    <h3 class="form-title">Update Employee Projections</h3>
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div>{{form.department|as_crispy_field}}</div>
+        <div>{{form.designation|as_crispy_field}}</div>
+        <div>{{form.manpower|as_crispy_field}}</div>
+      </div>
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-check" style="margin-right: 6px;"></i> Update
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Updating...
+          </span>
+        </button>
+      </div>
+    </form>
+  </article>
+
+  {% endif %}
 </div>
 
 {% endblock MainContent %}

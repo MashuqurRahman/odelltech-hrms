@@ -3,185 +3,141 @@
 {% load crispy_forms_tags %}
 {% load widget_tweaks %}
 {% block title %}
-<title>Attendance Index</title>
+<title>Delete Old Attendance Data</title>
 {% endblock title %}
-{% block Style %}
-
-{% endblock Style %}
-
+{% block PageHeader %}Delete Attendance Records{% endblock %}
 
 {% block MainContent %}
 
 <div class="contents">
-{% if messages %}
-  {% for message in messages %}
-    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-  {% endfor %}
-{% endif %}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
 
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Attendance Log</h4>
-          </div>
-        </div>
-        {% comment %} <div class="col-md-8">
-          <div class="add-btn">
-            {% if 'attendance_log_add' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %} 
-            <a href="{% url 'attendance-create' %}"> 
-              <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-                <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                Manual Check In & Out Entry
-              </button>
-            </a>
-            {% endif %}
-          </div>
-        </div> {% endcomment %}
-    </div>
+  <!-- Filter Section -->
+  <article class="form-card" style="margin-bottom: 32px;">
+    <h3 class="form-title">Search Records for Deletion</h3>
+
     {% if request.user.is_superuser == True %}
-    <div class="table-header bg-white">
-      <form method="post" id="personForm" data-cities-url="" novalidate>
-        {% csrf_token %}
-        <div class="row">
-          <div class="col-md-12">
-            <div class="row">
-              <div class="col-md-3 fw-bold">
-                {{search_form.mother_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-3 fw-bold">
-                {{search_form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-3 fw-bold">
-                {{search_form.branch|as_crispy_field }}
-              </div> 
-              <div class="col-md-3 fw-bold">
-                {{search_form.department|as_crispy_field }}
-              </div> 
-            </div>
-          </div>
-          <div class="col-md-12">
-            <div class="row">
-              <div class="col-md-3 fw-bold">
-                {{search_form.designation|as_crispy_field }}
-              </div> 
-              <div class="col-md-3 fw-bold">
-                {{search_form.work_place|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                {{date_filter_form.from_date|as_crispy_field }}
-              </div>
-              <div class="col-md-3">
-                {{date_filter_form.to_date|as_crispy_field }}
-              </div>
-              <div class="col-md-1" style="margin-top: 31px;">
-                <button type="submit" class="cus-btn">Show</button>
-              </div>
-            </div>
-        </div>
-        </div>
-      </form>
+    <form method="post" id="personForm" novalidate>
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="form-field">{{ search_form.mother_organization|as_crispy_field }}</div>
+        <div class="form-field">{{ search_form.sister_organization|as_crispy_field }}</div>
+        <div class="form-field">{{ search_form.branch|as_crispy_field }}</div>
+        <div class="form-field">{{ search_form.department|as_crispy_field }}</div>
+        <div class="form-field">{{ search_form.designation|as_crispy_field }}</div>
+        <div class="form-field">{{ search_form.work_place|as_crispy_field }}</div>
+        <div class="form-field">{{ date_filter_form.from_date|as_crispy_field }}</div>
+        <div class="form-field">{{ date_filter_form.to_date|as_crispy_field }}</div>
+      </div>
+
+      <div class="form-actions" style="margin-top: 16px;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-search" style="margin-right: 6px;"></i> Search Records
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Searching...
+          </span>
+        </button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
+      {% include 'attendance_app/attendance_log/index/mother_admin_forms.html' %}
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
+      {% include 'attendance_app/attendance_log/index/sister_admin_forms.html' %}
+    {% elif request.user.user_type == 'Branch' %}
+      {% include 'attendance_app/attendance_log/index/branch_admin_forms.html' %}
+    {% elif request.user.user_type == 'Regular' %}
+      {% include 'attendance_app/attendance_log/index/regular_user_forms.html' %}
+    {% endif %}
+  </article>
+
+  <!-- Data Results Section -->
+  {% if attendance_log_list %}
+  <div class="table-area" style="margin-bottom: 32px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+      <h3 style="font-size: 16px; font-weight: 600; color: #022D36; margin: 0;">
+        Records for Deletion <span style="color: #718096; font-weight: 400;">({{ attendance_log_list|length }} records)</span>
+      </h3>
     </div>
-    {% endif %}
 
-    {% if request.user.user_type == 'Mother_Organization_admin' %}
-    {% include 'attendance_app/attendance_log/index/mother_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Sister_Organization_admin' %}
-    {% include 'attendance_app/attendance_log/index/sister_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Branch' %}
-    {% include 'attendance_app/attendance_log/index/branch_admin_forms.html' %}
-    {% endif %}
-    {% if request.user.user_type == 'Regular' %}
-    {% include 'attendance_app/attendance_log/index/regular_user_forms.html' %}
-    {% endif %}
-  </div>
-
-
-
-
-
-{% if attendance_log_list %}
-
-<div class="table-area">
     <div class="tables table-responsive" id="checkin_checkout_date">
-        <table class="table table-striped table-hover" id="logList" >
-            <thead>
-                <tr>
-                    <th>SL</th>
-                    <th>Department</th>
-                    {% comment %} <th>Designation</th> {% endcomment %}
-                    <th>Code</th>
-                    <th>Name</th>
-                    <th>Date</th>
-                    <th>Check In</th>
-                    <th>Check Out</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for attendance_log in attendance_log_list %}
-                <tr>
-                    <td>{{ forloop.counter }}</td>
-                    <td>{{attendance_log.department}}</td>
-                    {% comment %} <td>{{attendance_log.designation}}</td> {% endcomment %}
-                    <td>{{attendance_log.code}}</td>
-                    <td>{{attendance_log.name}}</td>
-                    <td>{{attendance_log.date}}</td>
-                    <td>{{attendance_log.in_time |time:'h:i a'}}</td>
-                    <td>{{attendance_log.out_time | time:'h:i a'}}</td>
-                    <td>
-                      <ul class="action">
-                        {% if 'attendance_log_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                        <li>
-                          <a type="button" href="{% url 'attendance-update-hr' attendance_log.id %}">
-                            <i class="fa fa-pencil" aria-hidden="true"></i>
-                          </a>
-                        </li>
-                        {% endif %}
-                        
-                        {% if 'attendance_log_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                        <li>
-                          <a  onclick="SweetDelete(event,this.href)" href="{% url 'attendance-delete' attendance_log.id %}">
-                            <i class="fa fa-trash" aria-hidden="true"></i>
-                          </a>
-                        </li>
-                        {% endif %}
-                      </ul>
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+      <table class="table table-striped table-hover" id="logList">
+        <thead>
+          <tr>
+            <th style="font-weight: 600; color: #022D36;">SL</th>
+            <th style="font-weight: 600; color: #022D36;">Department</th>
+            <th style="font-weight: 600; color: #022D36;">Code</th>
+            <th style="font-weight: 600; color: #022D36;">Name</th>
+            <th style="font-weight: 600; color: #022D36;">Date</th>
+            <th style="font-weight: 600; color: #022D36;">Check In</th>
+            <th style="font-weight: 600; color: #022D36;">Check Out</th>
+            <th style="font-weight: 600; color: #022D36; text-align: center;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for attendance_log in attendance_log_list %}
+          <tr>
+            <td style="color: #718096;">{{ forloop.counter }}</td>
+            <td style="color: #022D36; font-weight: 500;">{{ attendance_log.department }}</td>
+            <td style="color: #718096;">{{ attendance_log.code }}</td>
+            <td style="color: #022D36; font-weight: 500;">{{ attendance_log.name }}</td>
+            <td style="color: #718096;">{{ attendance_log.date }}</td>
+            <td style="color: #0f7b6c; font-weight: 500;">{{ attendance_log.in_time|time:'h:i a' }}</td>
+            <td style="color: #e53e3e; font-weight: 500;">{{ attendance_log.out_time|time:'h:i a' }}</td>
+            <td style="text-align: center;">
+              <div style="display: flex; gap: 8px; justify-content: center; align-items: center;">
+                {% if 'attendance_log_update' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                <a href="{% url 'attendance-update-hr' attendance_log.id %}" style="color: #0f7b6c; padding: 6px 8px; border-radius: 4px; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center;" onmouseover="this.style.backgroundColor='#e6f5f2';" onmouseout="this.style.backgroundColor='transparent';" title="Edit">
+                  <i class="fa fa-pencil" aria-hidden="true"></i>
+                </a>
+                {% endif %}
+
+                {% if 'attendance_log_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+                <a onclick="SweetDelete(event,this.href)" href="{% url 'attendance-delete' attendance_log.id %}" style="color: #e53e3e; padding: 6px 8px; border-radius: 4px; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center;" onmouseover="this.style.backgroundColor='#ffe6e6';" onmouseout="this.style.backgroundColor='transparent';" title="Delete">
+                  <i class="fa fa-trash" aria-hidden="true"></i>
+                </a>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
-  <div class="table-footer">
-  {% if log_list.has_other_pages %}
-    <nav aria-label="Page navigation example">
-    <ul class="pagination justify-content-end">
-        {% if log_list.has_previous %}
-          <li class="page-item" >
-                <a href="?page={{ log_list.previous_page_number }}" class="page-link" tabindex="-1">Previous</a>
-            </li>
+
+    <!-- Pagination -->
+    {% if log_list.has_other_pages %}
+    <div class="table-footer" style="margin-top: 24px;">
+      <nav aria-label="Pagination Navigation">
+        <ul class="pagination justify-content-end" style="margin: 0;">
+          {% if log_list.has_previous %}
+          <li class="page-item">
+            <a href="?page={{ log_list.previous_page_number }}" class="page-link">
+              <i class="fa fa-chevron-left" aria-hidden="true"></i> Previous
+            </a>
+          </li>
           {% if log_list.number > 3 %}
           <li class="page-item">
             <a class="page-link" href="?page=1">1</a>
           </li>
-            {% if log_list.number > 4 %}
-
-            <li class="page-item">
+          {% if log_list.number > 4 %}
+          <li class="page-item disabled">
             <span class="page-link">...</span>
-            </li>
-            {% endif %}
+          </li>
           {% endif %}
-        {% endif %}
+          {% endif %}
+          {% endif %}
 
-        {% for num in log_list.paginator.page_range %}
+          {% for num in log_list.paginator.page_range %}
           {% if log_list.number == num %}
           <li class="page-item active">
             <a class="page-link" href="?page={{ num }}">{{ num }}</a>
@@ -191,34 +147,42 @@
             <a class="page-link" href="?page={{ num }}">{{ num }}</a>
           </li>
           {% endif %}
-        {% endfor %}
+          {% endfor %}
 
-        {% if log_list.has_next %}
+          {% if log_list.has_next %}
           {% if log_list.number < log_list.paginator.num_pages|add:'-3' %}
-            <li class="page-item">
+          <li class="page-item disabled">
             <span class="page-link">...</span>
-            </li>
-            <li class="page-item">
+          </li>
+          <li class="page-item">
             <a class="page-link" href="?page={{ log_list.paginator.num_pages }}">{{ log_list.paginator.num_pages }}</a>
-            </li>
+          </li>
           {% elif log_list.number < log_list.paginator.num_pages|add:'-2' %}
           <li class="page-item">
             <a class="page-link" href="?page={{ log_list.paginator.num_pages }}">{{ log_list.paginator.num_pages }}</a>
           </li>
           {% endif %}
           <li class="page-item">
-          <a href="?page={{ log_list.next_page_number }}" class="page-link">Next</a>
+            <a href="?page={{ log_list.next_page_number }}" class="page-link">
+              Next <i class="fa fa-chevron-right" aria-hidden="true"></i>
+            </a>
           </li>
-        {% endif %}
-    </ul>  
-  </nav> 
-  {% endif %}
-      </div>
-  
+          {% endif %}
+        </ul>
+      </nav>
+    </div>
+    {% endif %}
+  </div>
+  {% else %}
+  <div style="padding: 60px 40px; text-align: center; background: #ffffff; border-radius: 12px; border: 1px dashed #e8ecef;">
+    <div style="margin-bottom: 16px;">
+      <i class="fa fa-inbox" style="font-size: 48px; color: #a0aec0;"></i>
+    </div>
+    <h4 style="color: #718096; margin-bottom: 8px; font-weight: 600;">No Records Found</h4>
+    <p style="color: #a0aec0; margin: 0;">Please adjust your search filters and try again.</p>
+  </div>
   {% endif %}
 
-
-</div>
 </div>
 
 {% endblock MainContent %}

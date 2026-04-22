@@ -41,11 +41,10 @@
       <thead>
         <tr>
           <th>SL No</th>
-          <th>Leave Type</th>
-          <th>Total Leave</th>
-          <th>Spent Leave</th>
-          <th>Leave Balance</th>
-          <th>Year</th>
+          <th>Employee</th>
+          <th>Employee Code</th>
+          <th>Previous Year Balance</th>
+          <th>Action</th>
         </tr>
       </thead>
       <tbody>
@@ -53,15 +52,17 @@
           {% for item in leave_balance %}
           <tr>
             <td>{{ forloop.counter }}</td>
-            <td>{{ item.0 }}</td>
-            <td>{{ item.1 }}</td>
-            <td>{{ item.3 }}</td>
-            <td>{{ item.4 }}</td>
-            <td>{{ item.2 }}</td>
+            <td>{{ item.employee.name_en }}</td>
+            <td>{% if item.employee.employee_code %}{{ item.employee.employee_code }}{% else %}{{ item.employee.auto_employee_code }}{% endif %}</td>
+            <td>{{ item.previous_year_balance }}</td>
+            <td>
+              <a href="{% url 'leave-balance-update' item.id %}" class="action-link text-warning me-2" title="Edit"><i class="bi bi-pencil"></i></a>
+              <a onclick="SweetDelete(event,this.href)" href="{% url 'leave-balance-delete' item.id %}" class="action-link text-danger" title="Delete"><i class="bi bi-trash"></i></a>
+            </td>
           </tr>
           {% endfor %}
         {% else %}
-        <tr><td colspan="6" class="text-center py-4 text-muted">No data found</td></tr>
+        <tr><td colspan="5" class="text-center py-4 text-muted">No data found</td></tr>
         {% endif %}
       </tbody>
     </table>
@@ -73,7 +74,12 @@
 {% block meassage %}{% include 'notifications/notifications.html' %}{% endblock meassage %}
 
 {% block JS %}
-<script type="text/javascript">
-  // Leave balance page doesn't require cascade filtering
+<script>
+function SweetDelete(e, href) {
+  e.preventDefault();
+  Swal.fire({title:'Are you sure?', text:"You won't be able to revert this!", icon:'warning', showCancelButton:true, confirmButtonColor:'#3085d6', cancelButtonColor:'#d33', confirmButtonText:'Yes, delete it!'}).then(result => {
+    if (result.isConfirmed) { Swal.fire('Deleted!', 'Your file has been deleted.', 'success'); location.href = href; }
+  });
+}
 </script>
 {% endblock JS %}

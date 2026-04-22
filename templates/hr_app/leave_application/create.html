@@ -3,296 +3,204 @@
 {% load crispy_forms_tags %}
 {% load widget_tweaks %}
 
-{% block title %}
-<title>Leave Application Create</title>
-{% endblock title %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Leave Application{% endblock %}
 
 {% block Style %}
-
+<style>
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .form-grid.form-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .form-grid > div {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 768px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 {% endblock Style %}
 
 {% block MainContent %}
-<div class="contents">
 
 {% if messages %}
-{% for message in messages %}
-        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-{% endfor %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
 {% endif %}
 
 {% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data"  data-cities-url="{% url 'hr-app-load-designation' %}"id="personForm" autocomplete="off">
-
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Leave Application
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              {{form.mother_organization|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.branch|as_crispy_field}}
-            </div> 
-          </div>
-          <div class="row">
-            <div class="col-md-4">
-              {{form.department|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.designation|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.employee|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.leave_type|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-                {{form.from_date|as_crispy_field}}
-              </div>
-              <div class="col-md-4">
-                {{form.to_date|as_crispy_field}}
-              </div> 
-          </div>
-          
-          <div class="row">
-         
-            <div class="col-md-4">
-              {{form.work_handover|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-                {{form.reason|as_crispy_field}}
-              </div>
-          
-          </div>
-       
-  
-        </div>
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" id="saveButton">Submit</button>
-        </div>
+<article class="form-card" style="margin-bottom: 32px;">
+  <h3 class="form-title">Leave Application</h3>
+  <form action="" method="POST" enctype="multipart/form-data" data-cities-url="{% url 'hr-app-load-designation' %}" id="personForm" autocomplete="off" novalidate>
+    {% csrf_token %}
+    <div class="form-grid">
+      <div>{{form.mother_organization|as_crispy_field}}</div>
+      <div>{{form.sister_organization|as_crispy_field}}</div>
+      <div>{{form.branch|as_crispy_field}}</div>
     </div>
-</div>
-</form>
+    <div class="form-grid">
+      <div>{{form.department|as_crispy_field}}</div>
+      <div>{{form.designation|as_crispy_field}}</div>
+      <div>{{form.employee|as_crispy_field}}</div>
+    </div>
+    <div class="form-grid">
+      <div>{{form.leave_type|as_crispy_field}}</div>
+      <div>{{form.from_date|as_crispy_field}}</div>
+      <div>{{form.to_date|as_crispy_field}}</div>
+    </div>
+    <div class="form-grid">
+      <div>{{form.work_handover|as_crispy_field}}</div>
+      <div>{{form.reason|as_crispy_field}}</div>
+    </div>
+    <div class="form-actions" style="margin-top: 16px;">
+      <button type="submit" class="submit-btn" style="min-width: 140px;" id="saveButton">
+        <span class="btn-text">
+          <i class="fa fa-check" style="margin-right: 6px;"></i> Submit
+        </span>
+        <span class="btn-spinner d-none">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Submitting...
+        </span>
+      </button>
+    </div>
+  </form>
+</article>
 
 {% elif request.user.user_type == 'Mother_Organization_admin'%}
-<form action="" method="POST" enctype="multipart/form-data"  data-cities-url="{% url 'hr-app-load-designation' %}"id="personForm" autocomplete="off">
-
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Leave Application
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.branch|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.employee|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-
-            <div class="col-md-4">
-              {{form.leave_type|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-                {{form.from_date|as_crispy_field}}
-              </div>
-              <div class="col-md-4">
-                {{form.to_date|as_crispy_field}}
-            </div> 
-          </div>
-          
-          <div class="row">
-            <div class="col-md-4">
-              {{form.work_handover|as_crispy_field}}
-            </div>
-              <div class="col-md-8">
-                {{form.reason|as_crispy_field}}
-            </div>
-          </div>
-        </div>
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
+<article class="form-card" style="margin-bottom: 32px;">
+  <h3 class="form-title">Leave Application</h3>
+  <form action="" method="POST" enctype="multipart/form-data" data-cities-url="{% url 'hr-app-load-designation' %}" id="personForm" autocomplete="off" novalidate>
+    {% csrf_token %}
+    <div class="form-grid">
+      <div>{{form.sister_organization|as_crispy_field}}</div>
+      <div>{{form.branch|as_crispy_field}}</div>
+      <div>{{form.employee|as_crispy_field}}</div>
     </div>
-</div>
-</form>
+    <div class="form-grid">
+      <div>{{form.leave_type|as_crispy_field}}</div>
+      <div>{{form.from_date|as_crispy_field}}</div>
+      <div>{{form.to_date|as_crispy_field}}</div>
+    </div>
+    <div class="form-grid">
+      <div>{{form.work_handover|as_crispy_field}}</div>
+      <div>{{form.reason|as_crispy_field}}</div>
+    </div>
+    <div class="form-actions" style="margin-top: 16px;">
+      <button type="submit" class="submit-btn" style="min-width: 140px;">
+        <span class="btn-text">
+          <i class="fa fa-check" style="margin-right: 6px;"></i> Submit
+        </span>
+        <span class="btn-spinner d-none">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Submitting...
+        </span>
+      </button>
+    </div>
+  </form>
+</article>
+
 {% elif request.user.user_type == 'Sister_Organization_admin'%}
-<form action="" method="POST" enctype="multipart/form-data"  data-cities-url="{% url 'hr-app-load-designation' %}"id="personForm" autocomplete="off">
-
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Leave Application
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              {{form.branch|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.employee|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.leave_type|as_crispy_field}}
-            </div> 
-          </div>
-          <div class="row">
-            <div class="col-md-4">
-              {{form.work_handover|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-                {{form.from_date|as_crispy_field}}
-              </div>
-              <div class="col-md-4">
-                {{form.to_date|as_crispy_field}}
-            </div> 
-          </div>
-          <div class="row">
-
-            <div class="col-md-8">
-                {{form.reason|as_crispy_field}}
-              </div>
-          </div>
-        </div>
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
+<article class="form-card" style="margin-bottom: 32px;">
+  <h3 class="form-title">Leave Application</h3>
+  <form action="" method="POST" enctype="multipart/form-data" data-cities-url="{% url 'hr-app-load-designation' %}" id="personForm" autocomplete="off" novalidate>
+    {% csrf_token %}
+    <div class="form-grid">
+      <div>{{form.branch|as_crispy_field}}</div>
+      <div>{{form.employee|as_crispy_field}}</div>
+      <div>{{form.leave_type|as_crispy_field}}</div>
     </div>
-</div>
-</form>
+    <div class="form-grid">
+      <div>{{form.work_handover|as_crispy_field}}</div>
+      <div>{{form.from_date|as_crispy_field}}</div>
+      <div>{{form.to_date|as_crispy_field}}</div>
+    </div>
+    <div class="form-grid">
+      <div>{{form.reason|as_crispy_field}}</div>
+    </div>
+    <div class="form-actions" style="margin-top: 16px;">
+      <button type="submit" class="submit-btn" style="min-width: 140px;">
+        <span class="btn-text">
+          <i class="fa fa-check" style="margin-right: 6px;"></i> Submit
+        </span>
+        <span class="btn-spinner d-none">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Submitting...
+        </span>
+      </button>
+    </div>
+  </form>
+</article>
+
 {% elif request.user.user_type == 'Branch' %}
-<form action="" method="POST" enctype="multipart/form-data"  data-cities-url="{% url 'hr-app-load-designation' %}"id="personForm" autocomplete="off">
-
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Leave Application
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-    
-            <div class="col-md-4">
-              {{form.employee|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{form.leave_type|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.work_handover|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-4">
-                {{form.from_date|as_crispy_field}}
-              </div>
-              <div class="col-md-4">
-                {{form.to_date|as_crispy_field}}
-            </div> 
-          </div>
-          <div class="row">
-
-            <div class="col-md-12">
-                {{form.reason|as_crispy_field}}
-              </div>
-          </div>
-        </div>
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
+<article class="form-card" style="margin-bottom: 32px;">
+  <h3 class="form-title">Leave Application</h3>
+  <form action="" method="POST" enctype="multipart/form-data" data-cities-url="{% url 'hr-app-load-designation' %}" id="personForm" autocomplete="off" novalidate>
+    {% csrf_token %}
+    <div class="form-grid">
+      <div>{{form.employee|as_crispy_field}}</div>
+      <div>{{form.leave_type|as_crispy_field}}</div>
+      <div>{{form.work_handover|as_crispy_field}}</div>
     </div>
-</div>
-</form>
+    <div class="form-grid">
+      <div>{{form.from_date|as_crispy_field}}</div>
+      <div>{{form.to_date|as_crispy_field}}</div>
+    </div>
+    <div class="form-grid">
+      <div>{{form.reason|as_crispy_field}}</div>
+    </div>
+    <div class="form-actions" style="margin-top: 16px;">
+      <button type="submit" class="submit-btn" style="min-width: 140px;">
+        <span class="btn-text">
+          <i class="fa fa-check" style="margin-right: 6px;"></i> Submit
+        </span>
+        <span class="btn-spinner d-none">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Submitting...
+        </span>
+      </button>
+    </div>
+  </form>
+</article>
+
 {% elif request.user.user_type == 'Regular' %}
-<form action="" method="POST" enctype="multipart/form-data"  data-cities-url="{% url 'hr-app-load-designation' %}"id="personForm" autocomplete="off">
-
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Leave Application
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-              {{form.leave_type|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-              {{form.work_handover|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-                {{form.from_date|as_crispy_field}}
-              </div>
-              <div class="col-md-3">
-                {{form.to_date|as_crispy_field}}
-            </div> 
-          </div>
-          <div class="row">
-
-            <div class="col-md-8">
-                {{form.reason|as_crispy_field}}
-              </div>
-          </div>
-        </div>
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
+<article class="form-card" style="margin-bottom: 32px;">
+  <h3 class="form-title">Leave Application</h3>
+  <form action="" method="POST" enctype="multipart/form-data" data-cities-url="{% url 'hr-app-load-designation' %}" id="personForm" autocomplete="off" novalidate>
+    {% csrf_token %}
+    <div class="form-grid form-grid-4">
+      <div>{{form.leave_type|as_crispy_field}}</div>
+      <div>{{form.work_handover|as_crispy_field}}</div>
+      <div>{{form.from_date|as_crispy_field}}</div>
+      <div>{{form.to_date|as_crispy_field}}</div>
     </div>
-</div>
-</form>
+    <div class="form-grid">
+      <div>{{form.reason|as_crispy_field}}</div>
+    </div>
+    <div class="form-actions" style="margin-top: 16px;">
+      <button type="submit" class="submit-btn" style="min-width: 140px;" id="saveButton">
+        <span class="btn-text">
+          <i class="fa fa-check" style="margin-right: 6px;"></i> Submit
+        </span>
+        <span class="btn-spinner d-none">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Submitting...
+        </span>
+      </button>
+    </div>
+  </form>
+</article>
 {% endif %}
-  
-</div>
 
-  
 {% endblock MainContent %}
 {% block meassage %}
 {% include 'notifications/notifications.html' %}           

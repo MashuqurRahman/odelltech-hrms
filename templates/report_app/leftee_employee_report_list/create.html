@@ -6,21 +6,37 @@
 {% block title %}
 <title>Leftee Sheet</title>
 {% endblock title %}
+{% block PageHeader %}Leftee Sheet{% endblock %}
 {% block Style %}
-
+<style>
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .form-grid > div {
+    display: flex;
+    flex-direction: column;
+  }
+  .form-card input[type="text"],
+  .form-card input[type="email"],
+  .form-card input[type="number"],
+  .form-card input[type="date"],
+  .form-card select,
+  .form-card textarea {
+    max-width: 300px !important;
+    width: 100%;
+  }
+  @media (max-width: 768px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 {% endblock Style %}
-
 
 {% block MainContent %}
 <div class="contents">
-  {% comment %} {% if request.user.is_superuser == True %}
-  
-{% endif %}
-{% if request.user.user_type == 'Mother_Organization_admin'%}
-
-{% endif %} {% endcomment %}
-
-
   {% if request.user.is_superuser == True %}
   {% include 'hr_app/employee/leftee_sheet/super_admin_forms.html' %}
   {% endif %}

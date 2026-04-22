@@ -1,55 +1,30 @@
 {% load crispy_forms_tags %}
 
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate>
   {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Add Attendance
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-                {{form.branch|as_crispy_field}}
-            </div> 
-            </div>
-          <div class="row">
-            <div class="col-md-6">
-              {{form.department|as_crispy_field}}
-            </div>
-            <div class="col-md-6">
-              {{form.employee|as_crispy_field}}
-            </div> 
-          </div>
 
-          <div class="row">
-            <div class="col-md-6">
-              {{form.device_id|as_crispy_field}}
-            </div>
-            <div class="col-md-6">
-                <label for="datetime">Date Time</label>
-                <input class="form-control" type="datetime-local"  id="id_datetime" name="datetime">
-            </div>
-          </div>
-          
-          <div class="row">
-            <div class="col-md-6">
-                {{form.log_type|as_crispy_field}}
-              </div>
-          </div>   
-        </div>
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12 text-center">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
+  <div class="form-grid">
+    <div class="form-field">{{ form.sister_organization|as_crispy_field }}</div>
+    <div class="form-field">{{ form.branch|as_crispy_field }}</div>
+    <div class="form-field">{{ form.department|as_crispy_field }}</div>
+    <div class="form-field">{{ form.employee|as_crispy_field }}</div>
+    <div class="form-field">{{ form.device_id|as_crispy_field }}</div>
+    <div class="form-field">
+      <label style="font-size: 13px; font-weight: 500; color: #6B8583; margin-bottom: 8px; display: block;">Date Time</label>
+      <input class="form-control" type="datetime-local" id="id_datetime" name="datetime" style="height: 44px; border-radius: 8px; border: 1px solid #E0E6EB; padding: 8px 14px;">
     </div>
-</div>
+    <div class="form-field">{{ form.log_type|as_crispy_field }}</div>
+  </div>
+
+  <div class="form-actions" style="margin-top: 16px;">
+    <button type="submit" class="submit-btn" style="min-width: 140px;">
+      <span class="btn-text">
+        <i class="fa fa-plus" style="margin-right: 6px;"></i> Create Record
+      </span>
+      <span class="btn-spinner d-none">
+        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+        Creating...
+      </span>
+    </button>
+  </div>
 </form>

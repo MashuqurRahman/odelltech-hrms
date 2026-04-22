@@ -3,42 +3,35 @@
 {% load crispy_forms_tags %}
 {% load widget_tweaks %}
 {% block title %}
-<title>Import File</title>
+<title>Import Attendance File</title>
 {% endblock title %}
-{% block Style %}
-
-{% endblock Style %}
-
+{% block PageHeader %}Import Attendance File{% endblock %}
 
 {% block MainContent %}
 <div class="contents">
-
-{% if messages %}
-  {% for message in messages %}
-    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-  {% endfor %}
-{% endif %}
-
-
-  {% if request.user.is_superuser == True %}
-  {% include 'attendance_app/attendance_with_file/super_admin_forms.html' %}
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
   {% endif %}
 
-  {% if request.user.user_type == 'Mother_Organization_admin' %}
-  {% include 'attendance_app/attendance_with_file/mother_admin_forms.html' %}
-  {% endif %}
+  <!-- Import Form Section -->
+  <article class="form-card" style="margin-bottom: 32px;">
+    <h3 class="form-title">Upload Attendance Data</h3>
 
-  {% if request.user.user_type == 'Sister_Organization_admin' %}
-  {% include 'attendance_app/attendance_with_file/sister_admin_forms.html' %}
-  {% endif %}
-
-  {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-  {% include 'attendance_app/attendance_with_file/branch_admin_forms.html' %}
-  {% endif %}
-
-  
+    {% if request.user.is_superuser == True %}
+      {% include 'attendance_app/attendance_with_file/super_admin_forms.html' %}
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
+      {% include 'attendance_app/attendance_with_file/mother_admin_forms.html' %}
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
+      {% include 'attendance_app/attendance_with_file/sister_admin_forms.html' %}
+    {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+      {% include 'attendance_app/attendance_with_file/branch_admin_forms.html' %}
+    {% endif %}
+  </article>
 
 </div>
 

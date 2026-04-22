@@ -1,151 +1,227 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static %}
-{% load crispy_forms_tags %}
-{% block title %}
-  <title> Single Employee Biomartic ID</title>
-{% endblock title %}
 {% load widget_tweaks %}
+
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Single Employee Biometric ID{% endblock %}
+
 {% block Style %}
 <style>
-  .right{
-    text-align: right !important;
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
   }
-  .table1 td {
-    line-height: 0.5 !important;
-    font-size: 12px !important;
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: auto !important;
+    padding: 0.375rem 0.75rem !important;
   }
-  .table1 th {
-    line-height: 0.5 !important;
-    font-size: 12px !important;
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
   }
-  .job_card{
-    font-size: 12px !important;
+  .select2-container--default .select2-selection--single .select2-selection__arrow {
+    display: none !important;
+  }
+  .select2-container--default .select2-selection--single:focus {
+    border-color: #CFE3E7 !important;
+    box-shadow: none !important;
+  }
+  .select2-container--open .select2-selection--single {
+    border-color: #CFE3E7 !important;
   }
 </style>
-
 {% endblock Style %}
 
 {% block MainContent %}
 
-<div class="contents">
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-8">
-          <div class="depertment-name">
-            <h3>Single Employee Biomartic ID</h3>
-          </div>
-        </div>
-      </div>
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
-    {% if request.user.is_superuser == True %}
-    {% include 'hr_app/employee/single_employee_biometric_id/super_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Mother_Organization_admin' %}
-    {% include 'hr_app/employee/single_employee_biometric_id/mother_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Sister_Organization_admin' %}
-    {% include 'hr_app/employee/single_employee_biometric_id/sister_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-    {% include 'hr_app/employee/single_employee_biometric_id/branch_admin_forms.html' %}
-    {% endif %}
-</div>
-{% if all_device %}
-<div class="contents">
-<div class="table-area">
-<div class="table-title">
-<div class="table-header">
-<div class="row">
-</div>
-<div class="tables table-responsive">
-    <table class="table  table-striped table-hover">
-        <thead>
-            <tr>
-                <th class="text-center">SL No</th>
-                <th>Employee</th>
-                <th>Device</th>
-                <th>BiomarticID</th>
-               
-                
-                <th>Action</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for employee in all_device  %}
-            <tr>
-                <td class="text-center">{{forloop.counter}}</td>
-                <td>{{ employee.employee}}</td>
-                <td>{{ employee.device }}</td>
-                <td>{{ employee.biometric_id }}</td>
-              
-           
-                  
-                
-                <td>
-                <ul class="action">
-                
-                    {% if 'employee_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-                    
-                    <li>
-                        <a  onclick="SweetDelete(event,this.href)" href="{% url 'employee-biomartic-delete-views' employee.id %}">
-                            <i class="fa fa-trash" aria-hidden="true"></i>
-                            
-                        </a>
-                    </li>
-                    {% endif %}
-            
-                </ul>
-            </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
-
+  {% endfor %}
 {% endif %}
+
+<div class="table-card mb-3">
+  <div class="table-header">
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:nowrap; gap:8px; align-items:flex-end; overflow-x:auto;" novalidate autocomplete="off">
+      {% csrf_token %}
+      <input type="hidden" id="hasResults" value="{% if all_device %}true{% else %}false{% endif %}" style="display:none;">
+
+      {% if request.user.is_superuser == True %}
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
+        {% render_field search_form.mother_organization class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+        {% render_field search_form.sister_organization class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field search_form.branch class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+        {% render_field search_form.department class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+        {% render_field search_form.designation class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Employee</label>
+        {% render_field search_form.employee class="form-select form-input" %}
+      </div>
+      {% elif request.user.user_type == 'Mother_Organization_admin' %}
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+        {% render_field search_form.sister_organization class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field search_form.branch class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+        {% render_field search_form.department class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+        {% render_field search_form.designation class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Employee</label>
+        {% render_field search_form.employee class="form-select form-input" %}
+      </div>
+      {% elif request.user.user_type == 'Sister_Organization_admin' %}
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field search_form.branch class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+        {% render_field search_form.department class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+        {% render_field search_form.designation class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Employee</label>
+        {% render_field search_form.employee class="form-select form-input" %}
+      </div>
+      {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+        {% render_field search_form.department class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+        {% render_field search_form.designation class="form-select form-input" %}
+      </div>
+      <div style="min-width:130px; display:flex; flex-direction:column; gap:4px; flex: 1;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Employee</label>
+        {% render_field search_form.employee class="form-select form-input" %}
+      </div>
+      {% endif %}
+
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
+      </div>
+    </form>
   </div>
 </div>
+
+{% if all_device %}
+<div class="table-card">
+  <div class="table-responsive-lg">
+    <table class="table data-table">
+      <thead>
+        <tr>
+          <th>SL No</th>
+          <th>Employee</th>
+          <th>Device</th>
+          <th>Biometric ID</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for employee in all_device %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ employee.employee }}</td>
+          <td>{{ employee.device }}</td>
+          <td>{{ employee.biometric_id }}</td>
+          <td>
+            {% if 'employee_delete' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
+            <a onclick="SweetDelete(event,this.href)" href="{% url 'employee-biomartic-delete-views' employee.id %}" class="action-link text-danger" title="Delete"><i class="bi bi-trash"></i></a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="table-card">
+  <div class="table-responsive-lg">
+    <table class="table data-table">
+      <thead>
+        <tr>
+          <th>SL No</th>
+          <th>Employee</th>
+          <th>Device</th>
+          <th>Biometric ID</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5" class="text-center py-4 text-muted">No data found</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
 {% endblock MainContent %}
+
 {% block meassage %}
-{% include 'notifications/notifications.html' %}       
+{% include 'notifications/notifications.html' %}
 {% endblock meassage %}
+
 {% block JS %}
-
-<script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
-
-<script type=text/javascript>
-  
-  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
-  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
-  var load_department_url = "{% url 'ajax-load-department' %}"
-  var load_designation_url = "{% url 'ajax-load-designation' %}"
-  var load_employee_url = "{% url 'designation-wise-employee-load' %}"
-  var load_emp = "{% url 'employee-load' %}"
-  
-
-  function printDiv(divName) {
-    var originalContents = document.body.innerHTML
-    var printContents = document.getElementById(divName).innerHTML;
-    document.body.innerHTML = printContents;
-    window.print();
-    document.body.innerHTML = originalContents;
-  }
-    function ExportToExcel(type, fn, dl) {
-            var elt = document.getElementById('single_employee_attendance_report');
-            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
-            return dl ?
-                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
-                XLSX.writeFile(wb, fn || ('Daily_Attendance_report.' + (type || 'xlsx')));
-        }
+<script>
+function SweetDelete(e, href) {
+  e.preventDefault();
+  Swal.fire({title:'Are you sure?', text:"You won't be able to revert this!", icon:'warning', showCancelButton:true, confirmButtonColor:'#3085d6', cancelButtonColor:'#d33', confirmButtonText:'Yes, delete it!'}).then(result => {
+    if (result.isConfirmed) { Swal.fire('Deleted!', 'Your file has been deleted.', 'success'); location.href = href; }
+  });
+}
 </script>
-
-<script src="{% static 'js/report_app/global_dependency_search/include_employee.js' %} "></script>
-<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
-
-{% endblock JS%}
-
-
+<script type="text/javascript">
+var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+var load_department_url = "{% url 'ajax-load-department' %}"
+var load_designation_url = "{% url 'ajax-load-designation' %}"
+var load_employee_url = "{% url 'designation-wise-employee-load' %}"
+var load_emp = "{% url 'employee-load' %}"
+</script>
+<script src="{% static 'js/hr_app/employee/biometric_index.js' %}"></script>
+{% endblock JS %}

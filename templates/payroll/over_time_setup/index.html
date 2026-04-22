@@ -1,392 +1,144 @@
 ﻿{% extends "base.html" %}
 {% load static %}
-{% load crispy_forms_tags %}
+{% load widget_tweaks %}
 
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Over Time Setup{% endblock %}
 
 {% block Style %}
- <style>
-    @media(min-width:768px){
-        .right{
-            text-align:right
-        }
-    }
-     @media(max-width:768px){
-        .right{
-            text-align:center
-        }
-    }
-    .search {
-      width: 94%!important;
-    }
-  </style>
-
-
+<style>
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
+  }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+</style>
 {% endblock Style %}
 
 {% block MainContent %}
 
-      {% if messages %}
-      {% for message in messages %}
-              <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
-              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-      {% endfor %}
-      {% endif %}
-      {% if request.user.is_superuser == True %}
-      <div class="contents">
-        <div class="table-area">
-          <div class="table-title">
-            <div class="row">
-              <div class="col-md-4">
-                  <div class="benefit-type">
-                  <h4>Over Time Setup</h4>
-                  </div>
-              </div>
-              <div class="col-md-8">
-                <div class="add-btn">
-                  <a href="{% url 'over-time-setup-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-                    <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                    Over Time 
-                </button></a>
-              </div>
-              </div>
-            </div>
-          </div>
-      <div class="table-header bg-white">
-        <form method="post" id="personForm" data-cities-url="" novalidate>
-          {% csrf_token %}
-          
-          <div class="row">
-            <div class="col-md-12">
-            <div class="row">
-              <div class="col-md-3 fw-bold">
-                {{form.mother_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-3 fw-bold">
-                {{form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-2 fw-bold">
-                {{form.branch|as_crispy_field }}
-              </div> 
-            <div class="col-md-1" style="margin-top: 31px;">
-              <button type="submit" class="cus-btn">Show</button>
-            </div>
-            <div class="col-md-3">
-              </div>
-            </div>
-          </div>
-      
-          </div>
-        </div>
-        </form>
-      </div>
-      {% endif %} 
-      {% if request.user.user_type == 'Mother_Organization_admin' %}
-      <div class="contents">
-        <div class="table-area">
-          <div class="table-title">
-            <div class="row">
-              <div class="col-md-4">
-                  <div class="benefit-type">
-                  <h4>Over Time Setup</h4>
-                  </div>
-              </div>
-              <div class="col-md-8">
-                <div class="add-btn">
-                  <a href="{% url 'over-time-setup-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-                    <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                    Over Time 
-                </button></a>
-              </div>
-              </div>
-            </div>
-          </div>
-      <div class="table-header bg-white">
-        <form method="post" id="personForm" data-cities-url="" novalidate>
-          {% csrf_token %}
-          
-          <div class="row">
-            <div class="col-md-12">
-            <div class="row">
-              <div class="col-md-3 fw-bold">
-                {{form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-2 fw-bold">
-                {{form.branch|as_crispy_field }}
-              </div> 
-            <div class="col-md-1" style="margin-top: 31px;">
-              <button type="submit" class="cus-btn">Show</button>
-            </div>
-            <div class="col-md-3">
-              </div>
-            </div>
-          </div>
-      
-          </div>
-        </div>
-        </form>
-      </div>
-      {% endif %} 
-      {% if request.user.user_type == 'Sister_Organization_admin' %}
-      <div class="contents">
-        <div class="table-area">
-          <div class="table-title">
-            <div class="row">
-              <div class="col-md-4">
-                  <div class="benefit-type">
-                  <h4>Over Time Setup</h4>
-                  </div>
-              </div>
-              <div class="col-md-8">
-                <div class="add-btn">
-                  <a href="{% url 'over-time-setup-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-                    <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                    Over Time 
-                </button></a>
-              </div>
-              </div>
-            </div>
-          </div>
-      <div class="table-header bg-white">
-        <form method="post" id="personForm" data-cities-url="" novalidate>
-          {% csrf_token %}
-          
-          <div class="row">
-            <div class="col-md-12">
-            <div class="row">
-              <div class="col-md-2 fw-bold">
-                {{form.branch|as_crispy_field }}
-              </div> 
-            <div class="col-md-1" style="margin-top: 31px;">
-              <button type="submit" class="cus-btn">Show</button>
-            </div>
-            <div class="col-md-3">
-              </div>
-            </div>
-          </div>
-      
-          </div>
-        </div>
-        </form>
-      </div>
-      {% endif %}
-      {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-      <div class="contents"> 
-      {% endif %}
-      {% if over_time_list %}
-      <!-- table-area  -->
-        <div class="table-area">
-
-          <!-- table-title -->
-          <div class="table-title">
-            <div class="row">
-              <div class="col-md-4">
-                <div class="benefit-type">
-                  <h4>Over Time Setup</h4>
-                </div>
-              </div>
-              <div class="col-md-8">
-            {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-            <div class="add-btn">
-              <a href="{% url 'over-time-setup-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-                <i class="fa fa-plus-circle" aria-hidden="true"></i>
-                Over Time 
-              </button></a>
-              </div>
-              {% endif %}
-              </div>
-            </div>
-          </div>
-          <!-- table-title -->
-          
-            <div class="table-header">
-              <div class="row">
-                {% if over_time_list %}
-                <div class="col-md-3">
-                  <div class="data-search">
-                      <div class="input-group search">
-                          <input type="search" class="form-control" id="searchOverTimeSetup" placeholder="Search...">
-                          <span class="input-group-text" id="search-btn"><i class="fa fa-search" aria-hidden="true"></i></span>
-                      </div>
-                  </div>
-                  {% endif%}  
-              </div>
-            </div>
-            <div class="tables table-responsive" id="over_time_setup">
-            <table class="table table-striped table-hover">
-                <thead>
-                    <tr>
-                      <th>
-                          SL
-                      </th>
-                      <th>
-                      Working Hours
-                      </th>
-                      <th>
-                      Working Days
-                      </th>
-                      <th>
-                      Which Amount
-                      </th>
-                      <th>
-                        Multification Time
-                      </th>
-                      <th>    
-                      Action 
-                      </th>
-                    </tr>
-                </thead>
-                <tbody>
-                  {% for item in over_time_list  %}
-                    <tr>
-                      <td>
-                          {{ forloop.counter }}
-                      </td>
-                      <td>
-                          {{ item.working_hours}}   
-                      </td>
-                      <td>
-                          {{ item.working_days}}
-                      </td>
-                      <td>
-                        {{ item.which_amount}}
-                      </td>
-                      <td>
-                        {{item.multiplication_time}}
-                      </td>
-                      <td>
-                          <ul class="action">
-                            
-                            <li><a type="button" class="update-dept" href="{% url 'over-time-setup-update' item.id %}"><i class="fa fa-pencil" aria-hidden="true"></i></a></li>
-                          
-                            
-                          <li><a  onclick="SweetDelete(event,this.href)" href="{% url 'over-time-setup-delete' item.id %}"><i class="fa fa-trash" aria-hidden="true"></i></a></li>
-                        
-                        </ul> 
-                      </td>
-                    {% endfor %}
-                </tbody>
-            </table>
-            </div>
-
-            <div class="table-footer">
-              {% if over_time_list.has_other_pages %}
-              <nav aria-label="Page navigation example">
-                  <ul class="pagination justify-content-end">
-                      {% if over_time_list.has_previous %}
-                      <li class="page-item" >
-                          <a href="?page={{ over_time_list.previous_page_number }}" class="page-link">Previous</a>
-                      </li>
-                      {% else %}
-                      <li class="page-item disabled">
-                          <a class="page-link" href="#">Previous</a>
-                          
-                      </li>
-                      {% endif %}
-                      {% for i in over_time_list.paginator.page_range %}
-                      {% if over_time_list.number == i %}
-                          <li class="page-item active">
-                          
-                                  <a class="page-link" href="#">{{i}}</a>
-          
-                          </li>
-                      {% else %}
-                          <li class="page-item">
-                              <a class="page-link" href="?page={{ i }}">{{ i }}</a>
-                          </li>
-                      {% endif %}
-                      {% endfor %}
-                      {% if over_time_list.has_next %}
-                      
-                      <li class="page-item">
-                          <a href="?page={{ over_time_list.next_page_number }}" class="page-link">Next</a>
-                      </li>
-          
-                          
-                      {% else %}
-                      <li class="disabled page-item">
-                          <a href="#" class="page-link">Next</a>
-                          
-                      </li>
-                      {% endif %}
-                  </ul>
-              
-                      
-              </nav>
-            {% endif %}
-            </div>
-          
-        </div>
-        {% else %}
-
-
-<div class="table-area">
-  <!-- table-title -->
-  <!-- table-title -->
-  <div class="row">
-      <div class="col-md-4">
-        <div class="benefit-type">
-        </div>
-      </div>
-      <div class="col-md-8">
-    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-    {% if 'over_time_setup_add' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True %}
-    <div class="add-btn">
-      <a href="{% url 'over-time-setup-create' %}"> <button id="mother-rganization" class="cus-btn"  type="button" name="button">
-        <i class="fa fa-plus-circle" aria-hidden="true"></i>
-        Over Time 
-      </button></a>
-      </div>
-      {% endif %}
-      {% endif %}
-      </div>
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
-  <div class="tables">
-      <table class="table table-striped table-hover">
-          <thead>
-              <tr>
-              <th>
-                  SL
-              </th>
-              <th>
-              Working Hours
-              </th>
-              <th>
-              Working Days
-              </th>
-              <th>
-              Which Amount
-              </th>
-              <th>    
-              Action 
-              </th>
-              </tr>
-          </thead>
-          <tbody>
-              <tr>
-                  <td style="text-align: center;" colspan="10">No Data Found</td>
-              </tr>
-          </tbody>
-      </table>
+  {% endfor %}
+{% endif %}
+
+{% if request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' %}
+<div class="table-card mb-3">
+  <div class="table-header">
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
+      {% csrf_token %}
+      {% if request.user.is_superuser == True %}
+        <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
+          {% render_field form.mother_organization class="form-select form-input" %}
+        </div>
+        <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+          {% render_field form.sister_organization class="form-select form-input" %}
+        </div>
+      {% elif request.user.user_type == 'Mother_Organization_admin' %}
+        <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+          {% render_field form.sister_organization class="form-select form-input" %}
+        </div>
+      {% endif %}
+      {% if request.user.is_superuser or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' %}
+      <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field form.branch class="form-select form-input" %}
+      </div>
+      {% endif %}
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
+      </div>
+    </form>
+    <div class="table-actions">
+      <a href="{% url 'over-time-setup-create' %}" class="add-btn"><i class="bi bi-plus-lg me-1"></i> Add Over Time</a>
+    </div>
   </div>
+</div>
+{% else %}
+<div class="table-card mb-3">
+  <div class="table-header">
+    <div class="table-actions">
+      <a href="{% url 'over-time-setup-create' %}" class="add-btn"><i class="bi bi-plus-lg me-1"></i> Add Over Time</a>
+    </div>
   </div>
-</div>            <!-- table-area  -->
-  <!-- table-area  -->
-  <!-- table-area  -->
+</div>
+{% endif %}
+
+<div class="table-card">
+  <div class="table-responsive-lg">
+    <table class="table data-table">
+      <thead>
+        <tr>
+          <th>SL</th>
+          <th>Working Hours</th>
+          <th>Working Days</th>
+          <th>Which Amount</th>
+          <th>Multiplication Time</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if not over_time_list %}<tr><td colspan="6" class="text-center py-4 text-muted">No data found</td></tr>{% endif %}
+        {% for item in over_time_list %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ item.working_hours }}</td>
+          <td>{{ item.working_days }}</td>
+          <td>{{ item.which_amount }}</td>
+          <td>{{ item.multiplication_time }}</td>
+          <td>
+            <a href="{% url 'over-time-setup-update' item.id %}" class="action-link text-warning me-2" title="Edit"><i class="bi bi-pencil"></i></a>
+            <a onclick="SweetDelete(event,this.href)" href="{% url 'over-time-setup-delete' item.id %}" class="action-link text-danger" title="Delete"><i class="bi bi-trash"></i></a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if over_time_list.has_other_pages %}
+  <div class="px-3 pb-3">
+    <nav><ul class="pagination justify-content-end mb-0">
+      {% if over_time_list.has_previous %}<li class="page-item"><a href="?page={{ over_time_list.previous_page_number }}" class="page-link">Previous</a></li>{% endif %}
+      {% for num in over_time_list.paginator.page_range %}
+        {% if over_time_list.number == num %}<li class="page-item active"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>{% elif num > over_time_list.number|add:'-3' and num < over_time_list.number|add:'3' %}<li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>{% endif %}
+      {% endfor %}
+      {% if over_time_list.has_next %}<li class="page-item"><a href="?page={{ over_time_list.next_page_number }}" class="page-link">Next</a></li>{% endif %}
+    </ul></nav>
+  </div>
   {% endif %}
 </div>
+
 {% endblock MainContent %}
 {% block meassage %}
-{% include 'notifications/notifications.html' %}                
+{% include 'notifications/notifications.html' %}
 {% endblock meassage %}
 {% block JS %}
-<script type=text/javascript>
-    var redirect_url = "{% url 'over-time-setup-index' %}"
-    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
-    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
-    var ajax_search_url = "{% url 'over-time-search' %}"
-  </script>
-<script src="{% static 'js/payroll/over_time_setup/index.js' %} "></script>
-
-
+<script>
+function SweetDelete(e, href) {
+  e.preventDefault();
+  Swal.fire({title:'Are you sure?', text:"You won't be able to revert this!", icon:'warning', showCancelButton:true, confirmButtonColor:'#3085d6', cancelButtonColor:'#d33', confirmButtonText:'Yes, delete it!'}).then(result => {
+    if (result.isConfirmed) { Swal.fire('Deleted!', 'Your file has been deleted.', 'success'); location.href = href; }
+  });
+}
+</script>
+<script type="text/javascript">
+  var redirect_url = "{% url 'over-time-setup-index' %}";
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}";
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}";
+  var ajax_search_url = "{% url 'over-time-search' %}";
+</script>
+<script src="{% static 'js/payroll/over_time_setup/index.js' %}"></script>
 {% endblock JS %}
