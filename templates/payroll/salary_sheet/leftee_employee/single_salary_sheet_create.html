@@ -2,13 +2,28 @@
 {% load static %}
 {% load crispy_forms_tags %}
 {% load widget_tweaks %}
-{% block title %}
-<title>Create SalarySheets</title>
-{% endblock title %}
+
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Leftee Employee Salary Sheet Create{% endblock %}
+
 {% block Style %}
-
+<style>
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .form-grid > div {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 768px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 {% endblock Style %}
-
 
 {% block MainContent %}
 
@@ -20,141 +35,49 @@
   {% endfor %}
 {% endif %}
 
-<div class="contents">
-  {% if request.user.is_superuser == True %}
+{% if request.user.is_superuser == True %}
+<article class="form-card" style="margin-bottom: 32px;">
+  <h3 class="form-title">Leftee Employee Salary Sheet Create</h3>
   <form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
     {% csrf_token %}
-    <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          Leftee Employee Salary Sheet Create
-          </h5>
-        </div>
-        <div class="card-body">
-            <div class="row">
-              <div class="col-md-6">
-                <div class="row">
-                  <div class="col-md-4">
-                    {{form.mother_organization.label}}
-                    <sup style="color: red;" >*</sup>
-                  </div>
-                  <div class="col-md-6">
-                      {{form.mother_organization}}
-                  </div>
-                </div>
-                <div class="row mt-2">
-                  <div class="col-md-4">
-                    {{form.sister_organization.label}}
-                    <sup style="color: red;" >*</sup>
-                  </div>
-                  <div class="col-md-6">
-                      {{form.sister_organization}}
-                  </div>
-                </div>
-                <div class="row mt-2">
-                  <div class="col-md-4">
-                    {{form.branch.label}}
-                    <sup style="color: red;" >*</sup>
-                  </div>
-                  <div class="col-md-6">
-                      {{form.branch}}
-                  </div>
-                </div>
-                <div class="row mt-2">
-                  <div class="col-md-4">
-                    {{form.department.label}}
-                    <sup style="color: red;" >*</sup>
-                  </div>
-                  <div class="col-md-6">
-                      {{form.department}}
-                  </div>
-                </div>
-                {% comment %} <div class="row mt-2">
-                  <div class="col-md-4">
-                    {{form.employee.label}}
-                  </div>
-                  <div class="col-md-6">
-                      {{form.employee}}
-                  </div>
-                </div> {% endcomment %}
-              </div>
-
-            
-              <div class="col-md-6">
-                <div class="row mt-2">
-                  <div class="col-md-4">
-                    {{form.year.label}}
-                    <sup style="color: red;" >*</sup>
-                  </div>
-                  <div class="col-md-6">
-                      {{form.year}}
-                  </div>
-                </div>
-                <div class="row mt-2">
-                  <div class="col-md-4">
-                    {{form.month.label}}
-                    <sup style="color: red;" >*</sup>
-                  </div>
-                  <div class="col-md-6">
-                      {{form.month}}
-                  </div>
-                </div>
-                <div class="row mt-2">
-                  <div class="col-md-4">
-                    {{form.mercy_time.label}}
-                  </div>
-                  <div class="col-md-6">
-                      {{form.mercy_time|add_class:'form-control'}}
-                  </div>
-                  <div class="col-md-4">
-                    {{form.mercy_days.label}}
-                  </div>
-                  <div class="col-md-6">
-                      {{form.mercy_days|add_class:'form-control'}}
-                  </div>
-                </div>
-                <div class="row mt-2">
-                  <div class="col-md-4">
-                    {{form.on_which_penalty_permanent.label}}
-                  </div>
-                  <div class="col-md-6">
-                      {{form.on_which_penalty_permanent}}
-                  </div>
-                  <div class="col-md-4">
-                    {{form.on_which_penalty_provision.label}}
-                  </div>
-                  <div class="col-md-6">
-                      {{form.on_which_penalty_provision}}
-                      <sup style="color: red;" >*</sup>
-                  </div>
-                </div>
-                <div class="row mt-2">
-                  <div class="col-md-4">
-                    {{form.stamp.label}}
-                  </div>
-                  <div class="col-md-6">
-                      {{form.stamp|add_class:'form-control'}}
-                  </div>
-                  <div class="col-md-4">
-                    {{form.deduction_process.label}}
-                  </div>
-                  <div class="col-md-6">
-                      {{form.deduction_process|add_class:'form-control'}}
-                  </div>
-                </div>
-              </div>
-            </div>
-        </div> 
-      </div>
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px; ">
-        <div class="col-md-12" style="text-align: right;">
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
+    <div class="form-grid">
+      <div>{{form.mother_organization|as_crispy_field}}</div>
+      <div>{{form.sister_organization|as_crispy_field}}</div>
+    </div>
+    <div class="form-grid">
+      <div>{{form.branch|as_crispy_field}}</div>
+      <div>{{form.department|as_crispy_field}}</div>
+    </div>
+    <div class="form-grid">
+      <div>{{form.year|as_crispy_field}}</div>
+      <div>{{form.month|as_crispy_field}}</div>
+    </div>
+    <div class="form-grid">
+      <div>{{form.mercy_time|as_crispy_field}}</div>
+      <div>{{form.mercy_days|as_crispy_field}}</div>
+    </div>
+    <div class="form-grid">
+      <div>{{form.on_which_penalty_permanent|as_crispy_field}}</div>
+      <div>{{form.on_which_penalty_provision|as_crispy_field}}</div>
+    </div>
+    <div class="form-grid">
+      <div>{{form.stamp|as_crispy_field}}</div>
+      <div>{{form.deduction_process|as_crispy_field}}</div>
+    </div>
+    <div class="form-actions" style="margin-top: 16px;">
+      <button type="submit" class="submit-btn" style="min-width: 140px;">
+        <span class="btn-text">
+          <i class="fa fa-check" style="margin-right: 6px;"></i> Submit
+        </span>
+        <span class="btn-spinner d-none">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Submitting...
+        </span>
+      </button>
     </div>
   </form>
+</article>
 {% endif %}
-</div>
 
 {% if salary_sheet %}
 

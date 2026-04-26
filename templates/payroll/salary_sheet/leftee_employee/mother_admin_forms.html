@@ -1,49 +1,51 @@
 {% load crispy_forms_tags %}
 
-<form method="post" id="personForm" data-cities-url="" novalidate>
-  {% csrf_token %}
-  <div class="table-header">
-    <div class="col-md-6" style="float: left;">
-      <div class="row">
-        <div class="col-md-11 fw-bold">
-          {{form.sister_organization|as_crispy_field }}
-        </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.branch|as_crispy_field }}
-        </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.department|as_crispy_field }}
-        </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.month|as_crispy_field }}
-        </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.year|as_crispy_field }}
-        </div> 
+<style>
+  .form-wrapper {
+    max-width: 1200px;
+    margin: 0 auto 32px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .form-grid > div {
+    display: flex;
+    flex-direction: column;
+  }
+  .form-card {
+    margin: 0;
+  }
+</style>
+
+<div class="form-wrapper">
+  <form method="post" id="personForm" data-cities-url="" novalidate>
+    {% csrf_token %}
+    <article class="form-card">
+      <h3 class="form-title">Salary Sheet Details</h3>
+      <div class="form-grid">
+        <div>{{form.sister_organization|as_crispy_field}}</div>
+        <div>{{form.branch|as_crispy_field}}</div>
+        <div>{{form.department|as_crispy_field}}</div>
       </div>
-    </div>
-    <div class="col-md-6" style="float: right;">
-      <div class="row">
-        {% comment %} <div class="col-md-11 fw-bold">
-          {{form.mercy_time|as_crispy_field}}
-        </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.mercy_days|as_crispy_field }}
-        </div> 
-        <div class="col-md-11 fw-bold">
-            {{form.stamp|as_crispy_field }}
-          </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.deduction_process|as_crispy_field }}
-        </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.late_count|as_crispy_field }}
-        </div>  {% endcomment %}
+      <div class="form-grid">
+        <div>{{form.month|as_crispy_field}}</div>
+        <div>{{form.year|as_crispy_field}}</div>
+        <div></div>
       </div>
-    </div>
-    <div class="col-md-1 m-auto" style="margin-top: 31px;">
-      <button type="submit" class="cus-btn">Submit</button>
-    </div>
-    </div>
-  </div>
-</form>
+      <div class="form-actions" style="margin-top: 16px; text-align: center;">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-check" style="margin-right: 6px;"></i> Submit
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Submitting...
+          </span>
+        </button>
+      </div>
+    </article>
+  </form>
+</div>

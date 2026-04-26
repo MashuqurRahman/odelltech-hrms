@@ -1,53 +1,82 @@
 {% load crispy_forms_tags %}
 
-<form method="post" id="personForm" data-cities-url="" novalidate>
-  {% csrf_token %}
-  <div class="table-header">
-    <div class="col-md-6" style="float: left;">
-      <div class="row">
-        <div class="col-md-11 fw-bold">
-          {{form.department|as_crispy_field }}
-        </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.from_date|as_crispy_field }}
-        </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.to_date|as_crispy_field }}
-        </div>
-        <div class="col-md-11 fw-bold">
-          {{form.year|as_crispy_field }}
-        </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.on_which_penalty_permanent|as_crispy_field }}
-        </div> 
-      </div>
-    </div>
-    <div class="col-md-6" style="float: right;">
-      <div class="row">
-        <div class="col-md-11 fw-bold">
-          {{form.on_which_penalty_provision|as_crispy_field }}
-        </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.mercy_time|as_crispy_field}}
-        </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.mercy_days|as_crispy_field }}
-        </div> 
-        <div class="col-md-11 fw-bold">
-            {{form.stamp|as_crispy_field }}
-          </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.deduction_process|as_crispy_field }}
-        </div> 
-        <div class="col-md-11 fw-bold">
-          {{form.late_count|as_crispy_field }}
-        </div> 
+<style>
+  .form-wrapper {
+    max-width: 1200px;
+    margin: 0 auto 32px;
+  }
+  .form-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .form-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e5e7eb;
+  }
+  .form-two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 20px;
+  }
+  .form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .form-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (max-width: 768px) {
+    .form-two-column {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 
+<div class="form-wrapper">
+  <form method="post" id="personForm" data-cities-url="" novalidate>
+    {% csrf_token %}
+    <article class="form-card">
+      <h3 class="form-title">Salary Sheet Details</h3>
+      <div class="form-two-column">
+        <div class="form-column">
+          <div>{{form.department|as_crispy_field}}</div>
+          <div>{{form.from_date|as_crispy_field}}</div>
+          <div>{{form.to_date|as_crispy_field}}</div>
+          <div>{{form.year|as_crispy_field}}</div>
+          <div>{{form.on_which_penalty_permanent|as_crispy_field}}</div>
+        </div>
+        <div class="form-column">
+          <div>{{form.on_which_penalty_provision|as_crispy_field}}</div>
+          <div>{{form.mercy_time|as_crispy_field}}</div>
+          <div>{{form.mercy_days|as_crispy_field}}</div>
+          <div>{{form.stamp|as_crispy_field}}</div>
+          <div>{{form.deduction_process|as_crispy_field}}</div>
+          <div>{{form.late_count|as_crispy_field}}</div>
+        </div>
       </div>
-    </div>
-    <div class="col-md-1 m-auto" style="margin-top: 31px;">
-      <button type="submit" class="cus-btn">Submit</button>
-    </div>
-    </div>
-  </div>
-</form>
+      <div class="form-actions">
+        <button type="submit" class="submit-btn" style="min-width: 140px;">
+          <span class="btn-text">
+            <i class="fa fa-check" style="margin-right: 6px;"></i> Submit
+          </span>
+          <span class="btn-spinner d-none">
+            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Submitting...
+          </span>
+        </button>
+      </div>
+    </article>
+  </form>
+</div>

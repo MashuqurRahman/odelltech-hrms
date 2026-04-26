@@ -1,26 +1,49 @@
 ﻿{% extends "base.html" %}
 {% load static %}
+{% load crispy_forms_tags %}
+
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Movement Details{% endblock %}
 
 {% block Style %}
 <style>
-    @media(min-width:768px){
-      .right{
-          text-align:right
-      }
-      
+  .details-section {
+    background: #f8f9fa;
+    padding: 24px;
+    border-radius: 8px;
+    margin-bottom: 24px;
   }
-   @media(max-width:768px){
-      .right{
-          text-align:center
-      }
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
   }
-.select2-selection__rendered{
+  .detail-item h5 {
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .form-grid > div {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 768px) {
+    .details-grid,
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .select2-selection__rendered {
     line-height: 39px !important;
     margin-top: -4px !important;
-    width:100% !important;
+    width: 100% !important;
   }
   .select2-container {
-    width:90% !important;
+    width: 100% !important;
   }
   .select2-container .select2-selection--single {
     height: 35px !important;
@@ -28,101 +51,99 @@
   .select2-selection__arrow {
     height: 34px !important;
   }
-  </style>
+</style>
 {% endblock Style %}
 
 {% block MainContent %}
-<div class="contents">
-  {% if messages %}
-{% for message in messages %}
-        <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-{% endfor %}
-{% endif %}
-<div class="table-area" style="width: 95%;">
-  <div class="table-title">
-  
-     <div class="row mt-2">
-      {% if aplicant_image.image%}
-       <div class="col-md-12" style="text-align: center;">
-        <img class=""style="width: 14%;border-radius: 100px;
-        margin-bottom: 3%;" src="{{aplicant_image.image.url}}" alt="logo">
-       </div>
-       {% else %}
-       <div class="col-md-12" style="text-align: center;">
-        <img class=""style="width: 14%;border-radius: 100px;border: #cac4c4 1px solid;
-        margin-bottom: 3%;" src="{% static 'img/demo_img.png' %}" alt="logo">
-       </div>
-       {% endif %}
-       {% for item in movement_approver %}
-         <div class="col-md-6">
-            <h5 class="card-title"><span class="fw-bold me-2">Employee Name:  </span>{{item.employee}}</h5>
-            <h5 class="card-title"><span class="fw-bold me-2">Out time:</span>{{item.outtime}}</h5>
-         </div>
-         <div class="col-md-6">
-            <h5 class="card-title"><span class="fw-bold me-2">Destination:</span>{{item.destination}}</h5>
-            <h5 class="card-title"><span class="fw-bold me-2">In Time:</span>{{item.intime}}</h5>
 
-            <!-- <h5 class="card-title"><span class="fw-bold">Allocated Day:</span>{{item.allocated_day}}</h5> -->
-         </div>
-        
-     </div>
-     <div class="row">
-        <div class="col-md-6">
-            <h5 class="card-title"><span class="fw-bold me-2">Reason: </span>{{item.reason}}</h5>
-            
-        </div>
-        <div class="col-md-6">
-          <h5 class="card-title"><span class="fw-bold me-2">Status:</span>{{item.status}}</h5>
-          
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  {% endfor %}
+{% endif %}
+
+{% for item in movement_approver %}
+
+<div class="details-section">
+  <div style="text-align: center; margin-bottom: 24px;">
+    {% if aplicant_image.image %}
+      <img style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover;" src="{{aplicant_image.image.url}}" alt="Employee">
+    {% else %}
+      <img style="width: 120px; height: 120px; border-radius: 50%; border: 1px solid #cac4c4; object-fit: cover;" src="{% static 'img/demo_img.png' %}" alt="Employee">
+    {% endif %}
+  </div>
+
+  <div class="details-grid">
+    <div class="detail-item">
+      <h5><span class="fw-bold">Employee Name</span></h5>
+      <p style="margin: 0; color: #374151;">{{item.employee}}</p>
+    </div>
+    <div class="detail-item">
+      <h5><span class="fw-bold">Out Time</span></h5>
+      <p style="margin: 0; color: #374151;">{{item.outtime}}</p>
+    </div>
+    <div class="detail-item">
+      <h5><span class="fw-bold">Destination</span></h5>
+      <p style="margin: 0; color: #374151;">{{item.destination}}</p>
+    </div>
+    <div class="detail-item">
+      <h5><span class="fw-bold">In Time</span></h5>
+      <p style="margin: 0; color: #374151;">{{item.intime}}</p>
+    </div>
+    <div class="detail-item">
+      <h5><span class="fw-bold">Reason</span></h5>
+      <p style="margin: 0; color: #374151;">{{item.reason}}</p>
+    </div>
+    <div class="detail-item">
+      <h5><span class="fw-bold">Status</span></h5>
+      <p style="margin: 0; color: #374151;">{{item.status}}</p>
+    </div>
+  </div>
+</div>
+
+<article class="form-card" style="margin-bottom: 32px;">
+  <h3 class="form-title">Approval</h3>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="form-grid">
+      <div>
+        <label style="font-size:13px; font-weight:500; color:#374151; margin-bottom: 8px; display: block;">Remarks</label>
+        {{form.comment}}
+      </div>
+      <div>
+        <label style="font-size:13px; font-weight:500; color:#374151; margin-bottom: 8px; display: block;">Action</label>
+        {{form.action}}
       </div>
     </div>
-    <form method="POST">
-      {% csrf_token %}
-     
-   <div class="row mt-2">
-         <div class="row">
-          <div class="col-md-1">
-            <label class="fw-bold">Remarks:</label>
-          </div>
-          <div class="col-md-11">
-            {{form.comment}}
-          </div>
-         </div>
-       <div class="col-md-12">
-         <div class="row">
-           <div class="col-md-1 mt-2">
-            <label class="fw-bold">Status:</label>
-           </div>
-           <div class="col-md-11 mt-2">
-            {{form.action}}
-           </div>
-         </div>
-       </div>
-       <div class="col-md-2 m-auto">
-        <button type="submit" class="cus-btn mt-2"><i class="fa fa-floppy-o"></i>Save</button>
-       </div>
-   </div>
- 
-   
-  </form>
+    <div class="form-actions" style="margin-top: 16px;">
+      <button type="submit" class="submit-btn" style="min-width: 140px;">
+        <span class="btn-text">
+          <i class="fa fa-check" style="margin-right: 6px;"></i> Save
+        </span>
+        <span class="btn-spinner d-none">
+          <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          Saving...
+        </span>
+      </button>
     </div>
-  </div>
-  </div>
+  </form>
+</article>
+
 {% endfor %}
 
-{% endblock MainContent%}
+{% endblock MainContent %}
 {% block meassage %}
 {% include 'notifications/notifications.html' %}
 {% endblock meassage %}
+
 {% block JS %}
- <script>
-   $(document).ready(function() {
-     $("#id_action").select2({
-     });
-   });
-   
-   $("#id_comment").attr("class","textarea form-control");
- </script>
-{% endblock JS %} 
+<script>
+  $(document).ready(function() {
+    $("#id_action").select2({});
+  });
+
+  $("#id_comment").attr("class", "textarea form-control");
+</script>
+{% endblock JS %}

@@ -7,7 +7,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.urls import reverse_lazy
 from django.core.exceptions import ObjectDoesNotExist
-from django.db.models import Count
+from django.db.models import Count, Q
 from collections import defaultdict
 from django.contrib import messages
 from django.contrib.auth import get_user_model
@@ -264,12 +264,12 @@ def movement_delete_view(request,pk):
     else:
         return render(request, 'permission_app/permission_denied/index.html')
 
-# @login_required       
+@login_required
 def employee_movement_index_view(request):
     user_permission_list = has_permissions(request)
     notification=global_function.notifications(request)
     if 'movement_view' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True:
-    
+
         if request.user.is_superuser == True:
 
             if request.method == 'POST':
@@ -279,17 +279,26 @@ def employee_movement_index_view(request):
                     sister_organization_id = form.cleaned_data['sister_organization']
                     branch_id = form.cleaned_data['branch']
 
-                    movement = movement_models.Movements.objects.filter(mother_organization__id = mother_organization_id.id,sister_organization__id = sister_organization_id.id, branch__id = branch_id.id)
+                    movement = movement_models.Movements.objects.filter(mother_organization__id = mother_organization_id.id,sister_organization__id = sister_organization_id.id, branch__id = branch_id.id).select_related('employee', 'application_user')
+                    page = request.GET.get('page', 1)
+                    paginator = Paginator(movement, 50)
+                    try:
+                        movement = paginator.page(page)
+                    except PageNotAnInteger:
+                        movement = paginator.page(1)
+                    except EmptyPage:
+                        movement = paginator.page(paginator.num_pages)
                     context = {
-                        'movement':movement,
-                        'form': form
+                        'movement': movement,
+                        'form': form,
+                        'user_permission_list': user_permission_list
                     }
                     return render(request,'hr_app/movement/index.html',context)
             else:
                 form = global_forms.SuperUserSearchForms()
-                movement= movement_models.Movements.objects.all()
+                movement = movement_models.Movements.objects.all().select_related('employee', 'application_user')
                 page = request.GET.get('page', 1)
-                paginator = Paginator( movement, 100)
+                paginator = Paginator(movement, 50)
                 try:
                     movement = paginator.page(page)
                 except PageNotAnInteger:
@@ -298,7 +307,9 @@ def employee_movement_index_view(request):
                     movement = paginator.page(paginator.num_pages)
                 context={
                     'form': form,
-                    'movement':movement,
+                    'movement': movement,
+                    'user_permission_list': user_permission_list,
+                    'notification': notification
                 }
             return render(request,'hr_app/movement/index.html',context)
         elif request.user.user_type=='Mother_Organization_admin':
@@ -309,18 +320,27 @@ def employee_movement_index_view(request):
                     sister_organization_id = form.cleaned_data['sister_organization']
                     branch_id = form.cleaned_data['branch']
 
-                    movement = movement_models.Movements.objects.filter(mother_organization__id = mother_organization_id.id,sister_organization__id = sister_organization_id.id, branch__id = branch_id.id)
+                    movement = movement_models.Movements.objects.filter(mother_organization__id = mother_organization_id.id,sister_organization__id = sister_organization_id.id, branch__id = branch_id.id).select_related('employee', 'application_user')
+                    page = request.GET.get('page', 1)
+                    paginator = Paginator(movement, 50)
+                    try:
+                        movement = paginator.page(page)
+                    except PageNotAnInteger:
+                        movement = paginator.page(1)
+                    except EmptyPage:
+                        movement = paginator.page(paginator.num_pages)
                     context = {
-                        'movement':movement,
-                        'form': form
+                        'movement': movement,
+                        'form': form,
+                        'user_permission_list': user_permission_list
                     }
                     return render(request,'hr_app/movement/index.html',context)
             else:
                 form = global_forms.MotherAdminSearchForms()
                 form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id).order_by('name_en')
-                movement= movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization)
+                movement = movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization).select_related('employee', 'application_user')
                 page = request.GET.get('page', 1)
-                paginator = Paginator( movement, 100)
+                paginator = Paginator(movement, 50)
                 try:
                     movement = paginator.page(page)
                 except PageNotAnInteger:
@@ -329,7 +349,9 @@ def employee_movement_index_view(request):
                     movement = paginator.page(paginator.num_pages)
                 context={
                     'form': form,
-                    'movement':movement,
+                    'movement': movement,
+                    'user_permission_list': user_permission_list,
+                    'notification': notification
                 }
             return render(request,'hr_app/movement/index.html',context)
         elif request.user.user_type=='Sister_Organization_admin':
@@ -341,19 +363,28 @@ def employee_movement_index_view(request):
                     sister_organization_id = request.user.sister_organization
                     branch_id = form.cleaned_data['branch']
 
-                    movement = movement_models.Movements.objects.filter(mother_organization__id = mother_organization_id.id,sister_organization__id = sister_organization_id.id, branch__id = branch_id.id)
+                    movement = movement_models.Movements.objects.filter(mother_organization__id = mother_organization_id.id,sister_organization__id = sister_organization_id.id, branch__id = branch_id.id).select_related('employee', 'application_user')
+                    page = request.GET.get('page', 1)
+                    paginator = Paginator(movement, 50)
+                    try:
+                        movement = paginator.page(page)
+                    except PageNotAnInteger:
+                        movement = paginator.page(1)
+                    except EmptyPage:
+                        movement = paginator.page(paginator.num_pages)
                     context = {
-                        'movement':movement,
-                        'form': form
+                        'movement': movement,
+                        'form': form,
+                        'user_permission_list': user_permission_list
                     }
                     return render(request,'hr_app/movement/index.html',context)
             else:
                 form = global_forms.SisterAdminSearchForms()
                 form.fields['branch'].queryset = branch_models.Branches.objects.filter(mother_organization__id = request.user.mother_organization_id,sister_organization__id=request.user.sister_organization_id).order_by('name_en')
-                
-                movement= movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization,sister_organization=request.user.sister_organization)
+
+                movement = movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization,sister_organization=request.user.sister_organization).select_related('employee', 'application_user')
                 page = request.GET.get('page', 1)
-                paginator = Paginator( movement, 100)
+                paginator = Paginator(movement, 50)
                 try:
                     movement = paginator.page(page)
                 except PageNotAnInteger:
@@ -362,140 +393,189 @@ def employee_movement_index_view(request):
                     movement = paginator.page(paginator.num_pages)
                 context={
                     'form': form,
-                    'movement':movement,
+                    'movement': movement,
+                    'user_permission_list': user_permission_list,
+                    'notification': notification
                 }
             return render(request,'hr_app/movement/index.html',context)
         elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular':
-            notification=global_function.notifications(request)
             filter_form=movement_forms.MovementApplicationManageForm(data=request.POST or None)
             status='Pending'
 
             if filter_form.is_valid():
                 status=filter_form.cleaned_data['action']
+
             if request.user.user_type == 'Branch':
-                if status =='Approved':
-                    movement= movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization,sister_organization=request.user.sister_organization,branch=request.user.branch,status='Approved')
-                elif status =='Rejected':
-                    movement= movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization,sister_organization=request.user.sister_organization,branch=request.user.branch,status='Rejected')
+                if status =='Approved' or status =='Rejected':
+                    movement = movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization, sister_organization=request.user.sister_organization, branch=request.user.branch, status=status).select_related('employee', 'application_user')
                 else:
-                    movement= movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization,sister_organization=request.user.sister_organization,branch=request.user.branch,status=status)| movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization,sister_organization=request.user.sister_organization,branch=request.user.branch,status='date_expired')
+                    movement = movement_models.Movements.objects.filter(
+                        Q(mother_organization=request.user.mother_organization, sister_organization=request.user.sister_organization, branch=request.user.branch, status=status)|
+                        Q(mother_organization=request.user.mother_organization, sister_organization=request.user.sister_organization, branch=request.user.branch, status='date_expired')
+                    ).select_related('employee', 'application_user').distinct()
             elif request.user.user_type == 'Regular':
                 employee=employee_models.Employees.objects.get(user__id=request.user.id)
-                if status =='Approved':
-                    movement= movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization,sister_organization=request.user.sister_organization,branch=request.user.branch,employee__id=employee.id,status = 'Approved')
-                elif status =='Rejected':
-                    movement= movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization,sister_organization=request.user.sister_organization,branch=request.user.branch,employee__id=employee.id,status = 'Rejected')
+                if status =='Approved' or status =='Rejected':
+                    movement = movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization, sister_organization=request.user.sister_organization, branch=request.user.branch, employee__id=employee.id, status=status).select_related('employee', 'application_user')
                 else:
-                    movement= movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization,sister_organization=request.user.sister_organization,branch=request.user.branch,employee__id=employee.id,status=status)|movement_models.Movements.objects.filter(mother_organization=request.user.mother_organization,sister_organization=request.user.sister_organization,branch=request.user.branch,employee__id=employee.id,status='date_expired')
+                    movement = movement_models.Movements.objects.filter(
+                        Q(mother_organization=request.user.mother_organization, sister_organization=request.user.sister_organization, branch=request.user.branch, employee__id=employee.id, status=status)|
+                        Q(mother_organization=request.user.mother_organization, sister_organization=request.user.sister_organization, branch=request.user.branch, employee__id=employee.id, status='date_expired')
+                    ).select_related('employee', 'application_user').distinct()
+
             page = request.GET.get('page', 1)
-            paginator = Paginator( movement, 100)
+            paginator = Paginator(movement, 50)
             try:
                 movement = paginator.page(page)
             except PageNotAnInteger:
                 movement = paginator.page(1)
             except EmptyPage:
                 movement = paginator.page(paginator.num_pages)
+
             context={
-                'movement':movement,
-                'notification':notification,
+                'movement': movement,
+                'notification': notification,
                 'user_permission_list': user_permission_list,
-                'filter_form':filter_form,
+                'filter_form': filter_form,
             }
             return render(request,'hr_app/movement/index.html',context)
     else:
         return render(request, 'permission_app/permission_denied/index.html')
     
    
-# @login_required
+@login_required
 def movement_manage_index_view(request):
     user_permission_list = has_permissions(request)
     if 'Movement_Approvals' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True:
+        notification=global_function.notifications(request)
+        form=movement_forms.MovementApplicationManageForm(data=request.POST or None)
+        status='Pending'
+
+        if form.is_valid():
+            status=form.cleaned_data['action']
+
         if request.user.user_type == 'Branch' or request.user.user_type == 'Regular':
             try:
-            
-                notification=global_function.notifications(request)
                 user=request.user
                 approver= employee_models.Employees.objects.get(user=user)
-                form=movement_forms.MovementApplicationManageForm(data=request.POST or None)
-                status='Pending'
 
-                if form.is_valid():
-                    status=form.cleaned_data['action']
-                if status =='Approved'or status =='Rejected':
-                    movement_pending=movement_models.Movements.objects.filter(approver=approver,status=status)
+                if status =='Approved' or status =='Rejected':
+                    movement_pending=movement_models.Movements.objects.filter(approver=approver,status=status).select_related('employee', 'approver')
                 else:
                     if request.user.user_type == 'Branch':
-                        movement_pending=movement_models.Movements.objects.filter(approver=approver,status=status,branch__id=request.user.branch.id)|movement_models.Movements.objects.filter(status=status,branch__id=request.user.branch.id)|movement_models.Movements.objects.filter(status='date_expired',branch__id=request.user.branch.id)
+                        movement_pending=movement_models.Movements.objects.filter(
+                            Q(approver=approver, status=status, branch__id=request.user.branch.id)|
+                            Q(status=status, branch__id=request.user.branch.id)|
+                            Q(status='date_expired', branch__id=request.user.branch.id)
+                        ).select_related('employee', 'approver').distinct()
                     elif request.user.user_type == 'Regular':
-                        movement_pending=movement_models.Movements.objects.filter(approver=approver,status=status)
-                return render(request,'hr_app/movement/manage/index.html',{'movement_pending': movement_pending,'form':form,'user_permission_list': user_permission_list,'notification':notification,})
+                        movement_pending=movement_models.Movements.objects.filter(approver=approver,status=status).select_related('employee', 'approver')
+
+                page = request.GET.get('page', 1)
+                paginator = Paginator(movement_pending, 50)
+                try:
+                    movement_pending = paginator.page(page)
+                except PageNotAnInteger:
+                    movement_pending = paginator.page(1)
+                except EmptyPage:
+                    movement_pending = paginator.page(paginator.num_pages)
+
+                context = {
+                    'movement_pending': movement_pending,
+                    'form': form,
+                    'user_permission_list': user_permission_list,
+                    'notification': notification,
+                    'current_status': status
+                }
+                return render(request,'hr_app/movement/manage/index.html', context)
             except:
-                notification=global_function.notifications(request)
-                form=movement_forms.MovementApplicationManageForm(data=request.POST or None)
                 return render(request,'hr_app/movement/manage/index.html',{'form':form,'notification':notification,'user_permission_list': user_permission_list})
         elif request.user.is_superuser == True:
+            if status =='Approved' or status =='Rejected':
+                movement_pending=movement_models.Movements.objects.filter(status=status).select_related('employee', 'approver')
+            else:
+                movement_pending=movement_models.Movements.objects.filter(
+                    Q(status=status)|
+                    Q(status='date_expired')
+                ).select_related('employee', 'approver').distinct()
+
+            page = request.GET.get('page', 1)
+            paginator = Paginator(movement_pending, 50)
             try:
-            
-                notification=global_function.notifications(request)
-                form=movement_forms.MovementApplicationManageForm(data=request.POST or None)
-                status='Pending'
+                movement_pending = paginator.page(page)
+            except PageNotAnInteger:
+                movement_pending = paginator.page(1)
+            except EmptyPage:
+                movement_pending = paginator.page(paginator.num_pages)
 
-                if form.is_valid():
-                    status=form.cleaned_data['action']
-                movement_pending=movement_models.Movements.objects.filter(status=status)|movement_models.Movements.objects.filter(status='date_expired')
-
-                return render(request,'hr_app/movement/manage/index.html',{'movement_pending': movement_pending,'form':form})
-            except:
-                notification=global_function.notifications(request)
-                form=movement_forms.MovementApplicationManageForm(data=request.POST or None)
-                return render(request,'hr_app/movement/manage/index.html',{'form':form,'notification':notification})
+            context = {
+                'movement_pending': movement_pending,
+                'form': form,
+                'user_permission_list': user_permission_list,
+                'notification': notification,
+                'current_status': status
+            }
+            return render(request,'hr_app/movement/manage/index.html', context)
         elif request.user.user_type == 'Mother_Organization_admin':
-            try:
-            
-                notification=global_function.notifications(request)
-                user=request.user
-                try:
-                    approver= employee_models.Employees.objects.get(user=user)
-                except:
-                    approver=None
-                form=movement_forms.MovementApplicationManageForm(data=request.POST or None)
-                status='Pending'
+            if status =='Approved' or status =='Rejected':
+                movement_pending=movement_models.Movements.objects.filter(mother_organization__id=request.user.mother_organization.id,status=status).select_related('employee', 'approver')
+            else:
+                movement_pending=movement_models.Movements.objects.filter(
+                    Q(status=status, mother_organization__id=request.user.mother_organization.id)|
+                    Q(status='date_expired', mother_organization__id=request.user.mother_organization.id)
+                ).select_related('employee', 'approver').distinct()
 
-                if form.is_valid():
-                    status=form.cleaned_data['action']
-                if status =='Approved'or status =='Rejected':
-                    movement_pending=movement_models.Movements.objects.filter(mother_organization__id=request.user.mother_organization.id,status=status)
-                else:
-                    movement_pending=movement_models.Movements.objects.filter(status=status,mother_organization__id=request.user.mother_organization.id)|movement_models.Movements.objects.filter(status='date_expired',mother_organization__id=request.user.mother_organization.id)
-                return render(request,'hr_app/movement/manage/index.html',{'movement_pending': movement_pending,'form':form})
-            except:
-                notification=global_function.notifications(request)
-                form=movement_forms.MovementApplicationManageForm(data=request.POST or None)
-                return render(request,'hr_app/movement/manage/index.html',{'form':form,'notification':notification})
+            page = request.GET.get('page', 1)
+            paginator = Paginator(movement_pending, 50)
+            try:
+                movement_pending = paginator.page(page)
+            except PageNotAnInteger:
+                movement_pending = paginator.page(1)
+            except EmptyPage:
+                movement_pending = paginator.page(paginator.num_pages)
+
+            return render(request,'hr_app/movement/manage/index.html',{'movement_pending': movement_pending,'form':form,'user_permission_list': user_permission_list,'notification':notification,})
         elif request.user.user_type == 'Sister_Organization_admin':
             try:
-            
-                notification=global_function.notifications(request)
                 user=request.user
-
                 try:
                     approver= employee_models.Employees.objects.get(user=user)
                 except:
                     approver=None
-                form=movement_forms.MovementApplicationManageForm(data=request.POST or None)
-                status='Pending'
-                if form.is_valid():
-                    status=form.cleaned_data['action']
-                if status =='Approved'or status =='Rejected':
-                    movement_pending=movement_models.Movements.objects.filter(sister_organization__id=request.user.sister_organization.id,approver=approver,status=status)|movement_models.Movements.objects.filter(sister_organization__id=request.user.sister_organization.id,status=status)
-                else:
-                    movement_pending=movement_models.Movements.objects.filter(status=status,sister_organization__id=request.user.sister_organization.id)|movement_models.Movements.objects.filter(status='date_expired',sister_organization__id=request.user.sister_organization.id)
 
-                return render(request,'hr_app/movement/manage/index.html',{'movement_pending': movement_pending,'form':form})
+                if status =='Approved' or status =='Rejected':
+                    if approver:
+                        movement_pending=movement_models.Movements.objects.filter(
+                            Q(sister_organization__id=request.user.sister_organization.id, approver=approver, status=status)|
+                            Q(sister_organization__id=request.user.sister_organization.id, status=status)
+                        ).select_related('employee', 'approver').distinct()
+                    else:
+                        movement_pending=movement_models.Movements.objects.filter(sister_organization__id=request.user.sister_organization.id,status=status).select_related('employee', 'approver')
+                else:
+                    movement_pending=movement_models.Movements.objects.filter(
+                        Q(status=status, sister_organization__id=request.user.sister_organization.id)|
+                        Q(status='date_expired', sister_organization__id=request.user.sister_organization.id)
+                    ).select_related('employee', 'approver').distinct()
+
+                page = request.GET.get('page', 1)
+                paginator = Paginator(movement_pending, 50)
+                try:
+                    movement_pending = paginator.page(page)
+                except PageNotAnInteger:
+                    movement_pending = paginator.page(1)
+                except EmptyPage:
+                    movement_pending = paginator.page(paginator.num_pages)
+
+                context = {
+                    'movement_pending': movement_pending,
+                    'form': form,
+                    'user_permission_list': user_permission_list,
+                    'notification': notification,
+                    'current_status': status
+                }
+                return render(request,'hr_app/movement/manage/index.html', context)
             except:
-                notification=global_function.notifications(request)
-                form=movement_forms.MovementApplicationManageForm(data=request.POST or None)
-                return render(request,'hr_app/movement/manage/index.html',{'form':form,'notification':notification})
+                return render(request,'hr_app/movement/manage/index.html',{'form':form,'notification':notification,'user_permission_list': user_permission_list})
     else:
         return render(request, 'permission_app/permission_denied/index.html')
 

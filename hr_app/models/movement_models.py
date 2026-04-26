@@ -25,6 +25,13 @@ class Movements(models.Model):
     
     class Meta:
         ordering = ['-id']
+        indexes = [
+            models.Index(fields=['status']),
+            models.Index(fields=['approver']),
+            models.Index(fields=['mother_organization', 'sister_organization', 'branch']),
+            models.Index(fields=['status', 'approver']),
+            models.Index(fields=['employee']),
+        ]
        
     def __str__(self):
         return str(self.employee)
