@@ -1,6 +1,6 @@
-{% load crispy_forms_tags %}
+{% load widget_tweaks %}
 
-<form method="post" id="personForm" data-cities-url="" novalidate>
+<form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
   {% csrf_token %}
   <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-bottom: 16px;">
     <div style="flex: 0 1 calc(33.333% - 11px); min-width: 200px;">
@@ -23,6 +23,6 @@
     </div>
   </div>
   <div style="text-align: center;">
-    <button type="submit" class="cus-btn" style="height: 38px; padding: 0 20px; margin: 0;">Show</button>
+    <button type="submit" class="add-btn" style="height: 38px; padding: 0 20px; margin: 0;">Show</button>
   </div>
 </form>

@@ -1,277 +1,248 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
-{% block title %}
-  <title>SalarySheets Report</title>
-{% endblock title %}
 {% load widget_tweaks %}
+
+{% block title %}<title>Night And Tiffin Bill</title>{% endblock title %}
+
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Night And Tiffin Bill Adjustment{% endblock %}
+
 {% block Style %}
-
-{{form.media}}
 <style>
-  .right{
-    text-align: right !important;
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
   }
-  th.salary_th{
-    width:20px !important;
-    font-size: 12px !important;
-    padding:8px !important;
-    line-height: 13px !important;
-    color:black !important;
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
   }
-  td.salaty_td{
-     width:20px !important;
-    font-size: 12px !important;
-    padding:8px !important;
-    line-height: 13px !important;
-    color:black !important;
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
   }
-  th.salary_th1{
-    font-size: 8px !important;
-    padding:0px !important;
-    line-height: 5px !important;
-    color:black !important;
-  }
-
-  @media print {
-    footer {
-      position: absolute;
-      vertical-align: text-bottom;
-    }
-      .page-break {
-    display: block;
-    page-break-before: always;
-  }
-  }
-  tr {page-break-inside: avoid;}
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
 </style>
 {% endblock Style %}
 
 {% block MainContent %}
 
-
-<div class="contents">
-
-    {% if messages %}
-    {% for message in messages %}
-      <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-      </div>
-      {% endfor %}
-    {% endif %}
-  <div class="table-title bg-white">
-    <!-- <div class="table-title"> -->
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h3> Night And Tiffin Bill Adjustment </h3>
-          </div>
-        </div>
-      <!-- </div> -->
-    </div>
-    {% if request.user.is_superuser == True %}
-    <form method="post" id="personForm" data-cities-url="" novalidate>
-      {% csrf_token %}
-      <div class="table-header">
-        <div>
-          <div class="row">
-            <div class="col-md-3 fw-bold">
-              {{search_form.mother_organization|as_crispy_field }}
-            </div> 
-            <div class="col-md-3 fw-bold">
-              {{search_form.sister_organization|as_crispy_field }}
-            </div> 
-            <div class="col-md-3 fw-bold">
-              {{search_form.branch|as_crispy_field }}
-            </div> 
-            <div class="col-md-3 fw-bold">
-              {{search_form.department|as_crispy_field }}
-            </div> 
-          </div>
-          <div class="row">
-    
-            <div class="col-md-2 fw-bold">
-              {{search_form.designation|as_crispy_field }}
-            </div> 
-            <div class="col-md-2 fw-bold">
-              {{year_month_wise_form.month|as_crispy_field }}
-            </div> 
-            <div class="col-md-2 fw-bold">
-              {{year_month_wise_form.year|as_crispy_field }}
-            </div> 
-            <div class="col-md-3 fw-bold">
-              {{search_form.work_place|as_crispy_field }}
-            </div> 
-            <div class="col-md-1" style="margin-top: 31px;">
-              <button type="submit" class="cus-btn">Submit</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </form>
-    {% endif %}
-
-    {% if request.user.user_type == 'Mother_Organization_admin' %}
-  
-<form method="post" id="personForm" data-cities-url="" novalidate>
-  {% csrf_token %}
-  <div class="table-header">
-    <div>
-      <div class="row">
-        <div class="col-md-3 fw-bold">
-          {{search_form.sister_organization|as_crispy_field }}
-        </div> 
-        <div class="col-md-3 fw-bold">
-          {{search_form.branch|as_crispy_field }}
-        </div> 
-
-        <div class="col-md-3 fw-bold">
-          {{search_form.department|as_crispy_field }}
-        </div> 
-        <div class="col-md-3 fw-bold">
-          {{search_form.designation|as_crispy_field }}
-        </div> 
-      </div>
-      <div class="row">
-        <div class="col-md-3 fw-bold">
-          {{year_month_wise_form.month|as_crispy_field }}
-        </div> 
-        <div class="col-md-3 fw-bold">
-          {{year_month_wise_form.year|as_crispy_field }}
-        </div> 
-        <div class="col-md-3 fw-bold">
-          {{search_form.work_place|as_crispy_field }}
-        </div> 
-        <div class="col-md-1" style="margin-top: 31px;">
-          <button type="submit" class="cus-btn">Submit</button>
-        </div>
-      </div>
-    </div>
+{% if messages %}
+  {% for message in messages %}
+  <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
   </div>
-</form>
-    {% endif %}
+  {% endfor %}
+{% endif %}
 
-    {% if request.user.user_type == 'Sister_Organization_admin' %}
-    <form method="post" id="personForm" data-cities-url="" novalidate>
+<div class="table-card mb-3">
+  <div class="table-header">
+    {% if request.user.is_superuser == True %}
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
       {% csrf_token %}
-      <div class="table-header">
-        <div>
-          <div class="row">
-            <div class="col-md-4 fw-bold">
-              {{search_form.branch|as_crispy_field }}
-            </div> 
-  
-            <div class="col-md-4 fw-bold">
-              {{search_form.department|as_crispy_field }}
-            </div> 
-            <div class="col-md-4 fw-bold">
-              {{search_form.designation|as_crispy_field }}
-            </div> 
-          </div>
-          <div class="row">
-            <div class="col-md-3 fw-bold">
-              {{year_month_wise_form.month|as_crispy_field }}
-            </div> 
-            <div class="col-md-3 fw-bold">
-              {{year_month_wise_form.year|as_crispy_field }}
-            </div> 
-         <div class="col-md-3 fw-bold">
-              {{search_form.work_place|as_crispy_field }}
-            </div>  
-            <div class="col-md-1" style="margin-top: 31px;">
-              <button type="submit" class="cus-btn">Submit</button>
-            </div>
-          </div>
-        </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
+        {% render_field search_form.mother_organization class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+        {% render_field search_form.sister_organization class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field search_form.branch class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+        {% render_field search_form.department class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+        {% render_field search_form.designation class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field year_month_wise_form.month class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field year_month_wise_form.year class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
+        {% render_field search_form.work_place class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Submit</button>
       </div>
     </form>
-    {% endif %}
-
-    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-    <form method="post" id="personForm" data-cities-url="" novalidate>
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
       {% csrf_token %}
-      <div class="table-header">
-        <div>
-          <div class="row">
-            <div class="col-md-3 fw-bold">
-              {{search_form.department|as_crispy_field }}
-            </div> 
-            <div class="col-md-3 fw-bold">
-              {{search_form.designation|as_crispy_field }}
-            </div> 
-            <div class="col-md-3 fw-bold">
-              {{year_month_wise_form.month|as_crispy_field }}
-            </div> 
-            <div class="col-md-3 fw-bold">
-              {{year_month_wise_form.year|as_crispy_field }}
-            </div> 
-            </div> 
-            <div class="row">
-           <div class="col-md-3 fw-bold">
-              {{search_form.work_place|as_crispy_field }}
-            </div> 
-            <div class="col-md-1" style="margin-top: 31px;">
-              <button type="submit" class="cus-btn">Submit</button>
-            </div>
-          </div>
-        </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+        {% render_field search_form.sister_organization class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field search_form.branch class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+        {% render_field search_form.department class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+        {% render_field search_form.designation class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field year_month_wise_form.month class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field year_month_wise_form.year class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
+        {% render_field search_form.work_place class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Submit</button>
       </div>
     </form>
-  
-    
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
+      {% csrf_token %}
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field search_form.branch class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+        {% render_field search_form.department class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+        {% render_field search_form.designation class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field year_month_wise_form.month class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field year_month_wise_form.year class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
+        {% render_field search_form.work_place class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Submit</button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
+      {% csrf_token %}
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+        {% render_field search_form.department class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+        {% render_field search_form.designation class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field year_month_wise_form.month class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field year_month_wise_form.year class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
+        {% render_field search_form.work_place class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Submit</button>
+      </div>
+    </form>
     {% endif %}
   </div>
 </div>
-{% endblock MainContent %}
-{% block meassage %}
-{% include 'notifications/notifications.html' %}    
-{% endblock meassage %}
-{% block JS %}
 
+{% endblock MainContent %}
+
+{% block meassage %}{% include 'notifications/notifications.html' %}{% endblock meassage %}
+
+{% block JS %}
 <script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
-<script type=text/javascript>
-  
-  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
-  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
-  var load_department_url = "{% url 'ajax-load-department' %}"
-  var load_designation_url = "{% url 'ajax-load-designation' %}"
-  var load_work_place_url = "{% url 'work-place-load' %}"
-  
+<script type="text/javascript">
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}";
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}";
+  var load_department_url = "{% url 'ajax-load-department' %}";
+  var load_designation_url = "{% url 'ajax-load-designation' %}";
+  var load_work_place_url = "{% url 'work-place-load' %}";
+
   $(document).ready(function() {
-    $("#id_work_place").select2({
-     
+    $("#id_work_place").select2();
+  });
+
+  $("#id_mother_organization").change(function () {
+    var mother_org_id = $(this).val();
+    $.ajax({
+      url: load_sister_organization_url,
+      data: { 'mother_organization': mother_org_id },
+      success: function (data) {
+        $("#id_sister_organization").select2('destroy').html(data).select2();
+      }
+    });
+  });
+
+  $("#id_sister_organization").change(function () {
+    var sister_org_id = $(this).val();
+    $.ajax({
+      url: load_branch_organization_url,
+      data: { 'sister_organization': sister_org_id },
+      success: function (data) {
+        $("#id_branch").select2('destroy').html(data).select2();
+      }
     });
   });
 
   $("#id_branch").change(function () {
-    var branchId = $(this).val();  
-    $.ajax({                       
+    var branchId = $(this).val();
+    $.ajax({
       url: load_work_place_url,
-      
-      data: {
-        'branch': branchId   
-      },
-      success: function (data) { 
-        $("#id_work_place").html(data);  
-        }
-    }); 
+      data: { 'branch': branchId },
+      success: function (data) {
+        $("#id_work_place").select2('destroy').html(data).select2();
+      }
+    });
   });
-  function printDiv(divName) {
-    var originalContents = document.body.innerHTML
-    var printContents = document.getElementById(divName).innerHTML;
-    document.body.innerHTML = printContents;
-    window.print();
-    document.body.innerHTML = originalContents;
-  }
-   function ExportToExcel(type, fn, dl) {
-            var elt = document.getElementById('salary_sheet_report');
-            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
-            return dl ?
-                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
-                XLSX.writeFile(wb, fn || ('salary_sheet_report.' + (type || 'xlsx')));
-        }
 </script>
 
-<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %}"></script>
 
-{% endblock JS%}
+{% endblock JS %}

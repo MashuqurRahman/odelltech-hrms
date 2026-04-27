@@ -1,32 +1,38 @@
 
-{% load crispy_forms_tags %}
+{% load widget_tweaks %}
 
-<form method="post" id="personForm" data-cities-url="" novalidate>
+<form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
   {% csrf_token %}
   <div class="table-header">
       <div class="row">
-        <div class="col-md-4 fw-bold">
-          {{search_form.branch|as_crispy_field }}
-        </div> 
+        <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+    {% render_field search_form.branch class="form-select form-input" %}
+  </div> 
       </div>
       <div class="row">
-        <div class="col-md-2 fw-bold">
-          {{search_form.department|as_crispy_field }}
-        </div> 
-        <div class="col-md-2 fw-bold">
-          {{search_form.designation|as_crispy_field }}
-        </div> 
-        <div class="col-md-2 fw-bold">
-            {{search_form.employee|as_crispy_field }}
-          </div> 
-        {% comment %} <div class="col-md-2 fw-bold">
-          {{year_wise_form.month|as_crispy_field }}
-        </div>  {% endcomment %}
-        <div class="col-md-2 fw-bold">
-            {{year_wise_form.year|as_crispy_field }}
-          </div> 
+        <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+    {% render_field search_form.department class="form-select form-input" %}
+  </div> 
+        <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+    {% render_field search_form.designation class="form-select form-input" %}
+  </div> 
+        <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">Employee</label>
+    {% render_field search_form.employee class="form-select form-input" %}
+  </div> 
+        {% comment %} <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+    {% render_field year_wise_form.month class="form-select form-input" %}
+  </div>  {% endcomment %}
+        <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+    {% render_field year_wise_form.year class="form-select form-input" %}
+  </div> 
         <div class="col-md-1" style="margin-top: 31px;">
-          <button type="submit" class="cus-btn">Show</button>
+          <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
         </div>
       </div>
     </div>

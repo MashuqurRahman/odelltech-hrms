@@ -1,300 +1,238 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
+{% load widget_tweaks %}
 
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Special Increment Entry{% endblock %}
 
 {% block Style %}
- <style>
-
-    .right{
-        text-align:right
-    }
-    table, td, th {
-      border: 1px solid black;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    @page { size: landscape; }
-  .select2-selection__rendered{
-      line-height: 39px !important;
-      margin-top: -4px !important;
-      width:100% !important;
-    }
-    .select2-container {
-      width:100% !important;
+<style>
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
   }
-    .select2-container .select2-selection--single {
-      height: 35px !important;
-    }
-    .select2-selection__arrow {
-      height: 34px !important;
-      
-    }
-    .select2-selection__arrow b{
-      border-color:#FFF transparent transparent transparent !important;
-    }
-  
-  </style>
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  table, td, th { border: 1px solid black; }
+  table { width: 100%; border-collapse: collapse; }
+  @page { size: landscape; }
+</style>
 {% endblock Style %}
 
 {% block MainContent %}
- <div class="contents">
-  {% if request.user.is_superuser == True %}
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Increment Entry</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          
-        </div>
+
+<div class="table-card mb-3">
+  <div class="table-header">
+    {% if request.user.is_superuser == True %}
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
+      {% csrf_token %}
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
+        {% render_field form.mother_organization class="form-select form-input" %}
       </div>
-    </div>
-    <!-- table-title -->
-      <div class="table-header">
-        <form method="post" id="personForm" novalidate>
-          {% csrf_token %}
-            <div class="row">
-              <div class="col-md-4">
-                {{form.mother_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-4">
-                {{form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-4">
-                {{form.branch|as_crispy_field }}
-              </div> 
-            </div>
-            <div class="row">
-             <div class="col-md-3">
-                  {{month_form.month|as_crispy_field}}
-              </div> 
-              <div class="col-md-3">
-                  {{month_form.year|as_crispy_field }}
-              </div>  
-
-              <div class="col-md-1" style="margin-top: 32px;">
-                <button type="submit" class="cus-btn">Show</button>
-              </div>
-              </div>
-          </div>
-        </form>
-    </div>
-  {% endif %}
-  {% if request.user.user_type == 'Mother_Organization_admin'%}
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Increment Entry</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          
-        </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+        {% render_field form.sister_organization class="form-select form-input" %}
       </div>
-    </div>
-    <!-- table-title -->
-      <div class="table-header">
-        <form method="post" id="personForm" novalidate>
-          {% csrf_token %}
-            <div class="row">
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                {{form.branch|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                  {{month_form.year|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                {{month_form.month|as_crispy_field }}
-              </div> 
-
-              <div class="col-md-1" style="margin-top: 32px;">
-                <button type="submit" class="cus-btn">Show</button>
-              </div>
-              </div>
-       
-          </div>
-        </form>
-    </div>
-  {% endif %}
-   {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular'%}
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Increment Entry</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          
-        </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field form.branch class="form-select form-input" %}
       </div>
-    </div>
-    <!-- table-title -->
-      <div class="table-header">
-        <form method="post" id="personForm" novalidate>
-          {% csrf_token %}
-            <div class="row">
-              <div class="col-md-4">
-              {{month_form.month|as_crispy_field }}
-              </div> 
-              <div class="col-md-4">
-                {{month_form.year|as_crispy_field }}
-              </div> 
-
-              <div class="col-md-1" style="margin-top: 32px;">
-                <button type="submit" class="cus-btn">Show</button>
-              </div>
-            </div>
-          </div>
-        </form>
-    </div>
-  {% endif %}
-  {% if request.user.user_type == 'Sister_Organization_admin'%}
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Increment Entry</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          
-        </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field month_form.month class="form-select form-input" %}
       </div>
-    </div>
-    <!-- table-title -->
-      <div class="table-header">
-        <form method="post" id="personForm" novalidate>
-          {% csrf_token %}
-            <div class="row">
-              <div class="col-md-4">
-                {{form.branch|as_crispy_field }}
-              </div>
-              <div class="col-md-3">
-                {{month_form.month|as_crispy_field }}
-                </div>  
-              <div class="col-md-3">
-              {{month_form.year|as_crispy_field }}
-              </div> 
-              <div class="col-md-1" style="margin-top: 32px;">
-                <button type="submit" class="cus-btn">Show</button>
-              </div>
-            </div>
-          </div>
-        </form>
-    </div>
-  {% endif %}
-
-  {% if eid_bonus_list %}
-
-<div class="table-area">
-  <div class="right">
-    <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
-    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field month_form.year class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
+      {% csrf_token %}
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+        {% render_field form.sister_organization class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field form.branch class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field month_form.year class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field month_form.month class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
+      {% csrf_token %}
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field form.branch class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field month_form.month class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field month_form.year class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
+      {% csrf_token %}
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field month_form.month class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field month_form.year class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
+      </div>
+    </form>
+    {% endif %}
   </div>
-  <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
-    <div>
-      <h3 style = 'text-align: center'>{{ company_info.name_en }}</h3>
-      <h5 style = 'text-align: center'>{{ company_info.address_details }}</h5>
-      <p style = 'text-align: right'><span>{{report_month}}</span> <span>{{report_year}}{{eid_bonus_list.created_date}}</span></p>
+</div>
+
+{% if eid_bonus_list %}
+<div class="table-card">
+  <div class="px-3 pb-3">
+    <div class="mb-3" style="text-align: right;">
+      <button onclick="ExportToExcel('xlsx')" class="add-btn" style="height:38px; padding:0 20px; margin-right:8px;"><i class="bi bi-file-earmark-excel me-1"></i>Excel</button>
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="height:38px; padding:0 20px;"><i class="bi bi-printer me-1"></i>Print</button>
     </div>
-    <h3>Eid Bonus
-      {% comment %} <small style = 'font-size: 15px; float: right'>{% if department %} {{department}} {% endif %} {% if designation %}  &nbsp - &nbsp {{designation}}{% endif %}</small> </h4> <small style = 'font-size: 15px; float: right; padding-right: 0px;'>{{year}} &nbsp-&nbsp {{month}}</small></h3> {% endcomment %}
-    
-      <small style = 'font-size: 15px; text-transform: capitalize;'>{% if department %}(<b>Department 
-      </b> : {{department}})</small> {% endif %} {% if designation %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Designation</b> : {{designation}})</small> {% endif %}
-      {% if from_date %} <small style = 'font-size: 15px; float: right'>{{from_date}} &nbsp-&nbsp {{to_date}}</small> {% endif %}</h3>
-      
-      <table class="table table-striped table-hover" id="eid_bonus_report">
-       
+
+    <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
+      <div style="margin-bottom: 20px;">
+        <h3 style="text-align: center;">{{ company_info.name_en }}</h3>
+        <h5 style="text-align: center;">{{ company_info.address_details }}</h5>
+        <p style="text-align: right;"><span>{{report_month}}</span> <span>{{report_year}}</span></p>
+      </div>
+
+      <table class="table data-table" id="eid_bonus_report">
         <thead>
-          <th style = 'text-align: center'>SL</th>
-          <th style = 'text-align: center'>Employee Name</th>
-          <th style = 'text-align: center'>Department</th>
-          <th style = 'text-align: center'>Designation</th>
-          <th style = 'text-align: center'>Days</th>
-          <th style = 'text-align: center'>Amount</th>
-          <th style = 'text-align: center'>Eid Name</th>
+          <tr>
+            <th class="text-center">SL</th>
+            <th>Employee Name</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th class="text-center">Days</th>
+            <th class="text-center">Amount</th>
+            <th>Eid Name</th>
+          </tr>
         </thead>
         <tbody>
-  
-        {% for report in eid_bonus_list %}
+          {% for report in eid_bonus_list %}
           <tr>
-            <td style = 'text-align: center'>{{forloop.counter}}</td>
-            <td style="text-align: center;">{{report.employee_name}}</td>
-            <td style="text-align: center;">{{report.employee.department}}</td>
-            <td style="text-align: center;">{{report.employee.designation}}</td>
-            {% if report.day == '0_89' %}
-            <td style="text-align: center;">0 days - 89 days</td>
-            {% elif report.day == '90_179' %}
-            <td style="text-align: center;">90 days - 179 days</td>
-            {% elif report.day == '180_364' %}
-            <td style="text-align: center;">180 days -364 days</td>
-             {% elif report.day == '365' %}
-            <td style="text-align: center;">365 days and above</td>
-            {% endif %}
-            
-            <td style="text-align: center;">{{report.amount}}</td>
-            <td style="text-align: center;">{{report.eid_name}}</td>
-            
+            <td class="text-center">{{forloop.counter}}</td>
+            <td>{{report.employee_name}}</td>
+            <td>{{report.employee.department}}</td>
+            <td>{{report.employee.designation}}</td>
+            <td class="text-center">
+              {% if report.day == '0_89' %}0 - 89
+              {% elif report.day == '90_179' %}90 - 179
+              {% elif report.day == '180_364' %}180 - 364
+              {% elif report.day == '365' %}365+
+              {% endif %}
+            </td>
+            <td class="text-center">{{report.amount}}</td>
+            <td>{{report.eid_name}}</td>
           </tr>
-        {% endfor %}
+          {% endfor %}
         </tbody>
-    </table>
+      </table>
+    </div>
   </div>
 </div>
 {% endif %}
+
 {% endblock MainContent %}
-{% block meassage %}
-{% include 'notifications/notifications.html' %}               
-{% endblock meassage %}
+
+{% block meassage %}{% include 'notifications/notifications.html' %}{% endblock meassage %}
+
 {% block JS %}
 <script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
-<script type=text/javascript>
-  
-  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
-  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
-  var load_department_url = "{% url 'ajax-load-department' %}"
-  var load_designation_url = "{% url 'ajax-load-designation' %}"
+<script type="text/javascript">
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}";
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}";
+  var load_department_url = "{% url 'ajax-load-department' %}";
+  var load_designation_url = "{% url 'ajax-load-designation' %}";
 
-  function printDiv(divName) {
-    var originalContents = document.body.innerHTML
-    var printContents = document.getElementById(divName).innerHTML;
-    document.body.innerHTML = printContents;
-    window.print();
-    document.body.innerHTML = originalContents;
+  function ExportToExcel(type, fn, dl) {
+    var elt = document.getElementById('eid_bonus_report');
+    var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+    return dl ?
+      XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+      XLSX.writeFile(wb, fn || ('special_increment_report.' + (type || 'xlsx')));
   }
-     function ExportToExcel(type, fn, dl) {
-            var elt = document.getElementById('eid_bonus_report');
-            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
-            return dl ?
-                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
-                XLSX.writeFile(wb, fn || ('eid_bonus_report.' + (type || 'xlsx')));
-        }
 
-        $(document).ready(function() {
-          $("#id_status").select2();
-        });
+  $("#id_mother_organization").change(function () {
+    var mother_org_id = $(this).val();
+    $.ajax({
+      url: load_sister_organization_url,
+      data: { 'mother_organization': mother_org_id },
+      success: function (data) {
+        $("#id_sister_organization").select2('destroy').html(data).select2();
+      }
+    });
+  });
+
+  $("#id_sister_organization").change(function () {
+    var sister_org_id = $(this).val();
+    $.ajax({
+      url: load_branch_organization_url,
+      data: { 'sister_organization': sister_org_id },
+      success: function (data) {
+        $("#id_branch").select2('destroy').html(data).select2();
+      }
+    });
+  });
 </script>
 
-<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
-<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %}"></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %}"></script>
 
-
-{% endblock JS%}
-
-
+{% endblock JS %}

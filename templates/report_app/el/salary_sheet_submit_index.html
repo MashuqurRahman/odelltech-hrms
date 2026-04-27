@@ -1,329 +1,280 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
+{% load widget_tweaks %}
 
+{% block title %}<title>EL Payment Submit</title>{% endblock title %}
+
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}EL Payment Submit{% endblock %}
 
 {% block Style %}
- <style>
-  .right{
-    text-align: right !important;
+<style>
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
   }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
 </style>
-
 {% endblock Style %}
 
 {% block MainContent %}
-<div class="contents">
-{% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          EL Payment  Submit
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-                {{form.mother_organization|as_crispy_field}}
-            </div>
-              <div class="col-md-4">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-                {{form.branch|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-4">
-              {{month_form.month|as_crispy_field}}
-            </div> 
 
-          </div>
-        </div> 
-   
+<div class="table-card mb-3">
+  <div class="table-header">
+    {% if request.user.is_superuser == True %}
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" enctype="multipart/form-data" autocomplete="off">
+      {% csrf_token %}
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
+        {% render_field form.mother_organization class="form-select form-input" %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Mother_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          EL Payment  Submit
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{month_form.month|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{month_form.year|as_crispy_field}}
-            </div>
-          </div>
-        </div> 
-   
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+        {% render_field form.sister_organization class="form-select form-input" %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Sister_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          EL Payment  Submit
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-            {{form.branch|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{month_form.year|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field form.branch class="form-select form-input" %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Branch' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          EL Payment  Submit
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              {{month_form.month|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{month_form.year|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{el_status_form.action|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field month_form.month class="form-select form-input" %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="cus-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if department_temp%}
-
-<div class="table-area mt-2">
-    <form action="{% url 'el-index-mode-submit' %}" method="POST">
-        {% csrf_token %}
-    <div class="right">
-      <button type="submit" class="cus-btn" style="width:70px; height:30px">Submit</i></button>
-    </div>
-    <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
-        <div>
-            <h3 style = 'text-align: center'>{{ company_info.name_en }}</h3>
-            <h5 style = 'text-align: center'>{{ company_info.address_details }}</h5>
-            <p style = 'text-align: right'><span>{{report_month}}</span> <span>{{report_year}}{{eid_bonus_list.created_date}}</span></p>
-          </div>
-          <h3>EL Payment  Submit
-            {% comment %} <small style = 'font-size: 15px; float: right'>{% if department %} {{department}} {% endif %} {% if designation %}  &nbsp - &nbsp {{designation}}{% endif %}</small> </h4> <small style = 'font-size: 15px; float: right; padding-right: 0px;'>{{year}} &nbsp-&nbsp {{month}}</small></h3> {% endcomment %}
-          
-            <small style = 'font-size: 15px; text-transform: capitalize;'>{% if department %}(<b>Department 
-            </b> : {{department}})</small> {% endif %} {% if designation %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Designation</b> : {{designation}})</small> {% endif %}
-            {% if from_date %} <small style = 'font-size: 15px; float: right'>{{from_date}} &nbsp-&nbsp {{to_date}}</small> {% endif %}</h3>
-        <table class="table  table-striped table-hover" id="leftee_employee_report">
-            <thead>
-              <tr>
-                {% comment %} <th class="text-center">SL No</th> {% endcomment %}
-                <th>Employee Code</th>
-                <th>Employee</th>
-                <th>Joining Date</th>
-                <th>Designation</th>
-                <th>Basic</th>
-                <th>HR</th>
-                <th>Other</th>
-                <th>Total Salary</th>
-                <th>1-Day Salary</th>
-                <th>Att</th>
-                <th>Use of EL</th>
-                <th>TTL Cur Yr EL</th>
-                <th>TTL Cur Yr Amt</th>
-                <th>Pre Yr EL</th>
-                <th>Pre Yr Amt</th>
-                <th>Toatl EL Amt</th>
-                <th>Payable EL Amt</th>
-                <th>TTL EL</th>
-                <th>Balance EL</th>
-                <th class="text-center" colspan = "1">
-                    <div class="checkbox">
-                      <input style="height: 17px; width: 17px;" type="checkbox" class="check" id="checkAll"> Check All
-                    </div>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-
-              {% for department_list in department_temp  %}
-              
-                {% if department_list.0.0  %}
-                <td colspan="2">{{department_list.0.0}}</td>
-                {% endif %}
-                {% if department_list.0.1  %}
-                          
-                {% for item in department_list.0 %}
-                {% if forloop.counter == 1 %}
-                {%else%}
-                  <tr>
-                  {% comment %} <td class="text-center">{{forloop.counter}}</td> {% endcomment %}
-                  <td>{{ item.1 }}</td>
-                  <td>{{ item.0.name_en }}</td>
-                
-                  <td>{{ item.2}}</td>
-                  <td>{{ item.3}}</td>
-                  <td>{{ item.4 | floatformat:2}}</td>
-                  <td>{{ item.5 | floatformat:2}}</td>
-                  <td>{{ item.6 | floatformat:0}}</td>
-                  <td>{{ item.7 | floatformat:0}}</td>
-                  <td>{{ item.8 | floatformat:2}}</td>
-                  <td>{{ item.9 | floatformat:2}}</td>
-                  <td>{{ item.10 | floatformat:2}}</td>
-                  <td>{{ item.11 | floatformat:2}}</td>
-                  <td>{{ item.12 | floatformat:2}}</td>
-                  <td>{{ item.13 | floatformat:2}}</td>
-                  <td>{{ item.14 | floatformat:2}}</td>
-                  <td>{{ item.15 | floatformat:2}}</td>
-                  <td>{{ item.16 | floatformat:2}}</td>
-                  <td>{{ item.17 | floatformat:2}}</td>
-                  <td>{{ item.18 | floatformat:2}}</td>
-                  <td>
-                    <li>
-                      <input class="form-check-input" type="checkbox" name="el_submit" value="{{item.0.id}}" id="flexCheckDefault">
-                    </li>
-                  </td>
-                </tr>
-                {% if forloop.last %}
-                
-                <tr>
-                
-                    <td colspan="12" class="text-center fw-bold">sub Total</td>
-                    {% comment %} <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td> {% endcomment %}
-                    
-                    <td class="text-center fw-bold"> {{department_list.1|floatformat:2}}</td>
-                    <td></td>
-                    <td class="text-center fw-bold">{{department_list.2 |floatformat:2}}</td>
-                    <td class="text-center fw-bold">{{department_list.3 |floatformat:2}}</td>
-                    <td class="text-center fw-bold">{{department_list.4 |floatformat:2}}</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                  
-                 </tr>
-                {% endif %}
-                {% endif %}
-
-                {% endfor %}
-
-                {% endif %}
-                {% endfor %}
-                  <tr>
-                    
-                    <td colspan="12" class="text-center fw-bold">Grand Total</td>
-                    {% comment %} <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td> {% endcomment %}
-                    
-                    <td class="text-center fw-bold">{{grand_present_gross |floatformat:2}}</td>
-                    <td></td>
-                    <td class="text-center fw-bold">{{grand_increment_total |floatformat:2}}</td>
-                    <td class="text-center fw-bold">{{grand_increment_gross_total |floatformat:2}}</td>
-                    <td class="text-center fw-bold">{{grand_payable_total |floatformat:2}}</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                  
-                 </tr>
-              </tbody>
-        </table>
-    </div>
-</form>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Submit</button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" enctype="multipart/form-data" autocomplete="off">
+      {% csrf_token %}
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+        {% render_field form.sister_organization class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field form.branch class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field month_form.month class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field month_form.year class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Submit</button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" enctype="multipart/form-data" autocomplete="off">
+      {% csrf_token %}
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field form.branch class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field month_form.year class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Submit</button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Branch' %}
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" enctype="multipart/form-data" autocomplete="off">
+      {% csrf_token %}
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field month_form.month class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field month_form.year class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Action</label>
+        {% render_field el_status_form.action class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Submit</button>
+      </div>
+    </form>
+    {% endif %}
   </div>
+</div>
+
+{% if department_temp %}
+<div class="table-card">
+  <div class="px-3 pb-3">
+    <form action="{% url 'el-index-mode-submit' %}" method="POST">
+      {% csrf_token %}
+      <div class="mb-3" style="text-align: right;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px;">Submit Selected</button>
+      </div>
+
+      <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
+        <div style="margin-bottom: 20px;">
+          <h3 style="text-align: center;">{{ company_info.name_en }}</h3>
+          <h5 style="text-align: center;">{{ company_info.address_details }}</h5>
+          <p style="text-align: right;"><span>{{report_month}}</span> <span>{{report_year}}</span></p>
+        </div>
+
+        <table class="table data-table" id="leftee_employee_report">
+          <thead>
+            <tr>
+              <th>Employee Code</th>
+              <th>Employee</th>
+              <th>Joining Date</th>
+              <th>Designation</th>
+              <th class="text-center">Basic</th>
+              <th class="text-center">HR</th>
+              <th class="text-center">Other</th>
+              <th class="text-center">Total Salary</th>
+              <th class="text-center">1-Day Salary</th>
+              <th class="text-center">Att</th>
+              <th class="text-center">Use of EL</th>
+              <th class="text-center">TTL Cur Yr EL</th>
+              <th class="text-center">TTL Cur Yr Amt</th>
+              <th class="text-center">Pre Yr EL</th>
+              <th class="text-center">Pre Yr Amt</th>
+              <th class="text-center">Total EL Amt</th>
+              <th class="text-center">Payable EL Amt</th>
+              <th class="text-center">TTL EL</th>
+              <th class="text-center">Balance EL</th>
+              <th class="text-center"><input type="checkbox" class="check" id="checkAll"> All</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for department_list in department_temp %}
+              {% if department_list.0.0 %}
+              <tr><td colspan="20" class="fw-bold">{{department_list.0.0}}</td></tr>
+              {% endif %}
+              {% if department_list.0.1 %}
+                {% for item in department_list.0 %}
+                  {% if forloop.counter == 1 %}
+                  {% else %}
+                  <tr>
+                    <td>{{ item.1 }}</td>
+                    <td>{{ item.0.name_en }}</td>
+                    <td>{{ item.2 }}</td>
+                    <td>{{ item.3 }}</td>
+                    <td class="text-center">{{ item.4|floatformat:2 }}</td>
+                    <td class="text-center">{{ item.5|floatformat:2 }}</td>
+                    <td class="text-center">{{ item.6|floatformat:0 }}</td>
+                    <td class="text-center">{{ item.7|floatformat:0 }}</td>
+                    <td class="text-center">{{ item.8|floatformat:2 }}</td>
+                    <td class="text-center">{{ item.9|floatformat:2 }}</td>
+                    <td class="text-center">{{ item.10|floatformat:2 }}</td>
+                    <td class="text-center">{{ item.11|floatformat:2 }}</td>
+                    <td class="text-center">{{ item.12|floatformat:2 }}</td>
+                    <td class="text-center">{{ item.13|floatformat:2 }}</td>
+                    <td class="text-center">{{ item.14|floatformat:2 }}</td>
+                    <td class="text-center">{{ item.15|floatformat:2 }}</td>
+                    <td class="text-center">{{ item.16|floatformat:2 }}</td>
+                    <td class="text-center">{{ item.17|floatformat:2 }}</td>
+                    <td class="text-center">{{ item.18|floatformat:2 }}</td>
+                    <td class="text-center"><input class="form-check-input" type="checkbox" name="el_submit" value="{{item.0.id}}"></td>
+                  </tr>
+                  {% if forloop.last %}
+                  <tr>
+                    <td colspan="12" class="text-center fw-bold">Sub Total</td>
+                    <td class="text-center fw-bold">{{department_list.1|floatformat:2}}</td>
+                    <td></td>
+                    <td class="text-center fw-bold">{{department_list.2|floatformat:2}}</td>
+                    <td class="text-center fw-bold">{{department_list.3|floatformat:2}}</td>
+                    <td class="text-center fw-bold">{{department_list.4|floatformat:2}}</td>
+                    <td></td><td></td><td></td>
+                  </tr>
+                  {% endif %}
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+            {% endfor %}
+            <tr>
+              <td colspan="12" class="text-center fw-bold">Grand Total</td>
+              <td class="text-center fw-bold">{{grand_present_gross|floatformat:2}}</td>
+              <td></td>
+              <td class="text-center fw-bold">{{grand_increment_total|floatformat:2}}</td>
+              <td class="text-center fw-bold">{{grand_increment_gross_total|floatformat:2}}</td>
+              <td class="text-center fw-bold">{{grand_payable_total|floatformat:2}}</td>
+              <td></td><td></td><td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </form>
+  </div>
+</div>
 {% endif %}
+
 {% endblock MainContent %}
-{% block meassage %}
-{% include 'notifications/notifications.html' %}         
-{% endblock meassage %}
+
+{% block meassage %}{% include 'notifications/notifications.html' %}{% endblock meassage %}
+
 {% block JS %}
 <script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
-<script type=text/javascript>
-    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
-    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
-    var load_department_url = "{% url 'ajax-load-department' %}"
-    var load_designation_url = "{% url 'ajax-load-designation' %}"  
-
+<script type="text/javascript">
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}";
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}";
+  var load_department_url = "{% url 'ajax-load-department' %}";
+  var load_designation_url = "{% url 'ajax-load-designation' %}";
 </script>
-<!-- <script src="{% static 'js/payroll/intime_outtime_missing/create.js' %} "></script> -->
-<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
-<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %}"></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %}"></script>
 <script>
-  $( document ).ready(function() {    
-    $('select').select2();
-});
-    $("#checkAll").click(function () {
-        $(".form-check-input").prop('checked', $(this).prop('checked'));
-      });
-    
+  $(document).ready(function() {
+    $('#id_action').select2();
+  });
 
-    $("#id_date").attr("type", "date");
+  $("#checkAll").click(function () {
+    $(".form-check-input").prop('checked', $(this).prop('checked'));
+  });
 
+  $("#id_mother_organization").change(function () {
+    var mother_org_id = $(this).val();
+    $.ajax({
+      url: load_sister_organization_url,
+      data: { 'mother_organization': mother_org_id },
+      success: function (data) { $("#id_sister_organization").select2('destroy').html(data).select2(); }
+    });
+  });
+
+  $("#id_sister_organization").change(function () {
+    var sister_org_id = $(this).val();
+    $.ajax({
+      url: load_branch_organization_url,
+      data: { 'sister_organization': sister_org_id },
+      success: function (data) { $("#id_branch").select2('destroy').html(data).select2(); }
+    });
+  });
 </script>
 {% endblock JS %}
-

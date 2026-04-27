@@ -7,26 +7,47 @@
 {% load widget_tweaks %}
 {% block Style %}
 <style>
-  .right{
-    text-align: right !important;
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
   }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .right { text-align: right !important; }
 </style>
-
 {% endblock Style %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Employee Report{% endblock %}
+
 
 {% block MainContent %}
-
-<div class="contents">
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h3>Employee Report</h3>
-          </div>
-        </div>
-      </div>
-    </div>
+<div class="table-card">
+    
     {% if request.user.is_superuser == True %}
     {% include 'report_app/employee_report/super_admin_forms.html' %}
     {% endif %}
@@ -47,12 +68,12 @@
 {{employee_list.name}}
 {% if employee_list %}
 
-<div class="table-area">
+<div class="table-card">
   <div class="right">
-     <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
-    <button type="button" id="employee-attendance-general-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+     <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
   </div>
-  <div class="tables table-responsive" id="employee-attendance-general-report-table-pdf">
+  <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
     <div>
       <h3 style = 'text-align: center'>{{ sister_organization }}</h3>
       <h5 style = 'text-align: center'>{{ branch }}</h5>
@@ -62,7 +83,7 @@
       <small style = 'font-size: 15px; text-transform: capitalize;'>{% if department %}(<b>Department 
       </b> : {{department}})</small> {% endif %} {% if designation %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Designation</b> : {{designation}})</small> {% endif %}
       {% if month %} <small style = 'font-size: 15px; float: right'>{{month}} &nbsp-&nbsp {{year}}</small> {% endif %}</h3>
-    <table class="table table-striped table-hover" id="employee_report" style="color:black">
+    <table class="table data-table" id="employee_report" style="color:black">
         <thead>
           <tr>
             <th>SL</th>

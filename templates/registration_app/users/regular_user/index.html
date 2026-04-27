@@ -42,14 +42,15 @@
   {% endfor %}
 {% endif %}
 
-<div class="table-card">
-  <div class="table-header">
-    <div class="table-actions">
-      {% if 'user_add' in user_permission_list or request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin'%}
-      <button id="create-regular-user" class="add-btn" type="button"><i class="bi bi-plus-lg me-1"></i>Add User</button>
-      {% endif %}
-    </div>
+{% if 'user_add' in user_permission_list or request.user.is_superuser == True or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' %}
+<div class="table-card mb-3">
+  <div class="table-header d-flex justify-content-end">
+    <button id="create-regular-user" class="add-btn" type="button"><i class="bi bi-plus-lg me-1"></i> Add User</button>
   </div>
+</div>
+{% endif %}
+
+<div class="table-card">
   <div class="table-responsive-lg" id="mother-rganization">
     <table class="table data-table">
       <thead>

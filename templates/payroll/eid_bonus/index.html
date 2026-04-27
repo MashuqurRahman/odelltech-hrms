@@ -7,8 +7,46 @@
 
 {% block Style %}
 <style>
-  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; }
-  .form-input:focus { background: #fff !important; box-shadow: none !important; }
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
+  }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow {
+    display: none !important;
+  }
+  .select2-container--default .select2-selection--single:focus {
+    background-color: #fff !important;
+    border-color: #CFE3E7 !important;
+    box-shadow: none !important;
+  }
+  .select2-container--open .select2-selection--single {
+    background-color: #fff !important;
+    border-color: #CFE3E7 !important;
+  }
 </style>
 {% endblock Style %}
 
@@ -20,21 +58,21 @@
     <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
       {% csrf_token %}
       {% if request.user.is_superuser %}
-        <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+        <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
           <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
           {% render_field form.mother_organization class="form-select form-input" %}
         </div>
-        <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+        <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
           <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
           {% render_field form.sister_organization class="form-select form-input" %}
         </div>
       {% elif request.user.user_type == 'Mother_Organization_admin' %}
-        <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+        <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
           <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
           {% render_field form.sister_organization class="form-select form-input" %}
         </div>
       {% endif %}
-      <div style="min-width:180px; display:flex; flex-direction:column; gap:4px;">
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
         <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
         {% render_field form.branch class="form-select form-input" %}
       </div>
@@ -94,8 +132,29 @@
 <script type="text/javascript">
   var load_sister_organization_url = "{% url 'sister-organization-load' %}";
   var load_branch_organization_url = "{% url 'load-branch-organization' %}";
+
+  $("#id_mother_organization").change(function () {
+    var mother_org_id = $(this).val();
+    $.ajax({
+      url: load_sister_organization_url,
+      data: { 'mother_organization': mother_org_id },
+      success: function (data) {
+        $("#id_sister_organization").html(data);
+      }
+    });
+  });
+
+  $("#id_sister_organization").change(function () {
+    var sister_org_id = $(this).val();
+    $.ajax({
+      url: load_branch_organization_url,
+      data: { 'sister_organization': sister_org_id },
+      success: function (data) {
+        $("#id_branch").html(data);
+      }
+    });
+  });
 </script>
-<script src="{% static 'js/hr_app/department/index.js' %}"></script>
 <script>
 function SweetDelete(e, href) {
   e.preventDefault();

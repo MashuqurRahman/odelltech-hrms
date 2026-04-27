@@ -3,57 +3,50 @@
 {% load crispy_forms_tags %}
 
 {% block title %}
-<title> Increment </title>
+<title>Increment Approvals</title>
 {% endblock title %}
+
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Increment Approvals{% endblock %}
+
 {% block Style %}
 <style>
-    .flex-grow-1.ms-3 h3 {
-        font-size: 15px;
-    }
-    .default_box_color {
-        background-color: #ebf5fb !important;
-    }
-    .newboxs{
-        transition: .3s;
-    }
-    .newboxs:hover{
-        transform: scale(1.1);
-    }
+  .flex-grow-1.ms-3 h3 { font-size: 15px; }
+  .default_box_color { background-color: #ebf5fb !important; }
+  .newboxs { transition: .3s; display: block; padding: 16px; border-radius: 8px; text-decoration: none; }
+  .newboxs:hover { transform: scale(1.05); text-decoration: none; }
+  .newboxs.default_box_color { color: #374151; }
+  .newboxs.bg-warning { color: #fff; }
 </style>
 {% endblock Style %}
-{% block MainContent %}                
-                      
-<!-- new dhashboad -->
-<div class="new-boxs">
+
+{% block MainContent %}
+
+<div class="table-card">
+  <div class="p-3">
     <div class="row">
-        {% for item in sister_organization_increment %}
-        <div class="col-sm-6 col-md-4 col-lg-4">
-            <a  href="{% url 'increment_approval_request_index' item.organization.id %}" 
-               class="newboxs {% if item.total_increment > 0 %}bg-warning text-white{% else %}default_box_color{% endif %}">
-                <div class="newbox2 d-flex align-items-center">
-                    <div class="flex-shrink-0">
-                        <i class="fa fa-money green" aria-hidden="true"></i>
-                    </div>
-                    <div class="flex-grow-1 ms-3">
-                        <h2>{{ item.total_increment }}</h2>
-                        <h3>{{ item.organization }}</h3> 
-                    </div>
-                </div>
-            </a>
-        </div>
-        {% endfor %}
+      {% for item in sister_organization_increment %}
+      <div class="col-sm-6 col-md-4 col-lg-4 mb-3">
+        <a href="{% url 'increment_approval_request_index' item.organization.id %}"
+           class="newboxs {% if item.total_increment > 0 %}bg-warning text-white{% else %}default_box_color{% endif %}">
+          <div class="d-flex align-items-center">
+            <div class="flex-shrink-0">
+              <i class="bi bi-cash-coin" style="font-size: 32px;"></i>
+            </div>
+            <div class="flex-grow-1 ms-3">
+              <h2 class="mb-1">{{ item.total_increment }}</h2>
+              <h3 class="mb-0">{{ item.organization }}</h3>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
     </div>
+  </div>
 </div>
 
-
 {% endblock MainContent %}
-{% block meassage %}
 
-{% include 'notifications/notifications.html' %}
+{% block meassage %}{% include 'notifications/notifications.html' %}{% endblock meassage %}
 
-{% endblock meassage %}
-
-{% block JS %}
-
-
-{% endblock JS %}
+{% block JS %}{% endblock JS %}

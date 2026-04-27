@@ -1,12 +1,57 @@
 ﻿{% extends "base.html" %}
 {% load static %}
 {% load crispy_forms_tags %}
-{% block title %}
-  <title> Employee  Salary Update</title>
-{% endblock title %}
 {% load widget_tweaks %}
+
+{% block title %}
+  <title>Employee Salary Update</title>
+{% endblock title %}
+
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Employee Salary Update{% endblock %}
+
 {% block Style %}
 <style>
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
+  }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow {
+    display: none !important;
+  }
+  .select2-container--default .select2-selection--single:focus {
+    background-color: #fff !important;
+    border-color: #CFE3E7 !important;
+    box-shadow: none !important;
+  }
+  .select2-container--open .select2-selection--single {
+    background-color: #fff !important;
+    border-color: #CFE3E7 !important;
+  }
   .right{
     text-align: right !important;
   }
@@ -27,23 +72,15 @@
 
 {% block MainContent %}
 {% if messages %}
-{% for message in messages %}
-<div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+  {% for message in messages %}
+  <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-</div>
-{% endfor %}
+  </div>
+  {% endfor %}
 {% endif %}
-<div class="contents">
-  <div class="table-area">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h3>Salary Update</h3>
-          </div>
-        </div>
-      </div>
-    </div>
+
+<div class="table-card mb-3">
+  <div class="table-header">
     {% if request.user.is_superuser == True %}
     {% include 'report_app/single_employee_monthly_report/super_admin_forms.html' %}
     {% endif %}
@@ -57,34 +94,35 @@
     {% endif %}
 
     {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-    <form method="post" id="personForm" data-cities-url="" novalidate>
+    <form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
       {% csrf_token %}
-      <div class="table-header">
-        <div class="row">
-          <div class="col-md-2 fw-bold">
-            {{search_form.department|as_crispy_field }}
-          </div> 
-          <div class="col-md-2 fw-bold">
-            {{search_form.designation|as_crispy_field }}
-          </div> 
-          <div class="col-md-2 fw-bold">
-              {{search_form.employee|as_crispy_field }}
-            </div> 
-          <div class="col-md-2 fw-bold">
-            {{year_wise_form.month|as_crispy_field }}
-          </div> 
-          <div class="col-md-2 fw-bold">
-              {{year_wise_form.year|as_crispy_field }}
-            </div> 
-          <div class="col-md-1" style="margin-top: 31px;">
-            <button type="submit" class="cus-btn">Show</button>
-          </div>
-        </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+        {% render_field search_form.department class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+        {% render_field search_form.designation class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Employee</label>
+        {% render_field search_form.employee class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field year_wise_form.month class="form-select form-input" %}
+      </div>
+      <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field year_wise_form.year class="form-select form-input" %}
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
       </div>
     </form>
     {% endif %}
+  </div>
 </div>
-
 
 {% endblock MainContent %}
 {% block meassage %}

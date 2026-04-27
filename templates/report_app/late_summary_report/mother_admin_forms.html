@@ -1,33 +1,40 @@
-{% load crispy_forms_tags %}
+{% load widget_tweaks %}
 
-<form method="post" id="personForm" data-cities-url="" novalidate>
+<form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
     {% csrf_token %}
     <div class="table-header">
       <div>
         <div class="row">
-          <div class="col-md-3 fw-bold">
-            {{search_form.sister_organization|as_crispy_field }}
-          </div> 
-          <div class="col-md-3 fw-bold">
-            {{search_form.branch|as_crispy_field }}
-          </div> 
-          <div class="col-md-3 fw-bold">
-            {{search_form.work_place|as_crispy_field }}
-          </div> 
-          <div class="col-md-3 fw-bold">
-            {{search_form.emplyment_status|as_crispy_field }}
-          </div> 
-          <div class="col-md-3 fw-bold">
-            {{search_form.deduction_process|as_crispy_field }}
-          </div> 
-          <div class="col-md-2 fw-bold">
-            {{date_wise_form.from_date|as_crispy_field }}
-          </div> 
-          <div class="col-md-2 fw-bold">
-            {{date_wise_form.to_date|as_crispy_field }}
-          </div> 
+          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+    {% render_field search_form.sister_organization class="form-select form-input" %}
+  </div> 
+          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+    {% render_field search_form.branch class="form-select form-input" %}
+  </div> 
+          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
+    {% render_field search_form.work_place class="form-select form-input" %}
+  </div> 
+          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">Emplyment Status</label>
+    {% render_field search_form.emplyment_status class="form-select form-input" %}
+  </div> 
+          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">Deduction Process</label>
+    {% render_field search_form.deduction_process class="form-select form-input" %}
+  </div> 
+          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">From Date</label>
+    {% render_field date_wise_form.from_date class="form-select form-input" %}
+  </div> 
+          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
+    <label style="font-size:13px; font-weight:500; color:#374151;">To Date</label>
+    {% render_field date_wise_form.to_date class="form-select form-input" %}
+  </div> 
           <div class="col-md-1" style="margin-top: 31px;">
-            <button type="submit" class="cus-btn">Show</button>
+            <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
           </div>
         </div>
       </div>
