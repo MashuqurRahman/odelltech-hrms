@@ -23,6 +23,15 @@ def night_bonus_index_view(request):
     user_permission_list = has_permissions(request)
     if 'Night_bonus' in user_permission_list or request.user.user_type == 'Sister_Organization_admin' or request.user.user_type == 'Mother_Organization_admin' or request.user.is_superuser == True:
         if request.user.is_superuser == True:
+            form = night_bonus_forms.SuperUserSearchNightForms()
+            time_form=night_bonus_forms.DateWiseForm()
+            night_bill = None
+            branch_obj = None
+            from_date = None
+            to_date = None
+            grand_total = 0
+            notification = None
+
             if request.method == 'POST':
                 notification=global_function.notifications(request)
                 form = night_bonus_forms.SuperUserSearchNightForms(request.POST)
@@ -46,31 +55,38 @@ def night_bonus_index_view(request):
                             temp.append(temp_tiffin['total_amount_night'])
                             grand_total+=temp_tiffin['total_amount_night']
                             night_bill.append(temp)
-                    context = {
-                        
-                        'form': form,
-                        'time_form':time_form,
-                        'night_bill':night_bill,
-                        'notification':notification,
-                        'branch':branch_obj,
-                        'from_date':from_date,
-                        'to_date':to_date,
-                        'grand_total':grand_total,
-                    }
-                    return render(request,'payroll/night_bonus/index.html',context)
-            else:
-                form = night_bonus_forms.SuperUserSearchNightForms()
-                time_form=night_bonus_forms.DateWiseForm()
-                context={
-                    'form': form,
-                    'time_form':time_form
-                }
+                else:
+                    messages.error(request, 'Please fill all required fields correctly.')
+
+            context={
+                'form': form,
+                'time_form':time_form,
+                'night_bill':night_bill,
+                'notification':notification,
+                'branch':branch_obj,
+                'from_date':from_date,
+                'to_date':to_date,
+                'grand_total':grand_total,
+            }
             return render(request,'payroll/night_bonus/index.html',context)
         elif request.user.user_type=='Mother_Organization_admin':
+            form = night_bonus_forms.MotherUserSearchForms()
+            time_form=night_bonus_forms.DateWiseForm()
+            night_bill = None
+            branch_obj = None
+            from_date = None
+            to_date = None
+            grand_total = 0
+            notification = None
+
+            form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id).order_by('name_en')
+
             if request.method == 'POST':
                 notification=global_function.notifications(request)
                 form = night_bonus_forms.MotherUserSearchForms(request.POST)
                 time_form=night_bonus_forms.DateWiseForm(request.POST)
+                form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id).order_by('name_en')
+
                 if form.is_valid() and time_form.is_valid():
                     branch_id = form.cleaned_data['branch']
                     from_date=time_form.cleaned_data['from_date']
@@ -91,32 +107,38 @@ def night_bonus_index_view(request):
                             temp.append(temp_tiffin['total_amount_night'])
                             grand_total+=temp_tiffin['total_amount_night']
                             night_bill.append(temp)
-                    context = {
-                        
-                        'form': form,
-                        'time_form':time_form,
-                        'night_bill':night_bill,
-                        'notification':notification,
-                        'branch':branch_obj,
-                        'from_date':from_date,
-                        'to_date':to_date,
-                        'grand_total':grand_total,
-                    }
-                    return render(request,'payroll/night_bonus/index.html',context)
-            else:
-                form = night_bonus_forms.MotherUserSearchForms()
-                time_form=night_bonus_forms.DateWiseForm()
-                form.fields['sister_organization'].queryset = sister_organization_models.SisterOrganizations.objects.filter(mother_organization__id = request.user.mother_organization_id).order_by('name_en')
-                context={
-                    'form': form,
-                    'time_form':time_form
-                }
+                else:
+                    messages.error(request, 'Please fill all required fields correctly.')
+
+            context={
+                'form': form,
+                'time_form':time_form,
+                'night_bill':night_bill,
+                'notification':notification,
+                'branch':branch_obj,
+                'from_date':from_date,
+                'to_date':to_date,
+                'grand_total':grand_total,
+            }
             return render(request,'payroll/night_bonus/index.html',context)
         elif request.user.user_type=='Sister_Organization_admin':
+            form = night_bonus_forms.SisterAdminSearchForms()
+            time_form=night_bonus_forms.DateWiseForm()
+            night_bill = None
+            branch_obj = None
+            from_date = None
+            to_date = None
+            grand_total = 0
+            notification = None
+
+            form.fields['branch'].queryset = branch_models.Branches.objects.filter(mother_organization__id = request.user.mother_organization_id,sister_organization__id=request.user.sister_organization_id).order_by('name_en')
+
             if request.method == 'POST':
                 notification=global_function.notifications(request)
                 form = night_bonus_forms.SisterAdminSearchForms(request.POST)
                 time_form=night_bonus_forms.DateWiseForm(request.POST)
+                form.fields['branch'].queryset = branch_models.Branches.objects.filter(mother_organization__id = request.user.mother_organization_id,sister_organization__id=request.user.sister_organization_id).order_by('name_en')
+
                 if form.is_valid() and time_form.is_valid():
                     branch_id = form.cleaned_data['branch']
                     from_date=time_form.cleaned_data['from_date']
@@ -136,33 +158,38 @@ def night_bonus_index_view(request):
                             temp.append(temp_tiffin['total_amount_night'])
                             grand_total+=temp_tiffin['total_amount_night']
                             night_bill.append(temp)
-                    context = {
-                        'time_form':time_form,
-                        'form': form,
-                        'night_bill':night_bill,
-                        'notification':notification,
-                        'branch':branch_obj,
-                        'from_date':from_date,
-                        'to_date':to_date,
-                        'grand_total':grand_total,
-                        # 'submit_night_list':submit_night_list,
-                    }
-                    return render(request,'payroll/night_bonus/index.html',context)
-            else:
-                form = night_bonus_forms.SisterAdminSearchForms()
-                time_form=night_bonus_forms.DateWiseForm()
-                form.fields['branch'].queryset = branch_models.Branches.objects.filter(mother_organization__id = request.user.mother_organization_id,sister_organization__id=request.user.sister_organization_id).order_by('name_en')
-                context={
-                    'form': form,
-                    'time_form':time_form
-                }
+                else:
+                    messages.error(request, 'Please fill all required fields correctly.')
+
+            context = {
+                'time_form':time_form,
+                'form': form,
+                'night_bill':night_bill,
+                'notification':notification,
+                'branch':branch_obj,
+                'from_date':from_date,
+                'to_date':to_date,
+                'grand_total':grand_total,
+            }
             return render(request,'payroll/night_bonus/index.html',context)
         elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular':
             notification=global_function.notifications(request)
+            time_form=night_bonus_forms.DateWiseForm()
+            form=night_bonus_forms.WorkingPlaceSeacrhELForms()
+            night_bill = None
+            branch_obj = None
+            from_date = None
+            to_date = None
+            grand_total = 0
+            line = None
+
+            form.fields['working_place'].queryset = working_place_models.WorkingPlace.objects.filter(mother_organization__id=request.user.mother_organization.id,sister_organization__id=request.user.sister_organization.id,branch__id=request.user.branch.id)
+
             if request.method == 'POST':
                 time_form=night_bonus_forms.DateWiseForm(request.POST)
                 form=night_bonus_forms.WorkingPlaceSeacrhELForms(request.POST)
                 form.fields['working_place'].queryset = working_place_models.WorkingPlace.objects.filter(mother_organization__id=request.user.mother_organization.id,sister_organization__id=request.user.sister_organization.id,branch__id=request.user.branch.id)
+
                 if time_form.is_valid() and form.is_valid():
                     branch_id = request.user.branch_id
                     from_date=time_form.cleaned_data['from_date']
@@ -186,29 +213,20 @@ def night_bonus_index_view(request):
                             temp.append(temp_tiffin['total_amount_night'])
                             grand_total+=temp_tiffin['total_amount_night']
                             night_bill.append(temp)
-                    context = {
-                        'time_form':time_form,
-                        'form':form,
-                        'night_bill':night_bill,
-                        'notification':notification,
-                        'branch':branch_obj,
-                        'from_date':from_date,
-                        'to_date':to_date,
-                        'grand_total':grand_total,
-                        'line':line,
-                        # 'submit_night_list':submit_night_list,
-                    }
-                    return render(request,'payroll/night_bonus/index.html',context)
-            else:
-            
-                time_form=night_bonus_forms.DateWiseForm()
-                form=night_bonus_forms.WorkingPlaceSeacrhELForms()
-                form.fields['working_place'].queryset = working_place_models.WorkingPlace.objects.filter(mother_organization__id=request.user.mother_organization.id,sister_organization__id=request.user.sister_organization.id,branch__id=request.user.branch.id)
-                context={
-                    'time_form':time_form,
-                    'form':form,
-                    'notification':notification,
-                }
+                else:
+                    messages.error(request, 'Please fill all required fields correctly.')
+
+            context={
+                'time_form':time_form,
+                'form':form,
+                'night_bill':night_bill,
+                'notification':notification,
+                'branch':branch_obj,
+                'from_date':from_date,
+                'to_date':to_date,
+                'grand_total':grand_total,
+                'line':line,
+            }
             return render(request,'payroll/night_bonus/index.html',context)
     else:
         return render(request, 'permission_app/permission_denied/index.html')

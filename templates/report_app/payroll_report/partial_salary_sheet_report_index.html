@@ -38,6 +38,12 @@
   .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
   .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
   .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container { width: 100% !important; }
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
@@ -46,39 +52,26 @@
 
 
 {% block MainContent %}
-<div class="table-title bg-white">
-    <!-- <div class="table-title"> -->
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h3>Pratial Salary Sheet Report</h3>
-          </div>
-        </div>
-      <!-- </div> -->
-    </div>
-    {% if request.user.is_superuser == True %}
+
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    {% if request.user.is_superuser %}
     {% include 'report_app/payroll_report/super_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
     {% include 'report_app/payroll_report/mother_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
     {% include 'report_app/payroll_report/sister_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
     {% include 'report_app/payroll_report/branch_admin_forms.html' %}
     {% endif %}
   </div>
 </div>
 
 {% if salary_sheets %}
-<div class="table-header">
-  <div class="right">
-    <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
-    <button type="button" id="employee-payroll-salary-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
+<div class="table-card" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-actions">
+    <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="employee-payroll-salary-report-pdf-button" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-printer"></i></button>
   </div>
   <div class="table-responsive-lg" >
     <div id="employee-payroll-salary-report-table-pdf" id="page" >
@@ -205,7 +198,6 @@
       </table>
     </div>
   </div>
-</div>
 </div>
 {% endif %} 
 

@@ -37,6 +37,13 @@
   .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
   .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
   .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container { width: 100% !important; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
@@ -45,187 +52,59 @@
 
 
 {% block MainContent %}
-{% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Per Day Salary Costing Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-                {{form.mother_organization|as_crispy_field}}
-            </div>
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
 
-            <div class="col-md-3">
-              {{form.department|as_crispy_field}}
-            </div>
-            
-          </div>
-          <div class="row">
-            <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{date_form.Work_place|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-              {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;">
+      {% csrf_token %}
+      {% if request.user.is_superuser %}
+      <div class="form-group">
+        <label for="{{ form.mother_organization.id_for_label }}" class="form-label"><span class="required">Mother Organization</span></label>
+        {% render_field form.mother_organization class="form-select form-input" %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% elif request.user.user_type == 'Mother_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Per Day Salary Costing Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-
-            <div class="col-md-3">
-              {{form.department|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-                {{form.designation|as_crispy_field}}
-              </div>
-          </div>
-          <div class="row">
-            <div class="col-md-3">
-              {{date_form.Work_place|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-              {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      {% endif %}
+      {% if request.user.is_superuser or request.user.user_type == 'Mother_Organization_admin' %}
+      <div class="form-group">
+        <label for="{{ form.sister_organization.id_for_label }}" class="form-label"><span class="required">Sister Organization</span></label>
+        {% render_field form.sister_organization class="form-select form-input" %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% elif request.user.user_type == 'Sister_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-           Per Day Salary Costing Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-
-            <div class="col-md-3">
-              {{form.department|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-                {{form.designation|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{date_form.Work_place|as_crispy_field}}
-            </div> 
-          </div>
-          <div class="row">
-            <div class="col-md-3">
-              {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      {% endif %}
+      {% if request.user.is_superuser or request.user.user_type == 'Mother_Organization_admin' or request.user.user_type == 'Sister_Organization_admin' %}
+      <div class="form-group">
+        <label for="{{ form.branch.id_for_label }}" class="form-label"><span class="required">Branch</span></label>
+        {% render_field form.branch class="form-select form-input" %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-           Per Day Salary Costing Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-              {{form.department|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-                {{form.designation|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{date_form.Work_place|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-              {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      {% endif %}
+      <div class="form-group">
+        <label for="{{ form.department.id_for_label }}" class="form-label"><span class="required">Department</span></label>
+        {% render_field form.department class="form-select form-input" %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
+      <div class="form-group">
+        <label for="{{ form.designation.id_for_label }}" class="form-label"><span class="required">Designation</span></label>
+        {% render_field form.designation class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ date_form.Work_place.id_for_label }}" class="form-label"><span class="required">Work Place</span></label>
+        {% render_field date_form.Work_place class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ date_form.date.id_for_label }}" class="form-label"><span class="required">Date</span></label>
+        {% render_field date_form.date class="form-input" %}
+      </div>
+      <div style="grid-column: 1 / -1; display: flex; justify-content: center;">
+        <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center;">Submit</button>
+      </div>
+    </form>
+  </div>
 </div>
-</form>
-{% endif %}
 {% if salary_employee %}
 
-<div class="table-area mt-2">
-    <div class="right">
-     <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
-      <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
-    </div>
-    <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
+<div class="table-card" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-actions">
+    <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-printer"></i></button>
+  </div>
+  <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
         <table class="table" id="tbl_absent_export">
             <thead>
               <tr>
@@ -271,7 +150,7 @@
             </tbody>
         </table>
     </div>
-  </div>
+</div>
 {% endif %}
 
 {% endblock MainContent %}

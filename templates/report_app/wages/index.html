@@ -38,6 +38,13 @@
   .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
   .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
   .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container { width: 100% !important; }
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  label .required::after { content: ' *'; color: red; font-weight: bold; }
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
@@ -46,53 +53,44 @@
 
 
 {% block MainContent %}
-<div class="table-card">
-    
-    {% if request.user.is_superuser == True %}
+
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    {% if request.user.is_superuser %}
     {% include 'report_app/multiple_employee_monthly_report/super_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
     {% include 'report_app/multiple_employee_monthly_report/mother_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
     {% include 'report_app/multiple_employee_monthly_report/sister_admin_forms.html' %}
+    {% elif request.user.user_type == 'Branch' %}
+    <form method="post" id="personForm" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="{{ search_form.department.id_for_label }}" class="form-label"><span class="required">Department</span></label>
+        {% render_field search_form.department class="form-control form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ search_form.designation.id_for_label }}" class="form-label"><span class="required">Designation</span></label>
+        {% render_field search_form.designation class="form-control form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ search_form.employee.id_for_label }}" class="form-label"><span class="required">Employee</span></label>
+        {% render_field search_form.employee class="form-control form-input" %}
+      </div>
+      <div style="grid-column: 4; display: flex; justify-content: flex-end;">
+        <button type="submit" class="add-btn" style="width: 80px; height: 38px; display: flex; align-items: center; justify-content: center;">Show</button>
+      </div>
+    </form>
     {% endif %}
-
-    {% if request.user.user_type == 'Branch' %}
-    <form method="post" id="personForm" data-cities-url="" novalidate>
-        {% csrf_token %}
-        <div class="table-header">
-          <div class="row">
-            <div class="col-md-2 fw-bold">
-              {{search_form.department|as_crispy_field }}
-            </div> 
-            <div class="col-md-2 fw-bold">
-              {{search_form.designation|as_crispy_field }}
-            </div> 
-            <div class="col-md-2 fw-bold">
-                {{search_form.employee|as_crispy_field }}
-              </div> 
-            <div class="col-md-1" style="margin-top: 31px;">
-              <button type="submit" class="add-btn">Show</button>
-            </div>
-          </div>
-        </div>
-      </form>
-    {% endif %}
+  </div>
 </div>
 {% if all_employee_dict %}
-  
-<div class="table-card">
-  <div class="right">
-   <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
-    <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
+
+<div class="table-card" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-actions">
+    <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-printer"></i></button>
   </div>
-<div>
-
-<div class="table-card">
-
   <div class="tables table-responsive m-0 p-0" id="employee-attendance-general-report-table-pdf">
     {% for employee in all_employee_dict %} 
 
@@ -209,8 +207,7 @@
   </div>
 
     {% endfor %}
-</div>
-</div>
+  </div>
 </div>
 {% endif %}
 {% endblock MainContent %}

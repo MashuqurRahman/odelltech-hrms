@@ -1,0 +1,220 @@
+﻿{% extends "base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<style>
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
+  }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .right { text-align: right !important; }
+</style>
+{% endblock Style %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Attendance Report{% endblock %}
+
+
+{% block MainContent %}
+<div class="table-card">
+  <div class="table-title">
+    <div class="row">
+      <div class="col-md-4">
+        <div class="depertment-name">
+          <h4>Daily Attendence Report</h4>
+        </div>
+      </div>
+      <div class="col-md-8">
+        
+      </div>
+    </div>
+  </div>
+  <!-- table-title -->
+    <div class="table-header">
+      <form method="post" id="personForm" data-cities-url="{% url 'load-designation' %}" novalidate>
+        {% csrf_token %}
+          <div class="row">
+            <div class="col-md-4">
+              {{search_form.mother_organization|as_crispy_field }}
+            </div> 
+            <div class="col-md-4">
+              {{search_form.sister_organization|as_crispy_field }}
+            </div> 
+            <div class="col-md-4">
+              {{search_form.branch|as_crispy_field }}
+            </div> 
+          </div>
+            <div class="row">
+              <div class="col-md-3">
+                {{search_form.department|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{search_form.designation|as_crispy_field }}
+              </div> 
+            <div class="col-md-2">
+                {{form.month|as_crispy_field }}
+            </div> 
+            <div class="col-md-2">
+                {{form.year|as_crispy_field }}
+            </div> 
+            </div>
+          <div class="col-md-1" style="margin-top: 38px;">
+            <button type="submit" class="add-btn">Show</button>
+          </div>
+        </div>
+      </form>
+  </div>
+  <!-- table-area  -->
+
+  {% if report_list %}
+<div class="right">
+      <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
+      <button type="button" id="employee-attendance-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button></div>
+    </div>
+        <!-- table-area  -->
+        <div class="table-card">
+        {{report_month}}
+          <div class="tables" id="employee-attendance-report-table-pdf">
+            {% if report_list %}
+            
+            <div>
+              <h3 style = 'text-align: center'>{{company_address.name_en}}</h3>
+              <h6 style = 'text-align: center'> {{ company_address.address }}</h6>
+            </div>
+            <div>
+              <h3>Daily Attendence {%if department %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Department 
+              </b> : {{department}})</small> {% endif %} {% if designation %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Designation</b> : {{designation}})</small> {% endif %} <small style = 'font-size: 15px;float:right;'>{{month_name}} {{year_name}}</small></h3>
+            </div>
+          
+          <table class="" id="attendance_report">
+
+              <thead>
+                <th style = 'text-align: center'>SL</th>
+                <th style = 'text-align: center'>Employee Code</th>
+                <th style = 'text-align: center'>Employee Name</th>
+                {% for report in day_of_month %}
+                <th style="width: 2%; text-align: center">{{forloop.counter}}</th>
+                {% endfor %}
+              </thead>
+
+              <tbody>    
+                {% for report in report_list %}
+                <tr>
+                <td style = 'text-align: center'>{{forloop.counter}}</td>
+                  {% for day in report %}
+                    <td style ='text-align: center'>{{day}}</td>
+                  {% endfor %}
+                </tr>
+                {% endfor %}
+              </tbody>
+
+            </table>
+            <small style = 'font-size: 15px;'> A = Absent, &nbsp P = Present, &nbsp PP = Partialy Present,  L = Late</small>
+          {% endif %}
+          </div>
+          </div>
+      </div>
+      <!-- table-area  -->
+      {% else %}
+
+    </div>
+  </div>
+</div>
+{% endif %}
+  
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}     
+{% endblock meassage %}
+{% block JS %}
+<script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+  function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('attendance_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('attendance_report.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+<script>
+$("#id_department").change(function () {
+  var url = $("#personForm").attr("data-cities-url"); 
+  var departmentId = $(this).val(); 
+  $.ajax({                       
+    url: url,                    
+    data: {
+      'departmentID': departmentId       
+    },
+    
+    success: function (data) { 
+        console.log('data : ' ,data)  
+      $("#id_designations").html(data);  
+      
+    }
+  });
+
+});
+function printDiv(divName) {
+ var originalContents = document.body.innerHTML
+ var printContents = document.getElementById(divName).innerHTML;
+ document.body.innerHTML = printContents;
+ window.print();
+ 
+ document.body.innerHTML = originalContents;
+
+}
+
+$('#id_department').attr("class","select2")
+
+
+$('#id_designations').attr("class","select2")
+</script>
+{% endblock JS%}
+
+

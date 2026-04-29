@@ -38,6 +38,11 @@
   .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
   .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
   .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
@@ -46,25 +51,22 @@
 
 
 {% block MainContent %}
-<div class="table-header bg-white">
-    
-    {% if request.user.is_superuser == True %}
-    {% include 'report_app/payroll_report/super_admin_forms.html' %}
-    {% endif %}
 
-    {% if request.user.user_type == 'Mother_Organization_admin' %}
-    {% include 'report_app/payroll_report/mother_admin_forms.html' %}
-    {% endif %}
+{% if request.user.is_superuser == True %}
+{% include 'report_app/payroll_report/super_admin_forms.html' %}
+{% endif %}
 
-    {% if request.user.user_type == 'Sister_Organization_admin' %}
-    {% include 'report_app/payroll_report/sister_admin_forms.html' %}
-    {% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+{% include 'report_app/payroll_report/mother_admin_forms.html' %}
+{% endif %}
 
-    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-    {% include 'report_app/payroll_report/branch_admin_forms.html' %}
-    {% endif %}
-  </div>
-</div>
+{% if request.user.user_type == 'Sister_Organization_admin' %}
+{% include 'report_app/payroll_report/sister_admin_forms.html' %}
+{% endif %}
+
+{% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+{% include 'report_app/payroll_report/branch_admin_forms.html' %}
+{% endif %}
 
 
 {% comment %} {% if salary_sheets %}
@@ -140,12 +142,14 @@
   </div>
 </div> {% endcomment %}
 
-<div class="table-area mt-2">
-    <div class="right">
-     <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
-      <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
+<div class="table-card">
+  <div class="table-header">
+    <div style="display: flex; justify-content: flex-end; gap: 8px;">
+      <button onclick="ExportToExcel('xlsx')" class="add-btn" style="padding: 0 12px;" title="Export to Excel"><i class="bi bi-file-earmark-excel"></i></button>
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="padding: 0 12px;" title="Print PDF"><i class="bi bi-printer"></i></button>
     </div>
-    <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
+  </div>
+  <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
 
         <table class="table data-table" id="tbl_absent_export">
             <thead>
@@ -293,11 +297,8 @@
               </tr>
             </tfoot>
         </table>
-    </div>
   </div>
-
-
-{% comment %} {% endif %}  {% endcomment %}
+</div>
 
 {% endblock MainContent %}
 {% block meassage %}
@@ -314,24 +315,20 @@
   var load_designation_url = "{% url 'ajax-load-designation' %}"
   var load_work_place_url = "{% url 'work-place-load' %}"
   
-  $("#id_branch").change(function () {
-    var branchId = $(this).val();  
-    $.ajax({                       
-      url: load_work_place_url,
-      
-      data: {
-        'branch': branchId   
-      },
-      success: function (data) { 
-        $("#id_work_place").html(data);  
-        }
-    }); 
+  $(document).ready(function() {
+    $("#id_work_place").select2({});
   });
 
-
-        $(document).ready(function() {
-    $("#id_work_place").select2({
-     
+  $("#id_branch").change(function () {
+    var branchId = $(this).val();
+    $.ajax({
+      url: load_work_place_url,
+      data: {
+        'branch': branchId
+      },
+      success: function (data) {
+        $("#id_work_place").select2('destroy').html(data).select2({});
+      }
     });
   });
   </script>

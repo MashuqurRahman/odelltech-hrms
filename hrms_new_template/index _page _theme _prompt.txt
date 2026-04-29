@@ -1,0 +1,295 @@
+Complete New Index Page Design Theme v2.0
+1. Overall Layout & Structure
+Form filters in <div class="table-card mb-3"> → <div class="table-header">
+Use {% load widget_tweaks %} with {% render_field %}
+All containers: width: 100%
+NEW: Centered max-width container: max-width: 1100px; margin: 0 auto 1.5rem auto;
+NEW: Conditionals use if/elif/elif/elif/endif (not separate if/endif blocks)
+2. Form Field Grid Layout
+4-column grid: display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+Each field in <div class="form-group"> wrapper
+Labels structure:
+
+<label for="{{ field.id_for_label }}" class="form-label">
+  <span class="required">Field Name</span>
+</label>
+Background: Light blue #CFE3E7 (form-input class)
+NEW - Required Fields: Red asterisk * auto-generated via CSS:
+
+.form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+label .required::after { content: ' *'; color: red; font-weight: bold; }
+Labels: 13px, weight 500, color #374151
+Labels inside form-label class for proper spacing
+NEW - Error Messages: Display validation errors:
+
+{% if field.errors %}<div class="errorlist">{{ field.errors }}</div>{% endif %}
+3. Select2 Dropdown Styling
+NEW CSS Fix: Prevent field collapse after AJAX:
+
+.select2-container { width: 100% !important; }
+Select2 initialization in JavaScript:
+
+$(document).ready(function() {
+  $("#id_field_name").select2({});
+});
+NEW - AJAX Cascading Fix: Use proper lifecycle management:
+
+$(document).on('change', "#id_parent_field", function () {
+  if(value) {
+    $.ajax({
+      url: ajax_url,
+      data: { 'parent': value },
+      success: function (data) {
+        try {
+          $("#id_child_field").select2('destroy');
+        } catch(e) {}
+        $("#id_child_field").html(data);
+        $("#id_child_field").select2({});
+      }
+    });
+  }
+});
+4. BUTTON POSITIONING LOGIC (Core Rule - UPDATED)
+Pattern A - Centered Below (If 4 fields fill last row):
+Last row has 4 complete fields → Button goes to NEXT ROW, CENTERED
+Grid spanning: grid-column: 1 / -1;
+Styling:
+
+<div style="grid-column: 1 / -1; display: flex; justify-content: center;">
+  <button type="submit" class="add-btn" style="width: 80px; height: 38px; display: flex; align-items: center; justify-content: center;">Show</button>
+</div>
+Pattern B - Inline at End (If last row has < 4 fields):
+Last row has < 4 complete fields → Button goes INLINE in same row
+Grid spanning: grid-column: 4; (4th column position)
+Styling:
+
+<div style="grid-column: 4; display: flex; justify-content: flex-end;">
+  <button type="submit" class="add-btn" style="width: 80px; height: 38px; display: flex; align-items: center; justify-content: center;">Show</button>
+</div>
+5. Button Styling (Universal)
+Height: 38px (matches form fields exactly)
+Width: 80px
+Padding: 0 (no padding)
+Text centered: display: flex; align-items: center; justify-content: center;
+Class: add-btn (green background button)
+Export/Print buttons (action buttons):
+
+<button onclick="ExportToExcel('xlsx')" class="add-btn" 
+  style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;">
+  <i class="bi bi-file-earmark-excel"></i>
+</button>
+6. Data Table Display Section
+Wrap in <div class="table-card" style="max-width: 1100px; margin: 0 auto;">
+NEW: <div class="table-actions"> for Export/Print buttons (flexbox aligned right)
+Use <div class="table-responsive-lg"> for table wrapper
+Use <table class="table data-table"> for main table
+NEW - Icons: Use Bootstrap Icons (bi-*):
+bi-file-earmark-excel (export)
+bi-printer (print)
+bi-pencil (edit)
+bi-trash (delete)
+bi-eye (view)
+bi-chevron-left (back)
+bi-plus-lg (add)
+7. Role-Based Form Filtering
+Use if/elif/elif/elif/endif structure based on user roles:
+
+
+{% if request.user.is_superuser %}
+  <!-- 6 fields: Mother Org, Sister Org, Branch, Month, Year, Status -->
+{% elif request.user.user_type == 'Mother_Organization_admin' %}
+  <!-- 5 fields: Sister Org, Branch, Month, Year, Status -->
+{% elif request.user.user_type == 'Sister_Organization_admin' %}
+  <!-- 4 fields: Branch, Month, Year, Status -->
+{% elif request.user.user_type == 'Branch' %}
+  <!-- 3 fields: Month, Year, Status -->
+{% endif %}
+8. Form Validation & Error Handling
+NEW: Display error messages below fields:
+
+.errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+.errorlist li { color: #d32f2f; font-size: 0.875rem; }
+NEW: Red border on error fields:
+
+.form-group.has-error .form-control { border-color: #d32f2f; }
+.form-group.has-error .form-select { border-color: #d32f2f; }
+Error display in template:
+
+{% if field.errors %}<div class="has-error">{% endif %}
+<!-- field render -->
+{% if field.errors %}<div class="errorlist">{{ field.errors }}</div></div>{% endif %}
+9. CSS Style Block (Complete)
+
+<style>
+  /* Form Input Backgrounds */
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  
+  /* Select Dropdowns */
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
+  }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  
+  /* Input Fields */
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  
+  /* Select2 Styling */
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  
+  /* Select2 Width Fix (AJAX) */
+  .select2-container { width: 100% !important; }
+  
+  /* Required Field Asterisks */
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  label .required::after { content: ' *'; color: red; font-weight: bold; }
+  
+  /* Error Messages */
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
+  
+  /* Utility */
+  .right { text-align: right !important; }
+</style>
+10. JavaScript Requirements
+
+<!-- Include Select2 initialization -->
+<script>
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+</script>
+
+<!-- Include Global AJAX Handlers -->
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %}"></script>
+
+<!-- Initialize Select2 for all dropdowns -->
+<script>
+  $(document).ready(function() {
+    $("#id_mother_organization").select2({});
+    $("#id_sister_organization").select2({});
+    $("#id_branch").select2({});
+    $("#id_department").select2({});
+    $("#id_designation").select2({});
+    $("#id_month").select2({});
+    $("#id_year").select2({});
+    $("#id_status").select2({});
+  });
+</script>
+11. HTML Structure Template
+
+{% extends "base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block Style %}
+<!-- CSS styles from section 9 -->
+{% endblock %}
+
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Page Title{% endblock %}
+
+{% block MainContent %}
+
+<!-- FORM SECTION -->
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    {% if request.user.is_superuser %}
+    <form method="POST" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <!-- 6 Fields (Mother Org, Sister Org, Branch, Department, Designation, Month) -->
+      <div style="grid-column: 1 / -1; display: flex; justify-content: center;">
+        <button type="submit" class="add-btn" style="width: 80px; height: 38px; display: flex; align-items: center; justify-content: center;">Show</button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Branch' %}
+    <form method="POST" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <!-- 3 Fields (Department, Designation, Month) -->
+      <div style="grid-column: 4; display: flex; justify-content: flex-end;">
+        <button type="submit" class="add-btn" style="width: 80px; height: 38px; display: flex; align-items: center; justify-content: center;">Show</button>
+      </div>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<!-- DATA TABLE SECTION -->
+{% if data_list %}
+<div class="table-card" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-actions">
+    <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="print-button" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-printer"></i></button>
+  </div>
+  <div class="table-responsive-lg" id="table-to-export">
+    <table class="table data-table">
+      <thead>
+        <tr>
+          <th>Column 1</th>
+          <th>Column 2</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in data_list %}
+        <tr>
+          <td>{{ item.field1 }}</td>
+          <td>{{ item.field2 }}</td>
+          <td>
+            <a href="#" class="action-link text-warning me-2" title="Edit"><i class="bi bi-pencil"></i></a>
+            <a href="#" class="action-link text-danger" title="Delete"><i class="bi bi-trash"></i></a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+{% endblock MainContent %}
+
+{% block JS %}
+<!-- JavaScript from section 10 -->
+{% endblock JS %}
+Key Changes Summary
+Feature	Old	New
+Container Structure	Old divs	table-card with max-width: 1100px
+Centering	Inline styles	margin: 0 auto
+Conditionals	Multiple if/endif	Single if/elif/elif/endif
+Field Rendering	as_crispy_field	{% render_field %}
+Required Fields	None	Red * asterisk
+Error Messages	None	Colored error text below field
+Select2 Dropdowns	Styling issues	Width 100% fix + AJAX lifecycle
+AJAX Cascading	Basic	destroy/html/select2 pattern
+Icons	Font Awesome	Bootstrap Icons (bi-*)
+Buttons	Various	Standardized 38px × 80px
+Button Position	Variable	Smart placement (A or B pattern)
+This is the Complete Design Theme v2.0 that all index pages should follow! ✅
+

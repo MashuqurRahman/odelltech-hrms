@@ -37,6 +37,12 @@
   .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
   .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
   .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container { width: 100% !important; }
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
@@ -45,156 +51,135 @@
 
 
 {% block MainContent %}
-{% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          EL Payment  Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-                {{form.mother_organization|as_crispy_field}}
-            </div>
-              <div class="col-md-4">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-                {{form.branch|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-4">
-              {{month_form.month|as_crispy_field}}
-            </div> 
 
-          </div>
-        </div> 
-   
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    {% if request.user.is_superuser %}
+    <form method="POST" id="personForm" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-group">
+        {% if form.mother_organization.errors %}<div class="has-error">{% endif %}
+        <label for="{{ form.mother_organization.id_for_label }}" class="form-label"><span class="required">Mother Organization</span></label>
+        {% render_field form.mother_organization class="form-control form-input" %}
+        {% if form.mother_organization.errors %}<div class="errorlist">{{ form.mother_organization.errors }}</div></div>{% endif %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Mother_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          EL Payment  Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{month_form.month|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{month_form.year|as_crispy_field}}
-            </div>
-          </div>
-        </div> 
-   
+      <div class="form-group">
+        {% if form.sister_organization.errors %}<div class="has-error">{% endif %}
+        <label for="{{ form.sister_organization.id_for_label }}" class="form-label"><span class="required">Sister Organization</span></label>
+        {% render_field form.sister_organization class="form-control form-input" %}
+        {% if form.sister_organization.errors %}<div class="errorlist">{{ form.sister_organization.errors }}</div></div>{% endif %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Sister_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          EL Payment  Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-            {{form.branch|as_crispy_field}}
-            </div>
-            <div class="col-md-4">
-              {{month_form.year|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      <div class="form-group">
+        {% if form.branch.errors %}<div class="has-error">{% endif %}
+        <label for="{{ form.branch.id_for_label }}" class="form-label"><span class="required">Branch</span></label>
+        {% render_field form.branch class="form-control form-input" %}
+        {% if form.branch.errors %}<div class="errorlist">{{ form.branch.errors }}</div></div>{% endif %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Branch' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          EL Payment  Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              {{month_form.month|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{month_form.year|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{month_form.status|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{form.working_place|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      <div class="form-group">
+        {% if month_form.month.errors %}<div class="has-error">{% endif %}
+        <label for="{{ month_form.month.id_for_label }}" class="form-label"><span class="required">Month</span></label>
+        {% render_field month_form.month class="form-control form-input" %}
+        {% if month_form.month.errors %}<div class="errorlist">{{ month_form.month.errors }}</div></div>{% endif %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
+      <div style="grid-column: 1 / -1; display: flex; justify-content: center;">
+        <button type="submit" class="add-btn" style="width: 80px; height: 38px; display: flex; align-items: center; justify-content: center;">Submit</button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
+    <form method="POST" id="personForm" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-group">
+        {% if form.sister_organization.errors %}<div class="has-error">{% endif %}
+        <label for="{{ form.sister_organization.id_for_label }}" class="form-label"><span class="required">Sister Organization</span></label>
+        {% render_field form.sister_organization class="form-control form-input" %}
+        {% if form.sister_organization.errors %}<div class="errorlist">{{ form.sister_organization.errors }}</div></div>{% endif %}
+      </div>
+      <div class="form-group">
+        {% if form.branch.errors %}<div class="has-error">{% endif %}
+        <label for="{{ form.branch.id_for_label }}" class="form-label"><span class="required">Branch</span></label>
+        {% render_field form.branch class="form-control form-input" %}
+        {% if form.branch.errors %}<div class="errorlist">{{ form.branch.errors }}</div></div>{% endif %}
+      </div>
+      <div class="form-group">
+        {% if month_form.month.errors %}<div class="has-error">{% endif %}
+        <label for="{{ month_form.month.id_for_label }}" class="form-label"><span class="required">Month</span></label>
+        {% render_field month_form.month class="form-control form-input" %}
+        {% if month_form.month.errors %}<div class="errorlist">{{ month_form.month.errors }}</div></div>{% endif %}
+      </div>
+      <div class="form-group">
+        {% if month_form.year.errors %}<div class="has-error">{% endif %}
+        <label for="{{ month_form.year.id_for_label }}" class="form-label"><span class="required">Year</span></label>
+        {% render_field month_form.year class="form-control form-input" %}
+        {% if month_form.year.errors %}<div class="errorlist">{{ month_form.year.errors }}</div></div>{% endif %}
+      </div>
+      <div style="grid-column: 1 / -1; display: flex; justify-content: center;">
+        <button type="submit" class="add-btn" style="width: 80px; height: 38px; display: flex; align-items: center; justify-content: center;">Submit</button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
+    <form method="POST" id="personForm" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-group">
+        {% if form.branch.errors %}<div class="has-error">{% endif %}
+        <label for="{{ form.branch.id_for_label }}" class="form-label"><span class="required">Branch</span></label>
+        {% render_field form.branch class="form-control form-input" %}
+        {% if form.branch.errors %}<div class="errorlist">{{ form.branch.errors }}</div></div>{% endif %}
+      </div>
+      <div class="form-group">
+        {% if month_form.year.errors %}<div class="has-error">{% endif %}
+        <label for="{{ month_form.year.id_for_label }}" class="form-label"><span class="required">Year</span></label>
+        {% render_field month_form.year class="form-control form-input" %}
+        {% if month_form.year.errors %}<div class="errorlist">{{ month_form.year.errors }}</div></div>{% endif %}
+      </div>
+      <div class="form-group">
+        {% if month_form.month.errors %}<div class="has-error">{% endif %}
+        <label for="{{ month_form.month.id_for_label }}" class="form-label"><span class="required">Month</span></label>
+        {% render_field month_form.month class="form-control form-input" %}
+        {% if month_form.month.errors %}<div class="errorlist">{{ month_form.month.errors }}</div></div>{% endif %}
+      </div>
+      <div style="grid-column: 1 / -1; display: flex; justify-content: center;">
+        <button type="submit" class="add-btn" style="width: 80px; height: 38px; display: flex; align-items: center; justify-content: center;">Submit</button>
+      </div>
+    </form>
+    {% elif request.user.user_type == 'Branch' %}
+    <form method="POST" id="personForm" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;" enctype="multipart/form-data" autocomplete="off" novalidate>
+      {% csrf_token %}
+      <div class="form-group">
+        {% if month_form.month.errors %}<div class="has-error">{% endif %}
+        <label for="{{ month_form.month.id_for_label }}" class="form-label"><span class="required">Month</span></label>
+        {% render_field month_form.month class="form-control form-input" %}
+        {% if month_form.month.errors %}<div class="errorlist">{{ month_form.month.errors }}</div></div>{% endif %}
+      </div>
+      <div class="form-group">
+        {% if month_form.year.errors %}<div class="has-error">{% endif %}
+        <label for="{{ month_form.year.id_for_label }}" class="form-label"><span class="required">Year</span></label>
+        {% render_field month_form.year class="form-control form-input" %}
+        {% if month_form.year.errors %}<div class="errorlist">{{ month_form.year.errors }}</div></div>{% endif %}
+      </div>
+      <div class="form-group">
+        {% if month_form.status.errors %}<div class="has-error">{% endif %}
+        <label for="{{ month_form.status.id_for_label }}" class="form-label"><span class="required">Status</span></label>
+        {% render_field month_form.status class="form-control form-input" %}
+        {% if month_form.status.errors %}<div class="errorlist">{{ month_form.status.errors }}</div></div>{% endif %}
+      </div>
+      <div class="form-group">
+        {% if form.working_place.errors %}<div class="has-error">{% endif %}
+        <label for="{{ form.working_place.id_for_label }}" class="form-label"><span class="required">Working Place</span></label>
+        {% render_field form.working_place class="form-control form-input" %}
+        {% if form.working_place.errors %}<div class="errorlist">{{ form.working_place.errors }}</div></div>{% endif %}
+      </div>
+      <div style="grid-column: 1 / -1; display: flex; justify-content: center;">
+        <button type="submit" class="add-btn" style="width: 80px; height: 38px; display: flex; align-items: center; justify-content: center;">Submit</button>
+      </div>
+    </form>
+    {% endif %}
+  </div>
 </div>
-</form>
-{% endif %}
 {% if department_temp %}
-<div class="table-header">
-  <div class="right">
-    <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
-    <button type="button" id="employee-payroll-salary-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
+<div class="table-card" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-actions">
+    <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="employee-payroll-salary-report-pdf-button" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-printer"></i></button>
   </div>
   <div class="table-responsive-lg" >
     <div id="employee-payroll-salary-report-table-pdf" id="page" >
@@ -321,7 +306,6 @@
     </div>
   </div>
 </div>
-</div>
 {% endif %} 
 {% endblock MainContent %}
 {% block meassage %}
@@ -340,10 +324,15 @@
 <script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
 <script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
 <script>
-    $("#id_date").attr("type", "date");
-    $( document ).ready(function() {    
-      $('select').select2();
-  });
+    $(document).ready(function() {
+      $("#id_mother_organization").select2({});
+      $("#id_sister_organization").select2({});
+      $("#id_branch").select2({});
+      $("#id_month").select2({});
+      $("#id_year").select2({});
+      $("#id_status").select2({});
+      $("#id_working_place").select2({});
+    });
 
     function printDiv(divName) {
         var originalContents = document.body.innerHTML

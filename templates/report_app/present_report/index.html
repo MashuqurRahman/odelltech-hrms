@@ -1,8 +1,6 @@
 ﻿{% extends "base.html" %}
 {% load static %}
 {% load widget_tweaks %}
-{% load crispy_forms_tags %}
-
 
 {% block Style %}
 <style>
@@ -37,248 +35,218 @@
   .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
   .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
   .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
+
 {% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
 {% block PageHeader %}Present Report{% endblock %}
 
-
 {% block MainContent %}
-{% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-           Present Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-                {{form.mother_organization|as_crispy_field}}
-            </div>
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
 
-            <div class="col-md-3">
-              {{form.department|as_crispy_field}}
-            </div>
-            
-          </div>
-          <div class="row">
-            <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{date_form.Work_place|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-              {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-dismissible fade show {% if message.tags %}alert-{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}danger{% else %}{{ message.tags }}{% endif %}{% endif %}" role="alert">{{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
-</div>
-</form>
+  {% endfor %}
 {% endif %}
-{% if request.user.user_type == 'Mother_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-           Present Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
 
-            <div class="col-md-3">
-              {{form.department|as_crispy_field}}
-            </div>
-              <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-3">
-              {{date_form.Work_place|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-              {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Sister_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-           Present Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
+<!-- Filter Section -->
+<div class="table-card mb-3">
+  <div class="table-header">
+    <form method="post" id="personForm" novalidate>
+      {% csrf_token %}
 
-            <div class="col-md-3">
-              {{form.department|as_crispy_field}}
-            </div>
-              <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{date_form.Work_place|as_crispy_field}}
-            </div> 
+      {% if request.user.is_superuser == True %}
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
+          {% render_field form.mother_organization class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+          {% render_field form.sister_organization class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+          {% render_field form.branch class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+          {% render_field form.department class="form-select form-input" %}
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-top:16px; align-items: flex-end;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+          {% render_field form.designation class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
+          {% render_field date_form.Work_place class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Date</label>
+          {% render_field date_form.date class="form-control form-input" %}
+        </div>
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Submit</button>
+      </div>
+      {% elif request.user.user_type == 'Mother_Organization_admin' %}
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+          {% render_field form.sister_organization class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+          {% render_field form.branch class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+          {% render_field form.department class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+          {% render_field form.designation class="form-select form-input" %}
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-top:16px; align-items: flex-end;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
+          {% render_field date_form.Work_place class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Date</label>
+          {% render_field date_form.date class="form-control form-input" %}
+        </div>
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Submit</button>
+      </div>
+      {% elif request.user.user_type == 'Sister_Organization_admin' %}
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+          {% render_field form.branch class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+          {% render_field form.department class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+          {% render_field form.designation class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
+          {% render_field date_form.Work_place class="form-select form-input" %}
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-top:16px; align-items: flex-end;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Date</label>
+          {% render_field date_form.date class="form-control form-input" %}
+        </div>
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Submit</button>
+      </div>
+      {% elif request.user.user_type == 'Branch' %}
+      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
+          {% render_field form.department class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
+          {% render_field form.designation class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
+          {% render_field date_form.Work_place class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Date</label>
+          {% render_field date_form.date class="form-control form-input" %}
+        </div>
+      </div>
+      <div style="margin-top:16px; text-align:center;">
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Submit</button>
+      </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
 
-          </div>
-          <div class="row">
-            <div class="col-md-3">
-              {{date_form.date|as_crispy_field}}
-            </div> 
-          
-          </div>
-        </div> 
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Branch' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-           Present Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-              {{form.department|as_crispy_field}}
-            </div>
-              <div class="col-md-3">
-              {{form.designation|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{date_form.date|as_crispy_field}}
-            </div> 
-  
-            <div class="col-md-3">
-              {{date_form.Work_place|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
-      </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
+<!-- Data Table Section -->
 {% if all_absent_list %}
-
-<div class="table-area mt-2">
-    <div class="right">
-     <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
-      <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
-    </div>
-    <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
-        <div>
-            <h3 style = 'text-align: center'>{{ company_info.name_en }}</h3>
-            <h5 style = 'text-align: center'>{{ company_info.address_details }}</h5>
-            <p style = 'text-align: right'><span>{{report_month}}</span> <span>{{report_year}}{{eid_bonus_list.created_date}}</span></p>
-          </div>
-          <h3>Present Report
-            {% comment %} <small style = 'font-size: 15px; float: right'>{% if department %} {{department}} {% endif %} {% if designation %}  &nbsp - &nbsp {{designation}}{% endif %}</small> </h4> <small style = 'font-size: 15px; float: right; padding-right: 0px;'>{{year}} &nbsp-&nbsp {{month}}</small></h3> {% endcomment %}
-          
-            <small style = 'font-size: 15px; text-transform: capitalize;'>{% if department %}(<b> Department 
-            </b> : {{department}})</small> {% endif %} {% if designation %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Designation</b> : {{designation}})</small> {% endif %}
-            {% if from_date %} <small style = 'font-size: 15px; float: right'>{{from_date}}</small> {% endif %}</h3>
-        <table class="table data-table" id="tbl_absent_export">
-            <thead>
-              <tr>
-                <th class="text-center">SL No</th>
-                <th>Employee</th>
-                <th>Employee Code</th>
-                <th>Department</th>
-                <th>Designation</th>
-                <th>Work Place</th>
-                <th>In Time</th>
-                <th>Out Time</th>
-              </tr>
-            </thead>
-            <tbody>
-            {% for in_out in all_absent_list  %}
-                <tr>
-                  <td class="text-center">{{forloop.counter}}</td>
-                  <td>{{ in_out.0 }}</td>
-                  <td>{{ in_out.1 }}</td>
-                  <td>{{ in_out.2 }}</td>
-                  <td>{{ in_out.3}}</td>
-                   <td>{{ in_out.4}}</td>
-                   <td>
-                   {% for report in in_out.5  %}
-                   {{report.1.in_time |time:'h:i a'}}
-                   {% endfor %}
-                    </td>
-                   <td>{% for report in in_out.5  %}
-                    {{report.1.out_time |time:'h:i a'}}
-                    {% endfor %}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+<div class="table-card">
+  <div class="table-header">
+    <div class="table-actions">
+      <button onclick="ExportToExcel('xlsx')" class="add-btn" style="padding: 0 12px;" title="Export to Excel"><i class="bi bi-file-earmark-excel"></i></button>
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="padding: 0 12px;" title="Print PDF"><i class="bi bi-printer"></i></button>
     </div>
   </div>
+  <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
+    <div style="display: none;">
+      <h3 style="text-align: center">{{ company_info.name_en }}</h3>
+      <h5 style="text-align: center">{{ company_info.address_details }}</h5>
+      <p style="text-align: right"><span>{{report_month}}</span> <span>{{report_year}}{{eid_bonus_list.created_date}}</span></p>
+      <h3>Present Report</h3>
+      <small style="font-size: 15px; text-transform: capitalize;">{% if department %}(<b>Department</b>: {{department}}){% endif %} {% if designation %}<b>Designation</b>: {{designation}}{% endif %}</small>
+      {% if from_date %}<small style="font-size: 15px; float: right">{{from_date}}</small>{% endif %}
+    </div>
+    <table class="table data-table" id="tbl_absent_export">
+      <thead>
+        <tr>
+          <th class="text-center">SL No</th>
+          <th>Employee</th>
+          <th>Employee Code</th>
+          <th>Department</th>
+          <th>Designation</th>
+          <th>Work Place</th>
+          <th>In Time</th>
+          <th>Out Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if not all_absent_list %}<tr><td colspan="8" class="text-center py-4 text-muted">No data found</td></tr>{% endif %}
+        {% for in_out in all_absent_list %}
+        <tr>
+          <td class="text-center">{{forloop.counter}}</td>
+          <td>{{ in_out.0 }}</td>
+          <td>{{ in_out.1 }}</td>
+          <td>{{ in_out.2 }}</td>
+          <td>{{ in_out.3}}</td>
+          <td>{{ in_out.4}}</td>
+          <td>
+            {% for report in in_out.5 %}
+            {{report.1.in_time |time:'h:i a'}}
+            {% endfor %}
+          </td>
+          <td>
+            {% for report in in_out.5 %}
+            {{report.1.out_time |time:'h:i a'}}
+            {% endfor %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="table-card">
+  <div class="table-responsive-lg">
+    <table class="table data-table">
+      <tbody>
+        <tr><td colspan="8" class="text-center py-4 text-muted">No data found</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 {% endif %}
 {% endblock MainContent %}
 {% block meassage %}

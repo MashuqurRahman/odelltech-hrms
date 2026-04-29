@@ -49,64 +49,120 @@ function SweetDelete(e,href){
   
   
   
-  $("#id_mother_organization").change(function () { 
-      var mother_organizationId = $(this).val();  
-      $.ajax({                       
-      url: load_sister_organization_url,
-      
-      data: {
-          'mother_organization': mother_organizationId   
-      },
-      success: function (data) { 
-          $("#id_sister_organization").html(data);  
+  $(document).on('change', "#id_mother_organization", function () {
+      var mother_organizationId = $(this).val();
+      console.log('Mother org changed to:', mother_organizationId);
+      if(mother_organizationId) {
+        console.log('Loading sister organizations from:', load_sister_organization_url);
+        $.ajax({
+          url: load_sister_organization_url,
+          type: 'GET',
+          data: {
+            'mother_organization': mother_organizationId
+          },
+          success: function (data) {
+            console.log('Sister organizations loaded:', data);
+            try {
+              $("#id_sister_organization").select2('destroy');
+            } catch(e) {
+              console.log('Select2 destroy error:', e);
+            }
+            $("#id_sister_organization").html(data);
+            $("#id_sister_organization").select2({});
+          },
+          error: function(xhr, status, error) {
+            console.log('Error loading sister organizations:', error, xhr.status, xhr.responseText);
           }
-      });
+        });
+      }
   });
   
   
   
-  $("#id_sister_organization").change(function () {
-      var sister_organizationId = $(this).val();  
-      $.ajax({                       
-        url: load_branch_organization_url,
-        
-        data: {
-          'sister_organization': sister_organizationId   
-        },
-        success: function (data) { 
-          $("#id_branch").html(data);  
+  $(document).on('change', "#id_sister_organization", function () {
+      var sister_organizationId = $(this).val();
+      console.log('Sister org changed to:', sister_organizationId);
+      if(sister_organizationId) {
+        console.log('Loading branches from:', load_branch_organization_url);
+        $.ajax({
+          url: load_branch_organization_url,
+          type: 'GET',
+          data: {
+            'sister_organization': sister_organizationId
+          },
+          success: function (data) {
+            console.log('Branches loaded:', data);
+            try {
+              $("#id_branch").select2('destroy');
+            } catch(e) {
+              console.log('Select2 destroy error:', e);
+            }
+            $("#id_branch").html(data);
+            $("#id_branch").select2({});
+          },
+          error: function(xhr, status, error) {
+            console.log('Error loading branches:', error, xhr.status, xhr.responseText);
           }
-      }); 
+        });
+      }
   });
-  
-  
-  $("#id_branch").change(function () {
-    var branchId = $(this).val();  
-    $.ajax({                       
-      url: load_department_url,
-      
-      data: {
-        'branch': branchId   
-      },
-      success: function (data) { 
-        $("#id_department").html(data);  
-        }
-    }); 
-  });
-  
 
-  $("#id_department").change(function () {
-    var departmentId = $(this).val();  
-    $.ajax({                       
-      url: load_designation_url,
-      
-      data: {
-        'department': departmentId   
-      },
-      success: function (data) { 
-        $("#id_designation").html(data);  
+
+  $(document).on('change', "#id_branch", function () {
+    var branchId = $(this).val();
+    console.log('Branch changed to:', branchId);
+    if(branchId) {
+      console.log('Loading departments from:', load_department_url);
+      $.ajax({
+        url: load_department_url,
+        type: 'GET',
+        data: {
+          'branch': branchId
+        },
+        success: function (data) {
+          console.log('Departments loaded:', data);
+          try {
+            $("#id_department").select2('destroy');
+          } catch(e) {
+            console.log('Select2 destroy error:', e);
+          }
+          $("#id_department").html(data);
+          $("#id_department").select2({});
+        },
+        error: function(xhr, status, error) {
+          console.log('Error loading departments:', error, xhr.status, xhr.responseText);
         }
-    }); 
+      });
+    }
+  });
+
+
+  $(document).on('change', "#id_department", function () {
+    var departmentId = $(this).val();
+    console.log('Department changed to:', departmentId);
+    if(departmentId) {
+      console.log('Loading designations from:', load_designation_url);
+      $.ajax({
+        url: load_designation_url,
+        type: 'GET',
+        data: {
+          'department': departmentId
+        },
+        success: function (data) {
+          console.log('Designations loaded:', data);
+          try {
+            $("#id_designation").select2('destroy');
+          } catch(e) {
+            console.log('Select2 destroy error:', e);
+          }
+          $("#id_designation").html(data);
+          $("#id_designation").select2({});
+        },
+        error: function(xhr, status, error) {
+          console.log('Error loading designations:', error, xhr.status, xhr.responseText);
+        }
+      });
+    }
   });
   
 

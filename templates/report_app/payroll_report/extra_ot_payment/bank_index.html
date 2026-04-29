@@ -39,6 +39,11 @@
   .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
   .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
   .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
@@ -47,33 +52,22 @@
 
 
 {% block MainContent %}
-<div class="table-title bg-white">
-    <!-- <div class="table-title"> -->
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h3>Extra Payment Bank Sheet</h3>
-          </div>
-        </div>
-      <!-- </div> -->
-    </div>
-    {% if request.user.is_superuser == True %}
-    {% include 'report_app/payroll_report/extra_ot_payment/super_admin_forms.html' %}
-    {% endif %}
 
-    {% if request.user.user_type == 'Mother_Organization_admin' %}
-    {% include 'report_app/payroll_report/extra_ot_payment/mother_admin_forms.html' %}
-    {% endif %}
+{% if request.user.is_superuser == True %}
+{% include 'report_app/payroll_report/extra_ot_payment/super_admin_forms.html' %}
+{% endif %}
 
-    {% if request.user.user_type == 'Sister_Organization_admin' %}
-    {% include 'report_app/payroll_report/extra_ot_payment/sister_admin_forms.html' %}
-    {% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+{% include 'report_app/payroll_report/extra_ot_payment/mother_admin_forms.html' %}
+{% endif %}
 
-    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
-    {% include 'report_app/payroll_report/extra_ot_payment/branch_admin_forms.html' %}
-    {% endif %}
-  </div>
-</div>
+{% if request.user.user_type == 'Sister_Organization_admin' %}
+{% include 'report_app/payroll_report/extra_ot_payment/sister_admin_forms.html' %}
+{% endif %}
+
+{% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+{% include 'report_app/payroll_report/extra_ot_payment/branch_admin_forms.html' %}
+{% endif %}
 
 {% if salary_sheets %}
 <div class="table-header">
@@ -159,17 +153,17 @@
   });
 
   $("#id_branch").change(function () {
-    var branchId = $(this).val();  
-    $.ajax({                       
+    var branchId = $(this).val();
+    $.ajax({
       url: load_work_place_url,
-      
+
       data: {
-        'branch': branchId   
+        'branch': branchId
       },
-      success: function (data) { 
-        $("#id_work_place").html(data);  
+      success: function (data) {
+        $("#id_work_place").select2('destroy').html(data).select2();
         }
-    }); 
+    });
   });
   function printDiv(divName) {
     var originalContents = document.body.innerHTML

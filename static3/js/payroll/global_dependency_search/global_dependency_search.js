@@ -49,80 +49,124 @@ function SweetDelete(e,href){
   
   
   
-  $("#id_mother_organization").change(function () { 
-      var mother_organizationId = $(this).val();  
-      $.ajax({                       
-      url: load_sister_organization_url,
-      
-      data: {
-          'mother_organization': mother_organizationId   
-      },
-      success: function (data) { 
-          $("#id_sister_organization").html(data);  
+  $("#id_mother_organization").change(function () {
+      var mother_organizationId = $(this).val();
+      if(mother_organizationId) {
+        $.ajax({
+          url: load_sister_organization_url,
+          type: 'GET',
+          data: {
+            'mother_organization': mother_organizationId
+          },
+          success: function (data) {
+            try {
+              $("#id_sister_organization").select2('destroy');
+            } catch(e) {}
+            $("#id_sister_organization").html(data);
+            $("#id_sister_organization").select2({});
+          },
+          error: function() {
+            console.log('Error loading sister organizations');
           }
-      });
+        });
+      }
   });
-  
-  
-  
+
+
+
   $("#id_sister_organization").change(function () {
-      var sister_organizationId = $(this).val();  
-      $.ajax({                       
-        url: load_branch_organization_url,
-        
-        data: {
-          'sister_organization': sister_organizationId   
-        },
-        success: function (data) { 
-          $("#id_branch").html(data);  
+      var sister_organizationId = $(this).val();
+      if(sister_organizationId) {
+        $.ajax({
+          url: load_branch_organization_url,
+          type: 'GET',
+          data: {
+            'sister_organization': sister_organizationId
+          },
+          success: function (data) {
+            try {
+              $("#id_branch").select2('destroy');
+            } catch(e) {}
+            $("#id_branch").html(data);
+            $("#id_branch").select2({});
+          },
+          error: function() {
+            console.log('Error loading branches');
           }
-      }); 
+        });
+      }
   });
-  
-  
+
+
   $("#id_branch").change(function () {
-    var branchId = $(this).val();  
-    $.ajax({                       
-      url: load_department_url,
-      
-      data: {
-        'branch': branchId   
-      },
-      success: function (data) { 
-        console.log(data);
-        $("#id_department").html(data);  
+    var branchId = $(this).val();
+    if(branchId) {
+      $.ajax({
+        url: load_department_url,
+        type: 'GET',
+        data: {
+          'branch': branchId
+        },
+        success: function (data) {
+          console.log(data);
+          try {
+            $("#id_department").select2('destroy');
+          } catch(e) {}
+          $("#id_department").html(data);
+          $("#id_department").select2({});
+        },
+        error: function() {
+          console.log('Error loading departments');
         }
-    }); 
+      });
+    }
   });
-  
 
   $("#id_department").change(function () {
-    var departmentId = $(this).val();  
-    $.ajax({                       
-      url: load_designation_url,
-      
-      data: {
-        'department': departmentId   
-      },
-      success: function (data) { 
-        console.log(data);
-        $("#id_designation").html(data);  
+    var departmentId = $(this).val();
+    if(departmentId) {
+      $.ajax({
+        url: load_designation_url,
+        type: 'GET',
+        data: {
+          'department': departmentId
+        },
+        success: function (data) {
+          console.log(data);
+          try {
+            $("#id_designation").select2('destroy');
+          } catch(e) {}
+          $("#id_designation").html(data);
+          $("#id_designation").select2({});
+        },
+        error: function() {
+          console.log('Error loading designations');
         }
-    }); 
+      });
+    }
   });
 
-
   $("#id_designation").change(function () {
-    var designationtId = $(this).val();  
-    $.ajax({                       
-      url: load_employee_url,
-      data: {
-        'designationId': designationtId   
-      },
-      success: function (data) { 
-        $("#id_employee").html(data);  
+    var designationtId = $(this).val();
+    if(designationtId) {
+      $.ajax({
+        url: load_employee_url,
+        type: 'GET',
+        data: {
+          'designationId': designationtId
+        },
+        success: function (data) {
+          try {
+            $("#id_employee").select2('destroy');
+          } catch(e) {}
+          $("#id_employee").html(data);
+          $("#id_employee").select2({});
+        },
+        error: function() {
+          console.log('Error loading employees');
         }
-    }); 
+      });
+    }
   });
   
   

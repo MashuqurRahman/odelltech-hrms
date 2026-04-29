@@ -1,0 +1,172 @@
+﻿{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+  <title>SalarySheets Report</title>
+{% endblock title %}
+{% load widget_tweaks %}
+{% block Style %}
+<style>
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
+  }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .right { text-align: right !important; }
+</style>
+{% endblock Style %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Leefte New Employee{% endblock %}
+
+
+{% block MainContent %}
+<div class="table-header bg-white">
+    
+    {% if request.user.is_superuser == True %}
+    {% include 'report_app/payroll_report/super_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    {% include 'report_app/payroll_report/mother_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% include 'report_app/payroll_report/sister_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    {% include 'report_app/payroll_report/branch_admin_forms.html' %}
+    {% endif %}
+  </div>
+</div>
+
+
+{% if salary_sheets %}
+
+<div class="table-header">
+  <div class="right">
+    <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="employee-payroll-salary-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
+  </div>
+
+  <div class="table-responsive-lg" >
+    <div id="employee-payroll-salary-report-table-pdf">
+      <div>
+        <h3 style = 'text-align: center'>{{ sister_organization }}</h3>
+        <h5 style = 'text-align: center'>{{ branch }}</h5>
+        <h6 style = 'text-align: center'>{{ branch.address_details }}</h6>
+      </div>
+      <h3>Salary Sheet Report 
+         <small style = 'font-size: 15px; float: right'>{% if department %} {{department}} {% endif %} {% if designation %}  &nbsp - &nbsp {{designation}}{% endif %}</small> </h4> <small style = 'font-size: 15px; float: right; padding-right: 0px;'>{{year}} &nbsp-&nbsp {{month}}</small></h3> 
+    
+      <table class="table data-table" id="actual_salary_sheet_report">
+        <thead>
+          <tr>
+            <th class="text-center">SL No</th>
+            <th class="">Name </th>
+            <th class="">Department</th>
+            <th class="">Designation</th>
+            <th class="">Work Place</th>
+            <th class="">Code</th>
+            <th class="">Grade</th>
+            <th class="text-center">Gross Salary</th>
+            <th class="text-center">Basic</th>
+            <th class="text-center">Late Penalty</th>
+            <th class="text-center">Absent Penalty</th>
+            <th class="text-center">Over Time</th>
+            <th class="text-center">Attendance Bonus</th>
+            <th class="text-center">Stamp</th>
+            <th class="text-center">Payable Tk</th>
+            
+          </tr>
+        </thead>
+        <tbody>
+          {% for salary_sheet in salary_sheets %}
+          <tr>
+            <td class="text-center">{{ forloop.counter }}</td>
+            <td class="">{{salary_sheet.salary_sheet.employee.name_en}}</td>
+            <td class="">{{salary_sheet.salary_sheet.employee.department}}</td>
+            <td class="">{{salary_sheet.salary_sheet.employee.designation.name_en}}</td>
+            <td class="">{{salary_sheet.work_place}}</td>
+            <td class="">{{salary_sheet.salary_sheet.employee.employee_code}}</td>
+            <td class="">{{salary_sheet.salary_sheet.employee.grade}}</td>
+            <td class="text-center">{{salary_sheet.salary_sheet.gross_salary}}</td>
+            <td class="text-center">{{salary_sheet.salary_sheet.basic}}</td>
+            <td class="text-center">{{salary_sheet.late_penalty_amount|floatformat:2}}</td>
+            <td class="text-center">{{salary_sheet.absent_penalty_amount|floatformat:2}}</td>
+            <td class="text-center">{{salary_sheet.salary_sheet.over_time_payable_taka}}</td>
+            <td class="text-center">{{salary_sheet.attendance_bonus}}</td>
+            <td class="text-center">{{salary_sheet.stamp}}</td>
+            <td class="text-center">{{salary_sheet.total_salary |floatformat:2}}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+
+{% endif %} 
+
+{% endblock MainContent %}
+{% block meassage %}
+                 
+{% endblock meassage %}
+{% block JS %}
+
+<script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+      function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('actual_salary_sheet_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('actual_salary_sheet_report.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+
+{% endblock JS%}
+

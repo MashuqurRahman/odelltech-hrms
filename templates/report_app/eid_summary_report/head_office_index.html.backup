@@ -1,0 +1,338 @@
+﻿{% extends "base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+{% load crispy_forms_tags %}
+{% block title %}
+<title> Eid Bonus Summary Head Office </title>
+
+{% endblock title %}
+{% block Style %}
+<style>
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
+  }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .right { text-align: right !important; }
+</style>
+{% endblock Style %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Eid Summary Report{% endblock %}
+
+
+{% block MainContent %}
+{% if request.user.is_superuser == True %}
+  <div class="table-card">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Eid Bonus Summary Report</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          
+        </div>
+      </div>
+    </div>
+    <!-- table-title -->
+      <div class="table-header">
+        <form method="post" id="personForm" novalidate>
+          {% csrf_token %}
+            <div class="row">
+              <div class="col-md-4">
+                {{search_form.mother_organization|as_crispy_field }}
+              </div> 
+              <div class="col-md-4">
+                {{search_form.sister_organization|as_crispy_field }}
+              </div> 
+              <div class="col-md-4">
+                {{search_form.branch|as_crispy_field }}
+              </div> 
+            </div>
+              <div class="row">
+              <div class="col-md-3">
+                  {{form.eid_name|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                  {{form.year|as_crispy_field }}
+              </div> 
+              <div class="col-md-1" style="margin-top: 32px;">
+                <button type="submit" class="add-btn">Show</button>
+              </div>
+              </div>
+          </div>
+        </form>
+    </div>
+  {% endif %}
+  {% if request.user.user_type == 'Mother_Organization_admin'%}
+  <div class="table-card">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Eid Bonus Summary  Report</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          
+        </div>
+      </div>
+    </div>
+    <!-- table-title -->
+      <div class="table-header">
+        <form method="post" id="personForm" novalidate>
+          {% csrf_token %}
+            <div class="row">
+              <div class="col-md-4">
+                {{search_form.sister_organization|as_crispy_field }}
+              </div> 
+              <div class="col-md-4">
+                {{search_form.branch|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{form.eid_name|as_crispy_field }}
+            </div> 
+            </div>
+              <div class="row">
+              <div class="col-md-3">
+              {{form.category|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                  {{form.year|as_crispy_field }}
+              </div> 
+              <div class="col-md-1" style="margin-top: 32px;">
+                <button type="submit" class="add-btn">Show</button>
+              </div>
+              </div>
+       
+          </div>
+        </form>
+    </div>
+  {% endif %}
+   {% if request.user.user_type == 'Branch'%}
+  <div class="table-card">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Eid Bonus Summary Report</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          
+        </div>
+      </div>
+    </div>
+    <!-- table-title -->
+      <div class="table-header">
+        <form method="post" id="personForm" novalidate>
+          {% csrf_token %}
+            <div class="row">
+              <div class="col-md-3">
+                {{search_form.eid_name|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+              {{search_form.year|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{search_form.category|as_crispy_field }}
+              </div>  
+              <div class="col-md-1" style="margin-top: 32px;">
+                <button type="submit" class="add-btn">Show</button>
+              </div>
+            </div>
+          </div>
+        </form>
+    </div>
+  {% endif %}
+  {% if request.user.user_type == 'Sister_Organization_admin'%}
+  <div class="table-card">
+    <div class="table-title">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h4>Eid Bonus  Summary Report</h4>
+          </div>
+        </div>
+        <div class="col-md-8">
+          
+        </div>
+      </div>
+    </div>
+    <!-- table-title -->
+      <div class="table-header">
+        <form method="post" id="personForm" novalidate>
+          {% csrf_token %}
+            <div class="row">
+              <div class="col-md-3">
+                {{search_form.branch|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{form.eid_name|as_crispy_field }}
+              </div> 
+              <div class="col-md-3">
+                {{search_form.category|as_crispy_field }}
+              </div>
+              <div class="col-md-3">
+              {{form.year|as_crispy_field }}
+              </div> 
+              <div class="col-md-1" style="margin-top: 32px;">
+                <button type="submit" class="add-btn">Show</button>
+              </div>
+            </div>
+          </div>
+        </form>
+    </div>
+  {% endif %}
+
+  <div class="table-header">
+    <div class="right">
+      <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
+      <button type="button" id="employee-payroll-salary-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
+    </div>
+
+
+  {% if grouped_data %}
+
+</table>
+    <div class="table-responsive-lg" >
+
+      <div id="employee-payroll-salary-report-table-pdf">
+        <div>
+          <h3 style = 'text-align: center'>{{ sister_organization_obj.name_en }}</h3>
+          <h6 style = 'text-align: center'>{{ sister_organization_obj.address_details }}</h6>
+        </div>
+        <h3>Eid Bonus Summary 
+           <small style = 'font-size: 15px; float: right'>{% if department %} {{department}} {% endif %} {% if designation %}  &nbsp - &nbsp {{designation}}{% endif %}</small> </h4> <small style = 'font-size: 15px; float: right; padding-right: 0px;'>
+           {% if eid_name == 'eid-al-fitr' %} Eid-Al-Fitr {% else %} Eid-Al-Adha{% endif %}
+             &nbsp-&nbsp {{year}}</small></h3> 
+      
+        <table class="table data-table" id="eid_bonus_report">
+          <thead>
+            <tr>
+ 
+              <th class="text-center">Unit Name</th>
+              <th class="text-center">Salary Account</th>
+              <th class="text-center">Manpower</th>
+              <th class="text-center">Gross Salary</th>
+              <th class="text-center">Eid Bonus</th>
+              
+              
+            </tr>
+          </thead>
+          <tbody>
+            {% for branch, items in grouped_data.items %}
+            <tr>
+            
+
+                <td  class="text-center" rowspan="{{ items|length }}">{{ branch }}</td>
+                {% for item in items %}
+                    {% if not forloop.first %}</tr><tr>{% endif %}
+                    
+                    {% if item.Department == 'Sub Total' %}
+                    <td class="fw-bold text-center">{{ item.Department }}</td>
+                    <td class="fw-bold text-center">{{ item.manpower }}</td>
+                    <td class="fw-bold text-center">{{ item.dept_gross }}</td>
+                    <td class="fw-bold text-center"> {{ item.eid_Bonus }}</td>
+                    {% else %}  
+                    <td class="text-center">{{ item.Department.working_place }}</td>
+                    
+                    <td class="text-center">{{ item.manpower }}</td>
+                    <td class="text-center">{{ item.dept_gross }}</td>
+                    <td class="text-center"> {{ item.eid_Bonus }}</td>
+                    {% endif %}
+                {% endfor %}
+                
+            </tr>
+        {% endfor %}
+  
+  
+            <tr>
+              <td class="fw-bold text-center"  colspan = "2" > Grand Total</td>
+              <td class="fw-bold text-center">{{grand_manpower}}</td>
+              <td class="fw-bold text-center">{{grand_gross}}</td>
+              <td class="fw-bold text-center">{{grand_eid_bonus}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  
+  {% endif %}
+  
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}               
+{% endblock meassage %}
+{% block JS %}
+<script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+     function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('eid_bonus_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('eid_bonus_report.' + (type || 'xlsx')));
+        }
+
+  $(document).ready(function() {
+    $("#id_eid_name").select2({
+     
+    });
+  });
+
+    $(document).ready(function() {
+    $("#id_category").select2({
+     
+    });
+  });
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+
+
+{% endblock JS%}
+
+

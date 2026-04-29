@@ -20,6 +20,7 @@
   .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
   input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
   input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container { width: 100% !important; }
   .select2-container--default .select2-selection--single {
     background-color: #CFE3E7 !important;
     border: 1px solid #CFE3E7 !important;
@@ -33,10 +34,18 @@
     color: #374151 !important;
     padding: 0 !important;
     line-height: 1.5 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
   .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
   .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
   .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
+$required_css
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
@@ -45,171 +54,132 @@
 
 
 {% block MainContent %}
-{% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          Increment Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-                {{form.mother_organization|as_crispy_field}}
-            </div>
-              <div class="col-md-4">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-                {{form.branch|as_crispy_field}}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-4">
-              {{month_form.month|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{month_form.year|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{month_form.status|as_crispy_field}}
-            </div> 
 
-          </div>
-        </div> 
-   
+{% if request.user.is_superuser == True %}
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;">
+      {% csrf_token %}
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
+        {% render_field form.mother_organization class="form-select form-input" %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Mother_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          Increment Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{month_form.month|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{month_form.year|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{month_form.status|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+        {% render_field form.sister_organization class="form-select form-input" %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Sister_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          Increment Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-            {{form.branch|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-              {{month_form.year|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-              {{month_form.month|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-              {{month_form.status|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field form.branch class="form-select form-input" %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Branch' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-          Increment Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-4">
-              {{month_form.month|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{month_form.year|as_crispy_field}}
-            </div> 
-            <div class="col-md-4">
-              {{month_form.status|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field month_form.month class="form-select form-input" %}
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field month_form.year class="form-select form-input" %}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Status</label>
+        {% render_field month_form.status class="form-select form-input" %}
+      </div>
+      <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center;">Submit</button>
+    </form>
+  </div>
 </div>
-</form>
+
+{% elif request.user.user_type == 'Mother_Organization_admin' %}
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;">
+      {% csrf_token %}
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+        {% render_field form.sister_organization class="form-select form-input" %}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field form.branch class="form-select form-input" %}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field month_form.month class="form-select form-input" %}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field month_form.year class="form-select form-input" %}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Status</label>
+        {% render_field month_form.status class="form-select form-input" %}
+      </div>
+      <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center;">Submit</button>
+    </form>
+  </div>
+</div>
+
+{% elif request.user.user_type == 'Sister_Organization_admin' %}
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;">
+      {% csrf_token %}
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+        {% render_field form.branch class="form-select form-input" %}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field month_form.month class="form-select form-input" %}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field month_form.year class="form-select form-input" %}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Status</label>
+        {% render_field month_form.status class="form-select form-input" %}
+      </div>
+      <div style="grid-column: 1 / -1; display: flex; justify-content: center;">
+        <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center;">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% elif request.user.user_type == 'Branch' %}
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;">
+      {% csrf_token %}
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Month</label>
+        {% render_field month_form.month class="form-select form-input" %}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+        {% render_field month_form.year class="form-select form-input" %}
+      </div>
+      <div style="display:flex; flex-direction:column; gap:4px;">
+        <label style="font-size:13px; font-weight:500; color:#374151;">Status</label>
+        {% render_field month_form.status class="form-select form-input" %}
+      </div>
+      <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center;">Submit</button>
+    </form>
+  </div>
+</div>
+
 {% endif %}
 {% if department_temp%}
 
-<div class="table-area mt-2">
+<div class="table-card" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-header">
     <div class="right">
       <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
       <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
     </div>
-    <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
+  </div>
+  <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
         <div>
             <h3 style = 'text-align: center'>{{ company_info.name_en }}</h3>
             <h5 style = 'text-align: center'>{{ company_info.address_details }}</h5>
@@ -290,8 +260,8 @@
                  </tr>
               </tbody>
         </table>
-    </div>
   </div>
+</div>
 {% endif %}
 {% endblock MainContent %}
 {% block meassage %}
@@ -310,9 +280,13 @@
 <script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
 <script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
 <script>
-    $("#id_date").attr("type", "date");
     $(document).ready(function() {
-      $("#id_status").select2();
+      $("#id_mother_organization").select2({});
+      $("#id_sister_organization").select2({});
+      $("#id_branch").select2({});
+      $("#id_month").select2({});
+      $("#id_year").select2({});
+      $("#id_status").select2({});
     });
     function printDiv(divName) {
         var originalContents = document.body.innerHTML

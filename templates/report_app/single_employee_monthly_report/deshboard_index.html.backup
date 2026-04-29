@@ -1,0 +1,229 @@
+﻿{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+  <title> Single Employee Attendance Report</title>
+{% endblock title %}
+{% load widget_tweaks %}
+{% block Style %}
+<style>
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
+  }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .right { text-align: right !important; }
+</style>
+{% endblock Style %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Single Employee Monthly Report{% endblock %}
+
+
+{% block MainContent %}
+<div class="table-card">
+    
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+      {% csrf_token %}
+      <div class="table-header">
+        <div class="row">
+          <div class="col-md-3 fw-bold">
+            {{year_wise_form.month|as_crispy_field }}
+          </div> 
+          <div class="col-md-3 fw-bold">
+              {{year_wise_form.year|as_crispy_field }}
+            </div> 
+          <div class="col-md-1" style="margin-top: 31px;">
+            <button type="submit" class="add-btn">Show</button>
+          </div>
+        </div>
+      </div>
+    </form>
+</div>
+
+{% if report_dict %}
+<div class="table-card">
+  <div class="right">
+   <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
+  </div>
+<div>
+<div class="table-card">
+  <div class="tables table-responsive m-0 p-0" id="employee-attendance-general-report-table-pdf">
+    <div>
+      <h4 class="m-0 p-0" style = 'text-align: center'>{{ employee.branch }}</h4>
+      <h6 class="m-0 p-0"  style = 'text-align: center'>{{ employee.branch.address_details }}</h6>
+    </div>
+    <div class="m-auto" style="width: 95%;">
+        {% comment %} <div class="table-title"> {% endcomment %}
+         <div class="row">
+             <div class="col-md-12">
+              <h5 class="job_card"><span class="fw-bold me-2">Name:  </span>{{employee.name_en}} &nbsp;<span class="fw-bold me-2">ID:</span>{{employee.employee_code}}&nbsp; <span class="fw-bold me-2">Line:</span>{{employee.work_place}}&nbsp; <span class="fw-bold me-2">Designation:</span>{{employee.designation}} &nbsp; <span class="fw-bold me-2">Department:</span>{{employee.department}} &nbsp; <span class="fw-bold me-2">Joining Date:</span> {{employee.joining_date}} </h5>
+                {% comment %} <h5><span class="fw-bold me-2">Employee Code:</span>{{employee.employee_code}}</h5>
+                <h5><span class="fw-bold me-2">Designation:</span>{{employee.designation}}</h5> {% endcomment %}
+             </div>
+        {% comment %} </div> {% endcomment %}
+    </div>
+
+    <div>
+      <h6 class="job_card">Single Employee Monthly Attendance Report {%if department %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Department 
+      </b> : {{department}})</small> {% endif %} {% if designation %} <small style = 'font-size: 15px; text-transform: capitalize;'>(<b>Designation</b> : {{designation}})</small> {% endif %}
+      {% if month %} <small style = 'font-size: 15px; float: right'>{{month}} &nbsp-&nbsp {{year}}</small> {% endif %}</h6>
+    </div>
+    <table class="table table1 table-striped table-hover" id="single_employee_attendance_report">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th style = 'text-align: center'>Status</th>
+            <th class="text-center">In Time</th>
+            <th class="text-center">Out Time</th>
+            <th class="text-center">Over Time</th>
+            <th class="text-center">Shift</th>
+            {% if request.user.is_superuser == True %}
+            <th class="text-center">created_by </th>
+            <th class="text-center">updated_by</th>
+            <th class="text-center">input_method</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody>
+        {% for report in report_dict %}
+        
+          <tr>
+            <td  style="line-height:10px !important; " >{{report.1.date}}</td>
+            <td class="text-center">{{report.1.status}}</td>
+            <td class="text-center">{{report.1.in_time |time:'h:i a'}}</td>
+            <td class="text-center">{{report.1.out_time |time:'h:i a'}}</td>
+            {% if employee.over_time == 'Eligible' %} 
+            <td class="text-center">{{report.1.over_time}}</td>
+            {% else %}
+             <td class="text-center"></td>
+            {% endif %}
+            <td class="text-center">{{report.1.shift}}</td>
+            {% if request.user.is_superuser == True %}
+            <td class="text-center">{{report.1.created_by}}</td>
+            <td class="text-center">{{report.1.updated_by}}</td>
+            <td class="text-center">{{report.1.input_method}}</td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+        
+        <tr>
+            
+            <td colspan="5" class="fw-bold text-center"><b> Present : {{present}} <b> &nbsp;  &nbsp; <b> Leave : {{total_leave}} <b> &nbsp;  &nbsp; Holiday:  {{total_holiday}}<b> &nbsp;  &nbsp;<b> Absent:  {{total_absent}}<b> &nbsp;  &nbsp; <b><b>Total Present:  {{total_present}}<b></td>
+            <td  class="text-center fw-bold">Total Over Time: 
+                  {% if employee.over_time == 'Eligible' %} 
+                  {{total_OT}}
+                  {% else %}
+                  0.0
+                  {% endif %}
+
+             </td>
+            {% if request.user.is_superuser == True %}
+            <td colspan="3"> </td>
+            {% endif %}
+        </tr>
+
+        <tr>
+            {% if request.user.is_superuser == True %}
+            <td colspan="4" class="text-bold">CL : {% for date in leave_type_date.CL %} {{date}}, {% endfor %}</td>
+            <td colspan="5" class="text-bold"> SL : {% for date in leave_type_date.SL %} {{date}}, {% endfor %}</td>
+            {% else %}
+            <td colspan="3" class="text-bold">CL : {% for date in leave_type_date.CL %} {{date}}, {% endfor %}</td>
+            <td colspan="3" class="text-bold"> SL : {% for date in leave_type_date.SL %} {{date}}, {% endfor %}</td>
+            {% endif %}
+        </tr>
+        <tr>
+            {% if request.user.is_superuser == True %}
+            <td colspan="4" class="text-bold">ML : {% for date in leave_type_date.ML %} {{date}}, {% endfor %}</td>
+            <td colspan="5" class="text-bold"> OL : {% for date in leave_type_date.OL %} {{date}}, {% endfor %} </td>
+            {% else %}
+            <td colspan="3" class="text-bold">ML : {% for date in leave_type_date.ML %} {{date}}, {% endfor %}</td>
+            <td colspan="3" class="text-bold"> OL : {% for date in leave_type_date.OL %} {{date}}, {% endfor %} </td>
+            {% endif %}
+        </tr>
+        <tr>
+            {% if request.user.is_superuser == True %}
+            <td colspan="4" class="text-bold">Unpaid Leave : {% for date in leave_type_date.UL %} {{date}}, {% endfor %}</td>
+            <td colspan="5" class="text-bold"> EL : {% for date in leave_type_date.EL %} {{date}}, {% endfor %} </td>
+             {% else %}
+            <td colspan="3" class="text-bold">Unpaid Leave : {% for date in leave_type_date.UL %} {{date}}, {% endfor %}</td>
+            <td colspan="3" class="text-bold"> EL : {% for date in leave_type_date.EL %} {{date}}, {% endfor %} </td>
+            {% endif %}
+        </tr>
+        
+
+
+        </tbody>
+    </table>
+        
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}       
+{% endblock meassage %}
+{% block JS %}
+
+<script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
+
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+  var load_employee_url = "{% url 'designation-wise-employee-load' %}"
+  var load_emp = "{% url 'employee-load' %}"
+  
+
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('single_employee_attendance_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('Daily_Attendance_report.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/include_employee.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+
+{% endblock JS%}
+
+

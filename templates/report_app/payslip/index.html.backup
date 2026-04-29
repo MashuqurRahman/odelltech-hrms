@@ -1,0 +1,426 @@
+﻿{% extends "base.html" %}
+{% load static %}
+{% load widget_tweaks %}
+{% load crispy_forms_tags %}
+
+
+{% block Style %}
+<style>
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
+  }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .right { text-align: right !important; }
+</style>
+{% endblock Style %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Payslip{% endblock %}
+
+
+{% block MainContent %}
+{% if request.user.is_superuser == True %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+            Payslip
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    {{form.mother_organization|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{form.sister_organization|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                    {{form.branch|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{form.department|as_crispy_field}}
+                </div> 
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    {{form.designation|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                {{date_form.month|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                {{date_form.year|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                {{form.work_place|as_crispy_field}}
+            </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="add-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Mother_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+               Payslip
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    {{form.sister_organization|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                    {{form.branch|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{form.department|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                    {{form.designation|as_crispy_field}}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                {{date_form.month|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                {{date_form.year|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                {{form.work_place|as_crispy_field}}
+            </div> 
+            </div>
+        </div> 
+   
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="add-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Sister_Organization_admin' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+             Payslip
+          </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3">
+                    {{form.branch|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{form.department|as_crispy_field}}
+                </div> 
+                <div class="col-md-3">
+                    {{form.designation|as_crispy_field}}
+                </div>
+                <div class="col-md-3">
+                    {{date_form.month|as_crispy_field}}
+                </div> 
+            </div>
+            <div class="row">
+            <div class="col-md-3">
+              {{date_form.year|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{form.work_place|as_crispy_field}}
+            </div> 
+          </div>
+        </div> 
+      </div>
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="add-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+{% if request.user.user_type == 'Branch' %}
+<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
+  {% csrf_token %}
+  <div class="accordion-item">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0 fw-bold"> 
+             Payslip
+          </h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3">
+                {{branch_admin_form.department|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+                {{branch_admin_form.designation|as_crispy_field}}
+            </div>
+            <div class="col-md-3">
+                {{date_form.month|as_crispy_field}}
+            </div> 
+            <div class="col-md-3">
+              {{date_form.year|as_crispy_field}}
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+                {{branch_admin_form.work_place|as_crispy_field}}
+            </div> 
+           
+          </div>
+        </div> 
+
+        
+      </div>
+  
+      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
+        <div class="col-md-12" style="text-align: center;" >
+            <button type="submit" class="add-btn" >Submit</button>
+        </div>
+    </div>
+</div>
+</form>
+{% endif %}
+
+{% if payslip_temp %}
+<div class="mt-2">
+    <div class="right">
+     <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
+    </div>
+    <div id="employee-attendance-general-report-table-pdf" id="tbl_absent_export">
+        {% for temp in payslip_temp  %}
+        <div class="page_setup ms-3 mt-2">
+            <div class="page-left b mt-3 ms-2">
+                <div>
+                    <div class="company">
+                    <h6 class="text-center heading"  style="font-size:12px;font-weight: bold;">{{company_info.name_bn}}</h6>
+                    <p class="text-center sub-heading ">পে-স্লিপ  &nbsp {{temp.19}}</p>
+                    </div>
+                    <div class="month_payslip text-end">
+                        <p class="sub-heading">মাস:{{month_format}}</p>
+                        <p class="sub-heading">মোট দিন :{{month_num_days}}</p>
+                        {% comment %} <p class="sub-heading">মোট দিন :{{temp.3}} {{month_num_days}}</p> {% endcomment %}
+                    </div>
+                </div>
+                <div class="pay-left" >
+                    <p class="sub-heading">আই ডি: {{temp.1}}&nbsp গ্রেড : {{temp.4}}</p>
+                    <p class="sub-heading">নাম: {{temp.0}}</p>
+                    <p class="sub-heading">মূল বেতন : {{temp.5}}</p>
+                </div>
+                <div class="pay-right" >
+                    <p class="payslip-body">পদবি :{{temp.2}} </p>
+                    <p class="payslip-body">রকেটে/ব্যাংক:
+                        {% if temp.21 != 'N/A' %}
+                        {{temp.21}}
+                        {% else %}
+                        {{temp.20}}
+                        {% endif %}
+                            </p>
+                        <p class="payslip-body">অর্জিত ছুটির টাকা  :{{temp.23}}</p>
+                    <div class="pay">
+                        <div style="float: right;">
+                                <p class="payslip-body">মেডিকেল: {{temp.9}} </p>
+                                <p class="payslip-body">যাতায়াত: {{temp.8}} </p>
+                        </div>
+                        <div>
+                                <p class="payslip-body">বাড়ি ভাড়া:{{temp.6}} </p>
+                                <p class="payslip-body">খাদ্য: {{temp.7}}</p>
+                        </div>
+                        
+                    </div>
+                </div>
+                <div class="pay-left mt-3" >
+                    <p class="sub-heading">মোট বেতন:{{temp.10}}</p>
+                    <p class="sub-heading">অনুপস্থিত : {{temp.11}} </p>
+                    <p class="sub-heading">উপস্থিতি : {{temp.12}} </p>
+                    <p class="sub-heading">বেতন বৃদ্ধি : {{temp.22}} </p>
+                    <p class="sub-heading">ও.টি ঘণ্টা : {{temp.13}} </p>
+                    <p class="sub-heading">ও.টি টাকা/ঘণ্টা :{{temp.14}}</p>
+                    <p class="sub-heading">মোট ও.টি টাকা: {{temp.15}} </p>
+                </div>
+                <div class="pay-right" >
+                    <p class="sub-heading">কর্তনের টাকা  : {{temp.18}}</p>
+                    <p class="sub-heading">হাজিরা বোনাস : {{temp.16}} </p>
+                    <p class="sub-heading mt-2">প্রদেয় টাকা : {{temp.17}} </p>
+                </div>
+                <div class="pay-right" >
+                    <p class="authority">কর্তৃপক্ষ </p>
+                    <p class="lebar">শ্রমিকের স্বাক্ষর  </p>
+                </div>
+            </div>
+            <div class="page-right b mt-3 ms-2">
+                <div>
+                    <div class="company">
+                    <h6 class="text-center heading"  style="font-size:12px;font-weight: bold;">{{company_info.name_bn}}</h6>
+                    <p class="text-center sub-heading ">পে-স্লিপ  &nbsp {{temp.19}}</p>
+                    </div>
+                    <div class="month_payslip text-end">
+                        {% comment %} <p class="sub-heading">মাস:{{month_format}}</p> {% endcomment %}
+                        <p class="sub-heading"><span style="border:1px solid black">{{temp.24}}</span>&nbsp&nbsp&nbspমাস:{{month_format}}</p>
+                        <p class="sub-heading">মোট দিন :{{month_num_days}} </p>
+                        {% comment %} <p class="sub-heading">মোট দিন :{{temp.3}}{{month_num_days}} </p> {% endcomment %}
+                    </div>
+                </div>
+                    <div class="pay-left" >
+                        <p class="sub-heading">আই ডি: {{temp.1}}&nbsp গ্রেড : {{temp.4}}</p>
+                        <p class="sub-heading">নাম: {{temp.0}}</p>
+                        <p class="sub-heading">মূল বেতন : {{temp.5}}</p>
+                    </div>
+                    <div class="pay-right" >
+                        <p class="payslip-body">পদবি :{{temp.2}} </p>
+                        <p class="payslip-body">রকেটে/ব্যাংক:
+                            {% if temp.21 != 'N/A' %}
+                            {{temp.21}}
+                            {% else %}
+                            {{temp.20}}
+                            {% endif %}
+                                </p>
+                            <p class="payslip-body">অর্জিত ছুটির টাকা  :{{temp.23}}</p>
+                        <div class="pay">
+                            <div style="float: right;">
+                                <p class="payslip-body">মেডিকেল: {{temp.9}} </p>
+                                <p class="payslip-body">যাতায়াত: {{temp.8}} </p>
+                            </div>
+                            <div>
+                                <p class="payslip-body">বাড়ি ভাড়া:{{temp.6}} </p>
+                                <p class="payslip-body">খাদ্য: {{temp.7}}</p>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <div class="pay-left mt-3" >
+                        <p class="sub-heading">মোট বেতন:{{temp.10}}</p>
+                        <p class="sub-heading">অনুপস্থিত : {{temp.11}} </p>
+                        <p class="sub-heading">উপস্থিতি : {{temp.12}} </p>
+                        <p class="sub-heading">বেতন বৃদ্ধি : {{temp.22}} </p>
+                        <p class="sub-heading">ও.টি ঘণ্টা : {{temp.13}} </p>
+                        <p class="sub-heading">ও.টি টাকা/ঘণ্টা :{{temp.14}}</p>
+                        <p class="sub-heading">মোট ও.টি টাকা: {{temp.15}} </p>
+                    </div>
+                    <div class="pay-right" >
+                        <p class="sub-heading">কর্তনের টাকা  : {{temp.18}} </p>
+                        <p class="sub-heading">হাজিরা বোনাস : {{temp.16}} </p>
+                        <p class="sub-heading mt-2">প্রদেয় টাকা : {{temp.17}} </p>
+                        <div class="pay-ri" >
+                            <p class="authority">কর্তৃপক্ষ </p>
+                            <p class="lebar">শ্রমিকের স্বাক্ষর  </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+    </div>
+  </div>
+  </div>
+{% endif %}
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}         
+{% endblock meassage %}
+{% block JS %}
+<script type=text/javascript>
+    var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+    var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+    var load_department_url = "{% url 'ajax-load-department' %}"
+    var load_designation_url = "{% url 'ajax-load-designation' %}"  
+    var load_work_place_url = "{% url 'work-place-load' %}"
+  
+  $(document).ready(function() {
+    $("#id_work_place").select2({
+     
+    });
+  });
+
+  $("#id_branch").change(function () {
+    var branchId = $(this).val();  
+    $.ajax({                       
+      url: load_work_place_url,
+      
+      data: {
+        'branch': branchId   
+      },
+      success: function (data) { 
+        $("#id_work_place").html(data);  
+        }
+    }); 
+  });
+</script>
+<script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
+
+<!-- <script src="{% static 'js/payroll/intime_outtime_missing/create.js' %} "></script> -->
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+<script>
+    $("#id_date").attr("type", "date");
+
+
+    function printDiv(divName) {
+        var originalContents = document.body.innerHTML
+        var printContents = document.getElementById(divName).innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+      }
+
+
+      
+    function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('tbl_absent_export');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('Absent_report.' + (type || 'xlsx')));
+        }
+</script>
+{% endblock JS %}
+

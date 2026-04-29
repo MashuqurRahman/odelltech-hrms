@@ -41,6 +41,11 @@
   .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
   .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
   .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
@@ -72,7 +77,7 @@
         {% render_field form.branch class="form-select form-input" %}
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
-        <button type="submit" class="add-btn" style="height:38px; padding:0 20px; margin-top:0 !important;">Show</button>
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center; margin-top:0 !important;">Show</button>
       </div>
     </form>
   </div>
@@ -83,8 +88,8 @@
 <div class="table-card">
   <div class="px-3 pb-3">
     <div class="mb-3" style="text-align: right;">
-      <button onclick="ExportToExcel('xlsx')" class="add-btn" style="height:38px; padding:0 20px; margin-right:8px;"><i class="bi bi-file-earmark-excel me-1"></i>Excel</button>
-      <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="height:38px; padding:0 20px;"><i class="bi bi-printer me-1"></i>Print</button>
+      <button onclick="ExportToExcel('xlsx')" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center; margin-right:8px;"><i class="bi bi-file-earmark-excel me-1"></i>Excel</button>
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;"><i class="bi bi-printer me-1"></i>Print</button>
     </div>
 
     <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">

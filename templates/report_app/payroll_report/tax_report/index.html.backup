@@ -1,0 +1,275 @@
+﻿
+{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+  <title>Tax Report</title>
+{% endblock title %}
+{% load widget_tweaks %}
+{% block Style %}
+<style>
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
+  }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .right { text-align: right !important; }
+</style>
+{% endblock Style %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Tax Report{% endblock %}
+
+
+{% block MainContent %}
+<div class="table-title bg-white">
+    <!-- <div class="table-title"> -->
+      <div class="row">
+        <div class="col-md-4">
+          <div class="depertment-name">
+            <h3>Tax Report</h3>
+          </div>
+        </div>
+      <!-- </div> -->
+    </div>
+    {% if request.user.is_superuser == True %}
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+        {% csrf_token %}
+        <div class="table-header">
+          <div>
+            <div class="row">
+              <div class="col-md-3 fw-bold">
+                {{search_form.mother_organization|as_crispy_field }}
+              </div> 
+              <div class="col-md-3 fw-bold">
+                {{search_form.sister_organization|as_crispy_field }}
+              </div> 
+              <div class="col-md-3 fw-bold">
+                {{search_form.branch|as_crispy_field }}
+              </div> 
+              <div class="col-md-3 fw-bold">
+                {{search_form.department|as_crispy_field }}
+              </div> 
+            </div>
+            <div class="row">
+      
+              <div class="col-md-2 fw-bold">
+                {{search_form.designation|as_crispy_field }}
+              </div> 
+              <div class="col-md-2 fw-bold">
+                {{year_month_wise_form.month|as_crispy_field }}
+              </div> 
+              <div class="col-md-2 fw-bold">
+                {{year_month_wise_form.year|as_crispy_field }}
+              </div> 
+              <div class="col-md-3 fw-bold">
+                {{search_form.work_place|as_crispy_field }}
+              </div> 
+              <div class="col-md-1" style="margin-top: 31px;">
+                <button type="submit" class="add-btn">Show</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    {% endif %}
+
+    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    <form method="post" id="personForm" data-cities-url="" novalidate>
+        {% csrf_token %}
+        <div class="table-header">
+          <div>
+            <div class="row">
+              <div class="col-md-3 fw-bold">
+                {{search_form.sister_organization|as_crispy_field }}
+              </div> 
+              <div class="col-md-3 fw-bold">
+                {{search_form.branch|as_crispy_field }}
+              </div> 
+    
+              <div class="col-md-3 fw-bold">
+                {{search_form.department|as_crispy_field }}
+              </div> 
+              <div class="col-md-3 fw-bold">
+                {{search_form.designation|as_crispy_field }}
+              </div> 
+            </div>
+            <div class="row">
+              <div class="col-md-3 fw-bold">
+                {{year_month_wise_form.month|as_crispy_field }}
+              </div> 
+              <div class="col-md-3 fw-bold">
+                {{year_month_wise_form.year|as_crispy_field }}
+              </div> 
+              <div class="col-md-3 fw-bold">
+                {{search_form.work_place|as_crispy_field }}
+              </div> 
+              <div class="col-md-1" style="margin-top: 31px;">
+                <button type="submit" class="add-btn">Show</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    {% endif %}
+
+    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% include 'report_app/payroll_report/sister_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    {% include 'report_app/payroll_report/branch_admin_forms.html' %}
+    {% endif %}
+  </div>
+</div>
+
+{% if salary_sheets %}
+<div class="table-header">
+  <div class="right">
+    <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="employee-payroll-salary-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
+  </div>
+  <div class="table-responsive-lg" >
+    <div id="employee-payroll-salary-report-table-pdf" id="page" >
+      <div>
+      </div>
+      <table class="table data-table" id="salary_sheet_report">
+        <thead>
+          <tr>
+            <th class="text-center" colspan = "6" > <h3 style = 'text-align: center'>{{ sister_organization }} &nbsp &nbsp <small style = 'font-size: 15px;'> {% if workplace %}{{workplace.working_place}}
+            {% endif %} 
+            {% if department %}{{department}}
+              
+            {% endif %}
+              </small></h3><br> <p style = 'font-size: 15px; text-align: center;margin-top:0px;'>Tax Report <small style = 'font-size: 15px; float: right; padding-right: 0px;'>{{year}} &nbsp-&nbsp {{month}}</small></h3></p></th>
+          </tr>
+
+          <tr>
+            <th class="text-center salary_th"> SL No</th>
+            <th class="text-center salary_th">Code </th>
+            <th class="text-center salary_th">Name </th>
+           
+            <th class="text-center salary_th">Account Number</th>
+            <th class="text-center salary_th">Gross Salary</th>
+            <th class="text-center salary_th">Tax</th>
+
+          </tr>
+        </thead>
+        <tbody>
+          {% for salary_sheet in salary_sheets%}
+            <tr>
+                <td class="text-center salaty_td">{{ forloop.counter }}</td>
+                <td class="text-center salaty_td">{%if salary_sheet.salary_sheet.employee.employee_code != None %}{{salary_sheet.salary_sheet.employee.employee_code}} {% else %} {{salary_sheet.salary_sheet.employee.auto_employee_code}} {% endif %}</td>
+                <td class="text-center salaty_td">{{salary_sheet.salary_sheet.employee.name_en}}</td>
+              
+               
+                <td class="text-center salaty_td">{{salary_sheet.salary_sheet.employee.bank_ac}}</td>
+                <td class="text-center salaty_td">{{salary_sheet.salary_sheet.gross_salary}}</td>
+                <td class="text-center salaty_td">
+                {% if salary_sheet.salary_sheet.tax == None %}
+                  0
+                  {% else %}
+                  {{salary_sheet.salary_sheet.tax}}
+                {% endif %}
+                   </td>
+            </tr>
+          {% endfor %}
+ 
+          <tr>
+            <td class="text-center fw-bold salaty_td" colspan = "4" > Total</td>
+    
+            <td class="text-center fw-bold salaty_td">{{total_gross}}</td>
+          
+           
+            <td class="text-center fw-bold">{{total_tax}}</td>
+            
+          </tr>
+        </tbody>
+        
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+{% endif %} 
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}    
+{% endblock meassage %}
+{% block JS %}
+
+<script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+  var load_work_place_url = "{% url 'work-place-load' %}"
+  
+  $(document).ready(function() {
+    $("#id_work_place").select2({
+     
+    });
+  });
+
+  $("#id_branch").change(function () {
+    var branchId = $(this).val();  
+    $.ajax({                       
+      url: load_work_place_url,
+      
+      data: {
+        'branch': branchId   
+      },
+      success: function (data) { 
+        $("#id_work_place").html(data);  
+        }
+    }); 
+  });
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+   function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('salary_sheet_report');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('tax_report.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+
+{% endblock JS%}
+
+

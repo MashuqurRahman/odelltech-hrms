@@ -1,0 +1,198 @@
+﻿{% extends "base.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block title %}
+  <title>Employee Report</title>
+{% endblock title %}
+{% load widget_tweaks %}
+{% block Style %}
+<style>
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
+  }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .right { text-align: right !important; }
+</style>
+{% endblock Style %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Line Wise Ot{% endblock %}
+
+
+{% block MainContent %}
+<div class="table-card">
+    
+    {% if request.user.is_superuser == True %}
+    {% include 'report_app/line_wise_ot/super_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    {% include 'report_app/line_wise_ot/mother_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% include 'report_app/line_wise_ot/sister_admin_forms.html' %}
+    {% endif %}
+
+    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    {% include 'report_app/line_wise_ot/branch_admin_forms.html' %}
+    {% endif %}
+    
+</div>
+
+{% if all_employee_dict %}
+{% comment %} {{report}} {% endcomment %}
+<div class="table-card">
+  <div class="right">
+   <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
+  </div>
+<div>
+<div class="table-card">
+  <div class="tables table-responsive m-0 p-0" id="employee-attendance-general-report-table-pdf">
+    <div>
+      <h4 class="m-0 p-0" style = 'text-align: center'>{{ branch }} <span>{{work_place.name_en}}</span></h4>
+      <h6 class="m-0 p-0"  style = 'text-align: center'>{{ branch.address_details }}</h6>
+    </div>
+    <div class="m-auto" style="width: 95%;">
+         <div class="row">
+             <div class="col-md-12">
+             </div>
+    </div>
+
+    <div>
+      <h6 >
+      {% if work_place %} <small style = 'font-size: 15px; float: right'>{{work_place.working_place}}</small> {% endif %}</h6> 
+    </div>
+    <table class="table table1 table-striped table-hover" id="single_employee_attendance_report">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th style = 'text-align: center'>ID</th>
+            <th style = 'text-align: center'>Name</th>
+            <th style = 'text-align: center'>Designation</th>
+            <th class="text-center">In</th>
+            <th class="text-center">Out</th>
+            <th class="text-center">WH</th>
+            <th class="text-center">OT</th>
+            <th class="text-center">status</th>
+   
+          </tr>
+        </thead>
+        <tbody>
+        {% for employee in all_employee_dict %} 
+        {% for temp in employee.1 %}
+        
+          <tr>
+            <td class="text-center">{{temp.1.date}}</td>
+            <td class="text-center">{{employee.0.employee_code}}</td>
+            <td class="text-center">{{employee.0.name_en}}</td>
+            <td class="text-center">{{employee.0.designation.name_en}}</td>
+            <td class="text-center">{{temp.1.in_time |time:'h:i'}}</td>
+            <td class="text-center">{{temp.1.out_time |time:'h:i'}}</td>
+            <td class="text-center">{{temp.1.Working_time}}</td>
+            {% if employee.0.over_time == 'Eligible' %} 
+            <td class="text-center">{{temp.1.over_time}}</td>
+            {% else %}
+             <td class="text-center"></td>
+            {% endif %}
+            <td class="text-center">{{temp.1.status}}</td>
+      
+          </tr>
+        {% endfor %}
+        {% endfor %}
+        <tr>
+        <td colspan="6" class="text-center"> Total OT:</td>
+        <td colspan="2" class="text-center">{{grand_ot}} </td>
+        </tr>
+        </tbody>
+    </table>
+        
+  </div>
+</div>
+
+{% endif %}
+
+{% endblock MainContent %}
+{% block meassage %}
+{% include 'notifications/notifications.html' %}     
+{% endblock meassage %}
+{% block JS %}
+
+<script src="{% static 'assets/plugins/xlsx/xlsx.full.min.js' %}"></script>
+
+<script type=text/javascript>
+  
+  var load_sister_organization_url = "{% url 'sister-organization-load' %}"
+  var load_branch_organization_url = "{% url 'load-branch-organization' %}"
+  var load_department_url = "{% url 'ajax-load-department' %}"
+  var load_designation_url = "{% url 'ajax-load-designation' %}"
+  var load_work_place_url = "{% url 'work-place-load' %}"
+  
+  $(document).ready(function() {
+    $("#id_work_place").select2({
+     
+    });
+  });
+
+  $("#id_branch").change(function () {
+    var branchId = $(this).val();  
+    $.ajax({                       
+      url: load_work_place_url,
+      
+      data: {
+        'branch': branchId   
+      },
+      success: function (data) { 
+        $("#id_work_place").html(data);  
+        }
+    }); 
+  });
+  function printDiv(divName) {
+    var originalContents = document.body.innerHTML
+    var printContents = document.getElementById(divName).innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+  }
+function ExportToExcel(type, fn, dl) {
+            var elt = document.getElementById('employee-attendance-general-report-table-pdf');
+            var wb = XLSX.utils.table_to_book(elt, { sheet: "sheet1" });
+            return dl ?
+                XLSX.write(wb, { bookType: type, bookSST: true, type: 'base64' }) :
+                XLSX.writeFile(wb, fn || ('OT Summary Report.' + (type || 'xlsx')));
+        }
+</script>
+
+<script src="{% static 'js/report_app/global_dependency_search/global_dependency_search.js' %} "></script>
+<script src="{% static 'js/report_app/general_attendance_report/general_attendance_report.js' %} "></script>
+
+{% endblock JS%}
+
+

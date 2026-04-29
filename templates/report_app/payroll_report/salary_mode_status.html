@@ -6,13 +6,50 @@
   <title>SalarySheets Report</title>
 {% endblock title %}
 {% load widget_tweaks %}
+{% block PageBackBtn %}<button class="back-btn" onclick="history.back()"><i class="bi bi-chevron-left"></i></button>{% endblock %}
+{% block PageHeader %}Salary Sheet Report{% endblock %}
 {% block Style %}
 
 {{form.media}}
 <style>
-  .right{
-    text-align: right !important;
+  .form-input { background: #CFE3E7 !important; border-color: #CFE3E7 !important; color: #374151 !important; }
+  .form-input:focus { background: #fff !important; box-shadow: none !important; border-color: #CFE3E7 !important; }
+  .form-select.form-input {
+    background-color: #CFE3E7 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    border-color: #CFE3E7 !important;
+    padding-right: 2.5rem !important;
   }
+  .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
+  input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container--default .select2-selection--single {
+    background-color: #CFE3E7 !important;
+    border: 1px solid #CFE3E7 !important;
+    border-radius: 0.375rem !important;
+    height: 38px !important;
+    padding: 0.375rem 0.75rem !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #374151 !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+  }
+  .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
+  .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
+  .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container { width: 100% !important; }
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
+  .right { text-align: right !important; }
   th.salary_th{
     width:20px !important;
     font-size: 12px !important;
@@ -50,44 +87,27 @@
 
 {% block MainContent %}
 
-
-<div class="contents">
-  <div class="table-title bg-white">
-    <!-- <div class="table-title"> -->
-      <div class="row">
-        <div class="col-md-6">
-          <div class="depertment-name">
-            <h3>Manual Salary Create Employee Report</h3>
-          </div>
-        </div>
-      <!-- </div> -->
-    </div>
-    {% if request.user.is_superuser == True %}
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    {% if request.user.is_superuser %}
     {% include 'report_app/payroll_report/super_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Mother_Organization_admin' %}
+    {% elif request.user.user_type == 'Mother_Organization_admin' %}
     {% include 'report_app/payroll_report/mother_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Sister_Organization_admin' %}
+    {% elif request.user.user_type == 'Sister_Organization_admin' %}
     {% include 'report_app/payroll_report/sister_admin_forms.html' %}
-    {% endif %}
-
-    {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
+    {% elif request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
     {% include 'report_app/payroll_report/branch_admin_forms.html' %}
     {% endif %}
   </div>
 </div>
 
 {% if salary_sheets %}
-<div class="contents">
-<div class="table-header">
-  <div class="right">
-    <button onclick="ExportToExcel('xlsx')" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
-    <button type="button" id="employee-payroll-salary-report-pdf-button" class="cus-btn" style="width:70px; height:30px"><i class="fa fa-print" style="font-size: 16px; color:#fff"></i></button>
+<div class="table-card" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-actions">
+    <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="employee-payroll-salary-report-pdf-button" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-printer"></i></button>
   </div>
-  <div class="tables table-responsive" >
+  <div class="table-responsive-lg" >
     <div id="employee-payroll-salary-report-table-pdf" id="page" >
       <div>
       </div>
@@ -241,7 +261,6 @@
       </table>
     </div>
   </div>
-</div>
 </div>
 {% endif %} 
 

@@ -1,0 +1,379 @@
+[
+  {
+    "url": "http://127.0.0.1:8000/report/absent-report/present-report/index/",
+    "folder": "present_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/present_report/index.html",
+    "view_function": "present_reports_index",
+    "view_file": "report_app/views/present_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/absent-report/problematic/index/",
+    "folder": "problematic",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/problematic/index.html",
+    "view_function": "problematic_attendance_index",
+    "view_file": "report_app/views/present_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/absent-report/absent-report/index/",
+    "folder": "absent_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/absent_report/index.html",
+    "view_function": "absent_reports_index",
+    "view_file": "report_app/views/absent_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/attendance-summary-report/attendance-summary-report/index/",
+    "folder": "absent_summary_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/absent_summary_report/index.html",
+    "view_function": "attendance_summary_reports_index",
+    "view_file": "report_app/views/attendance_summary_report_views.py",
+    "note": "Uses absent_summary_report template, not attendance_summary_report"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/daily-attendance/index/",
+    "folder": "daily_attendance_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/daily_attendance_report/index.html",
+    "view_function": "daily_attendence_report_index",
+    "view_file": "report_app/views/daily_attendance_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/working-hour-control/index/",
+    "folder": "working_hour_control_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/working_hour_control_report/index.html",
+    "view_function": "working_hour_control_report_index",
+    "view_file": "report_app/views/working_hour_control_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/working-hour-control/index/thu_to_fri/",
+    "folder": "working_hour_control_report",
+    "template_file": "thu_to_fri_index.html",
+    "full_path": "templates/report_app/working_hour_control_report/thu_to_fri_index.html",
+    "view_function": "working_hour_control_report_index_thu_to_fri",
+    "view_file": "report_app/views/working_hour_control_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/attendance-general/index/",
+    "folder": "attendance_general_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/attendance_general_report/index.html",
+    "view_function": "attendance_general_reports_index",
+    "view_file": "report_app/views/attedance_general_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/holiday-attendance/index/",
+    "folder": "holidays_attendance_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/holidays_attendance_report/index.html",
+    "view_function": "holidays_attendance_report_views",
+    "view_file": "report_app/views/holidays_attendance_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/ot-holder-employee-report/ot-holder-report/index/",
+    "folder": "ot_holder",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/ot_holder/index.html",
+    "view_function": "ot_holder_employee_reports_index",
+    "view_file": "report_app/views/ot_holder_employee_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/line-wise-ot/line-wise-ot-report/index/",
+    "folder": "line_wise_ot",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/line_wise_ot/index.html",
+    "view_function": "line_wise_ot_report_index",
+    "view_file": "report_app/views/line_wise_ot_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/line-wise-ot/line-wise-ot-summary-report/index/",
+    "folder": "line_wise_ot/summary",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/line_wise_ot/summary/index.html",
+    "view_function": "line_wise_ot_summary_report_index",
+    "view_file": "report_app/views/line_wise_ot_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/ot-summary-report/ot-summary-report/index/",
+    "folder": "ot_summary_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/ot_summary_report/index.html",
+    "view_function": "ot_summary_reports_index",
+    "view_file": "report_app/views/ot_summary_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/ot-holder-employee-report/highest-ot-holder-report/index/",
+    "folder": "highest_ot_holder",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/highest_ot_holder/index.html",
+    "view_function": "highest_ot_holder_report_index",
+    "view_file": "report_app/views/highest_ot_holder_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/monthly_attendance_multiple_employee/index/",
+    "folder": "multiple_employee_monthly_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/multiple_employee_monthly_report/index.html",
+    "view_function": "multiple_employee_monthly_attendence_reports_index",
+    "view_file": "report_app/views/multiple_employee_monthly_attendance_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/monthly-attendance-single-employee/index/",
+    "folder": "single_employee_monthly_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/single_employee_monthly_report/index.html",
+    "view_function": "single_employee_monthly_attendence_reports_index",
+    "view_file": "report_app/views/single_employee_monthly_attendance_report_view.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/monthly-attendance-single-employee/index/multiple/",
+    "folder": "single_employee_monthly_report",
+    "template_file": "multiple_index.html",
+    "full_path": "templates/report_app/single_employee_monthly_report/multiple_index.html",
+    "view_function": "single_employee_multiple_monthly_attendence_reports_index",
+    "view_file": "report_app/views/single_employee_monthly_attendance_report_view.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/today-absent-report/today-absent-report/index/",
+    "folder": "today_absent_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/today_absent_report/index.html",
+    "view_function": "today_absent_reports_index",
+    "view_file": "report_app/views/today_absent_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/attendance-summary-report/today-attendance-summary-report/index/",
+    "folder": "today_attendance_report",
+    "template_file": "summary_index.html",
+    "full_path": "templates/report_app/today_attendance_report/summary_index.html",
+    "view_function": "today_attendance_summary_reports_index",
+    "view_file": "report_app/views/attendance_summary_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/attendance-summary-report/today-depart-summary-report/index/",
+    "folder": "today_attendance_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/today_attendance_report/index.html",
+    "view_function": "today_attendance_summary_department_reports_index",
+    "view_file": "report_app/views/attendance_summary_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/payroll/salary-sheet/index/",
+    "folder": "payroll_report",
+    "template_file": "salary_sheet_report_index.html",
+    "full_path": "templates/report_app/payroll_report/salary_sheet_report_index.html",
+    "view_function": "salary_sheet_report_views",
+    "view_file": "report_app/views/salary_sheet_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/payroll/salary-sheet/index/mode/",
+    "folder": "payroll_report",
+    "template_file": "salary_mode_status.html",
+    "full_path": "templates/report_app/payroll_report/salary_mode_status.html",
+    "view_function": "salary_sheet_create_mode_report_views",
+    "view_file": "report_app/views/salary_sheet_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/payroll/leftee/salary-sheet/index/",
+    "folder": "payroll_report/leefte_new_employee",
+    "template_file": "salary_sheet_report_index.html",
+    "full_path": "templates/report_app/payroll_report/leefte_new_employee/salary_sheet_report_index.html",
+    "view_function": "leftee_salary_sheet_report_views",
+    "view_file": "report_app/views/salary_sheet_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/payroll/new-employee/salary-sheet/index/",
+    "folder": "payroll_report/leefte_new_employee",
+    "template_file": "salary_sheet_report_index.html",
+    "full_path": "templates/report_app/payroll_report/leefte_new_employee/salary_sheet_report_index.html",
+    "view_function": "new_employee_salary_sheet_report_views",
+    "view_file": "report_app/views/salary_sheet_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/payroll/actual/salary-sheet/index/",
+    "folder": "payroll_report",
+    "template_file": "actual_salary_sheet_report_index.html",
+    "full_path": "templates/report_app/payroll_report/actual_salary_sheet_report_index.html",
+    "view_function": "actual_salary_sheet_report_views",
+    "view_file": "report_app/views/salary_sheet_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/payroll/actual/salary-summary/index/",
+    "folder": "salary_summary_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/salary_summary_report/index.html",
+    "view_function": "salary_summary_report",
+    "view_file": "report_app/views/salary_summary_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/payroll/partial-salary-sheet/index/",
+    "folder": "payroll_report",
+    "template_file": "partial_salary_sheet_report_index.html",
+    "full_path": "templates/report_app/payroll_report/partial_salary_sheet_report_index.html",
+    "view_function": "partial_salary_sheet_report_views",
+    "view_file": "report_app/views/salary_sheet_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/payroll/tax/index/",
+    "folder": "payroll_report/tax_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/payroll_report/tax_report/index.html",
+    "view_function": "tax_report_views",
+    "view_file": "report_app/views/tax_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/eid-bonus/eid-bonus-report/index/",
+    "folder": "eid_bonus_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/eid_bonus_report/index.html",
+    "view_function": "eid_bonus_reports_index",
+    "view_file": "report_app/views/eid_bonus_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/attendance-bonus/attendance-bonus-report/index/",
+    "folder": "attendance_bonus_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/attendance_bonus_report/index.html",
+    "view_function": "attendance_bonus_reports_index",
+    "view_file": "report_app/views/attendance_bonus_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/night-bonus/night-bonus-report/index/",
+    "folder": "night_bonus_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/night_bonus_report/index.html",
+    "view_function": "night_bonus_reports_index",
+    "view_file": "report_app/views/night_bonus_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/leave-audit/index/",
+    "folder": "leave_audit_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/leave_audit_report/index.html",
+    "view_function": "leave_audit_report_views",
+    "view_file": "report_app/views/leave_audit_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/leave-balance/index/",
+    "folder": "single_leave_balance_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/single_leave_balance_report/index.html",
+    "view_function": "single_employee_leave_balance_reports_index",
+    "view_file": "report_app/views/single_employee_leave_balance_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/show-causes/index/",
+    "folder": "show_causes_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/show_causes_report/index.html",
+    "view_function": "show_causes_report_views",
+    "view_file": "report_app/views/show_causes_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/movement/index/",
+    "folder": "movement_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/movement_report/index.html",
+    "view_function": "movement_report_views",
+    "view_file": "report_app/views/movement_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/late-summary/index/",
+    "folder": "late_summary_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/late_summary_report/index.html",
+    "view_function": "late_summary_report_views",
+    "view_file": "report_app/views/late_summary_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/employee/index/",
+    "folder": "employee_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/employee_report/index.html",
+    "view_function": "employee_report_index",
+    "view_file": "report_app/views/employee_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/employee/new-employee-index/",
+    "folder": "new_employee_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/new_employee_report/index.html",
+    "view_function": "new_employee_report_index",
+    "view_file": "report_app/views/employee_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/employee/employee-salary-mode/",
+    "folder": "employee_report",
+    "template_file": "employee_salary_mode.html",
+    "full_path": "templates/report_app/employee_report/employee_salary_mode.html",
+    "view_function": "employee_salary_mode_report_index",
+    "view_file": "report_app/views/employee_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/employee/employee-skill/",
+    "folder": "employee_skill",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/employee_skill/index.html",
+    "view_function": "employee_skill_reports_index",
+    "view_file": "report_app/views/employee_skills_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/bank-salary-sheet/bank-salary-report/index/",
+    "folder": "bank_salary_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/bank_salary_report/index.html",
+    "view_function": "bank_salary_report",
+    "view_file": "report_app/views/bank_salary_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/payslip-report/payslip-report/index/",
+    "folder": "payslip",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/payslip/index.html",
+    "view_function": "payslip_reports_index",
+    "view_file": "report_app/views/payslip_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/resign-report/resing-employee-report/index/",
+    "folder": "resign_employee_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/resign_employee_report/index.html",
+    "view_function": "resign_employee_report_index",
+    "view_file": "report_app/views/resign_employee_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/increment-report/increment-report/index/",
+    "folder": "increment",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/increment/index.html",
+    "view_function": "increment_report_index",
+    "view_file": "report_app/views/increment_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/increment-report/increment-report/final/index/",
+    "folder": "increment",
+    "template_file": "final_index.html",
+    "full_path": "templates/report_app/increment/final_index.html",
+    "view_function": "increment_report_final_index",
+    "view_file": "report_app/views/increment_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/salary-costing/salary-costing-report/index/",
+    "folder": "salary_costing",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/salary_costing/index.html",
+    "view_function": "salary_costing_reports_index",
+    "view_file": "report_app/views/salary_costing_report_views.py"
+  },
+  {
+    "url": "http://127.0.0.1:8000/report/employee-user-name-report/index/",
+    "folder": "employee_user_report",
+    "template_file": "index.html",
+    "full_path": "templates/report_app/employee_user_report/index.html",
+    "view_function": "employee_user_list",
+    "view_file": "report_app/views/employee_user_report_views.py"
+  }
+]

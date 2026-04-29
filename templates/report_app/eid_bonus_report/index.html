@@ -20,6 +20,7 @@
   .form-select.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
   input.form-control.form-input { background-color: #CFE3E7 !important; border-color: #CFE3E7 !important; }
   input.form-control.form-input:focus { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .select2-container { width: 100% !important; }
   .select2-container--default .select2-selection--single {
     background-color: #CFE3E7 !important;
     border: 1px solid #CFE3E7 !important;
@@ -33,10 +34,18 @@
     color: #374151 !important;
     padding: 0 !important;
     line-height: 1.5 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
   .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
   .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
   .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
+$required_css
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
@@ -45,188 +54,149 @@
 
 
 {% block MainContent %}
-{% if request.user.is_superuser == True %}
-  <div class="table-card">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Eid Bonus Report</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          
-        </div>
-      </div>
-    </div>
-    <!-- table-title -->
-      <div class="table-header">
-        <form method="post" id="personForm" novalidate>
-          {% csrf_token %}
-            <div class="row">
-              <div class="col-md-4">
-                {{search_form.mother_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-4">
-                {{search_form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-4">
-                {{search_form.branch|as_crispy_field }}
-              </div> 
-            </div>
-              <div class="row">
-              <div class="col-md-3">
-                  {{form.eid_name|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                  {{form.year|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-              {{form.category|as_crispy_field }}
-              </div> 
-              <div class="col-md-1" style="margin-top: 32px;">
-                <button type="submit" class="add-btn">Show</button>
-              </div>
-              </div>
-          </div>
-        </form>
-    </div>
-  {% endif %}
-   {% if request.user.user_type == 'Mother_Organization_admin'%}
-  <div class="table-card">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Eid Bonus Report</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          
-        </div>
-      </div>
-    </div>
-    <!-- table-title -->
-      <div class="table-header">
-        <form method="post" id="personForm" novalidate>
-          {% csrf_token %}
-            <div class="row">
-              <div class="col-md-4">
-                {{search_form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-4">
-                {{search_form.branch|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                {{form.eid_name|as_crispy_field }}
-            </div> 
-            </div>
-              <div class="row">
-              <div class="col-md-3">
-                  {{form.year|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-              {{form.category|as_crispy_field }}
-              </div> 
-              <div class="col-md-1" style="margin-top: 32px;">
-                <button type="submit" class="add-btn">Show</button>
-              </div>
-              </div>
-       
-          </div>
-        </form>
-    </div>
-  {% endif %}
-       {% if request.user.user_type == 'Sister_Organization_admin'%}
-  <div class="table-card">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Eid Bonus Report</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          
-        </div>
-      </div>
-    </div>
-    <!-- table-title -->
-      <div class="table-header">
-        <form method="post" id="personForm" novalidate>
-          {% csrf_token %}
-            <div class="row">
-              <div class="col-md-4">
-                {{search_form.branch|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                {{form.eid_name|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-              {{form.year|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-              {{form.category|as_crispy_field }}
-              </div> 
-              <div class="col-md-1" style="margin-top: 32px;">
-                <button type="submit" class="add-btn">Show</button>
-              </div>
-            </div>
-          </div>
-        </form>
-    </div>
-  {% endif %}
-  {% if request.user.user_type == 'Branch'%}
-  <div class="table-card">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Eid Bonus Report</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          
-        </div>
-      </div>
-    </div>
-    <!-- table-title -->
-      <div class="table-header">
-        <form method="post" id="personForm" novalidate>
-          {% csrf_token %}
-            <div class="row">
-              <div class="col-md-3">
-                {{form.eid_name|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-              {{form.year|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-              {{form.category|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-              {{form.work_place|as_crispy_field }}
-              </div> 
-              <div class="col-md-1" style="margin-top: 32px;">
-                <button type="submit" class="add-btn">Show</button>
-              </div>
-            </div>
-          </div>
-        </form>
-    </div>
-  {% endif %}
 
-  {% if report %}
+{% if request.user.is_superuser == True %}
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-header" style="width: 100%;">
+    <form method="post" id="personForm" novalidate style="width: 100%;">
+      {% csrf_token %}
+      <div style="width: 100%; display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
+          {% render_field search_form.mother_organization class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+          {% render_field search_form.sister_organization class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+          {% render_field search_form.branch class="form-select form-input" %}
+        </div>
+      </div>
+      <div style="width: 100%; display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Eid Name</label>
+          {% render_field form.eid_name class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+          {% render_field form.year class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Category</label>
+          {% render_field form.category class="form-select form-input" %}
+        </div>
+      </div>
+      <div style="width: 100%; display:flex; justify-content:center; gap:16px;">
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Show</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% elif request.user.user_type == 'Mother_Organization_admin' %}
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-header" style="width: 100%;">
+    <form method="post" id="personForm" novalidate style="width: 100%;">
+      {% csrf_token %}
+      <div style="width: 100%; display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+          {% render_field search_form.sister_organization class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+          {% render_field search_form.branch class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Eid Name</label>
+          {% render_field form.eid_name class="form-select form-input" %}
+        </div>
+      </div>
+      <div style="width: 100%; display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; align-items: flex-end;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+          {% render_field form.year class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Category</label>
+          {% render_field form.category class="form-select form-input" %}
+        </div>
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Show</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% elif request.user.user_type == 'Sister_Organization_admin' %}
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-header" style="width: 100%;">
+    <form method="post" id="personForm" novalidate style="width: 100%;">
+      {% csrf_token %}
+      <div style="width: 100%; display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+          {% render_field search_form.branch class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Eid Name</label>
+          {% render_field form.eid_name class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+          {% render_field form.year class="form-select form-input" %}
+        </div>
+      </div>
+      <div style="width: 100%; display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; align-items: flex-end;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Category</label>
+          {% render_field form.category class="form-select form-input" %}
+        </div>
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Show</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% elif request.user.user_type == 'Branch' %}
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-header" style="width: 100%;">
+    <form method="post" id="personForm" novalidate style="width: 100%;">
+      {% csrf_token %}
+      <div style="width: 100%; display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Eid Name</label>
+          {% render_field form.eid_name class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Year</label>
+          {% render_field form.year class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Category</label>
+          {% render_field form.category class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
+          {% render_field form.work_place class="form-select form-input" %}
+        </div>
+      </div>
+      <div style="width: 100%; display:flex; justify-content:center; gap:16px;">
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Show</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+{% if report %}
+<div class="table-card" style="max-width: 1100px; margin: 0 auto;">
   <div class="table-header">
     <div class="right">
       <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
       <button type="button" id="employee-payroll-salary-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
     </div>
-    <div class="table-responsive-lg" >
-      <div id="employee-payroll-salary-report-table-pdf" id="page" >
-        <div>
-        </div>
-        <table class="table data-table" id="eid_bonus_report">
+  </div>
+  <div class="table-responsive-lg" id="employee-payroll-salary-report-table-pdf">
+    <table class="table data-table" id="eid_bonus_report">
           <thead>
             <tr>
               <th class="text-center" colspan = "25" > <h3 style = 'text-align: center'>{{company_info.name_en }}  &nbsp &nbsp <small style = 'font-size: 15px; float: right; '> {% if work_place %}{{work_place.working_place}}
@@ -303,13 +273,10 @@
               <td colspan="2" class="mt-2" style="border:none; color:black;"><p class="fw-bold text-center" style="border-top:1px solid black;"> Approved by</p></td>
             </tr>
           </tfoot>
-  
-        </table>
-      </div>
-    </div>
+    </table>
   </div>
-  </div>
-  {% endif %} 
+</div>
+{% endif %} 
   
 
 {% endblock MainContent %}

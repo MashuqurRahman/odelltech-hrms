@@ -1,7 +1,7 @@
 ﻿{% extends "base.html" %}
 {% load static %}
 {% load widget_tweaks %}
-{% load crispy_forms_tags %}
+{% load widget_tweaks %}
 
 
 {% block Style %}
@@ -37,6 +37,11 @@
   .select2-container--default .select2-selection--single .select2-selection__arrow { display: none !important; }
   .select2-container--default .select2-selection--single:focus { background-color: #fff !important; border-color: #CFE3E7 !important; box-shadow: none !important; }
   .select2-container--open .select2-selection--single { background-color: #fff !important; border-color: #CFE3E7 !important; }
+  .form-group label .required::after { content: ' *'; color: red; font-weight: bold; }
+  .errorlist { list-style: none; padding: 0; margin: 0.5rem 0 0 0; }
+  .errorlist li { color: #d32f2f; font-size: 0.875rem; }
+  .form-group.has-error .form-control { border-color: #d32f2f; }
+  .form-group.has-error .form-select { border-color: #d32f2f; }
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
@@ -45,134 +50,75 @@
 
 
 {% block MainContent %}
-{% if request.user.is_superuser == True %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-           Attendance Summary Report
-          </h5>
+
+<div class="table-card mb-3">
+  <div class="table-header" style="width: 100%;">
+    <form method="post" id="personForm" novalidate style="width: 100%;">
+      {% csrf_token %}
+
+      {% if request.user.is_superuser == True %}
+      <div style="width: 100%; display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-bottom:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
+          {% render_field form.mother_organization class="form-select form-input" %}
         </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-                {{form.mother_organization|as_crispy_field}}
-            </div>
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-                {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+          {% render_field form.sister_organization class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+          {% render_field form.branch class="form-select form-input" %}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Date</label>
+          {% render_field date_form.date class="form-control form-input" %}
+        </div>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
-        </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Mother_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-                Attendance Summary Report
-          </h5>
-        </div>
-        <div class="card-body">
-          <div class="row">
-              <div class="col-md-3">
-                {{form.sister_organization|as_crispy_field}}
-            </div> 
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-                {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+      <div style="margin-top:16px; text-align:center;">
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Submit</button>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
+      {% elif request.user.user_type == 'Mother_Organization_admin' %}
+      <div style="width: 100%; display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
+          {% render_field form.sister_organization class="form-select form-input" %}
         </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Sister_Organization_admin' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Attendance Summary Report
-          </h5>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+          {% render_field form.branch class="form-select form-input" %}
         </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-                {{form.branch|as_crispy_field}}
-            </div>
-            <div class="col-md-3">
-                {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Date</label>
+          {% render_field date_form.date class="form-control form-input" %}
+        </div>
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Submit</button>
       </div>
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
+      {% elif request.user.user_type == 'Sister_Organization_admin' %}
+      <div style="width: 100%; display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+          {% render_field form.branch class="form-select form-input" %}
         </div>
-    </div>
-</div>
-</form>
-{% endif %}
-{% if request.user.user_type == 'Branch' %}
-<form action="" method="POST" enctype="multipart/form-data" autocomplete="off">
-  {% csrf_token %}
-  <div class="accordion-item">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0 fw-bold"> 
-            Attendance Summary Report
-          </h5>
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Date</label>
+          {% render_field date_form.date class="form-control form-input" %}
         </div>
-        <div class="card-body">
-          <div class="row">
-            <div class="col-md-3">
-                {{date_form.date|as_crispy_field}}
-            </div> 
-          </div>
-        </div> 
-   
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Submit</button>
       </div>
-  
-      <div class="row" style="margin-top: 10px;margin-bottom: 8px;">
-        <div class="col-md-12" style="text-align: center;" >
-            <button type="submit" class="add-btn" >Submit</button>
+      {% elif request.user.user_type == 'Branch' %}
+      <div style="width: 100%; display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
+        <div style="display:flex; flex-direction:column; gap:4px;">
+          <label style="font-size:13px; font-weight:500; color:#374151;">Date</label>
+          {% render_field date_form.date class="form-control form-input" %}
         </div>
-    </div>
+        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Submit</button>
+      </div>
+      {% endif %}
+    </form>
+  </div>
 </div>
-</form>
-{% endif %}
+
 {% if department_temp %}
 
 <div class="table-area mt-2">
