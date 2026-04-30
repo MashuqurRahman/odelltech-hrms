@@ -611,11 +611,12 @@ class employee_details_view(DetailView,LoginRequiredMixin):
     def get_context_data(self, *args, **kwargs):
         context = super(employee_details_view,
              self).get_context_data(*args, **kwargs)
-        # add extra field 
-        context["experiences"] = employee_models.EmployeeExperiences.objects.filter(employee__id = kwargs['object'].id)      
-        context["educations"] = employee_models.EmployeeEducations.objects.filter(employee__id = kwargs['object'].id) 
+        # add extra field
+        context["experiences"] = employee_models.EmployeeExperiences.objects.filter(employee__id = kwargs['object'].id)
+        context["educations"] = employee_models.EmployeeEducations.objects.filter(employee__id = kwargs['object'].id)
         context["biometric_ids"] = employee_models.BiometricIDs.objects.filter(employee__id = kwargs['object'].id)
         context["all_employee_skill"] = employee_models.EmployeeSkills.objects.filter(employee__id = kwargs['object'].id)
+        context["employee_documents"] = employee_models.EmployeeDocument.objects.filter(employee__id = kwargs['object'].id)
         try:
             context["leftee_employee"] = employee_models.LefteeSheet.objects.get(employee__id = kwargs['object'].id)
         except:

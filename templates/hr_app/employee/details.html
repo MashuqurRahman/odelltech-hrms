@@ -1,211 +1,871 @@
 {% extends "base.html" %}
 {% load static %}
+{% load widget_tweaks %}
 
 {% block title %}Employee Profile{% endblock title %}
 
-{% block PageHeader %}Employee Profile{% endblock PageHeader %}
+{% block PageHeader %}Employee Profile - {{ employee.name_en }}{% endblock PageHeader %}
 
 {% block Style %}
+<style>
+    .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    @media (max-width: 1400px) {
+        .content-grid {
+            grid-template-columns: 1fr;
+        }
+        .grid-right {
+            order: -1;
+        }
+    }
+
+    .employee-avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #e9ecef;
+    }
+
+    .employee-name {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    .employee-tags {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 0.5rem;
+    }
+
+    .tag-role, .tag-department {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .tag-role {
+        background: #e7f3ff;
+        color: #0066cc;
+    }
+
+    .tag-department {
+        background: #fff3e0;
+        color: #e65100;
+    }
+
+    .emp-id {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: #f0f0f0;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #495057;
+        margin-right: 0.5rem;
+    }
+
+    .badge-active {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: #d4edda;
+        color: #155724;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .employee-info-list {
+        border-top: 1px solid #e9ecef;
+        padding-top: 1.5rem;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f5f5f5;
+        gap: 1rem;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        display: block;
+        font-size: 0.85rem;
+        color: #6c757d;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .info-value {
+        display: block;
+        font-size: 0.95rem;
+        color: #2c3e50;
+        font-weight: 500;
+        text-align: right;
+    }
+
+    .detail-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        padding: 1rem 0;
+        border-bottom: 1px solid #f5f5f5;
+    }
+
+    .detail-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .detail-icon {
+        font-size: 1.5rem;
+        color: #0066cc;
+        min-width: 32px;
+        text-align: center;
+    }
+
+    .detail-label {
+        display: block;
+        font-size: 0.8rem;
+        color: #6c757d;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .detail-value {
+        display: block;
+        font-size: 0.95rem;
+        color: #2c3e50;
+        font-weight: 500;
+        margin-top: 0.25rem;
+        word-break: break-word;
+    }
+
+    .card-title-custom {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin: 0;
+    }
+
+    .salary-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    .salary-table thead th {
+        font-size: 12px;
+        font-weight: 600;
+        color: #718096;
+        padding: 8px 4px;
+        border-bottom: 2px solid #e0e0e0;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .salary-table tbody td {
+        padding: 7px 4px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #022D36;
+    }
+
+    .salary-table .section-header td {
+        padding-top: 14px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #e0e0e0;
+        background: transparent;
+        color: #022D36;
+        font-weight: 600;
+    }
+
+    .salary-table .total-row td {
+        border-top: 1px solid #e0e0e0;
+        border-bottom: 1px solid #e0e0e0;
+        background: #f8fffe;
+        font-weight: 600;
+    }
+
+    .salary-table .grand-total-row td {
+        padding-top: 12px;
+        padding-bottom: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        border-top: 2px solid #0f7b6c;
+        border-bottom: none;
+        background: transparent;
+        color: #0f7b6c;
+    }
+
+    .personal-detail-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .card-custom .card-body {
+        padding: 16px;
+    }
+
+    .documents-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .doc-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f5f5f5;
+    }
+
+    .doc-item:last-child {
+        border-bottom: none;
+    }
+
+    .doc-icon {
+        font-size: 1.5rem;
+        color: #dc3545;
+        min-width: 32px;
+        text-align: center;
+    }
+
+    .doc-name {
+        display: block;
+        font-size: 0.95rem;
+        color: #2c3e50;
+        font-weight: 500;
+    }
+
+    .doc-meta {
+        display: block;
+        font-size: 0.8rem;
+        color: #6c757d;
+        margin-top: 0.25rem;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .data-table thead th {
+        background: #f9f9f9;
+        border-bottom: 2px solid #dee2e6;
+        padding: 0.75rem;
+        font-weight: 600;
+        color: #495057;
+        font-size: 0.9rem;
+    }
+
+    .data-table td {
+        padding: 0.75rem;
+        border-bottom: 1px solid #dee2e6;
+        color: #2c3e50;
+    }
+
+    .data-table tbody tr:hover {
+        background-color: #f9f9f9;
+    }
+
+    .text-muted {
+        color: #6c757d !important;
+    }
+
+    .notes-text {
+        font-style: italic;
+        line-height: 1.6;
+    }
+
+    .performance-chart-wrapper {
+        position: relative;
+        height: 180px;
+    }
+
+    .performance-score {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        font-size: 18px;
+        font-weight: 700;
+        color: #0066cc;
+        z-index: 5;
+    }
+
+    .detail-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .detail-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: #e6f5f2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: #0f7b6c;
+        font-size: 16px;
+    }
+
+    .detail-label {
+        display: block;
+        font-size: 11px;
+        color: #a0aec0;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .detail-value {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: #022D36;
+        margin-top: 1px;
+    }
+
+    .employee-info-list {
+        margin-top: 16px;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        font-size: 13px;
+        color: #a0aec0;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+    }
+
+    .info-value {
+        font-size: 13px;
+        font-weight: 500;
+        color: #022D36;
+        text-align: right;
+    }
+
+    .social-icons {
+        display: flex !important;
+        gap: 8px;
+    }
+
+    .social-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .social-icon.facebook {
+        background: #1877f2;
+    }
+
+    .social-icon.whatsapp {
+        background: #25d366;
+    }
+
+    .social-icon.linkedin {
+        background: #0077b5;
+    }
+
+    .social-icon:hover {
+        opacity: 0.85;
+        transform: translateY(-2px);
+    }
+</style>
 {% endblock Style %}
 
 {% block MainContent %}
+
+<!-- ============ TAB NAVIGATION ============ -->
 <nav class="tab-navigation" aria-label="Employee Profile Tabs">
     <ul class="nav nav-tabs border-0" id="employeeTabs" role="tablist">
         <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview"
-                type="button" role="tab" aria-selected="true">Overview</button>
+            <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview" type="button" role="tab" aria-selected="true">Overview</button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal" type="button"
-                role="tab" aria-selected="false">Personal</button>
+            <button class="nav-link" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal" type="button" role="tab" aria-selected="false">Personal</button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link" id="employment-tab" data-bs-toggle="tab" data-bs-target="#employment"
-                type="button" role="tab" aria-selected="false">Employment</button>
+            <button class="nav-link" id="employment-tab" data-bs-toggle="tab" data-bs-target="#employment" type="button" role="tab" aria-selected="false">Employment</button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link" id="education-tab" data-bs-toggle="tab" data-bs-target="#education" type="button"
-                role="tab" aria-selected="false">Education</button>
+            <button class="nav-link" id="education-tab" data-bs-toggle="tab" data-bs-target="#education" type="button" role="tab" aria-selected="false">Education</button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link" id="experience-tab" data-bs-toggle="tab" data-bs-target="#experience"
-                type="button" role="tab" aria-selected="false">Experience</button>
+            <button class="nav-link" id="experience-tab" data-bs-toggle="tab" data-bs-target="#experience" type="button" role="tab" aria-selected="false">Experience</button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link" id="skills-tab" data-bs-toggle="tab" data-bs-target="#skills" type="button"
-                role="tab" aria-selected="false">Skills</button>
+            <button class="nav-link" id="skills-tab" data-bs-toggle="tab" data-bs-target="#skills" type="button" role="tab" aria-selected="false">Skills</button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link" id="attendance-tab" data-bs-toggle="tab" data-bs-target="#attendance"
-                type="button" role="tab" aria-selected="false">Attendance Device</button>
+            <button class="nav-link" id="attendance-tab" data-bs-toggle="tab" data-bs-target="#attendance" type="button" role="tab" aria-selected="false">Attendance Device</button>
         </li>
     </ul>
 </nav>
 
+<!-- ============ TAB CONTENT ============ -->
 <div class="tab-content" id="employeeTabContent">
 
-    <!-- ============ OVERVIEW ============ -->
-    <div class="tab-pane fade show active" id="overview" role="tabpanel">
-        <div class="row g-3">
-            <!-- Employee Profile Card -->
-            <div class="col-lg-4">
-                <article class="card card-custom employee-card h-100">
+    <!-- ============ OVERVIEW TAB ============ -->
+    <div class="tab-pane fade show active" id="overview" role="tabpanel" aria-labelledby="overview-tab">
+
+        <!-- ============ MAIN GRID ============ -->
+        <div class="content-grid" style="display: grid; grid-template-columns: 1fr 350px; gap: 1.5rem;">
+
+            <!-- ===== LEFT + CENTER COLUMN ===== -->
+            <div class="grid-left-center">
+
+                <!-- ROW 1: Employee Card + Leave Stats + Performance -->
+                <div class="row g-3 mb-3">
+
+                    <!-- Employee Profile Card -->
+                    <div class="col-lg-4">
+                        <article class="card card-custom employee-card h-100" itemscope itemtype="https://schema.org/Person">
+                            <div class="card-body">
+                                <div class="text-center mb-3">
+                                    <div class="employee-avatar-wrapper">
+                                        {% if employee.image %}
+                                        <img src="{{ employee.image.url }}" alt="{{ employee.name_en }}" class="employee-avatar" width="100" height="100" loading="lazy" itemprop="image">
+                                        {% else %}
+                                        <img src="{% static 'assets/img/usericon.png' %}" alt="{{ employee.name_en }}" class="employee-avatar" width="100" height="100" loading="lazy">
+                                        {% endif %}
+                                    </div>
+                                    <h2 class="employee-name mt-2" itemprop="name">{{ employee.name_en|default:"—" }}</h2>
+                                    <div class="employee-tags">
+                                        {% if employee.designation %}<span class="tag-role" itemprop="jobTitle">{{ employee.designation }}</span>{% endif %}
+                                        {% if employee.department %}<span class="tag-department">{{ employee.department }}</span>{% endif %}
+                                    </div>
+                                    <div class="employee-id-status mt-2">
+                                        {% if employee.employee_code %}<span class="emp-id">{{ employee.employee_code }}</span>{% endif %}
+                                        <span class="badge-active text-capitalize">
+                                            {{ employee.emplyment_status|default:"Active" }}
+                                            {% if leftee_employee.leftee_date %} &middot; {{ leftee_employee.leftee_date.date }}{% endif %}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="employee-info-list">
+                                    <div class="info-row">
+                                        <span class="info-label">Employment Type</span>
+                                        <span class="info-value" itemprop="employmentType">{{ employee.employment_type|default:"Full Time" }}</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Work Model</span>
+                                        <span class="info-value">Hybrid</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Join Date</span>
+                                        <span class="info-value">{{ employee.joining_date|date:"d M Y"|default:"—" }}</span>
+                                    </div>
+                                    <div class="info-row">
+                                        <span class="info-label">Social Media</span>
+                                        <span class="info-value social-icons">
+                                            <a href="#" aria-label="Facebook" class="social-icon facebook"><i class="bi bi-facebook"></i></a>
+                                            <a href="#" aria-label="WhatsApp" class="social-icon whatsapp"><i class="bi bi-whatsapp"></i></a>
+                                            <a href="#" aria-label="LinkedIn" class="social-icon linkedin"><i class="bi bi-linkedin"></i></a>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Leave Stats (Placeholder with SVG circles) -->
+                    <div class="col-lg-8" style="display: flex; flex-direction: column;">
+                        <section class="card card-custom mb-3" aria-label="Leave Statistics">
+                            <div class="card-body">
+                                <h3 class="card-title-custom mb-3">Leave Statistics</h3>
+                                <div class="row g-3">
+                                    <!-- All Leave: 26/30 = 86.7% -->
+                                    <div class="col-6 col-md-3">
+                                        <div class="leave-stat-item">
+                                            <div class="leave-circle all-leave" style="position: relative; width: 80px; height: 80px; margin: 0 auto;">
+                                                <svg viewBox="0 0 80 80" style="width: 100%; height: 100%; transform: rotate(-90deg);" aria-hidden="true">
+                                                    <circle cx="40" cy="40" r="35" fill="none" stroke="#e9ecef" stroke-width="3"/>
+                                                    <circle cx="40" cy="40" r="35" fill="none" stroke="#0066cc" stroke-width="3" stroke-dasharray="219.91" stroke-dashoffset="29.25" stroke-linecap="round"/>
+                                                </svg>
+                                                <span class="leave-count" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; font-size: 0.9rem;">26/30</span>
+                                            </div>
+                                            <p class="leave-label" style="text-align: center; margin-top: 0.5rem; font-size: 0.85rem;">All Leave</p>
+                                        </div>
+                                    </div>
+                                    <!-- Annual Leave: 8/12 = 66.7% -->
+                                    <div class="col-6 col-md-3">
+                                        <div class="leave-stat-item">
+                                            <div class="leave-circle annual-leave" style="position: relative; width: 80px; height: 80px; margin: 0 auto;">
+                                                <svg viewBox="0 0 80 80" style="width: 100%; height: 100%; transform: rotate(-90deg);" aria-hidden="true">
+                                                    <circle cx="40" cy="40" r="35" fill="none" stroke="#e9ecef" stroke-width="3"/>
+                                                    <circle cx="40" cy="40" r="35" fill="none" stroke="#28a745" stroke-width="3" stroke-dasharray="219.91" stroke-dashoffset="73.30" stroke-linecap="round"/>
+                                                </svg>
+                                                <span class="leave-count" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; font-size: 0.9rem;">8/12</span>
+                                            </div>
+                                            <p class="leave-label" style="text-align: center; margin-top: 0.5rem; font-size: 0.85rem;">Annual Leave</p>
+                                        </div>
+                                    </div>
+                                    <!-- Casual Leave: 9/10 = 90% -->
+                                    <div class="col-6 col-md-3">
+                                        <div class="leave-stat-item">
+                                            <div class="leave-circle casual-leave" style="position: relative; width: 80px; height: 80px; margin: 0 auto;">
+                                                <svg viewBox="0 0 80 80" style="width: 100%; height: 100%; transform: rotate(-90deg);" aria-hidden="true">
+                                                    <circle cx="40" cy="40" r="35" fill="none" stroke="#e9ecef" stroke-width="3"/>
+                                                    <circle cx="40" cy="40" r="35" fill="none" stroke="#ffc107" stroke-width="3" stroke-dasharray="219.91" stroke-dashoffset="21.99" stroke-linecap="round"/>
+                                                </svg>
+                                                <span class="leave-count" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; font-size: 0.9rem;">9/10</span>
+                                            </div>
+                                            <p class="leave-label" style="text-align: center; margin-top: 0.5rem; font-size: 0.85rem;">Casual Leave</p>
+                                        </div>
+                                    </div>
+                                    <!-- Sick Leave: 7/8 = 87.5% -->
+                                    <div class="col-6 col-md-3">
+                                        <div class="leave-stat-item">
+                                            <div class="leave-circle sick-leave" style="position: relative; width: 80px; height: 80px; margin: 0 auto;">
+                                                <svg viewBox="0 0 80 80" style="width: 100%; height: 100%; transform: rotate(-90deg);" aria-hidden="true">
+                                                    <circle cx="40" cy="40" r="35" fill="none" stroke="#e9ecef" stroke-width="3"/>
+                                                    <circle cx="40" cy="40" r="35" fill="none" stroke="#dc3545" stroke-width="3" stroke-dasharray="219.91" stroke-dashoffset="27.49" stroke-linecap="round"/>
+                                                </svg>
+                                                <span class="leave-count" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; font-size: 0.9rem;">7/8</span>
+                                            </div>
+                                            <p class="leave-label" style="text-align: center; margin-top: 0.5rem; font-size: 0.85rem;">Sick Leave</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Performance Overview with Chart (fills remaining space) -->
+                        <section class="card card-custom" style="flex: 1; display: flex; flex-direction: column;" aria-label="Performance Overview">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <h3 class="card-title-custom">Performance Overview</h3>
+                                        <p class="card-subtitle-custom" style="margin: 0; font-size: 0.85rem; color: #6c757d;">Personal growth from last year almost 23.2% Increase.</p>
+                                    </div>
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Select Year">
+                                            2024
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li><a class="dropdown-item" href="#">2024</a></li>
+                                            <li><a class="dropdown-item" href="#">2023</a></li>
+                                            <li><a class="dropdown-item" href="#">2022</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="performance-chart-wrapper">
+                                    <div class="performance-score">83.2%</div>
+                                    <canvas id="performanceChart" aria-label="Performance bar chart showing monthly data for 2024" role="img"></canvas>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- ROW 2: Personal Details + Hours Logged + Documents -->
+                <div class="row g-3">
+
+                    <!-- Personal Details -->
+                    <div class="col-lg-4">
+                        <section class="card card-custom h-100" aria-label="Personal Details">
+                            <div class="card-body">
+                                <h3 class="card-title-custom mb-3">Personal Details</h3>
+                                <div class="personal-detail-list">
+                                    <div class="detail-item">
+                                        <div class="detail-icon">
+                                            {% if employee.gender == 'male' or employee.gender == 'Male' %}
+                                            <i class="bi bi-gender-male"></i>
+                                            {% elif employee.gender == 'female' or employee.gender == 'Female' %}
+                                            <i class="bi bi-gender-female"></i>
+                                            {% else %}
+                                            <i class="bi bi-gender-ambiguous"></i>
+                                            {% endif %}
+                                        </div>
+                                        <div>
+                                            <span class="detail-label">Gender</span>
+                                            <span class="detail-value text-capitalize">{{ employee.gender|default:"—" }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><i class="bi bi-droplet-fill"></i></div>
+                                        <div>
+                                            <span class="detail-label">Blood Group</span>
+                                            <span class="detail-value">{{ employee.blood_group|default:"—" }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><i class="bi bi-calendar3"></i></div>
+                                        <div>
+                                            <span class="detail-label">Date of Birth</span>
+                                            <span class="detail-value">{{ employee.birth_date|date:"d M Y"|default:"—" }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><i class="bi bi-telephone"></i></div>
+                                        <div>
+                                            <span class="detail-label">Phone Number</span>
+                                            <span class="detail-value">{{ employee.mobile|default:"—" }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><i class="bi bi-envelope"></i></div>
+                                        <div>
+                                            <span class="detail-label">Email Address</span>
+                                            <span class="detail-value">{{ employee.email|default:"—" }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><i class="bi bi-geo-alt"></i></div>
+                                        <div>
+                                            <span class="detail-label">Present Address</span>
+                                            <span class="detail-value">{{ employee.present_area_name|default:"—" }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="detail-item">
+                                        <div class="detail-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                                        <div>
+                                            <span class="detail-label">Emergency Contact</span>
+                                            <span class="detail-value">{{ employee.emergency_contact_no|default:"—" }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Hours Logged + Internal Notes -->
+                    <div class="col-lg-4">
+                        <section class="card card-custom mb-3" aria-label="Hours Logged">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h3 class="card-title-custom" style="margin: 0 0 0.5rem 0;">Hours Logged</h3>
+                                        <p style="font-size: 1.75rem; font-weight: 700; color: #0f7b6c; margin: 0;" id="hoursTotal">38.5 hr</p>
+                                    </div>
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle hours-filter-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            This Week
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li><a class="dropdown-item" href="#" data-period="week">This Week</a></li>
+                                            <li><a class="dropdown-item" href="#" data-period="last-week">Last Week</a></li>
+                                            <li><a class="dropdown-item" href="#" data-period="month">This Month</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="hours-chart-wrapper">
+                                    <canvas id="hoursChart" aria-label="Weekly hours logged bar chart" role="img"></canvas>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="card card-custom" aria-label="Internal Notes">
+                            <div class="card-body">
+                                <h3 class="card-title-custom mb-2">Internal Notes</h3>
+                                <p class="notes-text">{{ employee.remarks|default:"Personal growth from last year almost 23.2% Increase." }}</p>
+                            </div>
+                        </section>
+                    </div>
+
+                    <!-- Documents -->
+                    <div class="col-lg-4">
+                        <section class="card card-custom h-100" aria-label="Employee Documents">
+                            <div class="card-body">
+                                <h3 class="card-title-custom mb-3">Documents</h3>
+                                <div class="documents-list" style="max-height: 350px; overflow-y: auto;">
+                                    {% if employee_documents %}
+                                        {% for document in employee_documents %}
+                                        <div class="doc-item">
+                                            <div class="doc-icon">
+                                                <i class="bi bi-file-earmark-pdf"></i>
+                                            </div>
+                                            <div class="doc-info">
+                                                <span class="doc-name">{{ document.document_name|default:"Document" }}</span>
+                                                <span class="doc-meta">
+                                                    {% if document.document_file %}
+                                                        <a href="{{ document.document_file.url }}" target="_blank" class="text-primary" style="text-decoration: none; font-size: 0.8rem;">
+                                                            📥 Download
+                                                        </a>
+                                                        • {{ document.uploaded_at|date:"d M Y" }}
+                                                    {% endif %}
+                                                </span>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    {% else %}
+                                    <div style="text-align: center; padding: 2rem 1rem; color: #6c757d;">
+                                        <i class="bi bi-file-earmark" style="font-size: 2rem; margin-bottom: 0.5rem; display: block; opacity: 0.5;"></i>
+                                        <p style="margin: 0; font-size: 0.9rem;">No document is available</p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ===== RIGHT COLUMN ===== -->
+            <div class="grid-right" style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+                <!-- Attendance Calendar (Placeholder) -->
+                <section class="card card-custom" aria-label="Attendance Calendar">
                     <div class="card-body">
-                        <div class="text-center mb-3">
-                            <div class="employee-avatar-wrapper">
-                                {% if employee.image %}
-                                <img src="{{ employee.image.url }}" alt="{{ employee.name_en }}"
-                                    class="employee-avatar" width="100" height="100" loading="lazy">
-                                {% else %}
-                                <img src="{% static 'assets/img/usericon.png' %}" alt="{{ employee.name_en }}"
-                                    class="employee-avatar" width="100" height="100" loading="lazy">
+                        <div class="calendar-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <h3 class="calendar-month" style="margin: 0; font-size: 1rem; font-weight: 600;">{{ 'now'|date:'F Y' }}</h3>
+                            <div class="calendar-nav">
+                                <button class="btn btn-sm btn-calendar-nav" id="calPrev" aria-label="Previous Month" style="margin-right: 0.25rem;"><i class="bi bi-chevron-left"></i></button>
+                                <button class="btn btn-sm btn-calendar-nav" id="calNext" aria-label="Next Month"><i class="bi bi-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <table class="calendar-table" role="grid" aria-label="Calendar" style="width: 100%; font-size: 0.85rem;">
+                            <thead>
+                                <tr>
+                                    <th scope="col" style="padding: 0.5rem; text-align: center;">S</th>
+                                    <th scope="col" style="padding: 0.5rem; text-align: center;">S</th>
+                                    <th scope="col" style="padding: 0.5rem; text-align: center;">M</th>
+                                    <th scope="col" style="padding: 0.5rem; text-align: center;">T</th>
+                                    <th scope="col" style="padding: 0.5rem; text-align: center;">W</th>
+                                    <th scope="col" style="padding: 0.5rem; text-align: center;">T</th>
+                                    <th scope="col" style="padding: 0.5rem; text-align: center;">F</th>
+                                </tr>
+                            </thead>
+                            <tbody id="calendarBody">
+                                <!-- Calendar generated by JS -->
+                            </tbody>
+                        </table>
+                        <div class="calendar-legend" style="margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; font-size: 0.8rem;">
+                            <div class="legend-item" style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span class="legend-dot on-leave" style="width: 12px; height: 12px; border-radius: 3px; background: #dc3545;"></span>
+                                <span>On Leave</span>
+                            </div>
+                            <div class="legend-item" style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span class="legend-dot present" style="width: 12px; height: 12px; border-radius: 3px; background: #28a745;"></span>
+                                <span>Present</span>
+                            </div>
+                            <div class="legend-item" style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span class="legend-dot late" style="width: 12px; height: 12px; border-radius: 3px; background: #ffc107;"></span>
+                                <span>Late</span>
+                            </div>
+                            <div class="legend-item" style="display: flex; align-items: center; gap: 0.5rem;">
+                                <span class="legend-dot absent" style="width: 12px; height: 12px; border-radius: 3px; background: #6c757d;"></span>
+                                <span>Absent</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Salary Breakdown -->
+                <section class="card card-custom" aria-label="Salary Breakdown">
+                    <div class="card-body">
+                        <h3 class="card-title-custom mb-3">Salary Breakdown</h3>
+                        <table class="salary-table" aria-label="Employee Salary Details">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Description</th>
+                                    <th scope="col" class="text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="section-header">
+                                    <td colspan="2"><strong>Base Salary</strong></td>
+                                </tr>
+                                {% if employee.basic %}
+                                <tr>
+                                    <td class="ps-3">Basic Salary</td>
+                                    <td class="text-end">{{ employee.basic }}</td>
+                                </tr>
                                 {% endif %}
-                            </div>
-                            <h2 class="employee-name mt-2">{{ employee.name_en|default:"—" }}</h2>
-                            <div class="employee-tags">
-                                {% if employee.designation %}<span class="tag-role">{{ employee.designation }}</span>{% endif %}
-                                {% if employee.department %}<span class="tag-department">{{ employee.department }}</span>{% endif %}
-                            </div>
-                            <div class="employee-id-status mt-2">
-                                {% if employee.employee_code %}<span class="emp-id">{{ employee.employee_code }}</span>{% endif %}
-                                <span class="badge-active text-capitalize">
-                                    {{ employee.emplyment_status|default:"Active" }}
-                                    {% if leftee_employee.leftee_date %} &middot; {{ leftee_employee.leftee_date.date }}{% endif %}
-                                </span>
-                            </div>
-                        </div>
-                        <div class="employee-info-list">
-                            <div class="info-row">
-                                <span class="info-label">Mobile</span>
-                                <span class="info-value">{{ employee.mobile|default:"—" }}</span>
-                            </div>
-                            <div class="info-row">
-                                <span class="info-label">Email</span>
-                                <span class="info-value">{{ employee.email|default:"—" }}</span>
-                            </div>
-                            <div class="info-row">
-                                <span class="info-label">Join Date</span>
-                                <span class="info-value">{{ employee.joining_date|default:"—" }}</span>
-                            </div>
-                            <div class="info-row">
-                                <span class="info-label">Branch</span>
-                                <span class="info-value">{{ employee.branch|default:"—" }}</span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </div>
 
-            <!-- Personal Details -->
-            <div class="col-lg-4">
-                <section class="card card-custom h-100">
-                    <div class="card-body">
-                        <h3 class="card-title-custom mb-3">Personal Details</h3>
-                        <div class="personal-detail-list">
-                            <div class="detail-item">
-                                <div class="detail-icon"><i class="bi bi-gender-ambiguous"></i></div>
-                                <div>
-                                    <span class="detail-label">Gender</span>
-                                    <span class="detail-value text-capitalize">{{ employee.gender|default:"—" }}</span>
-                                </div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-icon"><i class="bi bi-calendar3"></i></div>
-                                <div>
-                                    <span class="detail-label">Date of Birth</span>
-                                    <span class="detail-value">{{ employee.birth_date|default:"—" }}</span>
-                                </div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-icon"><i class="bi bi-droplet"></i></div>
-                                <div>
-                                    <span class="detail-label">Blood Group</span>
-                                    <span class="detail-value">{{ employee.blood_group|default:"—" }}</span>
-                                </div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-icon"><i class="bi bi-book"></i></div>
-                                <div>
-                                    <span class="detail-label">Religion</span>
-                                    <span class="detail-value">{{ employee.Religion|default:"—" }}</span>
-                                </div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-icon"><i class="bi bi-telephone-forward"></i></div>
-                                <div>
-                                    <span class="detail-label">Emergency Contact</span>
-                                    <span class="detail-value">{{ employee.emergency_contact_no|default:"—" }}</span>
-                                </div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-icon"><i class="bi bi-geo-alt-fill"></i></div>
-                                <div>
-                                    <span class="detail-label">Emergency Address</span>
-                                    <span class="detail-value">{{ employee.emergency_contact_address|default:"—" }}</span>
-                                </div>
-                            </div>
-                        </div>
+                                <tr class="section-header">
+                                    <td colspan="2"><strong>Allowance</strong></td>
+                                </tr>
+                                {% if employee.gross_salary %}
+                                <tr>
+                                    <td class="ps-3">Gross Salary</td>
+                                    <td class="text-end">{{ employee.gross_salary }}</td>
+                                </tr>
+                                {% endif %}
+
+                                {% if employee.bank_name %}
+                                <tr class="section-header">
+                                    <td colspan="2"><strong>Bank Details</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-3">{{ employee.bank_name }}</td>
+                                    <td class="text-end">{{ employee.bank_ac|default:"—" }}</td>
+                                </tr>
+                                {% endif %}
+
+                                {% if employee.rocket_number %}
+                                <tr class="section-header">
+                                    <td colspan="2"><strong>Payment Methods</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-3">Rocket</td>
+                                    <td class="text-end">{{ employee.rocket_number }}</td>
+                                </tr>
+                                {% endif %}
+
+                                <tr class="grand-total-row">
+                                    <td><strong>Total</strong></td>
+                                    <td class="text-end"><strong>{{ employee.gross_salary|default:"—" }}</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </section>
+
             </div>
 
-            <!-- Employment Snapshot -->
-            <div class="col-lg-4">
-                <section class="card card-custom h-100">
-                    <div class="card-body">
-                        <h3 class="card-title-custom mb-3">Employment Snapshot</h3>
-                        <div class="personal-detail-list">
-                            <div class="detail-item">
-                                <div class="detail-icon"><i class="bi bi-building"></i></div>
-                                <div>
-                                    <span class="detail-label">Department</span>
-                                    <span class="detail-value">{{ employee.department|default:"—" }}</span>
-                                </div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-icon"><i class="bi bi-person-badge"></i></div>
-                                <div>
-                                    <span class="detail-label">Designation</span>
-                                    <span class="detail-value">{{ employee.designation|default:"—" }}</span>
-                                </div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-icon"><i class="bi bi-award"></i></div>
-                                <div>
-                                    <span class="detail-label">Grade</span>
-                                    <span class="detail-value">{{ employee.grade|default:"—" }}</span>
-                                </div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-icon"><i class="bi bi-cash-coin"></i></div>
-                                <div>
-                                    <span class="detail-label">Gross Salary</span>
-                                    <span class="detail-value">{{ employee.gross_salary|default:"—" }}</span>
-                                </div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-icon"><i class="bi bi-bank"></i></div>
-                                <div>
-                                    <span class="detail-label">Bank</span>
-                                    <span class="detail-value">{{ employee.bank_name|default:"—" }}{% if employee.bank_ac %} &middot; {{ employee.bank_ac }}{% endif %}</span>
-                                </div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-icon"><i class="bi bi-diagram-3"></i></div>
-                                <div>
-                                    <span class="detail-label">Working Place</span>
-                                    <span class="detail-value">{{ employee.working_place|default:"—" }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
         </div>
+
     </div>
 
-    <!-- ============ PERSONAL ============ -->
-    <div class="tab-pane fade" id="personal" role="tabpanel">
+    <!-- ============ PERSONAL TAB ============ -->
+    <div class="tab-pane fade" id="personal" role="tabpanel" aria-labelledby="personal-tab">
         <section class="card card-custom">
             <div class="card-body">
                 <h3 class="card-title-custom mb-3">Basic Information</h3>
@@ -270,8 +930,8 @@
         </div>
     </div>
 
-    <!-- ============ EMPLOYMENT ============ -->
-    <div class="tab-pane fade" id="employment" role="tabpanel">
+    <!-- ============ EMPLOYMENT TAB ============ -->
+    <div class="tab-pane fade" id="employment" role="tabpanel" aria-labelledby="employment-tab">
         <section class="card card-custom">
             <div class="card-body">
                 <h3 class="card-title-custom mb-3">Employment Information</h3>
@@ -302,8 +962,8 @@
         </section>
     </div>
 
-    <!-- ============ EDUCATION ============ -->
-    <div class="tab-pane fade" id="education" role="tabpanel">
+    <!-- ============ EDUCATION TAB ============ -->
+    <div class="tab-pane fade" id="education" role="tabpanel" aria-labelledby="education-tab">
         <section class="card card-custom">
             <div class="card-body">
                 <h3 class="card-title-custom mb-3">Education</h3>
@@ -339,8 +999,8 @@
         </section>
     </div>
 
-    <!-- ============ EXPERIENCE ============ -->
-    <div class="tab-pane fade" id="experience" role="tabpanel">
+    <!-- ============ EXPERIENCE TAB ============ -->
+    <div class="tab-pane fade" id="experience" role="tabpanel" aria-labelledby="experience-tab">
         <section class="card card-custom">
             <div class="card-body">
                 <h3 class="card-title-custom mb-3">Experience</h3>
@@ -380,8 +1040,8 @@
         </section>
     </div>
 
-    <!-- ============ SKILLS ============ -->
-    <div class="tab-pane fade" id="skills" role="tabpanel">
+    <!-- ============ SKILLS TAB ============ -->
+    <div class="tab-pane fade" id="skills" role="tabpanel" aria-labelledby="skills-tab">
         <section class="card card-custom">
             <div class="card-body">
                 <h3 class="card-title-custom mb-3">Skills</h3>
@@ -421,8 +1081,8 @@
         </section>
     </div>
 
-    <!-- ============ ATTENDANCE DEVICE ============ -->
-    <div class="tab-pane fade" id="attendance" role="tabpanel">
+    <!-- ============ ATTENDANCE DEVICE TAB ============ -->
+    <div class="tab-pane fade" id="attendance" role="tabpanel" aria-labelledby="attendance-tab">
         <section class="card card-custom">
             <div class="card-body">
                 <h3 class="card-title-custom mb-3">Attendance Device</h3>
@@ -453,8 +1113,355 @@
     </div>
 
 </div>
+
 {% endblock MainContent %}
 
 {% block meassage %}
 {% include 'notifications/notifications.html' %}
 {% endblock meassage %}
+
+{% block JS %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Store chart instances globally for updates
+    let performanceChartInstance = null;
+
+    // Performance data for different years
+    const performanceDataByYear = {
+        2024: {
+            data: [70, 72, 75, 78, 80, 82, 85, 83, 81, 79, 80, 83.2],
+            score: '83.2%'
+        },
+        2023: {
+            data: [65, 68, 70, 72, 74, 76, 78, 80, 79, 77, 75, 76.5],
+            score: '76.5%'
+        },
+        2022: {
+            data: [60, 62, 65, 68, 70, 72, 74, 75, 73, 71, 69, 70.8],
+            score: '70.8%'
+        }
+    };
+
+    // Performance Chart
+    const performanceCanvas = document.getElementById('performanceChart');
+    if (performanceCanvas) {
+        const ctx = performanceCanvas.getContext('2d');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 180);
+        gradient.addColorStop(0, 'rgba(15, 123, 108, 0.6)');
+        gradient.addColorStop(1, 'rgba(15, 123, 108, 0.1)');
+
+        performanceChartInstance = new Chart(performanceCanvas, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Performance %',
+                    data: performanceDataByYear['2024'].data,
+                    backgroundColor: gradient,
+                    borderColor: 'rgba(15, 123, 108, 0.8)',
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    barPercentage: 0.6,
+                    categoryPercentage: 0.7
+                }]
+            },
+            options: {
+                indexAxis: 'x',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#1a202c',
+                        titleFont: { size: 12 },
+                        bodyFont: { size: 12 },
+                        padding: 10,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: function(context) {
+                                return context.parsed.y + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            stepSize: 20,
+                            font: { size: 11 },
+                            color: '#a0aec0',
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0,0,0,0.04)',
+                            drawBorder: false
+                        },
+                        border: { display: false }
+                    },
+                    x: {
+                        ticks: {
+                            font: { size: 11 }
+                        },
+                        grid: { display: false },
+                        border: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Add event listener to year dropdown
+        const performanceCard = performanceCanvas.closest('.card');
+        if (performanceCard) {
+            const yearDropdown = performanceCard.querySelector('.dropdown-toggle');
+            const yearOptions = performanceCard.querySelectorAll('.dropdown-menu .dropdown-item');
+            const performanceScore = performanceCard.querySelector('.performance-score');
+
+            yearOptions.forEach(option => {
+                option.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const selectedYear = this.textContent.trim();
+                    const yearData = performanceDataByYear[selectedYear];
+
+                    if (yearData && performanceChartInstance) {
+                        // Update dropdown button text
+                        yearDropdown.textContent = selectedYear;
+
+                        // Recreate gradient for new data
+                        const ctx = performanceCanvas.getContext('2d');
+                        const newGradient = ctx.createLinearGradient(0, 0, 0, 180);
+                        newGradient.addColorStop(0, 'rgba(15, 123, 108, 0.6)');
+                        newGradient.addColorStop(1, 'rgba(15, 123, 108, 0.1)');
+
+                        // Update chart data
+                        performanceChartInstance.data.datasets[0].data = yearData.data;
+                        performanceChartInstance.data.datasets[0].backgroundColor = newGradient;
+                        performanceChartInstance.update();
+
+                        // Update performance score
+                        if (performanceScore) {
+                            performanceScore.textContent = yearData.score;
+                        }
+                    }
+                });
+            });
+        }
+    }
+
+    // Hours Chart with filtering
+    let hoursChartInstance = null;
+    const hoursCanvas = document.getElementById('hoursChart');
+
+    const hoursDataByPeriod = {
+        'week': {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            data: [8, 7.5, 8, 8, 8, 3.5, 0],
+            total: '38.5'
+        },
+        'last-week': {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            data: [7, 8, 7.5, 8, 7, 4, 1],
+            total: '42.5'
+        },
+        'month': {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            data: [38.5, 42.5, 40, 41.5],
+            total: '162.5'
+        }
+    };
+
+    if (hoursCanvas) {
+        const hoursCtx = hoursCanvas.getContext('2d');
+        const hoursGradient = hoursCtx.createLinearGradient(0, 0, 0, 180);
+        hoursGradient.addColorStop(0, 'rgba(15, 123, 108, 0.6)');
+        hoursGradient.addColorStop(1, 'rgba(15, 123, 108, 0.1)');
+
+        hoursChartInstance = new Chart(hoursCanvas, {
+            type: 'bar',
+            data: {
+                labels: hoursDataByPeriod['week'].labels,
+                datasets: [{
+                    label: 'Hours',
+                    data: hoursDataByPeriod['week'].data,
+                    backgroundColor: hoursGradient,
+                    borderColor: 'rgba(15, 123, 108, 0.8)',
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    barPercentage: 0.6,
+                    categoryPercentage: 0.7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'x',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#1a202c',
+                        titleFont: { size: 12 },
+                        bodyFont: { size: 12 },
+                        padding: 10,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: function(context) {
+                                return context.parsed.y + ' hr';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 50,
+                        ticks: {
+                            stepSize: 10,
+                            font: { size: 11 },
+                            color: '#a0aec0'
+                        },
+                        grid: {
+                            color: 'rgba(0,0,0,0.04)',
+                            drawBorder: false
+                        },
+                        border: { display: false }
+                    },
+                    x: {
+                        ticks: {
+                            font: { size: 11 }
+                        },
+                        grid: { display: false },
+                        border: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Add event listeners for hours filter dropdown
+        const hoursCard = hoursCanvas.closest('.card');
+        if (hoursCard) {
+            const hoursFilterBtn = hoursCard.querySelector('.hours-filter-btn');
+            const hoursFilterOptions = hoursCard.querySelectorAll('.dropdown-menu .dropdown-item');
+            const hoursTotal = hoursCard.querySelector('#hoursTotal');
+
+            hoursFilterOptions.forEach(option => {
+                option.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const period = this.getAttribute('data-period');
+                    const periodData = hoursDataByPeriod[period];
+
+                    if (periodData && hoursChartInstance) {
+                        // Update button text
+                        hoursFilterBtn.textContent = this.textContent.trim();
+
+                        // Recreate gradient
+                        const newHoursGradient = hoursCtx.createLinearGradient(0, 0, 0, 180);
+                        newHoursGradient.addColorStop(0, 'rgba(15, 123, 108, 0.6)');
+                        newHoursGradient.addColorStop(1, 'rgba(15, 123, 108, 0.1)');
+
+                        // Update chart data
+                        hoursChartInstance.data.labels = periodData.labels;
+                        hoursChartInstance.data.datasets[0].data = periodData.data;
+                        hoursChartInstance.data.datasets[0].backgroundColor = newHoursGradient;
+                        hoursChartInstance.update();
+
+                        // Update total hours
+                        if (hoursTotal) {
+                            hoursTotal.textContent = periodData.total + ' hr';
+                        }
+                    }
+                });
+            });
+        }
+    }
+
+    // Calendar functionality
+    function generateCalendar(date) {
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+        const daysInMonth = lastDay.getDate();
+        const startingDayOfWeek = firstDay.getDay();
+
+        const calendarBody = document.getElementById('calendarBody');
+        if (!calendarBody) return;
+
+        calendarBody.innerHTML = '';
+        let week = [];
+
+        for (let i = 0; i < startingDayOfWeek; i++) {
+            week.push('');
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            week.push(day);
+            if (week.length === 7) {
+                const row = calendarBody.insertRow();
+                week.forEach(cell => {
+                    const td = row.insertCell();
+                    td.textContent = cell;
+                    td.style.padding = '0.5rem';
+                    td.style.textAlign = 'center';
+                    td.style.borderBottom = '1px solid #e9ecef';
+                    if (cell) {
+                        td.style.cursor = 'pointer';
+                        const isToday = new Date(year, month, cell).toDateString() === new Date().toDateString();
+                        if (isToday) td.style.backgroundColor = '#e7f3ff';
+                    } else {
+                        td.style.color = '#d3d3d3';
+                    }
+                });
+                week = [];
+            }
+        }
+
+        if (week.length > 0) {
+            const row = calendarBody.insertRow();
+            week.forEach(cell => {
+                const td = row.insertCell();
+                td.textContent = cell;
+                td.style.padding = '0.5rem';
+                td.style.textAlign = 'center';
+                td.style.borderBottom = '1px solid #e9ecef';
+                if (!cell) td.style.color = '#d3d3d3';
+            });
+        }
+    }
+
+    let currentDate = new Date();
+    generateCalendar(currentDate);
+
+    const calPrev = document.getElementById('calPrev');
+    const calNext = document.getElementById('calNext');
+    const calendarMonth = document.querySelector('.calendar-month');
+
+    if (calPrev) {
+        calPrev.addEventListener('click', function() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            generateCalendar(currentDate);
+            updateCalendarMonth();
+        });
+    }
+
+    if (calNext) {
+        calNext.addEventListener('click', function() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            generateCalendar(currentDate);
+            updateCalendarMonth();
+        });
+    }
+
+    function updateCalendarMonth() {
+        const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'];
+        if (calendarMonth) {
+            calendarMonth.textContent = monthNames[currentDate.getMonth()] + ' ' + currentDate.getFullYear();
+        }
+    }
+});
+</script>
+{% endblock JS %}
