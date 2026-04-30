@@ -58,152 +58,139 @@
 {% endif %}
 
 <!-- Filter Section -->
-<div class="table-card mb-3">
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
   <div class="table-header">
-    <form method="post" id="personForm" novalidate>
+    <form method="post" id="personForm" novalidate style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;">
       {% csrf_token %}
 
       {% if request.user.is_superuser == True %}
-      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-bottom:16px;">
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Mother Organization</label>
-          {% render_field form.mother_organization class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
-          {% render_field form.sister_organization class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
-          {% render_field form.branch class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
-          {% render_field form.department class="form-select form-input" %}
-        </div>
+      <div class="form-group">
+        <label for="{{ form.mother_organization.id_for_label }}" class="form-label"><span class="required">Mother Organization</span></label>
+        {% render_field form.mother_organization class="form-select form-input" %}
       </div>
-      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
-          {% render_field form.designation class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
-          {% render_field date_form.Work_place class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">From Date</label>
-          {% render_field date_form.from_date class="form-control form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">To Date</label>
-          {% render_field date_form.to_date class="form-control form-input" %}
-        </div>
+      <div class="form-group">
+        <label for="{{ form.sister_organization.id_for_label }}" class="form-label"><span class="required">Sister Organization</span></label>
+        {% render_field form.sister_organization class="form-select form-input" %}
       </div>
-      {% elif request.user.user_type == 'Mother_Organization_admin' %}
-      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-bottom:16px;">
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
-          {% render_field form.sister_organization class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
-          {% render_field form.branch class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
-          {% render_field form.department class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
-          {% render_field form.designation class="form-select form-input" %}
-        </div>
+      <div class="form-group">
+        <label for="{{ form.branch.id_for_label }}" class="form-label"><span class="required">Branch</span></label>
+        {% render_field form.branch class="form-select form-input" %}
       </div>
-      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
-          {% render_field date_form.Work_place class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">From Date</label>
-          {% render_field date_form.from_date class="form-control form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">To Date</label>
-          {% render_field date_form.to_date class="form-control form-input" %}
-        </div>
+      <div class="form-group">
+        <label for="{{ form.department.id_for_label }}" class="form-label"><span class="required">Department</span></label>
+        {% render_field form.department class="form-select form-input" %}
       </div>
-      {% elif request.user.user_type == 'Sister_Organization_admin' %}
-      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
-          {% render_field form.branch class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
-          {% render_field form.department class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
-          {% render_field form.designation class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
-          {% render_field date_form.Work_place class="form-select form-input" %}
-        </div>
+      <div class="form-group">
+        <label for="{{ form.designation.id_for_label }}" class="form-label"><span class="required">Designation</span></label>
+        {% render_field form.designation class="form-select form-input" %}
       </div>
-      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-top:16px;">
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">From Date</label>
-          {% render_field date_form.from_date class="form-control form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">To Date</label>
-          {% render_field date_form.to_date class="form-control form-input" %}
-        </div>
+      <div class="form-group">
+        <label for="{{ date_form.Work_place.id_for_label }}" class="form-label"><span class="required">Work Place</span></label>
+        {% render_field date_form.Work_place class="form-select form-input" %}
       </div>
-      {% elif request.user.user_type == 'Branch' %}
-      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
-          {% render_field form.department class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
-          {% render_field form.designation class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
-          {% render_field date_form.Work_place class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">From Date</label>
-          {% render_field date_form.from_date class="form-control form-input" %}
-        </div>
+      <div class="form-group">
+        <label for="{{ date_form.from_date.id_for_label }}" class="form-label"><span class="required">From Date</span></label>
+        {% render_field date_form.from_date class="form-control form-input" %}
       </div>
-      <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-top:16px;">
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">To Date</label>
-          {% render_field date_form.to_date class="form-control form-input" %}
-        </div>
+      <div class="form-group">
+        <label for="{{ date_form.to_date.id_for_label }}" class="form-label"><span class="required">To Date</span></label>
+        {% render_field date_form.to_date class="form-control form-input" %}
       </div>
-      {% endif %}
+      <div style="grid-column: 1 / -1; display: flex; justify-content: center;">
+        <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center;">Submit</button>
+      </div>
 
-      <div style="margin-top:16px; text-align:center;">
-        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Submit</button>
+      {% elif request.user.user_type == 'Mother_Organization_admin' %}
+      <div class="form-group">
+        <label for="{{ form.sister_organization.id_for_label }}" class="form-label"><span class="required">Sister Organization</span></label>
+        {% render_field form.sister_organization class="form-select form-input" %}
       </div>
+      <div class="form-group">
+        <label for="{{ form.branch.id_for_label }}" class="form-label"><span class="required">Branch</span></label>
+        {% render_field form.branch class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ form.department.id_for_label }}" class="form-label"><span class="required">Department</span></label>
+        {% render_field form.department class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ form.designation.id_for_label }}" class="form-label"><span class="required">Designation</span></label>
+        {% render_field form.designation class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ date_form.Work_place.id_for_label }}" class="form-label"><span class="required">Work Place</span></label>
+        {% render_field date_form.Work_place class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ date_form.from_date.id_for_label }}" class="form-label"><span class="required">From Date</span></label>
+        {% render_field date_form.from_date class="form-control form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ date_form.to_date.id_for_label }}" class="form-label"><span class="required">To Date</span></label>
+        {% render_field date_form.to_date class="form-control form-input" %}
+      </div>
+      <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center;">Submit</button>
+
+      {% elif request.user.user_type == 'Sister_Organization_admin' %}
+      <div class="form-group">
+        <label for="{{ form.branch.id_for_label }}" class="form-label"><span class="required">Branch</span></label>
+        {% render_field form.branch class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ form.department.id_for_label }}" class="form-label"><span class="required">Department</span></label>
+        {% render_field form.department class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ form.designation.id_for_label }}" class="form-label"><span class="required">Designation</span></label>
+        {% render_field form.designation class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ date_form.Work_place.id_for_label }}" class="form-label"><span class="required">Work Place</span></label>
+        {% render_field date_form.Work_place class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ date_form.from_date.id_for_label }}" class="form-label"><span class="required">From Date</span></label>
+        {% render_field date_form.from_date class="form-control form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ date_form.to_date.id_for_label }}" class="form-label"><span class="required">To Date</span></label>
+        {% render_field date_form.to_date class="form-control form-input" %}
+      </div>
+      <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center;">Submit</button>
+
+      {% elif request.user.user_type == 'Branch' %}
+      <div class="form-group">
+        <label for="{{ form.department.id_for_label }}" class="form-label"><span class="required">Department</span></label>
+        {% render_field form.department class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ form.designation.id_for_label }}" class="form-label"><span class="required">Designation</span></label>
+        {% render_field form.designation class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ date_form.Work_place.id_for_label }}" class="form-label"><span class="required">Work Place</span></label>
+        {% render_field date_form.Work_place class="form-select form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ date_form.from_date.id_for_label }}" class="form-label"><span class="required">From Date</span></label>
+        {% render_field date_form.from_date class="form-control form-input" %}
+      </div>
+      <div class="form-group">
+        <label for="{{ date_form.to_date.id_for_label }}" class="form-label"><span class="required">To Date</span></label>
+        {% render_field date_form.to_date class="form-control form-input" %}
+      </div>
+      <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center;">Submit</button>
+      {% endif %}
     </form>
   </div>
 </div>
 
 <!-- Data Table Section -->
 {% if all_absent_list %}
-<div class="table-card">
-  <div class="table-header">
-    <div class="table-actions">
-      <button onclick="ExportToExcel('xlsx')" class="add-btn" style="padding: 0 12px;" title="Export to Excel"><i class="bi bi-file-earmark-excel"></i></button>
-      <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="padding: 0 12px;" title="Print PDF"><i class="bi bi-printer"></i></button>
-    </div>
+<div class="table-card" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-actions" style="display: flex; justify-content: flex-end; gap: 8px; align-items: center;">
+    <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;" title="Export to Excel"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;" title="Print PDF"><i class="bi bi-printer"></i></button>
   </div>
   <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
     <div style="display: none;">
@@ -244,7 +231,7 @@
   </div>
 </div>
 {% else %}
-<div class="table-card">
+<div class="table-card" style="max-width: 1100px; margin: 0 auto;">
   <div class="table-responsive-lg">
     <table class="table data-table">
       <tbody>

@@ -42,6 +42,7 @@
   .errorlist li { color: #d32f2f; font-size: 0.875rem; }
   .form-group.has-error .form-control { border-color: #d32f2f; }
   .form-group.has-error .form-select { border-color: #d32f2f; }
+  .select2-container { width: 100% !important; }
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
@@ -51,170 +52,114 @@
 
 {% block MainContent %}
 {% if request.user.is_superuser == True %}
-  <div class="table-card">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Eid Bonus Report</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          
-        </div>
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    <form method="post" id="personForm" novalidate style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;">
+      {% csrf_token %}
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ search_form.mother_organization.id_for_label }}" class="form-label"><span class="required">Mother Organization</span></label>
+        {% render_field search_form.mother_organization class="form-select form-input" %}
       </div>
-    </div>
-    <!-- table-title -->
-      <div class="table-header">
-        <form method="post" id="personForm" novalidate>
-          {% csrf_token %}
-            <div class="row">
-              <div class="col-md-4">
-                {{search_form.mother_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-4">
-                {{search_form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-4">
-                {{search_form.branch|as_crispy_field }}
-              </div> 
-            </div>
-              <div class="row">
-              <div class="col-md-3">
-                  {{form.eid_name|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                  {{form.year|as_crispy_field }}
-              </div> 
-              <div class="col-md-1" style="margin-top: 32px;">
-                <button type="submit" class="add-btn">Show</button>
-              </div>
-              </div>
-          </div>
-        </form>
-    </div>
-  {% endif %}
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ search_form.sister_organization.id_for_label }}" class="form-label"><span class="required">Sister Organization</span></label>
+        {% render_field search_form.sister_organization class="form-select form-input" %}
+      </div>
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ search_form.branch.id_for_label }}" class="form-label"><span class="required">Branch</span></label>
+        {% render_field search_form.branch class="form-select form-input" %}
+      </div>
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ form.eid_name.id_for_label }}" class="form-label"><span class="required">Eid Name</span></label>
+        {% render_field form.eid_name class="form-select form-input" %}
+      </div>
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ form.year.id_for_label }}" class="form-label"><span class="required">Year</span></label>
+        {% render_field form.year class="form-select form-input" %}
+      </div>
+      <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center; margin-left: auto;">Show</button>
+    </form>
+  </div>
+</div>
+{% endif %}
   {% if request.user.user_type == 'Mother_Organization_admin'%}
-  <div class="table-card">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Eid Bonus Report</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          
-        </div>
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    <form method="post" id="personForm" novalidate style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;">
+      {% csrf_token %}
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ search_form.sister_organization.id_for_label }}" class="form-label"><span class="required">Sister Organization</span></label>
+        {% render_field search_form.sister_organization class="form-select form-input" %}
       </div>
-    </div>
-    <!-- table-title -->
-      <div class="table-header">
-        <form method="post" id="personForm" novalidate>
-          {% csrf_token %}
-            <div class="row">
-              <div class="col-md-4">
-                {{search_form.sister_organization|as_crispy_field }}
-              </div> 
-              <div class="col-md-4">
-                {{search_form.branch|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                {{form.eid_name|as_crispy_field }}
-            </div> 
-            </div>
-              <div class="row">
-              <div class="col-md-3">
-                  {{form.year|as_crispy_field }}
-              </div> 
-              <div class="col-md-1" style="margin-top: 32px;">
-                <button type="submit" class="add-btn">Show</button>
-              </div>
-              </div>
-       
-          </div>
-        </form>
-    </div>
-  {% endif %}
-   {% if request.user.user_type == 'Branch'%}
-  <div class="table-card">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Eid Bonus Report</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          
-        </div>
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ search_form.branch.id_for_label }}" class="form-label"><span class="required">Branch</span></label>
+        {% render_field search_form.branch class="form-select form-input" %}
       </div>
-    </div>
-    <!-- table-title -->
-      <div class="table-header">
-        <form method="post" id="personForm" novalidate>
-          {% csrf_token %}
-            <div class="row">
-              <div class="col-md-3">
-                {{form.eid_name|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-              {{form.year|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-              {{form.category|as_crispy_field }}
-              </div> 
-              <div class="col-md-1" style="margin-top: 32px;">
-                <button type="submit" class="add-btn">Show</button>
-              </div>
-            </div>
-          </div>
-        </form>
-    </div>
-  {% endif %}
-  {% if request.user.user_type == 'Sister_Organization_admin'%}
-  <div class="table-card">
-    <div class="table-title">
-      <div class="row">
-        <div class="col-md-4">
-          <div class="depertment-name">
-            <h4>Eid Bonus Report</h4>
-          </div>
-        </div>
-        <div class="col-md-8">
-          
-        </div>
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ form.eid_name.id_for_label }}" class="form-label"><span class="required">Eid Name</span></label>
+        {% render_field form.eid_name class="form-select form-input" %}
       </div>
-    </div>
-    <!-- table-title -->
-      <div class="table-header">
-        <form method="post" id="personForm" novalidate>
-          {% csrf_token %}
-            <div class="row">
-              <div class="col-md-4">
-                {{search_form.branch|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-                {{form.eid_name|as_crispy_field }}
-              </div> 
-              <div class="col-md-3">
-              {{form.year|as_crispy_field }}
-              </div> 
-              <div class="col-md-1" style="margin-top: 32px;">
-                <button type="submit" class="add-btn">Show</button>
-              </div>
-            </div>
-          </div>
-        </form>
-    </div>
-  {% endif %}
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ form.year.id_for_label }}" class="form-label"><span class="required">Year</span></label>
+        {% render_field form.year class="form-select form-input" %}
+      </div>
+      <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center; margin-left: auto;">Show</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+{% if request.user.user_type == 'Branch'%}
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    <form method="post" id="personForm" novalidate style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;">
+      {% csrf_token %}
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ form.eid_name.id_for_label }}" class="form-label"><span class="required">Eid Name</span></label>
+        {% render_field form.eid_name class="form-select form-input" %}
+      </div>
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ form.year.id_for_label }}" class="form-label"><span class="required">Year</span></label>
+        {% render_field form.year class="form-select form-input" %}
+      </div>
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ form.category.id_for_label }}" class="form-label"><span class="required">Category</span></label>
+        {% render_field form.category class="form-select form-input" %}
+      </div>
+      <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center; margin-left: auto;">Show</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+{% if request.user.user_type == 'Sister_Organization_admin'%}
+<div class="table-card mb-3" style="max-width: 1100px; margin: 0 auto 1.5rem auto;">
+  <div class="table-header">
+    <form method="post" id="personForm" novalidate style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;">
+      {% csrf_token %}
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ search_form.branch.id_for_label }}" class="form-label"><span class="required">Branch</span></label>
+        {% render_field search_form.branch class="form-select form-input" %}
+      </div>
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ form.eid_name.id_for_label }}" class="form-label"><span class="required">Eid Name</span></label>
+        {% render_field form.eid_name class="form-select form-input" %}
+      </div>
+      <div class="form-group" style="flex: 1 1 calc(25% - 12px); min-width: 150px;">
+        <label for="{{ form.year.id_for_label }}" class="form-label"><span class="required">Year</span></label>
+        {% render_field form.year class="form-select form-input" %}
+      </div>
+      <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center; margin-left: auto;">Show</button>
+    </form>
+  </div>
+</div>
+{% endif %}
 
-<div class="table-area mt-2">
-    <div class="right">
-     <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
-      <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
+<div class="table-card" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-header">
+    <div class="table-actions" style="display: flex; justify-content: flex-end; gap: 8px; align-items: center;">
+      <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-file-earmark-excel"></i></button>
+      <button type="button" id="employee-attendance-general-report-pdf-button" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-printer"></i></button>
     </div>
-    <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
+  </div>
+  <div class="table-responsive-lg" id="employee-attendance-general-report-table-pdf">
         <div>
             <h3 style = 'text-align: center'>{{ company_info.name_en }}</h3>
             <h5 style = 'text-align: center'>{{ company_info.address_details }}</h5>

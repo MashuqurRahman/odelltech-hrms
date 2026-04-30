@@ -42,6 +42,7 @@
   .errorlist li { color: #d32f2f; font-size: 0.875rem; }
   .form-group.has-error .form-control { border-color: #d32f2f; }
   .form-group.has-error .form-select { border-color: #d32f2f; }
+  .select2-container { width: 100% !important; }
   .right { text-align: right !important; }
 </style>
 {% endblock Style %}
@@ -58,20 +59,6 @@
     </div>
   {% endfor %}
 {% endif %}
-<div class="table-card">
-<div class="table-title">
-  <div class="row">
-    <div class="col-md-4">
-      <div class="depertment-name">
-        <h4>Daily Attendence Report</h4>
-      </div>
-    </div>
-    <div class="col-md-8">
-      
-    </div>
-  </div>
-</div>
-
 
 {% if request.user.is_superuser == True %}
 {% include 'report_app/daily_attendance_report/super_admin_forms.html' %}
@@ -88,18 +75,15 @@
 {% if request.user.user_type == 'Branch' or request.user.user_type == 'Regular' %}
 {% include 'report_app/daily_attendance_report/branch_admin_forms.html' %}
 {% endif %}
-<!-- table-area  -->
-
-
 
 {% if report_list %}
-<div class="table-header">
-  <div class="right">
-  <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width:70px; height:30px"><i class="bi bi-file-earmark-excel"></i></button>
-    <button type="button" id="employee-payroll-salary-report-pdf-button" class="add-btn" style="width:70px; height:30px"><i class="bi bi-printer"></i></button>
+<div class="table-card" style="max-width: 1100px; margin: 0 auto;">
+  <div class="table-actions" style="display: flex; justify-content: flex-end; gap: 8px; align-items: center;">
+    <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-file-earmark-excel"></i></button>
+    <button type="button" id="employee-payroll-salary-report-pdf-button" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-printer"></i></button>
   </div>
 
-  <div class="table-responsive-lg" >
+  <div class="table-responsive-lg">
     <div id="employee-payroll-salary-report-table-pdf" >
       <div>
         <h3 style = 'text-align: center'>{{ sister_organization }}</h3>
@@ -133,7 +117,6 @@
       </table>
     </div>
   </div>
-</div>
 </div>
 
 {% endif %}

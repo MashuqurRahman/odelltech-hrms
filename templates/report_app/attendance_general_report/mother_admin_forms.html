@@ -1,38 +1,30 @@
 {% load widget_tweaks %}
 
-<div class="table-card mb-3">
-  <div class="table-header" style="width: 100%;">
-    <form method="post" id="personForm" novalidate style="width: 100%;">
-      {% csrf_token %}
-      <div style="width: 100%; display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; align-items: flex-end; margin-bottom:16px;">
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Sister Organization</label>
-          {% render_field search_form.sister_organization class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
-          {% render_field search_form.branch class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Department</label>
-          {% render_field search_form.department class="form-select form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">Designation</label>
-          {% render_field search_form.designation class="form-select form-input" %}
-        </div>
-      </div>
-      <div style="width: 100%; display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; align-items: flex-end;">
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">From Date</label>
-          {% render_field date_form.from_date class="form-control form-input" %}
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <label style="font-size:13px; font-weight:500; color:#374151;">To Date</label>
-          {% render_field date_form.to_date class="form-control form-input" %}
-        </div>
-        <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center;">Show</button>
-      </div>
-    </form>
+<form method="post" id="personForm" novalidate style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;">
+  {% csrf_token %}
+  <div class="form-group">
+    <label for="{{ search_form.sister_organization.id_for_label }}" class="form-label"><span class="required">Sister Organization</span></label>
+    {% render_field search_form.sister_organization class="form-select form-input" %}
   </div>
-</div>
+  <div class="form-group">
+    <label for="{{ search_form.branch.id_for_label }}" class="form-label"><span class="required">Branch</span></label>
+    {% render_field search_form.branch class="form-select form-input" %}
+  </div>
+  <div class="form-group">
+    <label for="{{ search_form.department.id_for_label }}" class="form-label"><span class="required">Department</span></label>
+    {% render_field search_form.department class="form-select form-input" %}
+  </div>
+  <div class="form-group">
+    <label for="{{ search_form.designation.id_for_label }}" class="form-label"><span class="required">Designation</span></label>
+    {% render_field search_form.designation class="form-select form-input" %}
+  </div>
+  <div class="form-group">
+    <label for="{{ date_form.from_date.id_for_label }}" class="form-label"><span class="required">From Date</span></label>
+    {% render_field date_form.from_date class="form-control form-input" %}
+  </div>
+  <div class="form-group">
+    <label for="{{ date_form.to_date.id_for_label }}" class="form-label"><span class="required">To Date</span></label>
+    {% render_field date_form.to_date class="form-control form-input" %}
+  </div>
+  <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center;">Show</button>
+</form>

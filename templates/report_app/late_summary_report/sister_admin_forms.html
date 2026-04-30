@@ -1,41 +1,30 @@
 {% load widget_tweaks %}
 
-<form method="post" id="personForm" class="flex-grow-1" style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end;" novalidate>
-    {% csrf_token %}
-    <div class="table-header">
-      <div>
-        <div class="row">
-          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
-    <label style="font-size:13px; font-weight:500; color:#374151;">Branch</label>
+<form method="post" id="personForm" novalidate style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: flex-end; flex-grow: 1;">
+  {% csrf_token %}
+  <div class="form-group">
+    <label for="{{ search_form.branch.id_for_label }}" class="form-label"><span class="required">Branch</span></label>
     {% render_field search_form.branch class="form-select form-input" %}
-  </div> 
-
-          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
-    <label style="font-size:13px; font-weight:500; color:#374151;">Work Place</label>
+  </div>
+  <div class="form-group">
+    <label for="{{ search_form.work_place.id_for_label }}" class="form-label"><span class="required">Work Place</span></label>
     {% render_field search_form.work_place class="form-select form-input" %}
-  </div> 
-          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
-    <label style="font-size:13px; font-weight:500; color:#374151;">Emplyment Status</label>
+  </div>
+  <div class="form-group">
+    <label for="{{ search_form.emplyment_status.id_for_label }}" class="form-label"><span class="required">Employment Status</span></label>
     {% render_field search_form.emplyment_status class="form-select form-input" %}
-  </div> 
-          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
-    <label style="font-size:13px; font-weight:500; color:#374151;">Deduction Process</label>
+  </div>
+  <div class="form-group">
+    <label for="{{ search_form.deduction_process.id_for_label }}" class="form-label"><span class="required">Deduction Process</span></label>
     {% render_field search_form.deduction_process class="form-select form-input" %}
-  </div> 
-        </div>
-        <div class="row">
-          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
-    <label style="font-size:13px; font-weight:500; color:#374151;">From Date</label>
+  </div>
+  <div class="form-group">
+    <label for="{{ date_wise_form.from_date.id_for_label }}" class="form-label"><span class="required">From Date</span></label>
     {% render_field date_wise_form.from_date class="form-select form-input" %}
-  </div> 
-          <div style="min-width:200px; display:flex; flex-direction:column; gap:4px;">
-    <label style="font-size:13px; font-weight:500; color:#374151;">To Date</label>
+  </div>
+  <div class="form-group">
+    <label for="{{ date_wise_form.to_date.id_for_label }}" class="form-label"><span class="required">To Date</span></label>
     {% render_field date_wise_form.to_date class="form-select form-input" %}
-  </div> 
-          <div class="col-md-1" style="margin-top: 31px;">
-            <button type="submit" class="add-btn" style="height:38px; width:80px; padding:0; display:flex; align-items:center; justify-content:center; margin-top:0 !important;">Show</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </form>
+  </div>
+  <button type="submit" class="add-btn" style="height: 38px; width: 80px; padding: 0; display: flex; align-items: center; justify-content: center;">Show</button>
+</form>

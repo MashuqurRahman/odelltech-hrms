@@ -70,7 +70,7 @@
 
 {% if salary_sheets %}
 <div class="table-card" style="max-width: 1100px; margin: 0 auto;">
-  <div class="table-actions">
+  <div class="table-actions" style="display: flex; justify-content: flex-end; gap: 8px; align-items: center;">
     <button onclick="ExportToExcel('xlsx')" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-file-earmark-excel"></i></button>
     <button type="button" id="employee-payroll-salary-report-pdf-button" class="add-btn" style="width: 70px; height: 38px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-printer"></i></button>
   </div>
@@ -247,23 +247,21 @@
   var load_work_place_url = "{% url 'work-place-load' %}"
   
   $(document).ready(function() {
-    $("#id_work_place").select2({
-     
-    });
+    $("#id_work_place").select2();
   });
 
   $("#id_branch").change(function () {
-    var branchId = $(this).val();  
-    $.ajax({                       
+    var branchId = $(this).val();
+    $.ajax({
       url: load_work_place_url,
-      
+
       data: {
-        'branch': branchId   
+        'branch': branchId
       },
-      success: function (data) { 
-        $("#id_work_place").html(data);  
+      success: function (data) {
+        $("#id_work_place").select2('destroy').html(data).select2();
         }
-    }); 
+    });
   });
   function printDiv(divName) {
     var originalContents = document.body.innerHTML

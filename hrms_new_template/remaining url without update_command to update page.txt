@@ -56,7 +56,30 @@
 
 		
 
-	Index: All done (maybe)
+	Index: \
+		http://127.0.0.1:8000/benefit/salary-sheet/manual/salary/			Show
+		http://127.0.0.1:8000/benefit/salary-sheet/salary/employee/wise			done
+		http://127.0.0.1:8000/benefit/eid-bonus/index/					hard error
+		http://127.0.0.1:8000/benefit/eid-bonus/eid-index/				done
+		http://127.0.0.1:8000/benefit/eid-bonus/eid-edit-index/				done
+		http://127.0.0.1:8000/benefit/increment/create/
+		
+		http://127.0.0.1:8000/benefit/increment/approval-entry-index
+		http://127.0.0.1:8000/benefit/increment/special-create/
+		http://127.0.0.1:8000/benefit/salary-sheet/night-tiffin-index/
+		http://127.0.0.1:8000/benefit/salary-sheet/index/
+		http://127.0.0.1:8000/benefit/salary-sheet/index/submission/
+		http://127.0.0.1:8000/benefit/salary-sheet/partial-index/
+		http://127.0.0.1:8000/benefit/advance-salary/index/				hard error
+		http://127.0.0.1:8000/benefit/additional-salary/index/				hard error
+		http://127.0.0.1:8000/benefit/lunch-bill/index/					hard error
+		http://127.0.0.1:8000/benefit/night-ot/index/					done
+
+		http://127.0.0.1:8000/benefit/night-bouns/el/old-data/				hard error
+		http://127.0.0.1:8000/benefit/night-bouns/el/index/
+		http://127.0.0.1:8000/benefit/night-bouns/el/index-mode/			done
+		http://127.0.0.1:8000/benefit/personal-loan/installment/index/			done
+
 
 
 
@@ -73,7 +96,74 @@
 		
 
 
-	Index: All done (maybe)
+	Index: All
+http://127.0.0.1:8000/report/wages-23/index/
+
+		http://127.0.0.1:8000/report/payroll/actual/salary-sheet/index/#
+http://127.0.0.1:8000/report/bank-salary-sheet/partial-salary-bank-report/index/
+
+
+http://127.0.0.1:8000/report/bank-salary-sheet/partial-salary-bank-report/index/		done 
+http://127.0.0.1:8000/report/bank-salary-sheet/remaining-bank-salary-report/index/
+http://127.0.0.1:8000/report/eid-bonus-bank/eid-bonus-bank-sheet/				done
+
+
+
+		http://127.0.0.1:8000/report/absent-report/present-report/index/		Not able to update 
+		http://127.0.0.1:8000/report/absent-report/problematic/index/			hard error
+		http://127.0.0.1:8000/report/absent-report/absent-report/index/
+http://127.0.0.1:8000/report/attendance-summary-report/attendance-summary-report/index/
+http://127.0.0.1:8000/report/daily-attendance/index/
+http://127.0.0.1:8000/report/working-hour-control/index/
+http://127.0.0.1:8000/report/working-hour-control/index/thu_to_fri/
+http://127.0.0.1:8000/report/attendance-general/index/
+http://127.0.0.1:8000/report/holiday-attendance/index/
+http://127.0.0.1:8000/report/ot-holder-employee-report/ot-holder-report/index/ 			hard error
+http://127.0.0.1:8000/report/line-wise-ot/line-wise-ot-report/index/
+http://127.0.0.1:8000/report/line-wise-ot/line-wise-ot-summary-report/index/
+http://127.0.0.1:8000/report/ot-summary-report/ot-summary-report/index/
+http://127.0.0.1:8000/report/ot-holder-employee-report/highest-ot-holder-report/index/
+http://127.0.0.1:8000/report/monthly_attendance_multiple_employee/index/
+http://127.0.0.1:8000/report/monthly-attendance-single-employee/index/
+http://127.0.0.1:8000/report/monthly-attendance-single-employee/index/multiple/
+http://127.0.0.1:8000/report/today-absent-report/today-absent-report/index/
+http://127.0.0.1:8000/report/attendance-summary-report/today-attendance-summary-report/index/
+http://127.0.0.1:8000/report/attendance-summary-report/today-depart-summary-report/index/
+http://127.0.0.1:8000/report/today-present-report/today-present-report/index/
+http://127.0.0.1:8000/report/intime-outtime-missing/entry-report/
+http://127.0.0.1:8000/report/intime-outtime-missing/entry-report-summary/
+http://127.0.0.1:8000/report/absent-report/absent-report-summary/index/
+
+http://127.0.0.1:8000/report/intime-outtime-missing/intime_outtime_missing/report/#
+http://127.0.0.1:8000/report/employee/index/
+http://127.0.0.1:8000/report/employee/employee-salary-mode/
+http://127.0.0.1:8000/report/employee-user-name-report/index/
+http://127.0.0.1:8000/report/leftee-report/leftee-employee-report/index/
+http://127.0.0.1:8000/report/employee/new-employee-index/
+http://127.0.0.1:8000/report/resign-report/resing-employee-report/index/
+http://127.0.0.1:8000/report/employee/employee-skill/
+http://127.0.0.1:8000/report/employee/employee-grade/
+http://127.0.0.1:8000/report/employee/employee-bgmea/
+http://127.0.0.1:8000/report/employee/employee-projection/
+http://127.0.0.1:8000/report/employee/ot-holder-and-non-holder/
+
+
+http://127.0.0.1:8000/report/intime-outtime-missing/intime_outtime_missing/report/
+http://127.0.0.1:8000/report/late-summary/index/
+
+http://127.0.0.1:8000/report/leave-balance/index/
+http://127.0.0.1:8000/report/leave-audit/leave-summary
+http://127.0.0.1:8000/report/leave-audit/index/
+http://127.0.0.1:8000/report/leave-audit/single/employee/
+http://127.0.0.1:8000/report/leave-balance/index-details/
+
+http://127.0.0.1:8000/report/movement/index/
+
+
+http://127.0.0.1:8000/report/eid-bonus-bank/eid-bonus-final-bank-sheet/
+http://127.0.0.1:8000/report/attendance-bonus/attendance-bonus-report/index/
+http://127.0.0.1:8000/report/payroll/head-office/salary-sheet/index/			Only Branch admin and Mother Admin is at live	
+http://127.0.0.1:8000/report/eid-bonus-bank/eid-bonus-summary-head-office/		Only Branch admin and Mother Admin is at live
 
 
 
